@@ -1,0 +1,2593 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-13",
+  "scope": "registered_tenth_weight_foreground_reconstruction_pilot_with_developer_diagnostics",
+  "run_id": "public-latent-fgrecon180-v1",
+  "status": "completed-pilot-awaiting-scientific-review",
+  "overall_decision": "reconstruction_dominates_encoder_at_a_tenth_of_parity_block_still_rendered",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../training/single_treatment_pilots.md",
+  "treatment": {
+    "hydra_override": "model.latent_standardization=batch model.vision_pool=flatten model.fusion_normalization=rms model.prediction_horizon=4 objective.proprio_weight=1.0 objective.pixel_weight=0.0 objective.reconstruction_weight=180.0 objective.reconstruction_weighting=foreground model.pixel_head=conv",
+    "epsilon": 1e-08,
+    "momentum": 0.1,
+    "pipeline_change": "objective.reconstruction_weight pinned at 180.0 instead of 1800.0 (launch override and validate_plan); everything else pinned as in the foreground reconstruction pilot; no code change, byte-identical source bundle",
+    "reference_runs": "public-latent-fgrecon-v1 (2026-09-13, the same pipeline at the parity weight 1800); public-latent-recon-v1 (uniform weighting at 2800); public-latent-proprio-v1 and public-latent-proprio-seed1212-v1 (same pipeline without any visual target)",
+    "mechanism": "the loss is latent prediction + 0.09 * SIGReg + 1.0 * position term + 180.0 * mean over valid pixels of w * (sigmoid(pixel_head(pooled feature)) - frame)^2, where w is the channel-mean absolute deviation of each frame from the batch mean frame normalized to a mean of one (detached), so the background and static or compression texture carry almost no weight and the objects carry nearly all of it; the term reaches the encoder through the pool and tokens only; the decoder and its initialization are those of the previous two pilots; precision bf16",
+    "unique_parameters": 13120823,
+    "reference_parameters": {
+      "pixtarget": 17394628,
+      "proprio": 17394628
+    },
+    "parameter_difference": -4273805,
+    "parameter_cap": 1000000000,
+    "cross_example_coupling": "as in the batchstd, fusionnorm and horizon4 pilots: target and regularizer path only",
+    "batchnorm_semantics": true,
+    "runtime_statistics": true,
+    "weight_calibration": {
+      "method": "one tenth of the parity weight registered for the foreground-weighted term (the parity calibration of the T28 registration, gradient ratio 1850 rounded to 1800 on the untrained model and 32 developer windows); no new calibration",
+      "parity_weight": 1800.0,
+      "chosen_weight": 180.0,
+      "parity_calibration": {
+        "snapshot_for_non_head_weights": "runs/learning-20260911/public-latent-proprio-v1/step_00000000 (untrained, seed 1211); the convolutional head at its seeded fresh initialization",
+        "batch": "developer split, 32 windows of 16, stride 8, selection seed 4217; model in training mode",
+        "unique_total_parameters": 13120823,
+        "foreground_weighted_reconstruction_mse_init": 0.13675057888031006,
+        "uniform_reconstruction_mse_init": 0.2395961582660675,
+        "foreground_weighted_mean_frame_mse": 0.0612013041973114,
+        "weight_map_stats": {
+          "mean": 1.0000001192092896,
+          "max": 35.419986724853516,
+          "fraction_above_1": 0.19332905113697052
+        },
+        "latent_mse_init": 1.1205646991729736,
+        "grad_norm_on_pooled_feature": {
+          "latent": 0.2683935761451721,
+          "reconstruction_foreground": 0.00014508393360301852,
+          "reconstruction_uniform": 9.445444447919726e-05
+        },
+        "latent_to_foreground_reconstruction_grad_ratio": 1849.9193499919559,
+        "rule": "reconstruction weight = latent gradient norm / foreground-weighted reconstruction gradient norm on the pooled visual feature at initialization (parity, ratio 1), rounded to two significant digits",
+        "recommended_weight": 1800.0
+      },
+      "choice": "a tenth of parity: the reconstruction gradient on the pooled feature starts at a tenth of the latent gradient, so the position path and the latent term are expected to shape the encoder first and the reconstruction to add to that code rather than replace it; the two prior weights (2800 uniform, 1800 foreground) both replaced it"
+    },
+    "parameter_note": "the linear pixel head (5,336,064 parameters, inactive under the latent objective until the pixel target) is replaced by the convolutional decoder; the encoder, fusion, backbone, transition, projector, predictor and proprioception head are unchanged in count"
+  },
+  "matched": {
+    "initialization_seed": 1211,
+    "updates": 1000,
+    "batch": 32,
+    "history": 16,
+    "stride": 8,
+    "learning_rate": 0.0003,
+    "warmup": 50,
+    "schedule": "cosine to 10%",
+    "precision": "bf16",
+    "objective": "latent_sigreg (SIGReg 0.09, 17 knots, 1024 projections, online target, no variance floor) plus proprioception prediction at unit weight",
+    "policy_weight": 0.0,
+    "cache_max_bytes": 0,
+    "checkpoints": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ],
+    "runtime_recipe": "same isolated /content/learning-runtime-v1 dependency recipe as the preceding pilots",
+    "pool_note": "flatten pool as in the flatfold, batchstd and fusionnorm pilots; learning rate 3e-4, warmup 50 and cosine to 10% unchanged",
+    "standardization_note": "per-batch standardization of the projector output as in the batchstd and fusionnorm pilots",
+    "fusion_note": "one RMSNorm per modality before the fusion sum as in the fusionnorm pilot",
+    "horizon_note": "prediction horizon 4 ticks with packed actions as in the horizon4 pilot; 13 prediction positions per window",
+    "proprio_note": "auxiliary proprioception prediction term (weight 1.0) -- the single change relative to the horizon4 pilot",
+    "pixel_note": "the foreground-weighted pooled-feature reconstruction at weight 180.0; everything else as in the parity-weight foreground pilot"
+  },
+  "hypothesis": "At parity weight the foreground-weighted reconstruction gave the encoder a rendering code that holds the block in a form the decoder decodes (render-and-locate: 20 canvas units) but replaced the position path (four-tick position prediction 0.17 against 0.055, candidate ratio 22 against 115) and the action-conditioned transition (latent candidate ratio 1.07 against 5.0), and the two control evaluations then found no block use by the planner and an agent task regressed below holding still. The reconstruction gradient on the pooled feature dominated the encoder from the first update. At a tenth of parity the latent and position terms should shape the encoder first and the reconstruction should add block content to that code rather than replace it; the pilot asks whether the two codes coexist at this weight: the position path and transition retained within the replication band of the position-target pilots, and the block still located in the rendered frames by the registered render-and-locate rule.",
+  "reference_results": [
+    "public_learning_fgrecon_20260913.json",
+    "render_locate_20260913.json",
+    "latent_control_recon_eval_20260913.json",
+    "public_learning_proprio_20260912.json"
+  ],
+  "follow_up_cpu_diagnostic": {
+    "render_locate": {
+      "procedure": "render-locate-v1",
+      "registration": "render_locate_registration_v1.json",
+      "result": "render_locate_v1.json",
+      "table": {
+        "fgrecon180_seed1211_step1000": {
+          "native_block": {
+            "rms_found": 19.6,
+            "found_fraction": 1.0,
+            "within_30_fraction": 0.92,
+            "within_20_fraction": 0.81
+          },
+          "native_agent": {
+            "rms_found": 148.9,
+            "found_fraction": 0.22,
+            "within_30_fraction": 0.1,
+            "within_20_fraction": 0.1
+          },
+          "corpus_agent": {
+            "rms_found": 32.9,
+            "found_fraction": 0.21,
+            "within_30_fraction": 0.2,
+            "within_20_fraction": 0.19
+          },
+          "rendered_mass_over_true_mass": {
+            "agent": 0.16,
+            "block": 0.87
+          }
+        },
+        "fgrecon_seed1211_step1000": {
+          "native_block": {
+            "rms_found": 20.0,
+            "found_fraction": 1.0,
+            "within_30_fraction": 0.91,
+            "within_20_fraction": 0.81
+          },
+          "native_agent": {
+            "rms_found": 102.4,
+            "found_fraction": 0.27,
+            "within_30_fraction": 0.17,
+            "within_20_fraction": 0.16
+          },
+          "corpus_agent": {
+            "rms_found": 57.2,
+            "found_fraction": 0.25,
+            "within_30_fraction": 0.24,
+            "within_20_fraction": 0.23
+          },
+          "rendered_mass_over_true_mass": {
+            "agent": 0.18,
+            "block": 0.84
+          }
+        }
+      },
+      "locator_ceiling": {
+        "native_agent": 1.7,
+        "corpus_agent": 4.1
+      },
+      "mean_predictor": {
+        "agent": 161.5,
+        "block": 120.6
+      }
+    },
+    "stage_readout": {
+      "procedure": "stage-block-readout-v1",
+      "registration": "stage_readout_registration_v1.json",
+      "result": "stage_readout_v1.json",
+      "table": {
+        "untrained_seed1211_step0": {
+          "tokens_per_patch": {
+            "block": 47.6,
+            "agent": 157.2
+          },
+          "tokens_mean": {
+            "block": 108.2,
+            "agent": 161.6
+          },
+          "pooled": {
+            "block": 59.5,
+            "agent": 160.1
+          },
+          "embedding": {
+            "block": 60.6,
+            "agent": 159.6
+          },
+          "fused": {
+            "block": 59.7,
+            "agent": 13.6
+          },
+          "belief": {
+            "block": 61.1,
+            "agent": 6.2
+          }
+        },
+        "proprio_seed1211_step1000": {
+          "tokens_per_patch": {
+            "block": 47.6,
+            "agent": 21.7
+          },
+          "tokens_mean": {
+            "block": 119.4,
+            "agent": 160.6
+          },
+          "pooled": {
+            "block": 69.4,
+            "agent": 14.6
+          },
+          "embedding": {
+            "block": 72.5,
+            "agent": 14.1
+          },
+          "fused": {
+            "block": 70.3,
+            "agent": 2.2
+          },
+          "belief": {
+            "block": 74.7,
+            "agent": 0.7
+          }
+        },
+        "fgrecon_seed1211_step1000": {
+          "tokens_per_patch": {
+            "block": 52.5,
+            "agent": 95.9
+          },
+          "tokens_mean": {
+            "block": 91.9,
+            "agent": 161.3
+          },
+          "pooled": {
+            "block": 52.8,
+            "agent": 150.1
+          },
+          "embedding": {
+            "block": 48.2,
+            "agent": 152.0
+          },
+          "fused": {
+            "block": 45.7,
+            "agent": 14.7
+          },
+          "belief": {
+            "block": 45.8,
+            "agent": 18.6
+          }
+        },
+        "fgrecon180_seed1211_step1000": {
+          "tokens_per_patch": {
+            "block": 53.5,
+            "agent": 130.7
+          },
+          "tokens_mean": {
+            "block": 95.7,
+            "agent": 161.4
+          },
+          "pooled": {
+            "block": 50.4,
+            "agent": 153.8
+          },
+          "embedding": {
+            "block": 45.4,
+            "agent": 150.3
+          },
+          "fused": {
+            "block": 43.5,
+            "agent": 14.3
+          },
+          "belief": {
+            "block": 42.8,
+            "agent": 17.3
+          }
+        }
+      },
+      "mean_predictor": {
+        "agent": 161.3,
+        "block": 122.1
+      },
+      "note": "procedure parity only; these probes underread rendering codes"
+    }
+  },
+  "source": {
+    "archive_sha256": "873a23a0570213694ac5f7c02d2e2f91282e54a371e33c0a47b2c95bd3f2aea4",
+    "manifest_sha256": "5612fd0222b717edfb1e4847e5536363f05903e3ec0e23257b12495aaa246214",
+    "file_count": 110,
+    "diff_from_fgrecon_bundle": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "identical_to_fgrecon_bundle": true
+  },
+  "pipeline_sha256": "05ecd59cb6ff0a428991d616525ad11cdd2244119a0a7c0f444cbd0590f201c7",
+  "dataset": {
+    "manifest_sha256": "c226893e1430b10189b38b5bc7da9d36ee3e77515532b24ed1297f5f1b7d9675",
+    "manifest_file_sha256": "d34472d51b2b8fe9909caab571224f127d37b4f74b7fb44786f27981b8a16fa8",
+    "archive_sha256": "b41a1ebe4fd3d7ddf01cd39d58dabcbc64696e9de41086f8a7474c19aa3aafa3",
+    "archive_files": 243
+  },
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "unique_total_parameters": 13120823
+  },
+  "training": {
+    "optimizer_updates": 1000,
+    "final_metrics": {
+      "step": 1000,
+      "epoch": 15,
+      "total": 1.3838642835617065,
+      "bc": 0.20533235371112823,
+      "latent_prediction": 0.09104819595813751,
+      "sigreg": 2.0508158206939697,
+      "latent_std": 0.9981479048728943,
+      "latent_low_std_fraction": 0.0,
+      "latent_effective_rank": 6.331964015960693,
+      "belief_std": 0.796519935131073,
+      "proprio_prediction": 0.0012075875420123339,
+      "reconstruction": 0.006150194443762302,
+      "window_exposures": 32,
+      "processed_transition_slots": 512,
+      "policy_target_transitions": 512,
+      "prediction_target_transitions": 512,
+      "active_policy_target_transitions": 0,
+      "active_prediction_target_transitions": 512,
+      "gradient_norm": 1.9171464443206787,
+      "lr": 2.9999999999999997e-05,
+      "amp_overflow_retries": 0,
+      "amp_scale": 1.0,
+      "retried_transition_frames": 0,
+      "data_seconds": 0.12674635000007584,
+      "transfer_seconds": 0.004466329999786467,
+      "compute_seconds": 0.08433219000016834,
+      "step_seconds": 0.21554487000003064,
+      "transition_frames": 512,
+      "dev/total": 0.633379605486989,
+      "dev/bc": 0.24083744175732136,
+      "dev/latent_prediction": 0.04694296605885029,
+      "dev/sigreg": 6.515962660312653,
+      "dev/latent_std": 0.8656683042645454,
+      "dev/latent_low_std_fraction": 0.0,
+      "dev/latent_effective_rank": 4.096103876829147,
+      "dev/belief_std": 0.6868127882480621,
+      "dev/proprio_prediction": 0.001662509370362386,
+      "dev/reconstruction": 0.009713113191537559
+    },
+    "exposure": {
+      "optimizer_updates": 1000,
+      "training_window_exposures": 32000,
+      "training_transition_exposures": 512000,
+      "training_observation_exposures": 544000,
+      "active_prediction_target_exposures": 512000,
+      "active_policy_target_exposures": 0
+    },
+    "profile": {
+      "unique_total_parameters": 13120823,
+      "measured_steps": 950,
+      "mean_step_seconds": 0.21185297022841976,
+      "transition_frames_per_second": 2416.7704585305646,
+      "cuda_peak_allocated_bytes": 6386160640,
+      "cuda_peak_reserved_bytes": 6689914880,
+      "mean_data_seconds": 0.12346463883684416,
+      "mean_compute_seconds": 0.08388215339999844
+    },
+    "whole_pipeline_wall_seconds": 290.11802558299996,
+    "hub_receipts": [
+      {
+        "step": 0,
+        "commit_oid": "a104a1b1f79a51ff00e8188037b257dac19a96e1",
+        "snapshot": "runs/learning-20260911/public-latent-fgrecon180-v1/step_00000000"
+      },
+      {
+        "step": 250,
+        "commit_oid": "6eb9fa299c1a01b708d4514bb81480158c31ffc1",
+        "snapshot": "runs/learning-20260911/public-latent-fgrecon180-v1/step_00000250"
+      },
+      {
+        "step": 500,
+        "commit_oid": "02af998b3617b4ef37ee75278e83bbbb157e4f74",
+        "snapshot": "runs/learning-20260911/public-latent-fgrecon180-v1/step_00000500"
+      },
+      {
+        "step": 750,
+        "commit_oid": "63f3d53845d3098168d7ae810916771f9d27bb46",
+        "snapshot": "runs/learning-20260911/public-latent-fgrecon180-v1/step_00000750"
+      },
+      {
+        "step": 1000,
+        "commit_oid": "3365847882bb9b2717ee32cb4e2c9fb766dbcad2",
+        "snapshot": "runs/learning-20260911/public-latent-fgrecon180-v1/step_00001000"
+      }
+    ]
+  },
+  "developer_diagnostic_contract": {
+    "seed": 4217,
+    "batch_size": 8,
+    "max_batches": 16,
+    "device": "cuda",
+    "precision": "fp32"
+  },
+  "qualify": {
+    "initial": {
+      "step": 0,
+      "model_safetensors_sha256": "e664bc49a765e17a61abb9e8a5ff565066aa7024b185d8fe8c51a8be22ea8642",
+      "prediction_horizon": 4,
+      "persistence_reference": "embedding four ticks earlier",
+      "mse": {
+        "prediction": 0.2889539402478884,
+        "persistence": 0.00011119593672639951,
+        "zero_candidate": 0.2888450125387923,
+        "shuffled_candidate": 0.28889662216571377,
+        "zero_sensitivity": 9.058828914256816e-05,
+        "shuffled_sensitivity": 6.534111925808954e-05
+      },
+      "ratios": {
+        "prediction_over_persistence": 2598.6016104065657,
+        "zero_over_prediction": 0.9996230274312833,
+        "shuffle_over_prediction": 0.9998016359211942
+      },
+      "representation": {
+        "population_std_mean": 0.013174756504132183,
+        "covariance_effective_rank": 42.156497887343,
+        "dimension": 192,
+        "observation_exposures": 2176
+      },
+      "evaluated_windows": 128
+    },
+    "trained": {
+      "step": 1000,
+      "model_safetensors_sha256": "aafc558ca09fdc661ee98fafaab7821ae1311378d81fa3df2821af24b6694cc7",
+      "prediction_horizon": 4,
+      "persistence_reference": "embedding four ticks earlier",
+      "mse": {
+        "prediction": 0.0475020878817346,
+        "persistence": 0.07350537675540406,
+        "zero_candidate": 0.049852112407656246,
+        "shuffled_candidate": 0.0489101203015438,
+        "zero_sensitivity": 0.0006927147896301497,
+        "shuffled_sensitivity": 0.0005114596125907802
+      },
+      "ratios": {
+        "prediction_over_persistence": 0.6462396355004367,
+        "zero_over_prediction": 1.0494720259827837,
+        "shuffle_over_prediction": 1.029641484881986
+      },
+      "representation": {
+        "population_std_mean": 0.9667959264706152,
+        "covariance_effective_rank": 6.968105843921271,
+        "dimension": 192,
+        "observation_exposures": 2176
+      },
+      "evaluated_windows": 128
+    }
+  },
+  "information": {
+    "initial": {
+      "stages": {
+        "mean_pool": {
+          "population_std_mean": 0.003910821166366878,
+          "covariance_effective_rank": 18.17698492103026
+        },
+        "pooled": {
+          "population_std_mean": 0.021837094638025637,
+          "covariance_effective_rank": 55.04200906699029
+        },
+        "embeddings": {
+          "population_std_mean": 0.013174756504132183,
+          "covariance_effective_rank": 42.156497887343
+        },
+        "fused": {
+          "population_std_mean": 0.9514214474033597,
+          "covariance_effective_rank": 2.340523040173164
+        },
+        "belief": {
+          "population_std_mean": 0.563417969046598,
+          "covariance_effective_rank": 2.6600564551529864
+        },
+        "next_latent": {
+          "population_std_mean": 0.2076990648552385,
+          "covariance_effective_rank": 3.664063492011373
+        }
+      },
+      "tokens": {
+        "observation_exposures": 2176,
+        "elements": 27648,
+        "across_observation_std_mean": 0.0260811024738323,
+        "across_observation_variance_mean": 0.0014772983416008623,
+        "within_image_spatial_std_mean": 0.05378183837225568,
+        "adjacent_frame_token_mse": 0.00032116444756585154,
+        "adjacent_frame_over_across_observation_variance": 0.2173998565637218
+      },
+      "pool_attention": null,
+      "factual": {
+        "mse": {
+          "prediction": 0.2889539402478884,
+          "persistence": 0.00011119593672639951
+        },
+        "elements": 319488,
+        "prediction_over_persistence": 2598.601610406566,
+        "prediction_variance_per_dimension": 0.05058292014307181,
+        "belief_variance_per_dimension": 0.37157165436079076
+      },
+      "interventions": {
+        "candidate_zero": {
+          "prediction_over_factual_prediction": 0.9996230274312832,
+          "prediction_shift_over_prediction_variance": 0.0017908869018700923,
+          "belief_shift_over_belief_variance": 0.0
+        },
+        "candidate_shuffle": {
+          "prediction_over_factual_prediction": 0.999801635921194,
+          "prediction_shift_over_prediction_variance": 0.001291762497563896,
+          "belief_shift_over_belief_variance": 0.0
+        },
+        "previous_action_zero": {
+          "prediction_over_factual_prediction": 0.9537114582985871,
+          "prediction_shift_over_prediction_variance": 1.115615040970578,
+          "belief_shift_over_belief_variance": 1.1665434488633692
+        },
+        "previous_action_roll_batch": {
+          "prediction_over_factual_prediction": 1.0025499111873049,
+          "prediction_shift_over_prediction_variance": 0.6203393620797243,
+          "belief_shift_over_belief_variance": 0.6763062836876217
+        },
+        "proprio_zero": {
+          "prediction_over_factual_prediction": 1.0226277462339721,
+          "prediction_shift_over_prediction_variance": 0.3086358043144351,
+          "belief_shift_over_belief_variance": 0.3095412897814675
+        },
+        "proprio_roll_batch": {
+          "prediction_over_factual_prediction": 1.0031085088201328,
+          "prediction_shift_over_prediction_variance": 0.16992943097740196,
+          "belief_shift_over_belief_variance": 0.169840810483865
+        },
+        "rgb_roll_batch": {
+          "prediction_over_factual_prediction": 0.9999632042500722,
+          "prediction_shift_over_prediction_variance": 0.0014991202441526933,
+          "belief_shift_over_belief_variance": 0.0016116658124425913
+        },
+        "rgb_static_first_frame": {
+          "prediction_over_factual_prediction": 0.9999273401872976,
+          "prediction_shift_over_prediction_variance": 0.00085165945258322,
+          "belief_shift_over_belief_variance": 0.0010723436923776902
+        }
+      },
+      "horizons": {
+        "1": {
+          "prediction_over_persistence": 7088.868398595281,
+          "persistence_over_one_step_persistence": 0.35367740929256836
+        },
+        "2": {
+          "prediction_over_persistence": 3978.9101787954196,
+          "persistence_over_one_step_persistence": 0.6393835736511321
+        },
+        "4": {
+          "prediction_over_persistence": 2605.48257109526,
+          "persistence_over_one_step_persistence": 0.9963034119957687
+        }
+      },
+      "per_position_prediction_over_persistence": [
+        2500.9339541442396,
+        2675.387048461538,
+        2558.6773431345355,
+        2688.246351013349,
+        2641.9512026314287,
+        2721.065560970825,
+        2555.745190424247,
+        2620.2949418404405,
+        2525.0119796961367,
+        2581.220075246436,
+        2502.642587675428,
+        2618.006756698948,
+        2610.6654650012606
+      ],
+      "proprio_prediction": {
+        "mse": {
+          "prediction": 1.146270539359004,
+          "persistence": 0.012008513676238149
+        },
+        "elements": 3328,
+        "prediction_over_persistence": 95.45482232552953,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 1.1145283210189778,
+              "prediction_shift": 0.0005111144817856138
+            },
+            "prediction_over_factual_prediction": 0.9723082664605718,
+            "prediction_shift_over_persistence": 0.04256267641156805,
+            "elements": 3328
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 1.134567492049951,
+              "prediction_shift": 0.00041169356646414537
+            },
+            "prediction_over_factual_prediction": 0.9897903270587437,
+            "prediction_shift_over_persistence": 0.03428347400551195,
+            "elements": 3328
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.8955305072303101,
+              "prediction_shift": 0.18594175749963393
+            },
+            "prediction_over_factual_prediction": 0.7812557999886239,
+            "prediction_shift_over_persistence": 15.484160863934914,
+            "elements": 3328
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 1.137667174790012,
+              "prediction_shift": 0.13720253985857436
+            },
+            "prediction_over_factual_prediction": 0.9924944729245131,
+            "prediction_shift_over_persistence": 11.425438947541355,
+            "elements": 3328
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 1.1549205228320085,
+              "prediction_shift": 0.015490364468962663
+            },
+            "prediction_over_factual_prediction": 1.0075461971463051,
+            "prediction_shift_over_persistence": 1.2899485220734876,
+            "elements": 3328
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 1.1408692284064965,
+              "prediction_shift": 0.012821127633707333
+            },
+            "prediction_over_factual_prediction": 0.9952879265696492,
+            "prediction_shift_over_persistence": 1.0676698198776378,
+            "elements": 3328
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 1.1445108948305502,
+              "prediction_shift": 0.0002505148095958044
+            },
+            "prediction_over_factual_prediction": 0.9984648959664987,
+            "prediction_shift_over_persistence": 0.020861433508753933,
+            "elements": 3328
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 1.144434573741461,
+              "prediction_shift": 0.0001626649425917633
+            },
+            "prediction_over_factual_prediction": 0.9983983138757367,
+            "prediction_shift_over_persistence": 0.013545801501949123,
+            "elements": 3328
+          }
+        },
+        "note": "proprioception head on the rolled belief against the observed position H ticks ahead; persistence is the current position; untrained when the objective has no proprio_weight"
+      },
+      "pixel_prediction": {
+        "mse": {
+          "prediction": 0.27945749786815643,
+          "persistence": 0.0021176294919062312
+        },
+        "elements": 46006272,
+        "prediction_over_persistence": 131.96713539184637,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.27958369227464275,
+              "prediction_shift": 3.9472370767215375e-05
+            },
+            "prediction_over_factual_prediction": 1.0004515692276965,
+            "prediction_shift_over_persistence": 0.018639885267031978,
+            "elements": 46006272
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2794680600992283,
+              "prediction_shift": 2.6638784641493067e-05
+            },
+            "prediction_over_factual_prediction": 1.0000377954828639,
+            "prediction_shift_over_persistence": 0.01257953043405793,
+            "elements": 46006272
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2759764508236408,
+              "prediction_shift": 0.018100511905901888
+            },
+            "prediction_over_factual_prediction": 0.9875435546690612,
+            "prediction_shift_over_persistence": 8.547534861543843,
+            "elements": 46006272
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.27945490705926296,
+              "prediction_shift": 0.00921929371872434
+            },
+            "prediction_over_factual_prediction": 0.9999907291487499,
+            "prediction_shift_over_persistence": 4.353591482344434,
+            "elements": 46006272
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2777409732662767,
+              "prediction_shift": 0.005862125215391241
+            },
+            "prediction_over_factual_prediction": 0.993857654151439,
+            "prediction_shift_over_persistence": 2.76824876013335,
+            "elements": 46006272
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2792594657137696,
+              "prediction_shift": 0.0031344672396820396
+            },
+            "prediction_over_factual_prediction": 0.9992913693284398,
+            "prediction_shift_over_persistence": 1.480177364200042,
+            "elements": 46006272
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.27945474136118587,
+              "prediction_shift": 2.9872751877943364e-05
+            },
+            "prediction_over_factual_prediction": 0.9999901362211012,
+            "prediction_shift_over_persistence": 0.014106694297618958,
+            "elements": 46006272
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2794512826661518,
+              "prediction_shift": 1.759143507671195e-05
+            },
+            "prediction_over_factual_prediction": 0.9999777597593479,
+            "prediction_shift_over_persistence": 0.008307135475751534,
+            "elements": 46006272
+          }
+        },
+        "note": "pixel head on the rolled belief against the observed frame H ticks ahead; persistence is the current frame; untrained when the objective has no pixel_weight"
+      },
+      "reconstruction": {
+        "mse": {
+          "prediction": 0.23958596529598128,
+          "mean_frame": 0.002401550085252994
+        },
+        "foreground_weighted_mse": {
+          "prediction": 0.13876699414388285,
+          "mean_frame": 0.051556816028353956,
+          "prediction_over_mean_frame": 2.6915353746353765
+        },
+        "elements": 60162048,
+        "prediction_over_mean_frame": 99.76305169198328,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596396568635,
+              "prediction_shift": 1.1770805487983329e-05
+            },
+            "prediction_over_factual_prediction": 0.9999999944475256,
+            "prediction_shift_over_mean_frame": 0.004901336665957279,
+            "elements": 60162048
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2395862789363057,
+              "prediction_shift": 8.756697943258559e-06
+            },
+            "prediction_over_factual_prediction": 1.00000130909306,
+            "prediction_shift_over_mean_frame": 0.003646269131354,
+            "elements": 60162048
+          }
+        },
+        "note": "pixel head on the pooled visual feature against the frame it came from; the reference is the batch mean frame; untrained when the objective has no reconstruction_weight"
+      }
+    },
+    "fgrecon180_step1000": {
+      "stages": {
+        "mean_pool": {
+          "population_std_mean": 0.00998373835704231,
+          "covariance_effective_rank": 8.423874731908581
+        },
+        "pooled": {
+          "population_std_mean": 1.2201668706817093,
+          "covariance_effective_rank": 18.614266560461793
+        },
+        "embeddings": {
+          "population_std_mean": 0.9667959264706152,
+          "covariance_effective_rank": 6.968105843921271
+        },
+        "fused": {
+          "population_std_mean": 1.2763287312316642,
+          "covariance_effective_rank": 7.813216476535092
+        },
+        "belief": {
+          "population_std_mean": 0.7694771384211773,
+          "covariance_effective_rank": 12.069869111801589
+        },
+        "next_latent": {
+          "population_std_mean": 0.911888759933703,
+          "covariance_effective_rank": 6.846500436555539
+        }
+      },
+      "tokens": {
+        "observation_exposures": 2176,
+        "elements": 27648,
+        "across_observation_std_mean": 0.14754513660653534,
+        "across_observation_variance_mean": 0.056765668962808595,
+        "within_image_spatial_std_mean": 0.2301388573013682,
+        "adjacent_frame_token_mse": 0.006616408538445696,
+        "adjacent_frame_over_across_observation_variance": 0.11655651486782612
+      },
+      "pool_attention": null,
+      "factual": {
+        "mse": {
+          "prediction": 0.0475020878817346,
+          "persistence": 0.07350537675540406
+        },
+        "elements": 319488,
+        "prediction_over_persistence": 0.6462396355004368,
+        "prediction_variance_per_dimension": 0.8382347372495967,
+        "belief_variance_per_dimension": 0.6306793405420109
+      },
+      "interventions": {
+        "candidate_zero": {
+          "prediction_over_factual_prediction": 1.0494720259827837,
+          "prediction_shift_over_prediction_variance": 0.0008263971401412867,
+          "belief_shift_over_belief_variance": 0.0
+        },
+        "candidate_shuffle": {
+          "prediction_over_factual_prediction": 1.029641484881986,
+          "prediction_shift_over_prediction_variance": 0.0006101627501968886,
+          "belief_shift_over_belief_variance": 0.0
+        },
+        "previous_action_zero": {
+          "prediction_over_factual_prediction": 1.1151779435771234,
+          "prediction_shift_over_prediction_variance": 0.0071196380306682945,
+          "belief_shift_over_belief_variance": 0.41300517598072684
+        },
+        "previous_action_roll_batch": {
+          "prediction_over_factual_prediction": 1.1208630589339408,
+          "prediction_shift_over_prediction_variance": 0.007331769327180048,
+          "belief_shift_over_belief_variance": 0.24518129009268988
+        },
+        "proprio_zero": {
+          "prediction_over_factual_prediction": 1.3966903935885973,
+          "prediction_shift_over_prediction_variance": 0.021088249745197497,
+          "belief_shift_over_belief_variance": 0.1984432957678034
+        },
+        "proprio_roll_batch": {
+          "prediction_over_factual_prediction": 1.098867404663398,
+          "prediction_shift_over_prediction_variance": 0.007905382479088644,
+          "belief_shift_over_belief_variance": 0.08991976526983311
+        },
+        "rgb_roll_batch": {
+          "prediction_over_factual_prediction": 10.088869996878456,
+          "prediction_shift_over_prediction_variance": 0.4796644011346492,
+          "belief_shift_over_belief_variance": 0.5055025298635135
+        },
+        "rgb_static_first_frame": {
+          "prediction_over_factual_prediction": 4.50157763874009,
+          "prediction_shift_over_prediction_variance": 0.1868317079417568,
+          "belief_shift_over_belief_variance": 0.26335108350304093
+        }
+      },
+      "horizons": {
+        "1": {
+          "prediction_over_persistence": 13.636000742191866,
+          "persistence_over_one_step_persistence": 0.09502236091835427
+        },
+        "2": {
+          "prediction_over_persistence": 2.3640551213037755,
+          "persistence_over_one_step_persistence": 0.3101837843415927
+        },
+        "4": {
+          "prediction_over_persistence": 0.6614011337917801,
+          "persistence_over_one_step_persistence": 0.9902670074017893
+        }
+      },
+      "per_position_prediction_over_persistence": [
+        0.8839058308701163,
+        0.7793743604573365,
+        0.7175846033485186,
+        0.6982725806580988,
+        0.6846862295919051,
+        0.6533018607532248,
+        0.61311086626644,
+        0.5619174830158905,
+        0.516815265389008,
+        0.5371021880714641,
+        0.5663642139107595,
+        0.5975206005923943,
+        0.6322647376251047
+      ],
+      "proprio_prediction": {
+        "mse": {
+          "prediction": 0.0016300445894414928,
+          "persistence": 0.012008513676238149
+        },
+        "elements": 3328,
+        "prediction_over_persistence": 0.13574074472404893,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.053170122353164755,
+              "prediction_shift": 0.05030681083654688
+            },
+            "prediction_over_factual_prediction": 32.61881466161769,
+            "prediction_shift_over_persistence": 4.189262067968619,
+            "elements": 3328
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.03477788918989963,
+              "prediction_shift": 0.03233787610430156
+            },
+            "prediction_over_factual_prediction": 21.335544693176576,
+            "prediction_shift_over_persistence": 2.692912459956651,
+            "elements": 3328
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.0019144501506196511,
+              "prediction_shift": 0.0006560270540659549
+            },
+            "prediction_over_factual_prediction": 1.1744771664654923,
+            "prediction_shift_over_persistence": 0.0546301625457669,
+            "elements": 3328
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.0026423805705077107,
+              "prediction_shift": 0.0012628615115688967
+            },
+            "prediction_over_factual_prediction": 1.6210480299886016,
+            "prediction_shift_over_persistence": 0.10516384838431624,
+            "elements": 3328
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.02924721662600849,
+              "prediction_shift": 0.027694499610799502
+            },
+            "prediction_over_factual_prediction": 17.942586856491793,
+            "prediction_shift_over_persistence": 2.3062387533937696,
+            "elements": 3328
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.014588013881029892,
+              "prediction_shift": 0.012426341822462543
+            },
+            "prediction_over_factual_prediction": 8.94945695076245,
+            "prediction_shift_over_persistence": 1.0347943265494357,
+            "elements": 3328
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002659940500243427,
+              "prediction_shift": 0.0019061728150773854
+            },
+            "prediction_over_factual_prediction": 1.631820698325075,
+            "prediction_shift_over_persistence": 0.1587351163074599,
+            "elements": 3328
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.0019191094256776663,
+              "prediction_shift": 0.0008853208137728159
+            },
+            "prediction_over_factual_prediction": 1.177335539229155,
+            "prediction_shift_over_persistence": 0.07372442898779762,
+            "elements": 3328
+          }
+        },
+        "note": "proprioception head on the rolled belief against the observed position H ticks ahead; persistence is the current position; untrained when the objective has no proprio_weight"
+      },
+      "pixel_prediction": {
+        "mse": {
+          "prediction": 0.05097373925803718,
+          "persistence": 0.0021176294919062312
+        },
+        "elements": 46006272,
+        "prediction_over_persistence": 24.071132109211433,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.04949750235714108,
+              "prediction_shift": 0.0002373619894352284
+            },
+            "prediction_over_factual_prediction": 0.9710392660537781,
+            "prediction_shift_over_persistence": 0.11208853595137727,
+            "elements": 46006272
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.050669643825920915,
+              "prediction_shift": 0.00012431869216180617
+            },
+            "prediction_over_factual_prediction": 0.9940342726167903,
+            "prediction_shift_over_persistence": 0.058706536075816516,
+            "elements": 46006272
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.05019284840246763,
+              "prediction_shift": 0.007539209396451614
+            },
+            "prediction_over_factual_prediction": 0.984680526346781,
+            "prediction_shift_over_persistence": 3.5602117486874567,
+            "elements": 46006272
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.04946866725281896,
+              "prediction_shift": 0.0045032046696620595
+            },
+            "prediction_over_factual_prediction": 0.9704735805705894,
+            "prediction_shift_over_persistence": 2.12653095684288,
+            "elements": 46006272
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.06482375254691759,
+              "prediction_shift": 0.008065366202034253
+            },
+            "prediction_over_factual_prediction": 1.2717087953616555,
+            "prediction_shift_over_persistence": 3.8086767457956183,
+            "elements": 46006272
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.053064143115281896,
+              "prediction_shift": 0.0024433307029854503
+            },
+            "prediction_over_factual_prediction": 1.0410094273575412,
+            "prediction_shift_over_persistence": 1.153804625560835,
+            "elements": 46006272
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.052107247404965355,
+              "prediction_shift": 0.02218251056962163
+            },
+            "prediction_over_factual_prediction": 1.0222371001897699,
+            "prediction_shift_over_persistence": 10.475161332237374,
+            "elements": 46006272
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.05488085229647536,
+              "prediction_shift": 0.009029186036240974
+            },
+            "prediction_over_factual_prediction": 1.0766495276844368,
+            "prediction_shift_over_persistence": 4.263817665342936,
+            "elements": 46006272
+          }
+        },
+        "note": "pixel head on the rolled belief against the observed frame H ticks ahead; persistence is the current frame; untrained when the objective has no pixel_weight"
+      },
+      "reconstruction": {
+        "mse": {
+          "prediction": 0.002431726139527782,
+          "mean_frame": 0.002401550085252994
+        },
+        "foreground_weighted_mse": {
+          "prediction": 0.013811557251383796,
+          "mean_frame": 0.051556816028353956,
+          "prediction_over_mean_frame": 0.26789003502055003
+        },
+        "elements": 60162048,
+        "prediction_over_mean_frame": 1.0125652404503607,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.004987271875697114,
+              "prediction_shift": 0.0036916656229393752
+            },
+            "prediction_over_factual_prediction": 2.0509183968658555,
+            "prediction_shift_over_mean_frame": 1.537201179191927,
+            "elements": 60162048
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.004189066136516823,
+              "prediction_shift": 0.0023881718502863896
+            },
+            "prediction_over_factual_prediction": 1.7226718372695946,
+            "prediction_shift_over_mean_frame": 0.9944293333506742,
+            "elements": 60162048
+          }
+        },
+        "note": "pixel head on the pooled visual feature against the frame it came from; the reference is the batch mean frame; untrained when the objective has no reconstruction_weight"
+      }
+    },
+    "gradients_initial": {
+      "stages": {
+        "mean_pool": {
+          "population_std_mean": 0.003910821166366878,
+          "covariance_effective_rank": 18.17698492103026
+        },
+        "pooled": {
+          "population_std_mean": 0.021837094638025637,
+          "covariance_effective_rank": 55.04200906699029
+        },
+        "embeddings": {
+          "population_std_mean": 0.013174756504132183,
+          "covariance_effective_rank": 42.156497887343
+        },
+        "fused": {
+          "population_std_mean": 0.9514214474033597,
+          "covariance_effective_rank": 2.340523040173164
+        },
+        "belief": {
+          "population_std_mean": 0.563417969046598,
+          "covariance_effective_rank": 2.6600564551529864
+        },
+        "next_latent": {
+          "population_std_mean": 0.2076990648552385,
+          "covariance_effective_rank": 3.664063492011373
+        }
+      },
+      "tokens": {
+        "observation_exposures": 2176,
+        "elements": 27648,
+        "across_observation_std_mean": 0.0260811024738323,
+        "across_observation_variance_mean": 0.0014772983416008623,
+        "within_image_spatial_std_mean": 0.05378183837225568,
+        "adjacent_frame_token_mse": 0.00032116444756585154,
+        "adjacent_frame_over_across_observation_variance": 0.2173998565637218
+      },
+      "pool_attention": null,
+      "factual": {
+        "mse": {
+          "prediction": 0.2889539402478884,
+          "persistence": 0.00011119593672639951
+        },
+        "elements": 319488,
+        "prediction_over_persistence": 2598.601610406566,
+        "prediction_variance_per_dimension": 0.05058292014307181,
+        "belief_variance_per_dimension": 0.37157165436079076
+      },
+      "interventions": {
+        "candidate_zero": {
+          "prediction_over_factual_prediction": 0.9996230274312832,
+          "prediction_shift_over_prediction_variance": 0.0017908869018700923,
+          "belief_shift_over_belief_variance": 0.0
+        },
+        "candidate_shuffle": {
+          "prediction_over_factual_prediction": 0.999801635921194,
+          "prediction_shift_over_prediction_variance": 0.001291762497563896,
+          "belief_shift_over_belief_variance": 0.0
+        },
+        "previous_action_zero": {
+          "prediction_over_factual_prediction": 0.9537114582985871,
+          "prediction_shift_over_prediction_variance": 1.115615040970578,
+          "belief_shift_over_belief_variance": 1.1665434488633692
+        },
+        "previous_action_roll_batch": {
+          "prediction_over_factual_prediction": 1.0025499111873049,
+          "prediction_shift_over_prediction_variance": 0.6203393620797243,
+          "belief_shift_over_belief_variance": 0.6763062836876217
+        },
+        "proprio_zero": {
+          "prediction_over_factual_prediction": 1.0226277462339721,
+          "prediction_shift_over_prediction_variance": 0.3086358043144351,
+          "belief_shift_over_belief_variance": 0.3095412897814675
+        },
+        "proprio_roll_batch": {
+          "prediction_over_factual_prediction": 1.0031085088201328,
+          "prediction_shift_over_prediction_variance": 0.16992943097740196,
+          "belief_shift_over_belief_variance": 0.169840810483865
+        },
+        "rgb_roll_batch": {
+          "prediction_over_factual_prediction": 0.9999632042500722,
+          "prediction_shift_over_prediction_variance": 0.0014991202441526933,
+          "belief_shift_over_belief_variance": 0.0016116658124425913
+        },
+        "rgb_static_first_frame": {
+          "prediction_over_factual_prediction": 0.9999273401872976,
+          "prediction_shift_over_prediction_variance": 0.00085165945258322,
+          "belief_shift_over_belief_variance": 0.0010723436923776902
+        }
+      },
+      "horizons": {
+        "1": {
+          "prediction_over_persistence": 7088.868398595281,
+          "persistence_over_one_step_persistence": 0.35367740929256836
+        },
+        "2": {
+          "prediction_over_persistence": 3978.9101787954196,
+          "persistence_over_one_step_persistence": 0.6393835736511321
+        },
+        "4": {
+          "prediction_over_persistence": 2605.48257109526,
+          "persistence_over_one_step_persistence": 0.9963034119957687
+        }
+      },
+      "per_position_prediction_over_persistence": [
+        2500.9339541442396,
+        2675.387048461538,
+        2558.6773431345355,
+        2688.246351013349,
+        2641.9512026314287,
+        2721.065560970825,
+        2555.745190424247,
+        2620.2949418404405,
+        2525.0119796961367,
+        2581.220075246436,
+        2502.642587675428,
+        2618.006756698948,
+        2610.6654650012606
+      ],
+      "proprio_prediction": {
+        "mse": {
+          "prediction": 1.146270539359004,
+          "persistence": 0.012008513676238149
+        },
+        "elements": 3328,
+        "prediction_over_persistence": 95.45482232552953,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 1.1145283210189778,
+              "prediction_shift": 0.0005111144817856138
+            },
+            "prediction_over_factual_prediction": 0.9723082664605718,
+            "prediction_shift_over_persistence": 0.04256267641156805,
+            "elements": 3328
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 1.134567492049951,
+              "prediction_shift": 0.00041169356646414537
+            },
+            "prediction_over_factual_prediction": 0.9897903270587437,
+            "prediction_shift_over_persistence": 0.03428347400551195,
+            "elements": 3328
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.8955305072303101,
+              "prediction_shift": 0.18594175749963393
+            },
+            "prediction_over_factual_prediction": 0.7812557999886239,
+            "prediction_shift_over_persistence": 15.484160863934914,
+            "elements": 3328
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 1.137667174790012,
+              "prediction_shift": 0.13720253985857436
+            },
+            "prediction_over_factual_prediction": 0.9924944729245131,
+            "prediction_shift_over_persistence": 11.425438947541355,
+            "elements": 3328
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 1.1549205228320085,
+              "prediction_shift": 0.015490364468962663
+            },
+            "prediction_over_factual_prediction": 1.0075461971463051,
+            "prediction_shift_over_persistence": 1.2899485220734876,
+            "elements": 3328
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 1.1408692284064965,
+              "prediction_shift": 0.012821127633707333
+            },
+            "prediction_over_factual_prediction": 0.9952879265696492,
+            "prediction_shift_over_persistence": 1.0676698198776378,
+            "elements": 3328
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 1.1445108948305502,
+              "prediction_shift": 0.0002505148095958044
+            },
+            "prediction_over_factual_prediction": 0.9984648959664987,
+            "prediction_shift_over_persistence": 0.020861433508753933,
+            "elements": 3328
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 1.144434573741461,
+              "prediction_shift": 0.0001626649425917633
+            },
+            "prediction_over_factual_prediction": 0.9983983138757367,
+            "prediction_shift_over_persistence": 0.013545801501949123,
+            "elements": 3328
+          }
+        },
+        "note": "proprioception head on the rolled belief against the observed position H ticks ahead; persistence is the current position; untrained when the objective has no proprio_weight"
+      },
+      "pixel_prediction": {
+        "mse": {
+          "prediction": 0.27945749786815643,
+          "persistence": 0.0021176294919062312
+        },
+        "elements": 46006272,
+        "prediction_over_persistence": 131.96713539184637,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.27958369227464275,
+              "prediction_shift": 3.9472370767215375e-05
+            },
+            "prediction_over_factual_prediction": 1.0004515692276965,
+            "prediction_shift_over_persistence": 0.018639885267031978,
+            "elements": 46006272
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2794680600992283,
+              "prediction_shift": 2.6638784641493067e-05
+            },
+            "prediction_over_factual_prediction": 1.0000377954828639,
+            "prediction_shift_over_persistence": 0.01257953043405793,
+            "elements": 46006272
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2759764508236408,
+              "prediction_shift": 0.018100511905901888
+            },
+            "prediction_over_factual_prediction": 0.9875435546690612,
+            "prediction_shift_over_persistence": 8.547534861543843,
+            "elements": 46006272
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.27945490705926296,
+              "prediction_shift": 0.00921929371872434
+            },
+            "prediction_over_factual_prediction": 0.9999907291487499,
+            "prediction_shift_over_persistence": 4.353591482344434,
+            "elements": 46006272
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2777409732662767,
+              "prediction_shift": 0.005862125215391241
+            },
+            "prediction_over_factual_prediction": 0.993857654151439,
+            "prediction_shift_over_persistence": 2.76824876013335,
+            "elements": 46006272
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2792594657137696,
+              "prediction_shift": 0.0031344672396820396
+            },
+            "prediction_over_factual_prediction": 0.9992913693284398,
+            "prediction_shift_over_persistence": 1.480177364200042,
+            "elements": 46006272
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.27945474136118587,
+              "prediction_shift": 2.9872751877943364e-05
+            },
+            "prediction_over_factual_prediction": 0.9999901362211012,
+            "prediction_shift_over_persistence": 0.014106694297618958,
+            "elements": 46006272
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2794512826661518,
+              "prediction_shift": 1.759143507671195e-05
+            },
+            "prediction_over_factual_prediction": 0.9999777597593479,
+            "prediction_shift_over_persistence": 0.008307135475751534,
+            "elements": 46006272
+          }
+        },
+        "note": "pixel head on the rolled belief against the observed frame H ticks ahead; persistence is the current frame; untrained when the objective has no pixel_weight"
+      },
+      "reconstruction": {
+        "mse": {
+          "prediction": 0.23958596529598128,
+          "mean_frame": 0.002401550085252994
+        },
+        "foreground_weighted_mse": {
+          "prediction": 0.13876699414388285,
+          "mean_frame": 0.051556816028353956,
+          "prediction_over_mean_frame": 2.6915353746353765
+        },
+        "elements": 60162048,
+        "prediction_over_mean_frame": 99.76305169198328,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596529598128,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.23958596396568635,
+              "prediction_shift": 1.1770805487983329e-05
+            },
+            "prediction_over_factual_prediction": 0.9999999944475256,
+            "prediction_shift_over_mean_frame": 0.004901336665957279,
+            "elements": 60162048
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.2395862789363057,
+              "prediction_shift": 8.756697943258559e-06
+            },
+            "prediction_over_factual_prediction": 1.00000130909306,
+            "prediction_shift_over_mean_frame": 0.003646269131354,
+            "elements": 60162048
+          }
+        },
+        "note": "pixel head on the pooled visual feature against the frame it came from; the reference is the batch mean frame; untrained when the objective has no reconstruction_weight"
+      },
+      "mean_gradient_l2": {
+        "prediction": {
+          "vision.patch": 0.7110907066434783,
+          "vision.spatial_position": 0.03713804285957722,
+          "vision.spatial": 1.3037562719695286,
+          "vision.spatial_pool": 9.98306845228512,
+          "fusion": 0.050004481291427774,
+          "backbone": 0.31456185530342085,
+          "belief_norm": 0.02323504470806956,
+          "transition": 0.6474714743334129,
+          "latent_projector": 1.5287766370812237,
+          "latent_predictor": 1.4191201453623674,
+          "proprio_head": 0.0,
+          "pixel_head": 0.0,
+          "other": 0.0,
+          "total_l2": 10.332278629545755
+        },
+        "sigreg": {
+          "vision.patch": 3.0929382764917435,
+          "vision.spatial_position": 0.16826757348307753,
+          "vision.spatial": 5.689928539736371,
+          "vision.spatial_pool": 44.896913827283434,
+          "fusion": 0.0,
+          "backbone": 0.0,
+          "belief_norm": 0.0,
+          "transition": 0.0,
+          "latent_projector": 8.011719516346751,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.0,
+          "pixel_head": 0.0,
+          "other": 0.0,
+          "total_l2": 46.06577062316807
+        },
+        "variance_floor": {
+          "vision.patch": 0.025904514241777747,
+          "vision.spatial_position": 0.0007453845752324386,
+          "vision.spatial": 0.03776800782992589,
+          "vision.spatial_pool": 0.20878592019880038,
+          "fusion": 0.0,
+          "backbone": 0.0,
+          "belief_norm": 0.0,
+          "transition": 0.0,
+          "latent_projector": 0.015308447812025014,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.0,
+          "pixel_head": 0.0,
+          "other": 0.0,
+          "total_l2": 0.21430248473058156
+        },
+        "proprio": {
+          "vision.patch": 15.056926347182646,
+          "vision.spatial_position": 0.675554649621497,
+          "vision.spatial": 25.478903592707304,
+          "vision.spatial_pool": 178.945793186366,
+          "fusion": 2.2716040000644986,
+          "backbone": 13.786373280354827,
+          "belief_norm": 0.9297054845890363,
+          "transition": 28.14852305383039,
+          "latent_projector": 0.0,
+          "latent_predictor": 0.0,
+          "proprio_head": 24.354277478215938,
+          "pixel_head": 0.0,
+          "other": 0.0,
+          "total_l2": 185.69018561475366
+        },
+        "pixel": {
+          "vision.patch": 0.08309946248736681,
+          "vision.spatial_position": 0.004263039634045663,
+          "vision.spatial": 0.14287799932081013,
+          "vision.spatial_pool": 1.1330151034678164,
+          "fusion": 0.014272397136592264,
+          "backbone": 0.090443530349952,
+          "belief_norm": 0.01337345995252322,
+          "transition": 0.2199932327111335,
+          "latent_projector": 0.0,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.0,
+          "pixel_head": 0.24396567587022822,
+          "other": 0.0,
+          "total_l2": 1.1948983348313051
+        },
+        "reconstruction": {
+          "vision.patch": 0.07402739365673522,
+          "vision.spatial_position": 0.0025153190689167345,
+          "vision.spatial": 0.11369249181771927,
+          "vision.spatial_pool": 0.6611763720948186,
+          "fusion": 0.0,
+          "backbone": 0.0,
+          "belief_norm": 0.0,
+          "transition": 0.0,
+          "latent_projector": 0.0,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.0,
+          "pixel_head": 0.10172246779380731,
+          "other": 0.0,
+          "total_l2": 0.6825952811072167
+        },
+        "objective_total": {
+          "vision.patch": 22.506248460930205,
+          "vision.spatial_position": 0.8496981304716881,
+          "vision.spatial": 36.07866212567717,
+          "vision.spatial_pool": 223.48993150590948,
+          "fusion": 2.2744864627028125,
+          "backbone": 13.823040371677275,
+          "belief_norm": 0.9288715942823337,
+          "transition": 28.190191013895948,
+          "latent_projector": 2.078472032075326,
+          "latent_predictor": 1.4191201453623674,
+          "proprio_head": 24.354277478215938,
+          "pixel_head": 18.310043539785863,
+          "other": 0.0,
+          "total_l2": 231.74281489959884
+        }
+      },
+      "gradient_term_values_first_batch": {
+        "prediction": 0.29813507199287415,
+        "sigreg": 4.24854850769043,
+        "variance_floor": 0.9836979508399963,
+        "proprio": 0.8600589036941528,
+        "pixel": 0.28118616342544556,
+        "reconstruction": 0.1440717577934265,
+        "objective_total": 27.473480224609375
+      }
+    },
+    "gradients_step1000": {
+      "stages": {
+        "mean_pool": {
+          "population_std_mean": 0.00998373835704231,
+          "covariance_effective_rank": 8.423874731908581
+        },
+        "pooled": {
+          "population_std_mean": 1.2201668706817093,
+          "covariance_effective_rank": 18.614266560461793
+        },
+        "embeddings": {
+          "population_std_mean": 0.9667959264706152,
+          "covariance_effective_rank": 6.968105843921271
+        },
+        "fused": {
+          "population_std_mean": 1.2763287312316642,
+          "covariance_effective_rank": 7.813216476535092
+        },
+        "belief": {
+          "population_std_mean": 0.7694771384211773,
+          "covariance_effective_rank": 12.069869111801589
+        },
+        "next_latent": {
+          "population_std_mean": 0.911888759933703,
+          "covariance_effective_rank": 6.846500436555539
+        }
+      },
+      "tokens": {
+        "observation_exposures": 2176,
+        "elements": 27648,
+        "across_observation_std_mean": 0.14754513660653534,
+        "across_observation_variance_mean": 0.056765668962808595,
+        "within_image_spatial_std_mean": 0.2301388573013682,
+        "adjacent_frame_token_mse": 0.006616408538445696,
+        "adjacent_frame_over_across_observation_variance": 0.11655651486782612
+      },
+      "pool_attention": null,
+      "factual": {
+        "mse": {
+          "prediction": 0.0475020878817346,
+          "persistence": 0.07350537675540406
+        },
+        "elements": 319488,
+        "prediction_over_persistence": 0.6462396355004368,
+        "prediction_variance_per_dimension": 0.8382347372495967,
+        "belief_variance_per_dimension": 0.6306793405420109
+      },
+      "interventions": {
+        "candidate_zero": {
+          "prediction_over_factual_prediction": 1.0494720259827837,
+          "prediction_shift_over_prediction_variance": 0.0008263971401412867,
+          "belief_shift_over_belief_variance": 0.0
+        },
+        "candidate_shuffle": {
+          "prediction_over_factual_prediction": 1.029641484881986,
+          "prediction_shift_over_prediction_variance": 0.0006101627501968886,
+          "belief_shift_over_belief_variance": 0.0
+        },
+        "previous_action_zero": {
+          "prediction_over_factual_prediction": 1.1151779435771234,
+          "prediction_shift_over_prediction_variance": 0.0071196380306682945,
+          "belief_shift_over_belief_variance": 0.41300517598072684
+        },
+        "previous_action_roll_batch": {
+          "prediction_over_factual_prediction": 1.1208630589339408,
+          "prediction_shift_over_prediction_variance": 0.007331769327180048,
+          "belief_shift_over_belief_variance": 0.24518129009268988
+        },
+        "proprio_zero": {
+          "prediction_over_factual_prediction": 1.3966903935885973,
+          "prediction_shift_over_prediction_variance": 0.021088249745197497,
+          "belief_shift_over_belief_variance": 0.1984432957678034
+        },
+        "proprio_roll_batch": {
+          "prediction_over_factual_prediction": 1.098867404663398,
+          "prediction_shift_over_prediction_variance": 0.007905382479088644,
+          "belief_shift_over_belief_variance": 0.08991976526983311
+        },
+        "rgb_roll_batch": {
+          "prediction_over_factual_prediction": 10.088869996878456,
+          "prediction_shift_over_prediction_variance": 0.4796644011346492,
+          "belief_shift_over_belief_variance": 0.5055025298635135
+        },
+        "rgb_static_first_frame": {
+          "prediction_over_factual_prediction": 4.50157763874009,
+          "prediction_shift_over_prediction_variance": 0.1868317079417568,
+          "belief_shift_over_belief_variance": 0.26335108350304093
+        }
+      },
+      "horizons": {
+        "1": {
+          "prediction_over_persistence": 13.636000742191866,
+          "persistence_over_one_step_persistence": 0.09502236091835427
+        },
+        "2": {
+          "prediction_over_persistence": 2.3640551213037755,
+          "persistence_over_one_step_persistence": 0.3101837843415927
+        },
+        "4": {
+          "prediction_over_persistence": 0.6614011337917801,
+          "persistence_over_one_step_persistence": 0.9902670074017893
+        }
+      },
+      "per_position_prediction_over_persistence": [
+        0.8839058308701163,
+        0.7793743604573365,
+        0.7175846033485186,
+        0.6982725806580988,
+        0.6846862295919051,
+        0.6533018607532248,
+        0.61311086626644,
+        0.5619174830158905,
+        0.516815265389008,
+        0.5371021880714641,
+        0.5663642139107595,
+        0.5975206005923943,
+        0.6322647376251047
+      ],
+      "proprio_prediction": {
+        "mse": {
+          "prediction": 0.0016300445894414928,
+          "persistence": 0.012008513676238149
+        },
+        "elements": 3328,
+        "prediction_over_persistence": 0.13574074472404893,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.053170122353164755,
+              "prediction_shift": 0.05030681083654688
+            },
+            "prediction_over_factual_prediction": 32.61881466161769,
+            "prediction_shift_over_persistence": 4.189262067968619,
+            "elements": 3328
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.03477788918989963,
+              "prediction_shift": 0.03233787610430156
+            },
+            "prediction_over_factual_prediction": 21.335544693176576,
+            "prediction_shift_over_persistence": 2.692912459956651,
+            "elements": 3328
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.0019144501506196511,
+              "prediction_shift": 0.0006560270540659549
+            },
+            "prediction_over_factual_prediction": 1.1744771664654923,
+            "prediction_shift_over_persistence": 0.0546301625457669,
+            "elements": 3328
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.0026423805705077107,
+              "prediction_shift": 0.0012628615115688967
+            },
+            "prediction_over_factual_prediction": 1.6210480299886016,
+            "prediction_shift_over_persistence": 0.10516384838431624,
+            "elements": 3328
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.02924721662600849,
+              "prediction_shift": 0.027694499610799502
+            },
+            "prediction_over_factual_prediction": 17.942586856491793,
+            "prediction_shift_over_persistence": 2.3062387533937696,
+            "elements": 3328
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.014588013881029892,
+              "prediction_shift": 0.012426341822462543
+            },
+            "prediction_over_factual_prediction": 8.94945695076245,
+            "prediction_shift_over_persistence": 1.0347943265494357,
+            "elements": 3328
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002659940500243427,
+              "prediction_shift": 0.0019061728150773854
+            },
+            "prediction_over_factual_prediction": 1.631820698325075,
+            "prediction_shift_over_persistence": 0.1587351163074599,
+            "elements": 3328
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.0019191094256776663,
+              "prediction_shift": 0.0008853208137728159
+            },
+            "prediction_over_factual_prediction": 1.177335539229155,
+            "prediction_shift_over_persistence": 0.07372442898779762,
+            "elements": 3328
+          }
+        },
+        "note": "proprioception head on the rolled belief against the observed position H ticks ahead; persistence is the current position; untrained when the objective has no proprio_weight"
+      },
+      "pixel_prediction": {
+        "mse": {
+          "prediction": 0.05097373925803718,
+          "persistence": 0.0021176294919062312
+        },
+        "elements": 46006272,
+        "prediction_over_persistence": 24.071132109211433,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.04949750235714108,
+              "prediction_shift": 0.0002373619894352284
+            },
+            "prediction_over_factual_prediction": 0.9710392660537781,
+            "prediction_shift_over_persistence": 0.11208853595137727,
+            "elements": 46006272
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.050669643825920915,
+              "prediction_shift": 0.00012431869216180617
+            },
+            "prediction_over_factual_prediction": 0.9940342726167903,
+            "prediction_shift_over_persistence": 0.058706536075816516,
+            "elements": 46006272
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.05019284840246763,
+              "prediction_shift": 0.007539209396451614
+            },
+            "prediction_over_factual_prediction": 0.984680526346781,
+            "prediction_shift_over_persistence": 3.5602117486874567,
+            "elements": 46006272
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.04946866725281896,
+              "prediction_shift": 0.0045032046696620595
+            },
+            "prediction_over_factual_prediction": 0.9704735805705894,
+            "prediction_shift_over_persistence": 2.12653095684288,
+            "elements": 46006272
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.06482375254691759,
+              "prediction_shift": 0.008065366202034253
+            },
+            "prediction_over_factual_prediction": 1.2717087953616555,
+            "prediction_shift_over_persistence": 3.8086767457956183,
+            "elements": 46006272
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.053064143115281896,
+              "prediction_shift": 0.0024433307029854503
+            },
+            "prediction_over_factual_prediction": 1.0410094273575412,
+            "prediction_shift_over_persistence": 1.153804625560835,
+            "elements": 46006272
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.052107247404965355,
+              "prediction_shift": 0.02218251056962163
+            },
+            "prediction_over_factual_prediction": 1.0222371001897699,
+            "prediction_shift_over_persistence": 10.475161332237374,
+            "elements": 46006272
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.05488085229647536,
+              "prediction_shift": 0.009029186036240974
+            },
+            "prediction_over_factual_prediction": 1.0766495276844368,
+            "prediction_shift_over_persistence": 4.263817665342936,
+            "elements": 46006272
+          }
+        },
+        "note": "pixel head on the rolled belief against the observed frame H ticks ahead; persistence is the current frame; untrained when the objective has no pixel_weight"
+      },
+      "reconstruction": {
+        "mse": {
+          "prediction": 0.002431726139527782,
+          "mean_frame": 0.002401550085252994
+        },
+        "foreground_weighted_mse": {
+          "prediction": 0.013811557251383796,
+          "mean_frame": 0.051556816028353956,
+          "prediction_over_mean_frame": 0.26789003502055003
+        },
+        "elements": 60162048,
+        "prediction_over_mean_frame": 1.0125652404503607,
+        "interventions": {
+          "candidate_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "candidate_shuffle": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "previous_action_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "previous_action_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "proprio_zero": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "proprio_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.002431726139527782,
+              "prediction_shift": 0.0
+            },
+            "prediction_over_factual_prediction": 1.0,
+            "prediction_shift_over_mean_frame": 0.0,
+            "elements": 60162048
+          },
+          "rgb_roll_batch": {
+            "mse": {
+              "prediction_vs_factual_target": 0.004987271875697114,
+              "prediction_shift": 0.0036916656229393752
+            },
+            "prediction_over_factual_prediction": 2.0509183968658555,
+            "prediction_shift_over_mean_frame": 1.537201179191927,
+            "elements": 60162048
+          },
+          "rgb_static_first_frame": {
+            "mse": {
+              "prediction_vs_factual_target": 0.004189066136516823,
+              "prediction_shift": 0.0023881718502863896
+            },
+            "prediction_over_factual_prediction": 1.7226718372695946,
+            "prediction_shift_over_mean_frame": 0.9944293333506742,
+            "elements": 60162048
+          }
+        },
+        "note": "pixel head on the pooled visual feature against the frame it came from; the reference is the batch mean frame; untrained when the objective has no reconstruction_weight"
+      },
+      "mean_gradient_l2": {
+        "prediction": {
+          "vision.patch": 0.2992796124649959,
+          "vision.spatial_position": 0.04414498232681704,
+          "vision.spatial": 0.46048956179576594,
+          "vision.spatial_pool": 0.40129888260638874,
+          "fusion": 0.06551179734061335,
+          "backbone": 0.32477017437620403,
+          "belief_norm": 0.019391339159206756,
+          "transition": 0.39523741861789813,
+          "latent_projector": 0.3056108421031937,
+          "latent_predictor": 0.28582580919448375,
+          "proprio_head": 0.0,
+          "pixel_head": 0.0,
+          "other": 0.0,
+          "total_l2": 0.953795706155132
+        },
+        "sigreg": {
+          "vision.patch": 9.270884431339152,
+          "vision.spatial_position": 2.1090500270525596,
+          "vision.spatial": 13.928633099749476,
+          "vision.spatial_pool": 14.052571049397992,
+          "fusion": 0.0,
+          "backbone": 0.0,
+          "belief_norm": 0.0,
+          "transition": 0.0,
+          "latent_projector": 9.102638912723252,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.0,
+          "pixel_head": 0.0,
+          "other": 0.0,
+          "total_l2": 23.772432846428536
+        },
+        "variance_floor": {
+          "vision.patch": 0.6960517089258783,
+          "vision.spatial_position": 0.12279601515235113,
+          "vision.spatial": 0.9803752081956512,
+          "vision.spatial_pool": 1.1265786969855225,
+          "fusion": 0.0,
+          "backbone": 0.0,
+          "belief_norm": 0.0,
+          "transition": 0.0,
+          "latent_projector": 0.5306567203708872,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.0,
+          "pixel_head": 0.0,
+          "other": 0.0,
+          "total_l2": 1.741117515742614
+        },
+        "proprio": {
+          "vision.patch": 0.05251712459019009,
+          "vision.spatial_position": 0.003992709029256691,
+          "vision.spatial": 0.08507168536313539,
+          "vision.spatial_pool": 0.07193150143422047,
+          "fusion": 0.010162659698119386,
+          "backbone": 0.06794648283719605,
+          "belief_norm": 0.006390184970234174,
+          "transition": 0.28141230502588876,
+          "latent_projector": 0.0,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.399702246317172,
+          "pixel_head": 0.0,
+          "other": 0.0,
+          "total_l2": 0.509141390388238
+        },
+        "pixel": {
+          "vision.patch": 0.5938158651433884,
+          "vision.spatial_position": 0.10239198526912567,
+          "vision.spatial": 0.8758067984068691,
+          "vision.spatial_pool": 0.6807442647898001,
+          "fusion": 0.11441574656603684,
+          "backbone": 0.6032905132614356,
+          "belief_norm": 0.03997869603790336,
+          "transition": 1.035967351034692,
+          "latent_projector": 0.0,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.0,
+          "pixel_head": 0.3101970001882312,
+          "other": 0.0,
+          "total_l2": 1.7737215408413862
+        },
+        "reconstruction": {
+          "vision.patch": 0.05036272961750788,
+          "vision.spatial_position": 0.00745926124732587,
+          "vision.spatial": 0.07952628767973247,
+          "vision.spatial_pool": 0.07187151061496283,
+          "fusion": 0.0,
+          "backbone": 0.0,
+          "belief_norm": 0.0,
+          "transition": 0.0,
+          "latent_projector": 0.0,
+          "latent_predictor": 0.0,
+          "proprio_head": 0.0,
+          "pixel_head": 0.058127658749523636,
+          "other": 0.0,
+          "total_l2": 0.13223662602101904
+        },
+        "objective_total": {
+          "vision.patch": 9.373754394487381,
+          "vision.spatial_position": 1.4688903401888824,
+          "vision.spatial": 14.733995167052605,
+          "vision.spatial_pool": 13.426578909494653,
+          "fusion": 0.06676987024003139,
+          "backbone": 0.33567327689899457,
+          "belief_norm": 0.020710659389445347,
+          "transition": 0.5028459588269036,
+          "latent_projector": 0.9688463520225488,
+          "latent_predictor": 0.28582580919448375,
+          "proprio_head": 0.399702246317172,
+          "pixel_head": 10.462978232189926,
+          "other": 0.0,
+          "total_l2": 24.48455993369725
+        }
+      },
+      "gradient_term_values_first_batch": {
+        "prediction": 0.03824777901172638,
+        "sigreg": 6.544775009155273,
+        "variance_floor": 0.4041408598423004,
+        "proprio": 0.001649349695071578,
+        "pixel": 0.12930922210216522,
+        "reconstruction": 0.017931992188096046,
+        "objective_total": 3.8566856384277344
+      }
+    },
+    "phases": {
+      "information_diagnostics": "completed",
+      "information_gradients": "completed"
+    }
+  },
+  "interpretation": {
+    "schema_version": 1,
+    "date": "2026-09-13",
+    "run_id": "public-latent-fgrecon180-v1",
+    "decision_key": "reconstruction_dominates_encoder_at_a_tenth_of_parity_block_still_rendered",
+    "primary_a_position_path_and_transition": {
+      "band": "dominated",
+      "position_prediction_over_persistence": 0.136,
+      "position_candidate_zero_ratio": 32.6,
+      "latent_candidate_zero_ratio": 1.049,
+      "rule": "retained: position <= 0.09 and position candidate >= 60 and latent candidate >= 2.5; dominated: position >= 0.12 or position candidate <= 40 or latent candidate <= 1.5"
+    },
+    "primary_b_block_held": {
+      "held": {
+        "fgrecon180_seed1211_step1000": true,
+        "fgrecon_seed1211_step1000": true
+      },
+      "rule": "rms below 30 canvas units against the true-frame-located block with at least half the frames found"
+    },
+    "g4_readings": {
+      "fgrecon180": {
+        "latent_prediction_over_persistence": 0.646,
+        "latent_candidate_zero_shuffle_ratios": [
+          1.049,
+          1.03
+        ],
+        "embedding_effective_rank": 7.0,
+        "stage_effective_rank": {
+          "mean_pool": 8.4,
+          "pooled": 18.6,
+          "embeddings": 7.0,
+          "fused": 7.8,
+          "belief": 12.1,
+          "next_latent": 6.8
+        },
+        "position_prediction_over_persistence": 0.136,
+        "position_candidate_zero_shuffle_ratios": [
+          32.6,
+          21.3
+        ],
+        "belief_shift_over_variance_rgb_roll": 0.506,
+        "foreground_weighted_reconstruction_over_reference": 0.268,
+        "uniform_reconstruction_over_mean_frame": 1.013,
+        "encoder_gradient_l2_step1000_unweighted_terms": {
+          "prediction": {
+            "vision.patch": 0.2993,
+            "vision.spatial_position": 0.0441,
+            "vision.spatial": 0.4605,
+            "vision.spatial_pool": 0.4013
+          },
+          "sigreg": {
+            "vision.patch": 9.2709,
+            "vision.spatial_position": 2.1091,
+            "vision.spatial": 13.9286,
+            "vision.spatial_pool": 14.0526
+          },
+          "reconstruction": {
+            "vision.patch": 0.0504,
+            "vision.spatial_position": 0.0075,
+            "vision.spatial": 0.0795,
+            "vision.spatial_pool": 0.0719
+          }
+        },
+        "encoder_gradient_l2_step1000_objective_total": {
+          "vision.patch": 9.374,
+          "vision.spatial_position": 1.469,
+          "vision.spatial": 14.734,
+          "vision.spatial_pool": 13.427
+        }
+      },
+      "fgrecon_parity": {
+        "latent_prediction_over_persistence": 0.705,
+        "latent_candidate_zero_shuffle_ratios": [
+          1.066,
+          1.032
+        ],
+        "embedding_effective_rank": 7.3,
+        "stage_effective_rank": {
+          "mean_pool": 9.8,
+          "pooled": 24.2,
+          "embeddings": 7.3,
+          "fused": 8.6,
+          "belief": 12.8,
+          "next_latent": 7.1
+        },
+        "position_prediction_over_persistence": 0.166,
+        "position_candidate_zero_shuffle_ratios": [
+          22.3,
+          14.6
+        ],
+        "belief_shift_over_variance_rgb_roll": 0.494,
+        "foreground_weighted_reconstruction_over_reference": 0.258,
+        "uniform_reconstruction_over_mean_frame": 0.951,
+        "encoder_gradient_l2_step1000_unweighted_terms": {
+          "prediction": {
+            "vision.patch": 0.444,
+            "vision.spatial_position": 0.0562,
+            "vision.spatial": 0.715,
+            "vision.spatial_pool": 0.6272
+          },
+          "sigreg": {
+            "vision.patch": 12.6344,
+            "vision.spatial_position": 2.0863,
+            "vision.spatial": 19.308,
+            "vision.spatial_pool": 17.3004
+          },
+          "reconstruction": {
+            "vision.patch": 0.0486,
+            "vision.spatial_position": 0.0073,
+            "vision.spatial": 0.0785,
+            "vision.spatial_pool": 0.0715
+          }
+        },
+        "encoder_gradient_l2_step1000_objective_total": {
+          "vision.patch": 87.915,
+          "vision.spatial_position": 13.209,
+          "vision.spatial": 142.043,
+          "vision.spatial_pool": 129.441
+        }
+      },
+      "position_target": {
+        "latent_prediction_over_persistence": 0.308,
+        "latent_candidate_zero_shuffle_ratios": [
+          5.007,
+          3.31
+        ],
+        "embedding_effective_rank": 5.0,
+        "stage_effective_rank": {
+          "mean_pool": 17.3,
+          "pooled": 7.6,
+          "embeddings": 5.0,
+          "fused": 2.4,
+          "belief": 4.6,
+          "next_latent": 5.0
+        },
+        "position_prediction_over_persistence": 0.055,
+        "position_candidate_zero_shuffle_ratios": [
+          114.6,
+          77.2
+        ],
+        "belief_shift_over_variance_rgb_roll": 0.009,
+        "foreground_weighted_reconstruction_over_reference": null,
+        "uniform_reconstruction_over_mean_frame": null,
+        "encoder_gradient_l2_step1000_unweighted_terms": {
+          "prediction": {
+            "vision.patch": 2.5039,
+            "vision.spatial_position": 0.5451,
+            "vision.spatial": 3.3875,
+            "vision.spatial_pool": 1.1856
+          },
+          "sigreg": {
+            "vision.patch": 28.9412,
+            "vision.spatial_position": 8.2292,
+            "vision.spatial": 32.8178,
+            "vision.spatial_pool": 20.4749
+          }
+        },
+        "encoder_gradient_l2_step1000_objective_total": {
+          "vision.patch": 4.691,
+          "vision.spatial_position": 1.177,
+          "vision.spatial": 5.868,
+          "vision.spatial_pool": 2.847
+        }
+      },
+      "reconstruction_loss_trajectory": {
+        "step1": 0.1382,
+        "step50": 0.0799,
+        "step100": 0.0321,
+        "step250": 0.0162,
+        "step500": 0.0099,
+        "step1000": 0.0062
+      }
+    },
+    "encoder_gradient_composition": {
+      "fgrecon180_weighted_reconstruction_over_prediction_encoder_gradient_step1000": 31.1,
+      "fgrecon_weighted_reconstruction_over_prediction_encoder_gradient_step1000": 208.4,
+      "weight_for_end_of_training_parity_from_fgrecon180_gradients": 5.8
+    },
+    "render_locate": {
+      "procedure": "render-locate-v1",
+      "registration": "render_locate_registration_v1.json",
+      "result": "render_locate_v1.json",
+      "table": {
+        "fgrecon180_seed1211_step1000": {
+          "native_block": {
+            "rms_found": 19.6,
+            "found_fraction": 1.0,
+            "within_30_fraction": 0.92,
+            "within_20_fraction": 0.81
+          },
+          "native_agent": {
+            "rms_found": 148.9,
+            "found_fraction": 0.22,
+            "within_30_fraction": 0.1,
+            "within_20_fraction": 0.1
+          },
+          "corpus_agent": {
+            "rms_found": 32.9,
+            "found_fraction": 0.21,
+            "within_30_fraction": 0.2,
+            "within_20_fraction": 0.19
+          },
+          "rendered_mass_over_true_mass": {
+            "agent": 0.16,
+            "block": 0.87
+          }
+        },
+        "fgrecon_seed1211_step1000": {
+          "native_block": {
+            "rms_found": 20.0,
+            "found_fraction": 1.0,
+            "within_30_fraction": 0.91,
+            "within_20_fraction": 0.81
+          },
+          "native_agent": {
+            "rms_found": 102.4,
+            "found_fraction": 0.27,
+            "within_30_fraction": 0.17,
+            "within_20_fraction": 0.16
+          },
+          "corpus_agent": {
+            "rms_found": 57.2,
+            "found_fraction": 0.25,
+            "within_30_fraction": 0.24,
+            "within_20_fraction": 0.23
+          },
+          "rendered_mass_over_true_mass": {
+            "agent": 0.18,
+            "block": 0.84
+          }
+        }
+      },
+      "locator_ceiling": {
+        "native_agent": 1.7,
+        "corpus_agent": 4.1
+      },
+      "mean_predictor": {
+        "agent": 161.5,
+        "block": 120.6
+      }
+    },
+    "stage_readout": {
+      "procedure": "stage-block-readout-v1",
+      "registration": "stage_readout_registration_v1.json",
+      "result": "stage_readout_v1.json",
+      "table": {
+        "untrained_seed1211_step0": {
+          "tokens_per_patch": {
+            "block": 47.6,
+            "agent": 157.2
+          },
+          "tokens_mean": {
+            "block": 108.2,
+            "agent": 161.6
+          },
+          "pooled": {
+            "block": 59.5,
+            "agent": 160.1
+          },
+          "embedding": {
+            "block": 60.6,
+            "agent": 159.6
+          },
+          "fused": {
+            "block": 59.7,
+            "agent": 13.6
+          },
+          "belief": {
+            "block": 61.1,
+            "agent": 6.2
+          }
+        },
+        "proprio_seed1211_step1000": {
+          "tokens_per_patch": {
+            "block": 47.6,
+            "agent": 21.7
+          },
+          "tokens_mean": {
+            "block": 119.4,
+            "agent": 160.6
+          },
+          "pooled": {
+            "block": 69.4,
+            "agent": 14.6
+          },
+          "embedding": {
+            "block": 72.5,
+            "agent": 14.1
+          },
+          "fused": {
+            "block": 70.3,
+            "agent": 2.2
+          },
+          "belief": {
+            "block": 74.7,
+            "agent": 0.7
+          }
+        },
+        "fgrecon_seed1211_step1000": {
+          "tokens_per_patch": {
+            "block": 52.5,
+            "agent": 95.9
+          },
+          "tokens_mean": {
+            "block": 91.9,
+            "agent": 161.3
+          },
+          "pooled": {
+            "block": 52.8,
+            "agent": 150.1
+          },
+          "embedding": {
+            "block": 48.2,
+            "agent": 152.0
+          },
+          "fused": {
+            "block": 45.7,
+            "agent": 14.7
+          },
+          "belief": {
+            "block": 45.8,
+            "agent": 18.6
+          }
+        },
+        "fgrecon180_seed1211_step1000": {
+          "tokens_per_patch": {
+            "block": 53.5,
+            "agent": 130.7
+          },
+          "tokens_mean": {
+            "block": 95.7,
+            "agent": 161.4
+          },
+          "pooled": {
+            "block": 50.4,
+            "agent": 153.8
+          },
+          "embedding": {
+            "block": 45.4,
+            "agent": 150.3
+          },
+          "fused": {
+            "block": 43.5,
+            "agent": 14.3
+          },
+          "belief": {
+            "block": 42.8,
+            "agent": 17.3
+          }
+        }
+      },
+      "mean_predictor": {
+        "agent": 161.3,
+        "block": 122.1
+      },
+      "note": "procedure parity only; these probes underread rendering codes"
+    },
+    "download_receipt": "download_receipt_v11_fgrecon180.json",
+    "snapshot_sha256_prefix": "aafc558ca09fdc66",
+    "reading": [
+      "Primary (a): dominated. At a tenth of parity the position path and the transition are where the parity-weight pilot left them: four-tick position prediction 0.136 against 0.055 for the position target and 0.166 at parity, position candidate ratios 32.6 / 21.3 against 115 / 77 and 22 / 15, latent prediction 0.646 with candidate ratios 1.049 / 1.03 against 0.308 with 5.0 / 3.3 and 0.705 with 1.07 / 1.03. Every reading moved a step toward the position target (pooled rank 18.6 against 24 and 7.6) and none crossed its band; the reconstruction term still dominates the encoder.",
+      "Primary (b): held. The block is located in the rendered frames at 19.6 canvas units against the true-frame-located block, found in every frame, 92 percent within 30 units, indistinguishable from the parity checkpoint rerun alongside (20.0); the foreground-weighted reconstruction sits at 0.268 of its reference against 0.258 at parity. A tenfold lower weight changed nothing about what the decoder learns.",
+      "Why the tenth did not help, read from the gradient report: at update 1,000 the weighted reconstruction gradient on the encoder is still 31.1 times the latent prediction gradient (at parity 208.4 times). Parity was calibrated at initialization, but the latent prediction gradient on the encoder falls as its loss falls while the reconstruction gradient does not, so the composition of the encoder gradient drifts to the reconstruction over training whatever the initial parity. Under AdamW the decoder's own learning is invariant to the weight (its updates are normalized per parameter), which is why the rendering is identical at 180 and 1,800; the weight acts only on the composition of the encoder's gradient, and end-of-training parity on these gradients would need a weight near 5.8.",
+      "Predeclared reading: (a) dominated whatever (b) means the reconstruction term dominates the encoder even at a tenth. The registration named two remedies, moving the branch off the pooled feature or bounding its gradient into the encoder; the gradient report shows that under AdamW the weight is exactly that bound for the encoder and nothing else, so the bound is a further, much lower weight (the decoder will keep rendering at any weight), and a hundredth of parity (18) is the next single change on the same log scale; a branch off the pooled feature would not put block content into the pooled feature, which is what the line is after.",
+      "The registered stage readouts are unchanged (block 43 to 54, agent 130 to 154 on the visual stages), as expected for a rendering code these probes do not decode; reported for procedure parity only. No gate is declared and every earlier result keeps its status."
+    ],
+    "limits": [
+      "One seed, one weight (180); the reconstruction was still improving at update 1,000 as before.",
+      "The band thresholds for (a) were registered before the run and are developer thresholds, not a calibrated test; every reading of this run lies inside the dominated band by the registered rule but moved toward the position target, which a two-point log sweep cannot distinguish from noise between seeds.",
+      "The gradient composition is measured on four developer batches at update 1,000 with the diagnostic's gradient report; the training-time composition with clipping is inferred, not logged per update.",
+      "The render-and-locate reference is the same locator on the true frames; the block's body position sits 42 units from its colour centroid, so the state is not a direct reference."
+    ],
+    "next_step_candidates": [
+      {
+        "id": "T32",
+        "recommended": true,
+        "summary": "single-treatment pilot: the same pipeline with objective.reconstruction_weight=18 (a hundredth of parity, the next point on the log scale), seed 1211, one G4 session; the same two primary readings (position path and transition retained within the registered bands; block held by the render-and-locate rule) and the same follow-ups; the gradient report predicts the decoder keeps rendering under AdamW while the reconstruction's share of the encoder gradient at update 1,000 falls from about 30 times the prediction's to about 3 times"
+      },
+      {
+        "id": "T32-alt",
+        "recommended": false,
+        "summary": "a spatial decoder fed from the per-patch tokens instead of the pooled feature (the branch moved off the pooled feature, as the registration named); it would keep the pooled feature for the position path but would not put block content into it, so it answers a different question"
+      }
+    ]
+  },
+  "provenance": {
+    "registration_sha256": "2eef92a0f341a088357e6476b0f14976c08ac3c6336661c3d076068d482003ee",
+    "registration_preceded_outcomes": true,
+    "status_sha256": "228e9d217d07fb2a9cfd9111ca89391a73dd270687eb35b6834fe6212e746de0",
+    "qualify_report_sha256": "380acf05e1ae87b6163310b19846734a0d1f4bb42e540ebd5791f78491d09bd5",
+    "information_report_sha256": "6370a32013293a31ebe3cb796d5f288a4a25e2f921a2bd509501bfefa6467e4f",
+    "gradient_report_sha256": "b8def752a8b0e96d3209ed80b8fce8ef3a386b7a696307adf3f38c6ef00f9362",
+    "tensor_files_copied_to_workstation": false,
+    "source_identity_semantics": "Recorded execution version; subsequent checkout changes do not relabel this result."
+  },
+  "boundaries": [
+    "One seed, one treatment, one bounded schedule; not a multi-seed causal conclusion and not a campaign freeze.",
+    "All latent errors use each checkpoint's own target coordinates; for this run the online projector with its running standardization statistics (evaluation mode) defines them.",
+    "Interventions are input-sensitivity probes; zero/shuffled inputs are not trained controls or physical counterfactuals.",
+    "Every earlier registered run, control evaluation and diagnostic keeps its result; this run does not relabel any of them.",
+    "All latent errors of this run are four-tick quantities: prediction of the embedding four ticks ahead against the embedding four ticks earlier; they are not comparable to the one-tick ratios of the earlier pilots."
+  ]
+}

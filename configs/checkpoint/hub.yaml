@@ -1,0 +1,9 @@
+# Explicit opt-in. Set an existing private repository and unique path_prefix.
+enabled: true
+repo_id: ???
+revision: main
+path_prefix: ???
+token_env: HF_TOKEN
+private_required: true
+create_repo: false
+

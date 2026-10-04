@@ -1,0 +1,48 @@
+{
+  "schema": "aistheion.contact-control.v1",
+  "unit": "T69",
+  "source_contract": "configs/evaluation/contact_information_v1.json",
+  "arms": [
+    "original_live",
+    "contact_live"
+  ],
+  "horizon": 24,
+  "resolution": 96,
+  "scripted_hold_ticks": 1,
+  "settings": {
+    "stop_distance": 6.0,
+    "stop_angle_degrees": 5.0,
+    "forward_floor": 1.0,
+    "max_slope": 0.5,
+    "angle_gain": 30.0,
+    "max_torque_offset": 15.0,
+    "standoff": 25.0,
+    "alignment_tolerance": 10.0,
+    "retreat_clearance": 20.0,
+    "push_step": 16.0,
+    "min_push_step": 2.0,
+    "lateral_gain": 0.5
+  },
+  "criteria": {
+    "success_distance": 20.0,
+    "success_angle_degrees": 20.0,
+    "minimum_successes": 6,
+    "retain_all_original_successes": true,
+    "reset_tolerance": 1.0
+  },
+  "budget": {
+    "native_attempts": 1000,
+    "phase_seconds": 300,
+    "complete_runs": 2,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "scope": "One compound shape-specific controller repair; all eight T68 cases and endpoint criteria unchanged. No oracle feasibility arm, mask variation or parameter search.",
+  "scientific_admission": false,
+  "notes": [
+    "PCA/skew silhouette orientation is checked on existing developer traces before execution.",
+    "The T silhouette geometry and native center-of-gravity convention are declared priors, not learned representations.",
+    "Contact-domain restriction is explicit: forward local-y pushing only; no generic reachability guarantee.",
+    "Any failure remains in the comparison; passing aggregate also requires retaining all five historical successes."
+  ]
+}

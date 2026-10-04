@@ -1,0 +1,1423 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-01",
+  "unit_label": "T120",
+  "scope": "real_host_profiling_of_the_selected_configuration_section_9_items_1_to_5",
+  "registration_id": "public-profile-v1",
+  "purpose": "the real-host evidence that the freeze artifact of section 9 requires, measured on the selected configuration (discretized head, lr 1e-3, running standardization, the standardized cue register, the index-symbol corpus): items 1 to 4 on one G4 session, item 5 (the unique-job ledger) and the evaluation / startup / collection timings derived from the recorded units on CPU",
+  "selected_configuration": {
+    "model": "po_developer with vision_standardization=running, cue_register + cue_register_standardize, discretized policy head (21 bins)",
+    "optimizer": "AdamW lr 1e-3, weight decay 0.01, clip 1.0, cosine to a tenth with 50 warmup updates",
+    "batch": 8,
+    "context": 224,
+    "prefix": 18,
+    "seed": 1211,
+    "precision": "bf16",
+    "loader": "20 GB host episode cache, uint8 transport",
+    "corpus": "po_cue_index_symbol_20260930_v1",
+    "expected_parameters": {
+      "behavior_cloning": 13016110,
+      "latent_pretrain_without_register": 13011950
+    }
+  },
+  "phases_registered": {
+    "host": "item 1: GPU SKU / count / VRAM / driver, CPU / RAM / storage, kernel / CUDA / PyTorch versions, the source / config / data hashes",
+    "bc300": "items 2 and 3: 300 updates of the selected configuration with a checkpoint and a developer evaluation every 50 updates (7 checkpoints encoded and uploaded to the private Hub with receipts); per-step data / transfer / compute times retained",
+    "resume": "items 3 and 4: a fresh process resumes from the step-250 checkpoint to 300 (checkpoint sync off); rows 251-300 and the final weights compared with the uninterrupted run",
+    "fp32 / bf16": "item 4: 20 updates each from the same initialization and batches; per-step loss relative difference, final weights relative difference, gradient finiteness",
+    "latent150": "item 2 for the P=1 arm: the predictive pretraining stage (latent_pretrain + latent_sigreg, action-conditioned, the register off because the latent path rejects it) for 150 updates; steady-step timing and memory peaks",
+    "compare": "the comparisons and the steady-step distributions written on the host"
+  },
+  "declared_tolerances": {
+    "recovery": "metrics max abs diff <= 1e-6 and final weights max abs diff <= 1e-6 (the pipeline is deterministic: the T92 rerun was bit-for-bit identical)",
+    "precision": "bf16 against the fp32 reference: median per-step loss relative difference <= 0.02, max <= 0.10, final weights max relative difference <= 0.05 over 20 updates; every gradient norm and loss finite"
+  },
+  "readings_registered": [
+    "H (item 1): the host evidence recorded; no extrapolation.",
+    "S (item 2): steady-step distributions (median, p90, p99, max) of the step and its data / transfer / compute components for the behavior-cloning and the predictive stages after warmup; peaks of CUDA allocated / reserved and host RSS.",
+    "C (item 3): per-checkpoint encode + upload time (the tracking seconds of the 300-update run divided over its 7 checkpoints and 6 developer evaluations) with immutable Hub receipts; the evaluation throughput, startup and collection timings from the recorded units.",
+    "R (items 3 and 4): recovery within the declared tolerance reads recovery_exact; precision within the declared tolerance reads precision_agreed; otherwise the deviation is reported and the tolerance question goes to the freeze.",
+    "L (item 5): the unique-job ledger of every G4 session (hours, purpose, outcome, failed / retried), storage and transfer, the compute-unit rate read from the provider accounting, the shared-budget reservation fixed separately.",
+    "Decision: profiling_complete iff every phase completes and R reads recovery_exact and precision_agreed; profiling_complete_with_deviations otherwise (the deviations named); either way the matrix budget is computed from S and the ledger and reported for the freeze unit."
+  ],
+  "decision_key": "profiling_complete_with_deviations",
+  "deviations": [
+    "precision"
+  ],
+  "precision_localization": {
+    "kind": "post_hoc_diagnostic_on_cpu_not_a_registered_reading",
+    "file": "diag_precision_gradients_v1.json",
+    "gradient_norm_at_initialization_fp32_vs_bf16": {
+      "selected:fp32": 1.923,
+      "selected:bf16": 502.463,
+      "register_not_standardized:fp32": 9.26,
+      "register_not_standardized:bf16": 7.306,
+      "vision_standardization_none:fp32": 2.614,
+      "vision_standardization_none:bf16": 2.68
+    },
+    "vision_encoder_gradient_norm": {
+      "selected:fp32": 1.6631,
+      "selected:bf16": 502.4623,
+      "register_not_standardized:fp32": 9.0301,
+      "register_not_standardized:bf16": 7.0292,
+      "vision_standardization_none:fp32": 2.254,
+      "vision_standardization_none:bf16": 2.3358
+    },
+    "reading": "the bf16 gradient blow-up sits in the vision encoder and appears only when the running vision standardization and the register standardization are both on (selected: 502 against 1.7 in fp32 at a loss agreeing to 0.2 percent; with the register not standardized 7.0 against 9.0; with the vision standardization off 2.3 against 2.3): the backward through the two stacked standardizations under bf16 autocast amplifies rounding into the encoder's gradient; the 1.0 clip bounds every update so training proceeds (every bf16 run of the line, T115-T119, trained under it) but the update direction differs from the fp32 reference, which is what the 20-update trajectories show",
+    "resolution_options_for_the_freeze": {
+      "fp32_matrix": "run the matrix in fp32: the profiling session measured fp32 at 0.403 s against bf16 0.373 s per step on the same cold-cache 20 updates (about 8 percent slower) with CUDA peak 10.0 GB against 6.4 GB; the precision deviation disappears by construction; the T117 selection stays the developer selection and the matrix's configuration is registered in fp32",
+      "fp32_standardization_path": "compute the register standardization and the fusion input in fp32 under autocast (a code change on the actor path, tested on CPU by this diagnostic's form before any GPU) and keep bf16 elsewhere; a registered change with the gradient-norm agreement as its pre-read"
+    }
+  },
+  "readings": {
+    "H_host": {
+      "gpu_count": 1,
+      "gpus": [
+        {
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "total_memory_bytes": 101974081536,
+          "capability": [
+            12,
+            0
+          ]
+        }
+      ],
+      "nvidia_smi": [
+        "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.82.07, 97887 MiB, 00000000:05:00.0"
+      ],
+      "cpu": {
+        "model": "AMD EPYC 9B45",
+        "logical_cores": 48,
+        "os_cpu_count": 48
+      },
+      "memory": {
+        "MemTotal": "185477148 kB",
+        "MemAvailable": "182160276 kB"
+      },
+      "storage_content": {
+        "total_bytes": 253055008768,
+        "used_bytes": 51762044928,
+        "free_bytes": 201276186624
+      },
+      "platform": {
+        "system": "Linux",
+        "node": "67d6ef86a242",
+        "release": "6.6.122+",
+        "version": "#1 SMP Thu Apr 30 18:17:14 UTC 2026",
+        "machine": "x86_64",
+        "processor": "x86_64"
+      },
+      "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+      "torch": "2.11.0+cu128",
+      "cuda_build": "12.8",
+      "cudnn": 91900
+    },
+    "S_steady_steps": {
+      "bc300": {
+        "step_seconds": {
+          "n": 250,
+          "median": 0.1454342729994096,
+          "p90": 0.2902202759996726,
+          "max": 0.4259774859992831
+        },
+        "data_seconds": {
+          "n": 250,
+          "median": 0.06638854599987098,
+          "p90": 0.21173751799960883,
+          "max": 0.3471847680002611
+        },
+        "transfer_seconds": {
+          "n": 250,
+          "median": 0.019484456999634858,
+          "p90": 0.019665156999508326,
+          "max": 0.01984579700001632
+        },
+        "compute_seconds": {
+          "n": 250,
+          "median": 0.05912682999860408,
+          "p90": 0.0600246200001493,
+          "max": 0.06049824000001536
+        },
+        "cuda_peak_allocated_bytes": 6401530368,
+        "cuda_peak_reserved_bytes": 10856955904,
+        "rss_peak_sampled_bytes": 18745692160,
+        "evaluation_checkpoint_tracking_seconds": 23.250123213000734,
+        "unique_total_parameters": 13016110
+      },
+      "resume": {
+        "step_seconds": {
+          "n": 50,
+          "median": 0.3611346589996174,
+          "p90": 0.40578408900000795,
+          "max": 0.7627711719997023
+        },
+        "data_seconds": {
+          "n": 50,
+          "median": 0.28207826199923147,
+          "p90": 0.32116665600005945,
+          "max": 0.35890582100000756
+        },
+        "transfer_seconds": {
+          "n": 50,
+          "median": 0.01929494700016221,
+          "p90": 0.01952812699983042,
+          "max": 0.0562518930000806
+        },
+        "compute_seconds": {
+          "n": 50,
+          "median": 0.05993616000068869,
+          "p90": 0.06015569000101095,
+          "max": 0.38697623199914233
+        },
+        "cuda_peak_allocated_bytes": 6400530432,
+        "cuda_peak_reserved_bytes": 8929673216,
+        "rss_peak_sampled_bytes": 13726584832,
+        "evaluation_checkpoint_tracking_seconds": 2.6991355700001805,
+        "unique_total_parameters": 13016110
+      },
+      "latent150": {
+        "step_seconds": {
+          "n": 100,
+          "median": 0.17197586099973705,
+          "p90": 0.4001287869996304,
+          "max": 0.4473630789998424
+        },
+        "data_seconds": {
+          "n": 100,
+          "median": 0.07016193399977055,
+          "p90": 0.29884651900010795,
+          "max": 0.345532901000297
+        },
+        "transfer_seconds": {
+          "n": 100,
+          "median": 0.019192114999896148,
+          "p90": 0.019483344000036595,
+          "max": 0.019745333999708237
+        },
+        "compute_seconds": {
+          "n": 100,
+          "median": 0.08224927199989907,
+          "p90": 0.08476114199947915,
+          "max": 0.08922083799916436
+        },
+        "cuda_peak_allocated_bytes": 6439312896,
+        "cuda_peak_reserved_bytes": 9068085248,
+        "rss_peak_sampled_bytes": 18697621504,
+        "evaluation_checkpoint_tracking_seconds": 2.881500688002234,
+        "unique_total_parameters": 13011950
+      },
+      "fp32": {
+        "step_seconds": {
+          "n": 18,
+          "median": 0.40314874300020165,
+          "p90": 0.44499251500019454,
+          "max": 0.44977092199951585
+        },
+        "data_seconds": {
+          "n": 18,
+          "median": 0.29585146400040685,
+          "p90": 0.3393097950001902,
+          "max": 0.3436467020001146
+        },
+        "transfer_seconds": {
+          "n": 18,
+          "median": 0.019503757000165933,
+          "p90": 0.019641007000245736,
+          "max": 0.019725916999959736
+        },
+        "compute_seconds": {
+          "n": 18,
+          "median": 0.08630692299993825,
+          "p90": 0.08659022199935862,
+          "max": 0.08774276199983433
+        },
+        "cuda_peak_allocated_bytes": 9987581440,
+        "cuda_peak_reserved_bytes": 13153337344,
+        "rss_peak_sampled_bytes": 7993839616,
+        "evaluation_checkpoint_tracking_seconds": 2.7275927730006515,
+        "unique_total_parameters": 13016110
+      },
+      "bf16": {
+        "step_seconds": {
+          "n": 18,
+          "median": 0.37310463300036645,
+          "p90": 0.42113630099993316,
+          "max": 0.42418236899993644
+        },
+        "data_seconds": {
+          "n": 18,
+          "median": 0.2939728749997812,
+          "p90": 0.3416287039999588,
+          "max": 0.34466978199998266
+        },
+        "transfer_seconds": {
+          "n": 18,
+          "median": 0.01938760699977138,
+          "p90": 0.019681916999616078,
+          "max": 0.01969414700033667
+        },
+        "compute_seconds": {
+          "n": 18,
+          "median": 0.05981843999961711,
+          "p90": 0.06001027999991493,
+          "max": 0.06008667000060086
+        },
+        "cuda_peak_allocated_bytes": 6400516608,
+        "cuda_peak_reserved_bytes": 8929673216,
+        "rss_peak_sampled_bytes": 8177152000,
+        "evaluation_checkpoint_tracking_seconds": 2.698749523000515,
+        "unique_total_parameters": 13016110
+      }
+    },
+    "C_checkpoints": {
+      "count": 7,
+      "steps": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300
+      ],
+      "hub_commits": [
+        "e7cdc65e4a23c223dcc72fd3e33d81aa47c52000",
+        "4c5724ea1d5f26b6fe5dbca253548a7de56a255e",
+        "f0eff7312b43dedd7d7cdc0322b00e6936c325b2",
+        "988ddc5e67bb3667958dc449f5177619ad1bd4e0",
+        "c9f467edd479027cb1f59a09bc9d924bf609756e",
+        "b4d830d148e442ecae6322b804cd8eeef13c2748",
+        "10f293d71807ec145af2cb0912c480cd48085b1d"
+      ],
+      "snapshot_bytes": {
+        "hub_receipt_10f293d71807ec145af2cb0912c480cd48085b1d.json": 450,
+        "model.safetensors": 52071868,
+        "trainer_state.pt": 2891777,
+        "config.json": 14883,
+        "manifest.json": 495
+      },
+      "tracking_seconds_total_for_7_checkpoints_and_6_dev_evaluations": 23.250123213000734,
+      "seconds_per_checkpoint_encode_upload_and_evaluation": 3.32
+    },
+    "R_recovery": {
+      "resumed_from_step": 250,
+      "resumed_rows": [
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300
+      ],
+      "rows_compared": 50,
+      "max_abs_diff_by_metric": {
+        "active_policy_target_transitions": 0.0,
+        "active_prediction_target_transitions": 0.0,
+        "amp_overflow_retries": 0.0,
+        "amp_scale": 0.0,
+        "bc": 0.0,
+        "bc_decision": 0.0,
+        "bc_mse": 0.0,
+        "belief_std": 0.0,
+        "epoch": 0.0,
+        "gradient_norm": 0.0,
+        "lr": 0.0,
+        "policy_target_transitions": 0.0,
+        "prediction_target_transitions": 0.0,
+        "processed_transition_slots": 0.0,
+        "retried_transition_frames": 0.0,
+        "step": 0.0,
+        "total": 0.0,
+        "transition_frames": 0.0,
+        "window_exposures": 0.0
+      },
+      "final_weights_max_abs_diff": 0.0,
+      "final_weights_identical_sha": true,
+      "tolerance": {
+        "metrics_max_abs": 1e-06,
+        "weights_max_abs": 1e-06
+      },
+      "within_tolerance": true,
+      "reading": "recovery_exact"
+    },
+    "P_precision": {
+      "steps": 20,
+      "median_rel_total": 0.15662986391197653,
+      "max_rel_total": 0.28095017785893706,
+      "final_weights_max_rel_diff": 1.8854115009307861,
+      "all_gradients_and_losses_finite": true,
+      "declared_tolerance": {
+        "loss_rel_median": 0.02,
+        "loss_rel_max": 0.1,
+        "weights_rel_max": 0.05
+      },
+      "note": "bf16 autocast against the fp32 reference, same seed, same sampler state, same batches; differences accumulate over 20 updates",
+      "within_tolerance": false,
+      "reading": "precision_deviates",
+      "per_step_first_and_last": [
+        {
+          "step": 1,
+          "total_fp32": 3.022956371307373,
+          "total_bf16": 3.0298640727996826,
+          "rel": 0.002285081438116196,
+          "grad_norm_fp32": 1.9231280088424683,
+          "grad_norm_bf16": 769.1220092773438
+        },
+        {
+          "step": 20,
+          "total_fp32": 1.806575059890747,
+          "total_bf16": 2.2399516105651855,
+          "rel": 0.23988848307285224,
+          "grad_norm_fp32": 2.5637152194976807,
+          "grad_norm_bf16": 970.138671875
+        }
+      ],
+      "single_step_agreement_step1_rel": 0.002285081438116196,
+      "note_on_the_tolerance": "the declared tolerance compares two 20-update trajectories (bf16 autocast against fp32) that share the initialization and the batches; the first row is the single-step agreement on identical weights (the forward / backward reference agreement), the later rows accumulate the trajectories' divergence under lr 1e-3; a trajectory-level deviation is reported by the letter and the single-step agreement alongside"
+    },
+    "L_ledger": {
+      "sessions_with_records": 52,
+      "total_session_hours_including_this": 12.79,
+      "learning_line_hours_since_2026_09_28": 5.66,
+      "failed_or_retried": [
+        "g4_pobc3_20260929: collection staged before the job's exit status existed and the release ran through the pipe (training ledgers lost; recovered from the Hub; E1 of T109)",
+        "g4_pobc8_20261001: first launch failed at import (JSON booleans in the ARMS literal); relaunched in the same session (registration v2 of T117)",
+        "g4_pobc_20260928 (T107) and g4_pobc2_20260929 (T108): the longest sessions (1.5 h / 1.33 h) before the uint8 loader transport (T108 probe, g4_pobcprobe)"
+      ],
+      "fees": {
+        "compute_unit_rate_per_session_hour": null,
+        "note": "to be read from the provider's accounting (the client environment holds only the session binding, not the account's unit balance); the entry plan requires this before the matrix is scheduled",
+        "shared_budget_reservation": null,
+        "reservation_note": "the four-month research budget is shared across projects; the reservation for the matrix is fixed separately"
+      },
+      "this_session_hours": 0.258
+    },
+    "E_evaluation_startup_collection": {
+      "evaluation_throughput_local_cpu": [
+        {
+          "unit": "sym",
+          "file": "eval_rules_deterministic-lr0.001_v1.json",
+          "episodes": 576,
+          "interventions": [
+            "reset_at_decision",
+            "current_only",
+            "visible_latest_cue"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 2305.1,
+          "seconds_per_episode": 4.0,
+          "free_horizon": 200
+        },
+        {
+          "unit": "sym",
+          "file": "eval_rules_discretized-lr0.001_v1.json",
+          "episodes": 576,
+          "interventions": [
+            "reset_at_decision",
+            "current_only",
+            "visible_latest_cue"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 2560.6,
+          "seconds_per_episode": 4.45,
+          "free_horizon": 200
+        },
+        {
+          "unit": "sym",
+          "file": "eval_selection_deterministic-lr0.0001_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "full"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 1532.6,
+          "seconds_per_episode": 7.98,
+          "free_horizon": 200
+        },
+        {
+          "unit": "sym",
+          "file": "eval_selection_deterministic-lr0.0003_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "full"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 910.6,
+          "seconds_per_episode": 4.74,
+          "free_horizon": 200
+        },
+        {
+          "unit": "sym",
+          "file": "eval_selection_deterministic-lr0.001-noreg_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "full"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 1413.5,
+          "seconds_per_episode": 7.36,
+          "free_horizon": 200
+        },
+        {
+          "unit": "sym",
+          "file": "eval_selection_deterministic-lr0.001_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "full"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 884.1,
+          "seconds_per_episode": 4.6,
+          "free_horizon": 200
+        },
+        {
+          "unit": "sym",
+          "file": "eval_selection_discretized-lr0.0001_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "full"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 1262.5,
+          "seconds_per_episode": 6.58,
+          "free_horizon": 200
+        },
+        {
+          "unit": "sym",
+          "file": "eval_selection_discretized-lr0.0003_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "full"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 948.6,
+          "seconds_per_episode": 4.94,
+          "free_horizon": 200
+        },
+        {
+          "unit": "sym",
+          "file": "eval_selection_discretized-lr0.001_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "full"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 507.7,
+          "seconds_per_episode": 2.64,
+          "free_horizon": 200
+        },
+        {
+          "unit": "form",
+          "file": "eval_reveal2_deterministic-lr0.001_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "visible_cue_at_decision"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 533.1,
+          "seconds_per_episode": 2.78,
+          "free_horizon": 200
+        },
+        {
+          "unit": "form",
+          "file": "eval_reveal2_discretized-lr0.001_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "visible_cue_at_decision"
+          ],
+          "threads": 3,
+          "elapsed_seconds": 374.5,
+          "seconds_per_episode": 1.95,
+          "free_horizon": 200
+        },
+        {
+          "unit": "control",
+          "file": "eval_x3_discretized-lr0.001_v1.json",
+          "episodes": 192,
+          "interventions": [
+            "full",
+            "reset_at_decision"
+          ],
+          "threads": 6,
+          "elapsed_seconds": 413.8,
+          "seconds_per_episode": 2.16,
+          "free_horizon": 200
+        }
+      ],
+      "evaluation_note": "the registered evaluator runs the native PushT backend on the local CPU (no GPU evaluation path is registered); the free horizon of 200 ticks bounds a deadline episode; the per-episode cost is dominated by the policy's per-tick forward over its history",
+      "startup": {
+        "pobc8": {
+          "allocation_utc_unix": 1790816069.1305313,
+          "chain_timestamps_kst": [
+            "Oct 1 09:54:29",
+            "Oct 1 09:56:38",
+            "Oct 1 10:43:47"
+          ],
+          "corpus_bytes": 163451155,
+          "note": "allocate 09:54:29 -> bootstrap, 4 corpus parts (163 MB), reassemble, extract (795 files), source upload, HF forwarding, setup -> launch 09:56:38 (about 130 s)"
+        },
+        "pobc9": {
+          "allocation_utc_unix": 1790828413.663518,
+          "chain_timestamps_kst": [
+            "Oct 1 13:20:13",
+            "Oct 1 13:22:42",
+            "Oct 1 13:26:45"
+          ],
+          "corpus_bytes": 81975575,
+          "note": "allocate 13:20:13 -> launch 13:22:42 (about 150 s with 82 MB; two missing-part retries included)"
+        }
+      },
+      "collection": {
+        "pobc8": "stage + host tar (110 files, 5.6 MB) + one download + allowlist extraction: about 60 s",
+        "pobc9": "26 files: about 20 s"
+      },
+      "checkpoint_encoding_and_hub_upload": {
+        "t117_selected_arm_tracking_seconds_for_5_checkpoints_and_4_dev_evaluations": 10.58082470698173,
+        "t119_arm": 11.929397730986238,
+        "snapshot_bytes": {
+          "manifest.json": 496,
+          "config.json": 14888,
+          "model.safetensors": 52071868,
+          "trainer_state.pt": 2889345
+        },
+        "receipts": "immutable commit oids per checkpoint (checkpoint_receipt_*.json); the profiling session measures the per-checkpoint encode + upload time directly"
+      }
+    }
+  },
+  "matrix_budget": {
+    "basis": {
+      "bc_step_seconds_median": 0.1454342729994096,
+      "latent_step_seconds_median": 0.17197586099973705,
+      "seconds_per_checkpoint": 3.32,
+      "startup_seconds_per_session": 150,
+      "collection_seconds_per_session": 60
+    },
+    "scenarios": {
+      "N_pre=0,N_adapt=1000": {
+        "gpu_seconds_per_run": 162,
+        "gpu_hours_12_runs": 0.54,
+        "with_startup_and_collection_per_session_of_4_runs": 0.72,
+        "local_cpu_evaluation_hours": 12.0,
+        "note": "P=1 arms pay N_pre predictive updates; the P=0 arms N_adapt only; the evaluation hours assume the selection pass (15 min) and the three rule interventions (45 min) per run on the local CPU at 3 threads"
+      },
+      "N_pre=1000,N_adapt=1000": {
+        "gpu_seconds_per_run": 351,
+        "gpu_hours_12_runs": 1.17,
+        "with_startup_and_collection_per_session_of_4_runs": 1.34,
+        "local_cpu_evaluation_hours": 12.0,
+        "note": "P=1 arms pay N_pre predictive updates; the P=0 arms N_adapt only; the evaluation hours assume the selection pass (15 min) and the three rule interventions (45 min) per run on the local CPU at 3 threads"
+      },
+      "N_pre=4000,N_adapt=4000": {
+        "gpu_seconds_per_run": 1303,
+        "gpu_hours_12_runs": 4.34,
+        "with_startup_and_collection_per_session_of_4_runs": 4.52,
+        "local_cpu_evaluation_hours": 12.0,
+        "note": "P=1 arms pay N_pre predictive updates; the P=0 arms N_adapt only; the evaluation hours assume the selection pass (15 min) and the three rule interventions (45 min) per run on the local CPU at 3 threads"
+      },
+      "N_pre=0,N_adapt=4000": {
+        "gpu_seconds_per_run": 598,
+        "gpu_hours_12_runs": 1.99,
+        "with_startup_and_collection_per_session_of_4_runs": 2.17,
+        "local_cpu_evaluation_hours": 12.0,
+        "note": "P=1 arms pay N_pre predictive updates; the P=0 arms N_adapt only; the evaluation hours assume the selection pass (15 min) and the three rule interventions (45 min) per run on the local CPU at 3 threads"
+      }
+    },
+    "note": "four arms x three seeds = 12 runs; the exposures N_pre / N_adapt are the freeze unit's values; the compute-unit cost follows from the provider's rate (manual input)"
+  },
+  "freeze_fields_this_unit_resolves": {
+    "cuda_profile_and_resume_evidence": "docs/results/profiling_20261001.json",
+    "model_unique_parameter_count": {
+      "behavior_cloning_register_adapter": 13016110,
+      "predictive_stage_without_register": 13011950
+    },
+    "unique_job_ledger": "cpu_evidence_v1.json item 5 (private; the public record carries the totals and the failed / retried list)"
+  },
+  "freeze_questions_left": [
+    "the training precision of the matrix (fp32, or bf16 with the standardization path in fp32) after the gradient-norm finding",
+    "the P=1 transfer into the register adapter (strict weight loading; the latent path rejects the register): a registered code change or a pretraining configuration with the register modules present and unused",
+    "the compute-unit rate and the shared-budget reservation (manual inputs)",
+    "N_pre / N_adapt and the number of seeds (the freeze unit)"
+  ],
+  "unique_job_ledger": {
+    "sessions": [
+      {
+        "status": "no allocation record (a pre-session helper base)",
+        "base": "g4_20260910"
+      },
+      {
+        "session": "sensorimotor-g4-accontrast25-20260918",
+        "allocated_utc_unix": 1789666072.3129392,
+        "released_utc_unix": 1789666538.4999645,
+        "hours": 0.129,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_accontrast25_20260918"
+      },
+      {
+        "session": "sensorimotor-g4-accontrast-20260917",
+        "allocated_utc_unix": 1789655939.3751457,
+        "released_utc_unix": 1789656453.5082521,
+        "hours": 0.143,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_accontrast_20260917"
+      },
+      {
+        "session": "sensorimotor-g4-accsphere-20260918",
+        "allocated_utc_unix": 1789729317.0311003,
+        "released_utc_unix": 1789729714.3731823,
+        "hours": 0.11,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_accsphere_20260918"
+      },
+      {
+        "session": "sensorimotor-g4-batchstd-20260912",
+        "allocated_utc_unix": 1789195448.18082,
+        "released_utc_unix": 1789195879.2880106,
+        "hours": 0.12,
+        "release_status": "released",
+        "purpose": "registered per-batch projector standardization pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_batchstd_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-blockpar-20260917",
+        "allocated_utc_unix": 1789598487.938271,
+        "released_utc_unix": 1789598905.8692718,
+        "hours": 0.116,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_blockpar_20260917"
+      },
+      {
+        "session": "sensorimotor-g4-blockpos-20260917",
+        "allocated_utc_unix": 1789597721.6251612,
+        "released_utc_unix": 1789598176.1830618,
+        "hours": 0.126,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_blockpos_20260917"
+      },
+      {
+        "session": "sensorimotor-g4-blockposrerun-20260923",
+        "allocated_utc_unix": 1790134031.2128155,
+        "released_utc_unix": 1790134448.3949406,
+        "hours": 0.116,
+        "release_status": "released",
+        "purpose": "registered exact rerun with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_blockposrerun_20260923"
+      },
+      {
+        "session": "sensorimotor-g4-blockviahead-20260927",
+        "allocated_utc_unix": 1790489083.8075671,
+        "released_utc_unix": 1790489503.024682,
+        "hours": 0.116,
+        "release_status": "released",
+        "purpose": "registered single-treatment arm with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_blockviahead_20260927"
+      },
+      {
+        "session": "sensorimotor-g4-embpos10-20260913",
+        "allocated_utc_unix": 1789292358.9953618,
+        "released_utc_unix": 1789292748.5242996,
+        "hours": 0.108,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_embpos10_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-embpos-20260913",
+        "allocated_utc_unix": 1789290452.6188676,
+        "released_utc_unix": 1789290911.045406,
+        "hours": 0.127,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_embpos_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-fgrecon0p6-20260913",
+        "allocated_utc_unix": 1789286064.905743,
+        "released_utc_unix": 1789286475.089363,
+        "hours": 0.114,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_fgrecon0p6_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-fgrecon180-20260913",
+        "allocated_utc_unix": 1789280551.6486144,
+        "released_utc_unix": 1789280952.4279056,
+        "hours": 0.111,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_fgrecon180_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-fgrecon18-20260913",
+        "allocated_utc_unix": 1789282210.818782,
+        "released_utc_unix": 1789282627.4994195,
+        "hours": 0.116,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_fgrecon18_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-fgrecon1p8-20260913",
+        "allocated_utc_unix": 1789284459.176166,
+        "released_utc_unix": 1789284900.8827908,
+        "hours": 0.123,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_fgrecon1p8_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-fgrecon-20260913",
+        "allocated_utc_unix": 1789270512.964824,
+        "released_utc_unix": 1789270907.1075978,
+        "hours": 0.109,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_fgrecon_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-flatfold-20260912",
+        "allocated_utc_unix": 1789194322.0011988,
+        "released_utc_unix": 1789194746.525364,
+        "hours": 0.118,
+        "release_status": "released",
+        "purpose": "registered projector-fold plus flatten-pool pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_flatfold_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-flatten-20260911",
+        "allocated_utc_unix": 1789124949.8470135,
+        "released_utc_unix": 1789126175.19661,
+        "hours": 0.34,
+        "release_status": "released",
+        "purpose": "registered single-treatment flatten-pool pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_flatten_20260911"
+      },
+      {
+        "session": "sensorimotor-g4-foldlr-20260912",
+        "allocated_utc_unix": 1789191918.2349885,
+        "released_utc_unix": 1789192396.1891549,
+        "hours": 0.133,
+        "release_status": "released",
+        "purpose": "registered projector-fold plus reduced-learning-rate pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_foldlr_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-fp32-20260912",
+        "allocated_utc_unix": 1789190977.7734537,
+        "released_utc_unix": 1789191534.275322,
+        "hours": 0.155,
+        "release_status": "released",
+        "purpose": "registered fp32 precision control with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_fp32_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-fusionnorm-20260912",
+        "allocated_utc_unix": 1789202100.0910764,
+        "released_utc_unix": 1789202566.339828,
+        "hours": 0.13,
+        "release_status": "released",
+        "purpose": "registered per-modality fusion normalization pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_fusionnorm_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-horizon4-20260912",
+        "allocated_utc_unix": 1789203791.7609897,
+        "released_utc_unix": 1789204234.937468,
+        "hours": 0.123,
+        "release_status": "released",
+        "purpose": "registered four-tick prediction horizon pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_horizon4_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-initstd-20260912",
+        "allocated_utc_unix": 1789187677.278968,
+        "released_utc_unix": 1789188103.4834623,
+        "hours": 0.118,
+        "release_status": "released",
+        "purpose": "registered single-treatment initial-fold standardization pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_initstd_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-learning-20260911",
+        "allocated_utc_unix": 1789093773.46499,
+        "released_utc_unix": 1789097004.7121024,
+        "hours": 0.898,
+        "release_status": "released",
+        "purpose": "bounded scratch learning pilots and closed-loop developer evaluation",
+        "main_confirmatory_campaign": false,
+        "base": "g4_learning_20260911"
+      },
+      {
+        "session": "sensorimotor-g4-lewm-20260910",
+        "allocated_utc_unix": null,
+        "released_utc_unix": null,
+        "hours": null,
+        "release_status": null,
+        "purpose": null,
+        "main_confirmatory_campaign": null,
+        "base": "g4_lewm_control_20260910"
+      },
+      {
+        "session": "sensorimotor-g4-reference-20260910",
+        "allocated_utc_unix": 1789042356.8511362,
+        "released_utc_unix": 1789044221.8484082,
+        "hours": 0.518,
+        "release_status": "released",
+        "purpose": null,
+        "main_confirmatory_campaign": null,
+        "base": "g4_lewm_reference_20260910"
+      },
+      {
+        "session": "sensorimotor-g4-movingblock-20260927",
+        "allocated_utc_unix": 1790486561.1945992,
+        "released_utc_unix": 1790486974.710019,
+        "hours": 0.115,
+        "release_status": "released",
+        "purpose": "registered single-treatment arm with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_movingblock_20260927"
+      },
+      {
+        "session": "sensorimotor-g4-noblockterm-20260927",
+        "allocated_utc_unix": 1790491635.136017,
+        "released_utc_unix": 1790492091.737833,
+        "hours": 0.127,
+        "release_status": "released",
+        "purpose": "registered single-treatment arm with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_noblockterm_20260927"
+      },
+      {
+        "session": "sensorimotor-g4-partition-20260923",
+        "allocated_utc_unix": 1790136193.1025908,
+        "released_utc_unix": 1790136616.3409636,
+        "hours": 0.118,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_partition_20260923"
+      },
+      {
+        "session": "sensorimotor-g4-partitionmasks-20260923",
+        "allocated_utc_unix": 1790144983.4667003,
+        "released_utc_unix": 1790145375.5734549,
+        "hours": 0.109,
+        "release_status": "released",
+        "purpose": "registered single-treatment arm with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_partitionmasks_20260923"
+      },
+      {
+        "session": "sensorimotor-g4-partitionsigreg-20260927",
+        "allocated_utc_unix": 1790471597.8093407,
+        "released_utc_unix": 1790472030.6115255,
+        "hours": 0.12,
+        "release_status": "released",
+        "purpose": "registered single-treatment arm with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_partitionsigreg_20260927"
+      },
+      {
+        "session": "sensorimotor-g4-partitionwide-20260927",
+        "allocated_utc_unix": 1790438585.8778517,
+        "released_utc_unix": 1790439002.1969366,
+        "hours": 0.116,
+        "release_status": "released",
+        "purpose": "registered single-treatment arm with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_partitionwide_20260927"
+      },
+      {
+        "session": "sensorimotor-g4-pixconv-20260913",
+        "allocated_utc_unix": 1789264851.0433936,
+        "released_utc_unix": 1789265269.7781873,
+        "hours": 0.116,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pixconv_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-pixtarget-20260912",
+        "allocated_utc_unix": 1789225306.257149,
+        "released_utc_unix": 1789225852.6798785,
+        "hours": 0.152,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pixtarget_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-pobc2-20260929",
+        "allocated_utc_unix": 1790637881.0778337,
+        "released_utc_unix": 1790642652.1695085,
+        "hours": 1.325,
+        "release_status": "released",
+        "purpose": "registered exposure step (six scratch behavior-cloning arms, 4,000 updates) with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pobc2_20260929"
+      },
+      {
+        "session": "sensorimotor-g4-pobc3-20260929",
+        "allocated_utc_unix": 1790649516.0607123,
+        "released_utc_unix": 1790651422.0360048,
+        "hours": 0.529,
+        "release_status": "released",
+        "purpose": "registered decision-tick reweighting (six scratch behavior-cloning arms, 1,000 updates, decision tick at parity) with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pobc3_20260929"
+      },
+      {
+        "session": "sensorimotor-g4-pobc4-20260930",
+        "allocated_utc_unix": 1790730996.6356244,
+        "released_utc_unix": 1790732886.5840724,
+        "hours": 0.525,
+        "release_status": "released",
+        "purpose": "registered pooled-feature fold (six scratch behavior-cloning arms, 1,000 updates, vision_standardization=initial) with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pobc4_20260930"
+      },
+      {
+        "session": "sensorimotor-g4-pobc5-20260930",
+        "allocated_utc_unix": 1790741596.6288805,
+        "released_utc_unix": 1790743470.5172393,
+        "hours": 0.521,
+        "release_status": "released",
+        "purpose": "registered running standardization (six scratch behavior-cloning arms, 1,000 updates, vision_standardization=running) with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pobc5_20260930"
+      },
+      {
+        "session": "sensorimotor-g4-pobc8-20261001",
+        "allocated_utc_unix": 1790816069.1305313,
+        "released_utc_unix": 1790819056.9040468,
+        "hours": 0.83,
+        "release_status": "released",
+        "purpose": "registered adapter selection on the index-symbol corpus (six register arms + one no-register control, 1,000 updates) with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pobc8_20261001"
+      },
+      {
+        "session": "sensorimotor-g4-pobc9-20261001",
+        "allocated_utc_unix": 1790828413.663518,
+        "released_utc_unix": 1790828830.542616,
+        "hours": 0.116,
+        "release_status": "released",
+        "purpose": "registered learned reveal control (one arm on the reveal-treatment corpus, 1,000 updates) with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pobc9_20261001"
+      },
+      {
+        "session": "sensorimotor-g4-pobc-20260928",
+        "allocated_utc_unix": 1790606535.404542,
+        "released_utc_unix": 1790611926.4016402,
+        "hours": 1.497,
+        "release_status": "released",
+        "purpose": "registered adapter selection (six scratch behavior-cloning arms) with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pobc_20260928"
+      },
+      {
+        "session": "sensorimotor-g4-pobcprobe-20260929",
+        "allocated_utc_unix": 1790636075.9515786,
+        "released_utc_unix": 1790637205.8690755,
+        "hours": 0.314,
+        "release_status": "released",
+        "purpose": "loader-throughput probe for T108 (engineering measurement; no scientific reading)",
+        "main_confirmatory_campaign": false,
+        "base": "g4_pobcprobe_20260929"
+      },
+      {
+        "session": "sensorimotor-g4-poolfold-20260912",
+        "allocated_utc_unix": 1789189138.4011497,
+        "released_utc_unix": 1789189643.9842682,
+        "hours": 0.14,
+        "release_status": "released",
+        "purpose": "registered single-treatment pooled-feature fold pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_poolfold_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-predictedblock-20260927",
+        "allocated_utc_unix": 1790474794.343974,
+        "released_utc_unix": 1790475218.0050843,
+        "hours": 0.118,
+        "release_status": "released",
+        "purpose": "registered single-treatment arm with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_predictedblock_20260927"
+      },
+      {
+        "status": "no allocation record (a pre-session helper base)",
+        "base": "g4_profile_20261001"
+      },
+      {
+        "session": "sensorimotor-g4-proprio1212-20260912",
+        "allocated_utc_unix": 1789212580.199188,
+        "released_utc_unix": 1789213158.8247094,
+        "hours": 0.161,
+        "release_status": "released",
+        "purpose": "registered seed-1212 replication with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_proprio1212_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-proprio-20260912",
+        "allocated_utc_unix": 1789211010.4657576,
+        "released_utc_unix": 1789211665.7261696,
+        "hours": 0.182,
+        "release_status": "released",
+        "purpose": "registered explicit-proprioception-target pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_proprio_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-propsig-20260912",
+        "allocated_utc_unix": 1789222472.9816518,
+        "released_utc_unix": 1789222884.9331446,
+        "hours": 0.114,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_propsig_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-recon-20260913",
+        "allocated_utc_unix": 1789268645.1047142,
+        "released_utc_unix": 1789269027.2166498,
+        "hours": 0.106,
+        "release_status": "released",
+        "purpose": "registered single-treatment pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_recon_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-sigreg9-20260912",
+        "allocated_utc_unix": 1789207656.5113099,
+        "released_utc_unix": 1789208190.2168884,
+        "hours": 0.148,
+        "release_status": "released",
+        "purpose": "registered tenfold SIGReg weight pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_sigreg9_20260912"
+      },
+      {
+        "session": "sensorimotor-g4-standardized-20260911",
+        "allocated_utc_unix": 1789132303.7397962,
+        "released_utc_unix": 1789132818.3550682,
+        "hours": 0.143,
+        "release_status": "released",
+        "purpose": "registered single-treatment running-standardization pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_standardize_20260911"
+      },
+      {
+        "session": "sensorimotor-g4-stopgrad-20260912",
+        "allocated_utc_unix": 1789208782.1019425,
+        "released_utc_unix": 1789209370.9613137,
+        "hours": 0.164,
+        "release_status": "released",
+        "purpose": "registered detached-target pilot with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_stopgrad_20260912"
+      },
+      {
+        "session": "aistheion-g4-t43-20260913",
+        "allocated_utc_unix": 1789305833.0584443,
+        "released_utc_unix": 1789306506.8329077,
+        "hours": 0.187,
+        "release_status": "released",
+        "purpose": null,
+        "main_confirmatory_campaign": null,
+        "base": "g4_t43_20260913"
+      },
+      {
+        "session": "sensorimotor-g4-viaheadseed-20260928",
+        "allocated_utc_unix": 1790561933.5095649,
+        "released_utc_unix": 1790562368.460605,
+        "hours": 0.121,
+        "release_status": "released",
+        "purpose": "registered second-seed replication with developer diagnostics",
+        "main_confirmatory_campaign": false,
+        "base": "g4_viaheadseed_20260928"
+      }
+    ],
+    "session_count": 54,
+    "total_session_hours": 12.79,
+    "learning_line_hours_since_2026_09_28": 5.66,
+    "failed_or_retried": [
+      "g4_pobc3_20260929: collection staged before the job's exit status existed and the release ran through the pipe (training ledgers lost; recovered from the Hub; E1 of T109)",
+      "g4_pobc8_20261001: first launch failed at import (JSON booleans in the ARMS literal); relaunched in the same session (registration v2 of T117)",
+      "g4_pobc_20260928 (T107) and g4_pobc2_20260929 (T108): the longest sessions (1.5 h / 1.33 h) before the uint8 loader transport (T108 probe, g4_pobcprobe)"
+    ],
+    "storage_and_transfer": {
+      "hub_repo": "the private checkpoint repository (identity in the unit record)",
+      "snapshots_per_arm": 5,
+      "approximate_bytes_per_snapshot": 54976597,
+      "local_receipts": "download_receipt_v32 to v38 (weights downloaded only for CPU diagnostics)"
+    },
+    "fees": {
+      "compute_unit_rate_per_session_hour": null,
+      "note": "to be read from the provider's accounting (the client environment holds only the session binding, not the account's unit balance); the entry plan requires this before the matrix is scheduled",
+      "shared_budget_reservation": null,
+      "reservation_note": "the four-month research budget is shared across projects; the reservation for the matrix is fixed separately"
+    }
+  },
+  "item2_selected_arm_1000_updates": {
+    "source": "T117 selected arm discretized-lr0.001 (register), the registered 1,000-update exposure; warmup 50 excluded",
+    "measured_steps": 950,
+    "step_seconds": {
+      "n": 950,
+      "median": 0.14658,
+      "mean": 0.15215,
+      "p90": 0.15826,
+      "p99": 0.37927,
+      "max": 0.42549,
+      "min": 0.12273
+    },
+    "data_seconds": {
+      "n": 950,
+      "median": 0.06762,
+      "mean": 0.0731,
+      "p90": 0.07921,
+      "p99": 0.30018,
+      "max": 0.34651,
+      "min": 0.04417
+    },
+    "transfer_seconds": {
+      "n": 950,
+      "median": 0.01971,
+      "mean": 0.01972,
+      "p90": 0.01988,
+      "p99": 0.02013,
+      "max": 0.02084,
+      "min": 0.01933
+    },
+    "compute_seconds": {
+      "n": 950,
+      "median": 0.05922,
+      "mean": 0.05932,
+      "p90": 0.05984,
+      "p99": 0.06018,
+      "max": 0.06151,
+      "min": 0.05873
+    },
+    "gradient_norm": {
+      "n": 950,
+      "median": 0.10287,
+      "mean": 2.06686,
+      "p90": 0.34043,
+      "p99": 90.89117,
+      "max": 368.51801,
+      "min": 0.02495
+    },
+    "nonfinite_rows": 0,
+    "amp_overflow_retries_total": 0,
+    "transition_frames_per_second": 6418.639671601078,
+    "cuda_peak_allocated_bytes": 6401530368,
+    "cuda_peak_reserved_bytes": 10856955904,
+    "rss_peak_sampled_bytes": 18721472512,
+    "initialization_seconds": 0.1208668929994019,
+    "evaluation_checkpoint_tracking_seconds_total": 10.58082470698173,
+    "checkpoints": 5,
+    "developer_evaluations": 4,
+    "episode_cache": {
+      "entries": 600,
+      "resident_bytes": 14290105680,
+      "hits": 7401,
+      "misses": 600,
+      "evictions": 0
+    },
+    "note": "single-process eager PyTorch; batch 8 windows of context 224 (288 x 224 uint8 frames transported, 20 GB host cache); the data wait is the dominant component (about 46 percent of the step)"
+  },
+  "item2_recent_arms": {
+    "g4_pobc8_20261001:deterministic-lr0.0001": {
+      "mean_step_seconds": 0.1508,
+      "mean_data_seconds": 0.0723,
+      "mean_compute_seconds": 0.0589,
+      "cuda_peak_allocated_bytes": 6400463872,
+      "unique_total_parameters": 13013510
+    },
+    "g4_pobc8_20261001:deterministic-lr0.0003": {
+      "mean_step_seconds": 0.1504,
+      "mean_data_seconds": 0.0721,
+      "mean_compute_seconds": 0.0588,
+      "cuda_peak_allocated_bytes": 6400463872,
+      "unique_total_parameters": 13013510
+    },
+    "g4_pobc8_20261001:deterministic-lr0.001": {
+      "mean_step_seconds": 0.1496,
+      "mean_data_seconds": 0.0715,
+      "mean_compute_seconds": 0.0587,
+      "cuda_peak_allocated_bytes": 6400463872,
+      "unique_total_parameters": 13013510
+    },
+    "g4_pobc8_20261001:discretized-lr0.0001": {
+      "mean_step_seconds": 0.1513,
+      "mean_data_seconds": 0.0725,
+      "mean_compute_seconds": 0.0591,
+      "cuda_peak_allocated_bytes": 6401530368,
+      "unique_total_parameters": 13016110
+    },
+    "g4_pobc8_20261001:discretized-lr0.0003": {
+      "mean_step_seconds": 0.1512,
+      "mean_data_seconds": 0.0721,
+      "mean_compute_seconds": 0.0596,
+      "cuda_peak_allocated_bytes": 6401530368,
+      "unique_total_parameters": 13016110
+    },
+    "g4_pobc8_20261001:discretized-lr0.001": {
+      "mean_step_seconds": 0.1521,
+      "mean_data_seconds": 0.0731,
+      "mean_compute_seconds": 0.0593,
+      "cuda_peak_allocated_bytes": 6401530368,
+      "unique_total_parameters": 13016110
+    },
+    "g4_pobc8_20261001:deterministic-lr0.001-noreg": {
+      "mean_step_seconds": 0.1501,
+      "mean_data_seconds": 0.072,
+      "mean_compute_seconds": 0.0584,
+      "cuda_peak_allocated_bytes": 6400394752,
+      "unique_total_parameters": 13009350
+    },
+    "g4_pobc9_20261001:discretized-lr0.001": {
+      "mean_step_seconds": 0.1461,
+      "mean_data_seconds": 0.0668,
+      "mean_compute_seconds": 0.0595,
+      "cuda_peak_allocated_bytes": 6401530368,
+      "unique_total_parameters": 13016110
+    }
+  },
+  "item1_recorded_preflights": {
+    "source": "T117 / T119 preflights and profiles (the same provider runtime class on every session since 2026-09-28)",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_total_memory_bytes": 101974081536,
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "runtime": {
+      "python": "3.13.15",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.1.3",
+      "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "torch_threads": 6,
+      "device": "cuda",
+      "cuda_build": "12.8",
+      "cuda_available": true,
+      "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    },
+    "source_archive_sha256_t117": "1b49ad5c9b638dd47a18316fa0f86b87bc149600608639e505ce36d0a21a2866",
+    "dataset_manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+    "unique_total_parameters": 13016110,
+    "missing_until_the_profiling_session": [
+      "exact GPU count and driver version",
+      "CPU model / core count / RAM / storage of the host",
+      "kernel version (platform string only so far)"
+    ]
+  },
+  "source": {
+    "archive_sha256": "cbcf1c90b1689f858c05549d149125ca31a4c98a16ff03a27d73ddf04335768d",
+    "manifest_sha256": "4c01087a5eb7760bcfb85bdabe8d1695f16a4e8990fabf71b91637f03757aa06",
+    "file_count": 258
+  },
+  "pipeline_sha256": "5da326558effda678a30daf749437bd4304089909cae39d0b149d9cc1ca2330a",
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_run": true,
+      "pipeline_hash_matches_registration": true,
+      "source_archive_matches_registration": true,
+      "run_id_matches": true,
+      "collection_complete_before_release": true,
+      "all_phases_completed": true,
+      "corpus_identity_in_host_evidence": true,
+      "parameter_counts_as_registered": true,
+      "hub_receipts_for_every_bc300_checkpoint": true,
+      "cpu_evidence_unchanged": true
+    },
+    "registration_sha256": "92894af2009996a376e7a4772a67b2dd64690dd8dd44e7cd69a85fe39ea9c373"
+  },
+  "reference_results": [
+    "po_bc_adapter_selection_sym_20261001.json",
+    "po_bc_reveal_control_20261001.json",
+    "loader_transport_probe_20260929.json"
+  ],
+  "boundaries": [
+    "Single-process eager PyTorch on one provider GPU; no multi-GPU, compilation or sharded-checkpoint claim; the numbers hold for this host class and the recorded software versions.",
+    "The predictive-stage timing is for latent_pretrain + latent_sigreg without the privileged-label heads of the coupled pilot's recipe (the index-symbol corpus carries no block labels in its model arrays) and without the register; the four-arm recipe's P=1 form is fixed by the freeze unit.",
+    "The evaluation throughput is the registered local CPU evaluator; no GPU evaluation path exists.",
+    "The compute-unit rate and the shared-budget reservation are manual inputs from the provider's accounting; the ledger carries them as null until supplied.",
+    "The main protocol stays draft-2026-09-11.8; this unit resolves the profiling evidence, not the freeze."
+  ]
+}

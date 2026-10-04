@@ -1,0 +1,745 @@
+{
+  "schema": "aistheion.endpoint-balance-public.v1",
+  "unit": "T66",
+  "date": "2026-09-14",
+  "status": {
+    "implementation_and_verification": "PASS",
+    "developer_criterion": "FAIL_BOTH_SEEDS",
+    "fixed_coordinate_objective_branch": "STOPPED",
+    "scientific_adoption": false
+  },
+  "design": {
+    "parent": "owned scratch T36 step1000",
+    "contrast": "base versus base plus native endpoint MSE weight100",
+    "seeds": [
+      5114,
+      5115
+    ],
+    "updates_per_arm": 200,
+    "trainable_parameters": 446208,
+    "owned_parameters": 13121209,
+    "separate_readout_parameters": 115714,
+    "evaluation": "reused source/native calibration and legacy12cases; not fresh confirmation",
+    "proposal": "configs/experiments/endpoint_balance_v1.json"
+  },
+  "metrics": {
+    "5114_base": {
+      "source_calibration": {
+        "displacement_rms": 10.56360478465861,
+        "endpoint_rms": 11.761173242152013,
+        "centered_rms": 9.795464853271502,
+        "latent_mse": 0.03635517880320549,
+        "proprio_mse": 0.0007168059819377959
+      },
+      "native_calibration": {
+        "displacement_rms": 11.876407744797403,
+        "endpoint_rms": 12.914099898378646,
+        "centered_rms": 8.90395750540281,
+        "latent_mse": 0.056334488093853,
+        "proprio_mse": 0.0010528404964134097
+      },
+      "legacy_mean_regret": 0.0
+    },
+    "5114_endpoint": {
+      "source_calibration": {
+        "displacement_rms": 14.17427669867489,
+        "endpoint_rms": 14.121446254970154,
+        "centered_rms": 12.735475142950904,
+        "latent_mse": 0.037874117493629456,
+        "proprio_mse": 0.0008446876890957355
+      },
+      "native_calibration": {
+        "displacement_rms": 13.584565604398378,
+        "endpoint_rms": 11.984849860329712,
+        "centered_rms": 8.765117244109762,
+        "latent_mse": 0.06053604930639267,
+        "proprio_mse": 0.0014206107007339597
+      },
+      "legacy_mean_regret": 2.0400136826730537
+    },
+    "5115_base": {
+      "source_calibration": {
+        "displacement_rms": 10.546044745465952,
+        "endpoint_rms": 11.83577079329366,
+        "centered_rms": 9.681492707741716,
+        "latent_mse": 0.03583201393485069,
+        "proprio_mse": 0.0007397914305329323
+      },
+      "native_calibration": {
+        "displacement_rms": 11.6884707486854,
+        "endpoint_rms": 12.46786034308226,
+        "centered_rms": 8.90348163226046,
+        "latent_mse": 0.05522361770272255,
+        "proprio_mse": 0.0009468988282606006
+      },
+      "legacy_mean_regret": 0.0
+    },
+    "5115_endpoint": {
+      "source_calibration": {
+        "displacement_rms": 14.302601286965126,
+        "endpoint_rms": 13.880627719068997,
+        "centered_rms": 12.908043648532772,
+        "latent_mse": 0.038105860352516174,
+        "proprio_mse": 0.0008147076005116105
+      },
+      "native_calibration": {
+        "displacement_rms": 14.037233444792655,
+        "endpoint_rms": 11.810804767367673,
+        "centered_rms": 8.7619707405699,
+        "latent_mse": 0.0610051304101944,
+        "proprio_mse": 0.001687139505520463
+      },
+      "legacy_mean_regret": 2.0400136826730537
+    }
+  },
+  "comparisons": {
+    "5114": {
+      "changes": {
+        "displacement": {
+          "episode_count": 12,
+          "gain": -0.30834208647426786,
+          "bootstrap_95_interval": [
+            -1.0725743237340681,
+            0.10772674347270277
+          ],
+          "repeats": 2000
+        },
+        "centered": {
+          "episode_count": 12,
+          "gain": 0.030943046722835432,
+          "bootstrap_95_interval": [
+            0.012984283173098753,
+            0.05309465207923134
+          ],
+          "repeats": 2000
+        },
+        "action": {
+          "episode_count": 12,
+          "gain": 0.12935559405375174,
+          "bootstrap_95_interval": [
+            0.09513920437635233,
+            0.1695454442681744
+          ],
+          "repeats": 2000
+        }
+      },
+      "persistence_rms": 13.079205074457635,
+      "checks": {
+        "displacement_gain": false,
+        "centered_gain": false,
+        "action_gain": true,
+        "displacement_interval": false,
+        "centered_interval": true,
+        "action_interval": true,
+        "persistence": false,
+        "source_endpoint": false,
+        "source_latent_mse": true,
+        "source_proprio_mse": false,
+        "native_endpoint": true,
+        "native_latent_mse": false,
+        "native_proprio_mse": false,
+        "legacy_regret": false
+      },
+      "developer_passed": false
+    },
+    "5115": {
+      "changes": {
+        "displacement": {
+          "episode_count": 12,
+          "gain": -0.4422736073316078,
+          "bootstrap_95_interval": [
+            -1.1577138908301683,
+            -0.05824684452358819
+          ],
+          "repeats": 2000
+        },
+        "centered": {
+          "episode_count": 12,
+          "gain": 0.03153514967294124,
+          "bootstrap_95_interval": [
+            0.011868962579707685,
+            0.05493405879562165
+          ],
+          "repeats": 2000
+        },
+        "action": {
+          "episode_count": 12,
+          "gain": 0.1299805700625506,
+          "bootstrap_95_interval": [
+            0.09499987018292123,
+            0.17101932431533703
+          ],
+          "repeats": 2000
+        }
+      },
+      "persistence_rms": 13.079205074457635,
+      "checks": {
+        "displacement_gain": false,
+        "centered_gain": false,
+        "action_gain": true,
+        "displacement_interval": false,
+        "centered_interval": true,
+        "action_interval": true,
+        "persistence": false,
+        "source_endpoint": false,
+        "source_latent_mse": false,
+        "source_proprio_mse": false,
+        "native_endpoint": true,
+        "native_latent_mse": false,
+        "native_proprio_mse": false,
+        "legacy_regret": false
+      },
+      "developer_passed": false
+    }
+  },
+  "legacy": {
+    "5114_base": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.842906101801363,
+          "endpoint_rms": 8.334722518920898,
+          "cost_margin": 0.00037334859371185303
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.948971747891918,
+          "endpoint_rms": 7.777420520782471,
+          "cost_margin": 0.00020501017570495605
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 12.665136663231538,
+          "endpoint_rms": 9.169781684875488,
+          "cost_margin": 0.00025241076946258545
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 11.946558952331543,
+          "cost_margin": 0.00017964839935302734
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 6.8691864013671875,
+          "cost_margin": 0.00033511966466903687
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 15.519835807923359,
+          "endpoint_rms": 7.003955841064453,
+          "cost_margin": 5.858391523361206e-05
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 6.874079704284668,
+          "cost_margin": 0.0017714574933052063
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 6.239726543426514,
+          "cost_margin": 0.001911938190460205
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 7.885251522064209,
+          "cost_margin": 0.0016561895608901978
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 9.469609260559082,
+          "cost_margin": 0.0012037381529808044
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 4.479254245758057,
+          "cost_margin": 0.0021639056503772736
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 6.706385612487793,
+          "cost_margin": 0.0003938600420951843
+        }
+      ],
+      "mean_regret": 0.0,
+      "macro_endpoint_rms": 7.937670378368905
+    },
+    "5114_endpoint": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.842906101801363,
+          "endpoint_rms": 10.830251693725586,
+          "cost_margin": 0.0013809874653816223
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.948971747891918,
+          "endpoint_rms": 10.2266263961792,
+          "cost_margin": 0.0012624859809875488
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 12.665136663231538,
+          "endpoint_rms": 11.222484588623047,
+          "cost_margin": 0.0012726187705993652
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 15.548858642578125,
+          "cost_margin": 3.385916352272034e-05
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 16.09398651123047,
+          "cost_margin": 0.000244680792093277
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 7,
+          "regret": 24.480164192076643,
+          "distance": 40.0,
+          "endpoint_rms": 15.27849006652832,
+          "cost_margin": 0.00044877827167510986
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 6.64591646194458,
+          "cost_margin": 0.0028228536248207092
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 6.918766498565674,
+          "cost_margin": 0.002567589282989502
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 9.423563003540039,
+          "cost_margin": 0.0023038238286972046
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 7.5185747146606445,
+          "cost_margin": 0.0014142878353595734
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 6.256258010864258,
+          "cost_margin": 0.00228317454457283
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 9.889849662780762,
+          "cost_margin": 0.0006109289824962616
+        }
+      ],
+      "mean_regret": 2.0400136826730537,
+      "macro_endpoint_rms": 11.016495195521038
+    },
+    "5115_base": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.842906101801363,
+          "endpoint_rms": 6.8137288093566895,
+          "cost_margin": 0.0002648159861564636
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.948971747891918,
+          "endpoint_rms": 6.217778205871582,
+          "cost_margin": 0.00011493265628814697
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 12.665136663231538,
+          "endpoint_rms": 7.579525947570801,
+          "cost_margin": 0.0001628100872039795
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 11.575593948364258,
+          "cost_margin": 0.0002590976655483246
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 7.084282398223877,
+          "cost_margin": 0.0003882311284542084
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 15.519835807923359,
+          "endpoint_rms": 7.03716516494751,
+          "cost_margin": 0.00013672560453414917
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 6.649415493011475,
+          "cost_margin": 0.0017844140529632568
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 5.9852375984191895,
+          "cost_margin": 0.001895226538181305
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 7.679559230804443,
+          "cost_margin": 0.0016409382224082947
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 8.369458198547363,
+          "cost_margin": 0.0012280568480491638
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 4.593864440917969,
+          "cost_margin": 0.0020389966666698456
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 7.96254301071167,
+          "cost_margin": 0.00047181546688079834
+        }
+      ],
+      "mean_regret": 0.0,
+      "macro_endpoint_rms": 7.471093981319891
+    },
+    "5115_endpoint": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.842906101801363,
+          "endpoint_rms": 8.499075889587402,
+          "cost_margin": 0.0012741684913635254
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.948971747891918,
+          "endpoint_rms": 7.869944095611572,
+          "cost_margin": 0.0011850371956825256
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 12.665136663231538,
+          "endpoint_rms": 8.862083435058594,
+          "cost_margin": 0.0011910125613212585
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 15.426968574523926,
+          "cost_margin": 5.930289626121521e-05
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 16.029712677001953,
+          "cost_margin": 0.0002910345792770386
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 7,
+          "regret": 24.480164192076643,
+          "distance": 40.0,
+          "endpoint_rms": 15.22122859954834,
+          "cost_margin": 0.00031573325395584106
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 4.8028740882873535,
+          "cost_margin": 0.002560839056968689
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 7.195200443267822,
+          "cost_margin": 0.0022602304816246033
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 9.750239372253418,
+          "cost_margin": 0.001972191035747528
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 11.317927360534668,
+          "cost_margin": 0.0007605291903018951
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 3.7104032039642334,
+          "cost_margin": 0.0011105649173259735
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 7.31486701965332,
+          "cost_margin": 0.00010222196578979492
+        }
+      ],
+      "mean_regret": 2.0400136826730537,
+      "macro_endpoint_rms": 10.42677326954419
+    }
+  },
+  "qualification": {
+    "passed": true,
+    "full_total_minus_cached_value": 0.476495623588562,
+    "active_full_cached_value_gap": 1.1920928955078125e-07,
+    "omitted_gradient_max": 0.0,
+    "full_cached_gradient_max_gap": 8.344650268554688e-07,
+    "direct_joint_gradient_max_gap": 1.1920928955078125e-07,
+    "future_observation_effect": 0.0,
+    "cpu_bf16": {
+      "total_cosine": 1.0000029802322388,
+      "auxiliary_cosine": 1.0000016689300537,
+      "loss_relative_gap": 0.0009197306646614246,
+      "auxiliary_gradient_relative_gap": 0.0034876838326454163
+    },
+    "recovery": [
+      {
+        "arm": "base",
+        "exact": true,
+        "snapshot_immutable": true
+      },
+      {
+        "arm": "endpoint",
+        "exact": true,
+        "snapshot_immutable": true
+      }
+    ],
+    "qualification_updates": 6
+  },
+  "verification": {
+    "pins": 385,
+    "exact_arrays": 194,
+    "training_traces_and_model_hashes_exact": true,
+    "qualification_reporting_erratum_only": true,
+    "exact_result_except_declared_identity_and_two_report_fields": true,
+    "metric_checks": 96,
+    "legacy_cases": 48,
+    "bootstraps": 6,
+    "endpoint_decisions": 28,
+    "base_replays": 2,
+    "tests_passed": 69,
+    "developer_passed": false,
+    "scientific_adoption": false,
+    "verification_seconds": 1.4689999999827705
+  },
+  "compute": {
+    "failed_preflight_updates": 0,
+    "primary_pair_updates": 800,
+    "repeat_pair_updates": 800,
+    "qualification_updates_total": 12,
+    "total_updates": 1612,
+    "total_row_presentations": 130572,
+    "failed_preflight_phase_seconds": 5.078000000037719,
+    "primary_phase_seconds": 26.969000000040978,
+    "repeat_phase_seconds": 26.46899999998277,
+    "total_phase_seconds": 58.51600000006147,
+    "verification_seconds": 1.4689999999827705,
+    "timing_boundary": "Execution phase includes assembly, qualification, training, metrics and failed preflight; excludes interpreter/imports, prior hash verification and development/tests. Not full pretraining throughput.",
+    "gpu_hours": 0,
+    "new_weights": 0
+  },
+  "repairs": [
+    {
+      "stage": "preflight",
+      "issue": "Compared full loss value including frozen-only terms to cached active loss; stopped with0updates.",
+      "resolution": "Compare active values, retain full-gradient equality and independently check omitted gradient zero. No training recipe or threshold change."
+    },
+    {
+      "stage": "reporting",
+      "issue": "Two qualification scalar gaps referenced a later batch variable in primary summary. Actual acceptance checks, model updates and scores unaffected.",
+      "resolution": "Capture gaps before variable reuse; planned fresh repeat reproduces all194arrays and training hashes. Two erroneous primary fields preserved with explicit erratum; corrected values reported here."
+    }
+  ],
+  "evidence_sha256": {
+    "primary_result": "6dc951999dcc064e02f04cee7520dea7908ca430945d817335f10b9e507c3455",
+    "repeat_result": "f5d199c53568c273aafeee3c8d5a8d75d9bc3e6b12a50a500c78cd7b67e207a9",
+    "primary_arrays": "2d327e4398cb507580baf226c2dfa18259fe6933503e6b45330b1761d07559ed",
+    "repeat_arrays": "2d327e4398cb507580baf226c2dfa18259fe6933503e6b45330b1761d07559ed",
+    "verification": "15a58d9e8f2f554d530afcf3ce81b8b1a97a4be921fb44a02e12cc5aea51e0be",
+    "registration": "3dc7d893b1f27e33ee1b04c87813b01f1ec6da84f462e0fed6063a056f3e07b9"
+  },
+  "next": {
+    "unit": "T67",
+    "status": "proposed_not_executed",
+    "scope": "Task/data admission contract connecting the next integrated learning comparison to feedback-dependent control, with fresh family splits and explicit backend requirements. No more local coefficient/step searches.",
+    "boundary": "T66 does not establish that representation change or a new simulator is necessary. Use current backend if sufficient; one PraxWorld producer slice only if a selected capability is unsupported."
+  },
+  "protocol": {
+    "id": "sensorimotor-v1",
+    "revision": "draft-2026-09-11.8",
+    "modified": false,
+    "main_and_PO_gates": "open"
+  }
+}

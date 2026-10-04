@@ -1,0 +1,31 @@
+{
+  "unit": "T85",
+  "date": "2026-09-16",
+  "status": "DRAFT_DESIGN_UNIT_NOT_EXECUTED",
+  "objective": "Design a separately versioned task-admission contract that separates control feasibility from a need for early informative intervention.",
+  "reason": "Existing translation pairs have no complete competence witness; rotation pairs retain successful delayed references. Further handcrafted gains are paused.",
+  "protected": "Keep every T75-T84 case, criterion, result and budget intact. A new task family is new evidence, not a relabeling of old failures.",
+  "deliverables": [
+    "Compare at most two explicit task mechanisms under current backend capabilities: a finite early interaction opportunity, or a latent physical mode requiring action-discriminating history.",
+    "Select one mechanism only after specifying a full-state competence reference, delayed/common counterexamples and admissible observation/action access.",
+    "Define a new namespace, protected nonoverlapping episode families/splits, exact initialization/material/action/horizon/goal/blackout contract and failure criteria before new outcomes.",
+    "Separate feasibility screening from later image-policy/world-model learning. Do not choose cases by success on the existing traces.",
+    "Carry the T84 retained-reference check forward; prevent discarded counterevidence within a compatible task version.",
+    "Leave a concrete prospective validation unit with source/data provenance and hard native/compute caps; do not execute it under this design unit."
+  ],
+  "constraints": [
+    "No additional handcrafted correction gain or gate.",
+    "No old threshold/deadline changes or favorable-subset promotion.",
+    "No proof of task impossibility or global uselessness of memory.",
+    "No automatic PraxWorld prerequisite: identify required capability first, then decide whether current backend supplies it.",
+    "Preserve main scratch perception-belief-dynamics-control RQ and shared budget. Main v1 is not frozen by this proposal."
+  ],
+  "budget": {
+    "new_native_actions": 0,
+    "new_resets": 0,
+    "new_space_steps": 0,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "contract_change_notice": "A selected new task would change the evaluation contract. Specify every difference and its causal purpose in a new version; no such change is enacted in T84."
+}

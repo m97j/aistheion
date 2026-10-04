@@ -1,0 +1,346 @@
+{
+  "schema": "aistheion.dynamic-state.v1",
+  "unit": "T73",
+  "horizon": 12,
+  "resolution": 96,
+  "blackout": [
+    3,
+    7
+  ],
+  "cases": [
+    {
+      "case_id": "dynamic-state-73-engineering-d0-stationary",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "stationary",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "damping": 0.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d0-right",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "right",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        40.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "damping": 0.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d0-left",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "left",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        -40.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "damping": 0.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d0-ccw",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "ccw",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.4,
+      "damping": 0.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d0-cw",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "cw",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": -0.4,
+      "damping": 0.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d1-stationary",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "stationary",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "damping": 1.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d1-right",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "right",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        40.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "damping": 1.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d1-left",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "left",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        -40.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "damping": 1.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d1-ccw",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "ccw",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.4,
+      "damping": 1.0
+    },
+    {
+      "case_id": "dynamic-state-73-engineering-d1-cw",
+      "family_id": "dynamic-state-73-engineering-shared-pose",
+      "role": "engineering",
+      "name": "cw",
+      "seed": 730100,
+      "state": [
+        60.0,
+        60.0,
+        256.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        350.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": -0.4,
+      "damping": 1.0
+    }
+  ],
+  "budget": {
+    "native_attempts": 600,
+    "phase_seconds": 300,
+    "complete_runs": 2,
+    "full_resets": 40,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "scientific_admission": false,
+  "controller_evaluation": false,
+  "amendment": "Separate engineering capability contract. Original T68-T72 resets, physics, endpoint and data are unchanged. No task score is assigned.",
+  "init": "Full native reset including source-defined settling, then assign block linear/angular velocity, zero force/torque and explicit whole-space damping before control tick zero. No physics during assignment. No in-flight snapshot.",
+  "motion_cases": "One stationary control and opposite x velocity +/-40 and angular velocity +/-.4, for default damping0 and explicitly changed damping1.",
+  "action": "Twelve bounded controls: zero except x=.1 at ticks8,9. Same commands for every branch. Agent remains remote; this is not a manipulation policy.",
+  "accounting": "10 cases * (primary + full-reset recorded-prefix replay) *12 actions=240 per process,480 total. Charge full resets before initialization:20/process,40 total. Native reset calls _set_state twice, each with one .01s settling substep; count separately from controlled action transitions.",
+  "checks": [
+    "Reset preserves tick-zero RGB/proprio/state7 across motion-only interventions.",
+    "Default damping and changed damping reported separately; no silent physics replacement.",
+    "Initial requested block velocities/angles and whole-space damping match evaluator telemetry.",
+    "Constant-velocity/angle predictions for damping1 are compared to measured center-of-mass motion; positions may refer to a body origin offset from its center of mass.",
+    "Compare visible frames1,2 and masked full current packets at3 for opposite-motion pairs; include previous action and elapsed tick.",
+    "Measure motion through [3,7), zero contacts and later remote-agent action response; no memory-necessity or successful-control claim.",
+    "Every case receives full reset plus complete recorded action-prefix replay. Fresh-process repeat. No parameter refinement, extra native arms or new corpus after outcomes."
+  ]
+}

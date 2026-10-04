@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "unit": "T86",
+  "status": "PROSPECTIVE_NOT_EXECUTED",
+  "contract": "configs/evaluation/early_interception_v1.json",
+  "scope": "New adapter conformance, then bounded DEVELOPMENT feasibility and fixed-common counterexamples; no learning or held-out collection.",
+  "stages": [
+    {
+      "name": "implementation_and_static_tests",
+      "native_resets_max": 0,
+      "note": "Implement separate event/goal adapter and new trace reader. Pin source/runtime/budget manifest before first native reset. No changes to the T75-T84 source."
+    },
+    {
+      "name": "native_conformance",
+      "native_resets_max": 32,
+      "note": "Up to 8 declared checks per 4 dev cases: fresh reset/material, no-contact prefix, fork equality, goal/access/mask, substep event latch, ended guard, same-seed repeat, clock/action accounting. Pure injected boundary tests do not consume native resets. Register individual checks before execution; no favorable-case replacement."
+    },
+    {
+      "name": "hold_and_delayed_prefix",
+      "native_resets_max": 8,
+      "note": "4 cases, primary plus separate-process replay. Stop if any no-contact free-flight exit is not strictly before reveal. No delayed actions after terminal."
+    },
+    {
+      "name": "privileged_per_case_search",
+      "native_resets_max": 384,
+      "note": "4 cases * 32 candidates * 3 generations, with full fresh reset per candidate. Search each registered case even if another fails; never search reserved families."
+    },
+    {
+      "name": "joint_common_search",
+      "native_resets_max": 384,
+      "note": "2 pairs * 32 candidates * 3 generations * 2 signs; identical commands on both signs; lexicographic worst-sign objective."
+    },
+    {
+      "name": "winner_and_donor_replay",
+      "native_resets_max": 32,
+      "note": "4 privileged winners + 4 common-winner case trajectories + 8 unchanged donor/case trajectories = 16, each in primary and separate-process replay. Even failed best candidates remain in the archive."
+    }
+  ],
+  "search": {
+    "algorithm": "Finite CEM trajectory search, not controller-gain tuning or a trained policy",
+    "population": 32,
+    "generations": 3,
+    "elites": 8,
+    "initial_distribution": "candidate 0 all-zero; remaining 31 uniform [-0.4,0.4] on 10 parameters",
+    "subsequent_distribution": "Gaussian elite mean/std (ddof=0), std floor 0.04; candidate 0 previous best, remaining 31 sampled and clipped by proposal generator to bounds before float32 conversion.",
+    "segments": [
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        15,
+        20
+      ]
+    ],
+    "seed": "NumPy PCG64(851000 + development family index) separately initialized per sign for privileged search; PCG64(852000 + family index) for common search. Freeze NumPy version before run.",
+    "ranking": "Descending lexicographic [success, survived_to_20, first_exit_time_or_2_seconds, -max(terminal_speed/5,abs_terminal_omega/0.1,max_lateral/40,max_angle/(pi/6)), min_longitudinal_margin/30]. For common search use lexicographic minimum of the two sign tuples. Stable ties use earlier candidate ID.",
+    "observations": "Search may use evaluator state/outcomes only inside registered development budget. Winners are per-case open-loop feasibility witnesses; no claim of generalizable feedback control.",
+    "no_restarts": true,
+    "no_budget_extension": true
+  },
+  "limits": {
+    "native_resets": 840,
+    "control_actions": 16800,
+    "space_steps": 169680,
+    "wall_seconds_native": 2700,
+    "gpu_hours": 0,
+    "training_updates": 0,
+    "reserved_family_resets": 0,
+    "accounting": "Count every attempted native reset, candidate, action and Space.step, including native reset settling (expected 2/reset). Check remaining allowance before calls; stop on cap/time/integrity failure. Unused stage slots cannot fund extra search. Reaching a cap with missing evidence is INCOMPLETE, never PASS."
+  },
+  "release_condition": "All conformance and accounting checks, exact primary/replay traces, all four privileged successes, no required compatible common/delayed blocker. Even then report development-only finite screen; a separate future plan is required for learned policies and any reserved split.",
+  "provenance": "Pin T85 design/config/pure checker, native source hashes, new adapter/reader/renderer/search code, dependency versions and runtime platform before native work. Register every attempt, actual material inventory, exact reset receipts, masked/unmasked RGB separation, step/substep events, applied float32 commands and terminating observation.",
+  "forbidden": [
+    "main protocol freeze",
+    "GPU allocation",
+    "training",
+    "old-case modifications",
+    "width/deadline/gain sweep",
+    "PraxWorld edits",
+    "held-out execution",
+    "case filtering",
+    "post-terminal rollouts",
+    "new unit execution within T85"
+  ]
+}

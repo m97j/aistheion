@@ -1,0 +1,5 @@
+name: behavior_cloning
+description: Scratch behavior cloning with fixed observation/action contract.
+prediction_weight: 0.0
+policy_weight: 1.0
+

@@ -1,0 +1,2865 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-28",
+  "unit_label": "T103",
+  "scope": "registered_cpu_planner_cost_evaluation_head_space_goal_distance_on_four_checkpoints",
+  "status": "measured",
+  "overall_decision": "planner_bound",
+  "readings": {
+    "B": {
+      "partition_block": "not_moved",
+      "blockviahead_block": "not_moved",
+      "noblockterm_block": "not_moved",
+      "viaheadseed_block": "not_moved",
+      "partition_full": "not_moved",
+      "blockviahead_full": "not_moved",
+      "noblockterm_full": "not_moved",
+      "viaheadseed_full": "not_moved"
+    },
+    "P": {
+      "partition_full": "same",
+      "blockviahead_full": "same",
+      "noblockterm_full": "same",
+      "viaheadseed_full": "same",
+      "partition_agent": "same",
+      "blockviahead_agent": "same",
+      "noblockterm_agent": "same",
+      "viaheadseed_agent": "same"
+    },
+    "P_counts": {
+      "better": 0,
+      "same": 8,
+      "worse": 0
+    },
+    "C": {
+      "block": false,
+      "full": true
+    }
+  },
+  "registered_next_step": "with an explicit action-conditioned block coordinate as the cost the fixed planner still does not move the block toward its goal on any checkpoint: the bottleneck is the planner's contact and horizon (four ticks, 128 candidates anchored at the agent, no contact in most banks), not the representation; a new representation family is not indicated by this reading; the next unit is a registered planner-side diagnostic (candidate-bank contact fraction, imagination horizon 4 against 8, cost-landscape ranking under the head-space cost on the T38 resets), and the via-head line's registered next reading (the latent loss detached from the block head) stays open",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../latent_control.md",
+  "hypothesis": "Every run of the line since the block-centroid pilots has an action-conditioned block coordinate on its belief path (the rolled block head reads the future centroid at 0.6 to 1.3 of persistence with a candidate-zero ratio of 0.8 to 2.5) and an agent coordinate (the proprioception head), while the block partition of the predicted latent never became action-dependent (candidate-zero 1.1 to 1.4) and the whole-latent planner never moved the block toward its goal. The question this unit reads, without training and without a new architecture, is whether an explicit geometric state is enough for the fixed planner: the goal cost is replaced by the distance, in the heads' coordinates, between the belief-path heads on the imagined terminal belief and the embedding heads on the goal embedding (the agent term, the block term, or their mean), everything else (task, pairs, candidate parameterization anchored at the agent, horizon 4, 128 candidates, 16 elites, 5 iterations, scoring) unchanged. If the block-goal planner moves the block toward its goal with the head-space cost on any checkpoint, an explicit-state world model is a measured direction; if it does not on any of the four checkpoints, the bottleneck is the planner's contact and horizon rather than the representation, and a new representation family is not indicated by this reading.",
+  "checkpoints": {
+    "partition": "T94 (coupled pilot; rolled block head 0.61 / 2.50, intact)",
+    "blockviahead": "T100 (via-head seed 1211; rolled block head 1.04 / 1.22, pulled off its target)",
+    "noblockterm": "T101 (block term removed; rolled block head 0.62 / 2.56, intact)",
+    "viaheadseed": "T102 (via-head seed 1212; rolled block head 1.31 / 0.76)"
+  },
+  "design_record": {
+    "question": "whether an explicit geometric state (the belief-path agent and block coordinates the objective already trains) is enough for the fixed planner to move the block toward its goal, which decides between a representation-family change and a planner-side diagnostic",
+    "why_cpu_first": "the belief path's block head is action-conditioned on every checkpoint of the line (candidate-zero 0.8 to 2.5) while the latent's block partition never is; the planner has only ever read the latent; the cheapest decisive reading is the same planner with the heads as its cost",
+    "costs": {
+      "full": "mean of the agent and block terms",
+      "agent": "the agent term alone (position task)",
+      "block": "the block term alone (block task)"
+    },
+    "units": "the heads' coordinates are the proprioception convention canvas / 256 - 1 for both the agent position and the block centroid, so the two terms share units",
+    "arms": "eight snapshots (four checkpoints at steps 0 and 1,000) under the head-space cost; hold, random and the privileged references of the original procedures; the whole-latent arms are not rerun (their registered results on the same pairs are the paired comparators)",
+    "code_change": {
+      "files": [
+        "src/sensorimotor_lab/control/latent_mpc.py"
+      ],
+      "added": "LatentMPCConfig.cost_space (latent / heads) and head_terms; head_space_goal; head_space_errors; plan_latent under cost_space=heads",
+      "tests": "tests/test_head_space_planner.py (5 tests: the goal in the heads' coordinates and its requirements; the per-step errors as the mean of the named head distances; the CEM under the head cost scores its own rollout, the latent cost unchanged, the weighted mode; invalid configurations; the heads required); the planner and partition test files pass alongside (57)",
+      "public_docs": "documented at closeout"
+    },
+    "spread": "the position-side bands use the recorded seed spread of the planner (2.2 canvas units, T102) as the minimal difference that reads as a change"
+  },
+  "errata": null,
+  "reference_results": [
+    "public_learning_block_via_head_seed1212_20260928.json",
+    "public_learning_no_block_term_20260927.json",
+    "public_learning_block_via_head_20260927.json",
+    "public_learning_partition_20260923.json",
+    "latent_control_embpos10_eval_20260913.json",
+    "control_cost_diagnostic_20260913.json",
+    "contact_dynamics_20260913.json"
+  ],
+  "whole_latent_comparators": {
+    "partition_position": {
+      "arm": "latent_mpc_partition_step1000",
+      "summary": {
+        "final_distance_mean": 47.515,
+        "final_distance_median": 19.794,
+        "min_distance_mean": 24.203,
+        "agent_within_20_at_end_rate": 0.531,
+        "native_joint_success_rate": 0.531,
+        "block_displacement_mean": 0.461,
+        "path_length_mean": 101.898,
+        "mean_act_seconds": 0.149
+      }
+    },
+    "partition_block": {
+      "arm": "latent_mpc_partition_step1000",
+      "summary": {
+        "final_distance_mean": 34.22,
+        "final_distance_median": 30.0,
+        "min_distance_mean": 29.952,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "block_angle_error_final_mean": 0.006,
+        "agent_distance_to_start_final_mean": 116.522,
+        "native_joint_success_rate": 0.0,
+        "block_displacement_mean": 5.507,
+        "path_length_mean": 247.872,
+        "mean_act_seconds": 0.131
+      }
+    },
+    "blockviahead_position": {
+      "arm": "latent_mpc_blockviahead_step1000",
+      "summary": {
+        "final_distance_mean": 40.11,
+        "final_distance_median": 18.841,
+        "min_distance_mean": 22.341,
+        "agent_within_20_at_end_rate": 0.625,
+        "native_joint_success_rate": 0.625,
+        "block_displacement_mean": 0.589,
+        "path_length_mean": 95.483,
+        "mean_act_seconds": 0.13
+      }
+    },
+    "blockviahead_block": {
+      "arm": "latent_mpc_blockviahead_step1000",
+      "summary": {
+        "final_distance_mean": 30.093,
+        "final_distance_median": 30.0,
+        "min_distance_mean": 29.952,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "block_angle_error_final_mean": 0.002,
+        "agent_distance_to_start_final_mean": 67.037,
+        "native_joint_success_rate": 0.0,
+        "block_displacement_mean": 0.91,
+        "path_length_mean": 229.478,
+        "mean_act_seconds": 0.18
+      }
+    },
+    "noblockterm_position": {
+      "arm": "latent_mpc_noblockterm_step1000",
+      "summary": {
+        "final_distance_mean": 51.282,
+        "final_distance_median": 18.538,
+        "min_distance_mean": 25.159,
+        "agent_within_20_at_end_rate": 0.531,
+        "native_joint_success_rate": 0.531,
+        "block_displacement_mean": 0.632,
+        "path_length_mean": 105.718,
+        "mean_act_seconds": 0.133
+      }
+    },
+    "noblockterm_block": {
+      "arm": "latent_mpc_noblockterm_step1000",
+      "summary": {
+        "final_distance_mean": 30.049,
+        "final_distance_median": 30.0,
+        "min_distance_mean": 29.952,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "block_angle_error_final_mean": 0.001,
+        "agent_distance_to_start_final_mean": 105.806,
+        "native_joint_success_rate": 0.0,
+        "block_displacement_mean": 0.78,
+        "path_length_mean": 236.929,
+        "mean_act_seconds": 0.18
+      }
+    },
+    "viaheadseed_position": {
+      "arm": "latent_mpc_viaheadseed_step1000",
+      "summary": {
+        "final_distance_mean": 37.893,
+        "final_distance_median": 17.091,
+        "min_distance_mean": 22.309,
+        "agent_within_20_at_end_rate": 0.594,
+        "native_joint_success_rate": 0.562,
+        "block_displacement_mean": 1.144,
+        "path_length_mean": 107.911,
+        "mean_act_seconds": 0.157
+      }
+    },
+    "viaheadseed_block": {
+      "arm": "latent_mpc_viaheadseed_step1000",
+      "summary": {
+        "final_distance_mean": 30.15,
+        "final_distance_median": 30.0,
+        "min_distance_mean": 29.952,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "block_angle_error_final_mean": 0.002,
+        "agent_distance_to_start_final_mean": 80.654,
+        "native_joint_success_rate": 0.0,
+        "block_displacement_mean": 0.978,
+        "path_length_mean": 236.518,
+        "mean_act_seconds": 0.155
+      }
+    }
+  },
+  "evaluations": {
+    "block_block": {
+      "registration_id": "control-eval-head-space-block-block-v1",
+      "extends": "control-eval-latent-mpc-block-v1",
+      "goal_distance": {
+        "space": "heads",
+        "terms": [
+          "block"
+        ],
+        "description": "mean over the named terms of the mean-squared distance between the belief-path heads on the imagined terminal belief (proprio_head: the agent position four ticks ahead; block_head: the block centroid four ticks ahead) and the embedding heads on the goal embedding (embedding_proprio_head, embedding_block_head), in the proprioception convention; sensorimotor_lab.control.latent_mpc.head_space_errors; the whole-latent mean-squared distance of the original procedure is the registered comparator on the same pairs"
+      },
+      "cem": {
+        "horizon": 4,
+        "candidates": 128,
+        "elites": 16,
+        "iterations": 5,
+        "action_penalty": 0.001,
+        "min_std": 0.05
+      },
+      "episodes": 32,
+      "ticks": 24,
+      "original_script_sha256": "6fe3a5d314ffa5430da19f50cf817b09364df0b2fd909c46ab6d069cd74587e0",
+      "wrapper": {
+        "script_sha256": "787a74187b3f2a33dd0c9f035684ef437a015371e84ba9f381f298898f5c60a4",
+        "original_script_sha256": "6fe3a5d314ffa5430da19f50cf817b09364df0b2fd909c46ab6d069cd74587e0",
+        "planner_class_source_sha256": "13c434266b0b084d21e50a5ca7fc82e3e31b428f879db69f407bf9011188e276",
+        "goal_distance": "head-space (belief-path heads on the imagined terminal belief against the embedding heads on the goal embedding)",
+        "terms": [
+          "block"
+        ]
+      },
+      "summary": {
+        "hold": {
+          "episodes": 32,
+          "final_distance_mean": 30.048466234286426,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.0008694448523988915,
+          "agent_distance_to_start_final_mean": 0.0,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.7767583435092675,
+          "path_length_mean": 0.0,
+          "mean_act_seconds": 2.343099367863033e-06
+        },
+        "random": {
+          "episodes": 32,
+          "final_distance_mean": 30.048466234286426,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.0008694448523988915,
+          "agent_distance_to_start_final_mean": 52.74203834579814,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.7767583435092675,
+          "path_length_mean": 225.40356957611505,
+          "mean_act_seconds": 1.2953254743782356e-05
+        },
+        "oracle_push": {
+          "episodes": 32,
+          "final_distance_mean": 29.858531166097613,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 23.092207286036675,
+          "block_within_20_at_end_rate": 0.3125,
+          "block_within_20_and_angle_at_end_rate": 0.3125,
+          "block_angle_error_final_mean": 0.47785665290202967,
+          "agent_distance_to_start_final_mean": 222.2127291100614,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 23.01787415302531,
+          "path_length_mean": 275.73027484066847,
+          "mean_act_seconds": 6.076132808630064e-05
+        },
+        "latent_mpc_partition_step0": {
+          "episodes": 32,
+          "final_distance_mean": 30.105577414363946,
+          "final_distance_median": 29.999999999999996,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.015990890305509986,
+          "agent_distance_to_start_final_mean": 301.7721668731574,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.4172578314592974,
+          "path_length_mean": 317.8278335881606,
+          "mean_act_seconds": 0.0735276506509687
+        },
+        "latent_mpc_partition_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 28.850258564916153,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 28.75344511069201,
+          "block_within_20_at_end_rate": 0.0625,
+          "block_within_20_and_angle_at_end_rate": 0.0625,
+          "block_angle_error_final_mean": 0.008601694928692623,
+          "agent_distance_to_start_final_mean": 258.732100497902,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 2.0098761177161033,
+          "path_length_mean": 273.7323026506722,
+          "mean_act_seconds": 0.07499308606713839
+        },
+        "latent_mpc_blockviahead_step0": {
+          "episodes": 32,
+          "final_distance_mean": 30.105577414363946,
+          "final_distance_median": 29.999999999999996,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.015990890305509986,
+          "agent_distance_to_start_final_mean": 301.7721668731574,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.4172578314592974,
+          "path_length_mean": 317.8278335881606,
+          "mean_act_seconds": 0.07920818411431205
+        },
+        "latent_mpc_blockviahead_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 29.75390751357076,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.63205128587788,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.023184163831101855,
+          "agent_distance_to_start_final_mean": 265.80362759462764,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 1.6972879965848984,
+          "path_length_mean": 277.1151223784625,
+          "mean_act_seconds": 0.08184392044245214
+        },
+        "latent_mpc_noblockterm_step0": {
+          "episodes": 32,
+          "final_distance_mean": 30.105577414363946,
+          "final_distance_median": 29.999999999999996,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.015990890305509986,
+          "agent_distance_to_start_final_mean": 301.7721668731574,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.4172578314592974,
+          "path_length_mean": 317.8278335881606,
+          "mean_act_seconds": 0.11985696705668639
+        },
+        "latent_mpc_noblockterm_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 29.42114187429001,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.324328420065868,
+          "block_within_20_at_end_rate": 0.03125,
+          "block_within_20_and_angle_at_end_rate": 0.03125,
+          "block_angle_error_final_mean": 0.0030362376209010153,
+          "agent_distance_to_start_final_mean": 279.60040196805,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 1.5590656946858197,
+          "path_length_mean": 297.6440542683747,
+          "mean_act_seconds": 0.11733160338565085
+        },
+        "latent_mpc_viaheadseed_step0": {
+          "episodes": 32,
+          "final_distance_mean": 33.09257611031627,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.114431601912347,
+          "block_within_20_at_end_rate": 0.03125,
+          "block_within_20_and_angle_at_end_rate": 0.03125,
+          "block_angle_error_final_mean": 0.07097929489752516,
+          "agent_distance_to_start_final_mean": 213.39800414066798,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 6.866005986212212,
+          "path_length_mean": 237.65707304701166,
+          "mean_act_seconds": 0.1250289904955177
+        },
+        "latent_mpc_viaheadseed_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 31.437341654454542,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 28.95999511671355,
+          "block_within_20_at_end_rate": 0.03125,
+          "block_within_20_and_angle_at_end_rate": 0.03125,
+          "block_angle_error_final_mean": 0.0758703754034166,
+          "agent_distance_to_start_final_mean": 213.14836514131463,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 5.899127856533621,
+          "path_length_mean": 221.26905797154967,
+          "mean_act_seconds": 0.13110877851613623
+        }
+      },
+      "paired_final_distance": [
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -1.1982076693702752,
+          "bootstrap_95ci": [
+            -3.207941445880655,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0625,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -1.1982076693702752,
+          "bootstrap_95ci": [
+            -3.207941445880655,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0625,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "latent_mpc_partition_step0",
+          "n": 32,
+          "mean_difference_canvas": -1.255318849447796,
+          "bootstrap_95ci": [
+            -3.263368703893825,
+            -0.007856823605589813
+          ],
+          "arm_lower_fraction": 0.125,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": -1.008272601181461,
+          "bootstrap_95ci": [
+            -7.492231635714719,
+            5.059971481535622
+          ],
+          "arm_lower_fraction": 0.28125,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -0.2945587207156676,
+          "bootstrap_95ci": [
+            -0.7002468782570659,
+            0.0
+          ],
+          "arm_lower_fraction": 0.09375,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -0.2945587207156676,
+          "bootstrap_95ci": [
+            -0.7002468782570659,
+            0.0
+          ],
+          "arm_lower_fraction": 0.09375,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "latent_mpc_blockviahead_step0",
+          "n": 32,
+          "mean_difference_canvas": -0.3516699007931885,
+          "bootstrap_95ci": [
+            -0.765253543481793,
+            -0.054509334988802394
+          ],
+          "arm_lower_fraction": 0.15625,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": -0.10462365252685357,
+          "bootstrap_95ci": [
+            -6.743975251267584,
+            6.062605238498527
+          ],
+          "arm_lower_fraction": 0.28125,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -0.6273243599964159,
+          "bootstrap_95ci": [
+            -1.8819730799892476,
+            0.0
+          ],
+          "arm_lower_fraction": 0.03125,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -0.6273243599964159,
+          "bootstrap_95ci": [
+            -1.8819730799892476,
+            0.0
+          ],
+          "arm_lower_fraction": 0.03125,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "latent_mpc_noblockterm_step0",
+          "n": 32,
+          "mean_difference_canvas": -0.6844355400739368,
+          "bootstrap_95ci": [
+            -1.9883386165386998,
+            0.0
+          ],
+          "arm_lower_fraction": 0.09375,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": -0.43738929180760167,
+          "bootstrap_95ci": [
+            -7.022432444840071,
+            5.705720648963027
+          ],
+          "arm_lower_fraction": 0.28125,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": 1.3888754201681168,
+          "bootstrap_95ci": [
+            -0.9620366019935963,
+            5.132772276051805
+          ],
+          "arm_lower_fraction": 0.09375,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": 1.3888754201681168,
+          "bootstrap_95ci": [
+            -0.9620366019935963,
+            5.132772276051805
+          ],
+          "arm_lower_fraction": 0.09375,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "latent_mpc_viaheadseed_step0",
+          "n": 32,
+          "mean_difference_canvas": -1.6552344558617245,
+          "bootstrap_95ci": [
+            -7.8242177513540785,
+            3.8497654310391782
+          ],
+          "arm_lower_fraction": 0.125,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": 1.5788104883569314,
+          "bootstrap_95ci": [
+            -5.650705423033947,
+            8.341087270290773
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 0.0
+        }
+      ],
+      "snapshots": {
+        "partition_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "d57f261628b261c8abf8458664931efac03e9c0c2f20e9ad5daa9600de0dac66",
+          "training_seed": 1211
+        },
+        "partition_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "842fd11147eb5b7327ac6231cf95039469e0a2622b90ff91dc8a956f39763514",
+          "training_seed": 1211
+        },
+        "blockviahead_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "4cdfa216b27910ee896f0010638cd761667807ab924460c67ee6c528c2f82281",
+          "training_seed": 1211
+        },
+        "blockviahead_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "ed078d5c0e3a8e5e769c2ecafb702545f1c80ea4136b2c6beb19d6033bd8a275",
+          "training_seed": 1211
+        },
+        "noblockterm_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "d57f261628b261c8abf8458664931efac03e9c0c2f20e9ad5daa9600de0dac66",
+          "training_seed": 1211
+        },
+        "noblockterm_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "0c8218e688c50dc919569fae01f0f586200259b5c9b98ace290ac971e65b6c89",
+          "training_seed": 1211
+        },
+        "viaheadseed_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "603ef642dfbdd4401bde6936ba90486b6b4661abb4cdbaedc7e8d7cc31262146",
+          "training_seed": 1212
+        },
+        "viaheadseed_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "45ea274c6dce117fff5b0982f85f3a74c4d914d7311db9fd3dfcfb0665ccba2e",
+          "training_seed": 1212
+        }
+      },
+      "streaming_checks_passed": true,
+      "elapsed_seconds": 864.1114633083344,
+      "result_sha256": "751d94995a0644f8673ecb6f1349ec71a0346f9497389c36d7c2d391416e288a"
+    },
+    "block_full": {
+      "registration_id": "control-eval-head-space-block-full-v1",
+      "extends": "control-eval-latent-mpc-block-v1",
+      "goal_distance": {
+        "space": "heads",
+        "terms": [
+          "agent",
+          "block"
+        ],
+        "description": "mean over the named terms of the mean-squared distance between the belief-path heads on the imagined terminal belief (proprio_head: the agent position four ticks ahead; block_head: the block centroid four ticks ahead) and the embedding heads on the goal embedding (embedding_proprio_head, embedding_block_head), in the proprioception convention; sensorimotor_lab.control.latent_mpc.head_space_errors; the whole-latent mean-squared distance of the original procedure is the registered comparator on the same pairs"
+      },
+      "cem": {
+        "horizon": 4,
+        "candidates": 128,
+        "elites": 16,
+        "iterations": 5,
+        "action_penalty": 0.001,
+        "min_std": 0.05
+      },
+      "episodes": 32,
+      "ticks": 24,
+      "original_script_sha256": "6fe3a5d314ffa5430da19f50cf817b09364df0b2fd909c46ab6d069cd74587e0",
+      "wrapper": {
+        "script_sha256": "787a74187b3f2a33dd0c9f035684ef437a015371e84ba9f381f298898f5c60a4",
+        "original_script_sha256": "6fe3a5d314ffa5430da19f50cf817b09364df0b2fd909c46ab6d069cd74587e0",
+        "planner_class_source_sha256": "13c434266b0b084d21e50a5ca7fc82e3e31b428f879db69f407bf9011188e276",
+        "goal_distance": "head-space (belief-path heads on the imagined terminal belief against the embedding heads on the goal embedding)",
+        "terms": [
+          "agent",
+          "block"
+        ]
+      },
+      "summary": {
+        "hold": {
+          "episodes": 32,
+          "final_distance_mean": 30.048466234286426,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.0008694448523988915,
+          "agent_distance_to_start_final_mean": 0.0,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.7767583435092675,
+          "path_length_mean": 0.0,
+          "mean_act_seconds": 2.386068634526358e-06
+        },
+        "random": {
+          "episodes": 32,
+          "final_distance_mean": 30.048466234286426,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.0008694448523988915,
+          "agent_distance_to_start_final_mean": 52.74203834579814,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.7767583435092675,
+          "path_length_mean": 225.40356957611505,
+          "mean_act_seconds": 1.3718359506735093e-05
+        },
+        "oracle_push": {
+          "episodes": 32,
+          "final_distance_mean": 29.858531166097613,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 23.092207286036675,
+          "block_within_20_at_end_rate": 0.3125,
+          "block_within_20_and_angle_at_end_rate": 0.3125,
+          "block_angle_error_final_mean": 0.47785665290202967,
+          "agent_distance_to_start_final_mean": 222.2127291100614,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 23.01787415302531,
+          "path_length_mean": 275.73027484066847,
+          "mean_act_seconds": 6.11381508027383e-05
+        },
+        "latent_mpc_partition_step0": {
+          "episodes": 32,
+          "final_distance_mean": 39.28749961863372,
+          "final_distance_median": 30.0,
+          "min_distance_mean": 29.937375938238983,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.046395250794296496,
+          "agent_distance_to_start_final_mean": 240.0732754035564,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 13.306999629014395,
+          "path_length_mean": 276.09312854903953,
+          "mean_act_seconds": 0.07427529856806814
+        },
+        "latent_mpc_partition_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 30.048466234286426,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.0008694448523988915,
+          "agent_distance_to_start_final_mean": 38.02650242840077,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.7767583435092675,
+          "path_length_mean": 85.89373902736804,
+          "mean_act_seconds": 0.0761635234376475
+        },
+        "latent_mpc_blockviahead_step0": {
+          "episodes": 32,
+          "final_distance_mean": 39.28749961863372,
+          "final_distance_median": 30.0,
+          "min_distance_mean": 29.937375938238983,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.046395250794296496,
+          "agent_distance_to_start_final_mean": 240.0732754035564,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 13.306999629014395,
+          "path_length_mean": 276.09312854903953,
+          "mean_act_seconds": 0.08038990338585941
+        },
+        "latent_mpc_blockviahead_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 30.048466234286426,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.0008694448523988915,
+          "agent_distance_to_start_final_mean": 30.199888452380495,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.7767583435092675,
+          "path_length_mean": 62.49660966679092,
+          "mean_act_seconds": 0.08621467526021812
+        },
+        "latent_mpc_noblockterm_step0": {
+          "episodes": 32,
+          "final_distance_mean": 39.28749961863372,
+          "final_distance_median": 30.0,
+          "min_distance_mean": 29.937375938238983,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.046395250794296496,
+          "agent_distance_to_start_final_mean": 240.0732754035564,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 13.306999629014395,
+          "path_length_mean": 276.09312854903953,
+          "mean_act_seconds": 0.12008051757860963
+        },
+        "latent_mpc_noblockterm_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 30.048466234286426,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.0008694448523988915,
+          "agent_distance_to_start_final_mean": 34.58186918238701,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.7767583435092675,
+          "path_length_mean": 70.10658034695692,
+          "mean_act_seconds": 0.1188106613290453
+        },
+        "latent_mpc_viaheadseed_step0": {
+          "episodes": 32,
+          "final_distance_mean": 36.5049578315301,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.25598894996133,
+          "block_within_20_at_end_rate": 0.03125,
+          "block_within_20_and_angle_at_end_rate": 0.03125,
+          "block_angle_error_final_mean": 0.08080705023692339,
+          "agent_distance_to_start_final_mean": 290.2304020855179,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 10.916287826480907,
+          "path_length_mean": 304.12406287656904,
+          "mean_act_seconds": 0.12835002526117023
+        },
+        "latent_mpc_viaheadseed_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 30.048466234286426,
+          "final_distance_median": 29.999999999999993,
+          "min_distance_mean": 29.951652780062282,
+          "block_within_20_at_end_rate": 0.0,
+          "block_within_20_and_angle_at_end_rate": 0.0,
+          "block_angle_error_final_mean": 0.0008694448523988915,
+          "agent_distance_to_start_final_mean": 30.265206783268006,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.7767583435092675,
+          "path_length_mean": 70.8555384518541,
+          "mean_act_seconds": 0.13296852682174176
+        }
+      },
+      "paired_final_distance": [
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "latent_mpc_partition_step0",
+          "n": 32,
+          "mean_difference_canvas": -9.239033384347291,
+          "bootstrap_95ci": [
+            -20.668005901727593,
+            -1.2760265142374416
+          ],
+          "arm_lower_fraction": 0.15625,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": 0.18993506818881434,
+          "bootstrap_95ci": [
+            -6.573132715181316,
+            6.421002106213157
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "latent_mpc_blockviahead_step0",
+          "n": 32,
+          "mean_difference_canvas": -9.239033384347291,
+          "bootstrap_95ci": [
+            -20.668005901727593,
+            -1.2760265142374416
+          ],
+          "arm_lower_fraction": 0.15625,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": 0.18993506818881434,
+          "bootstrap_95ci": [
+            -6.573132715181316,
+            6.421002106213157
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "latent_mpc_noblockterm_step0",
+          "n": 32,
+          "mean_difference_canvas": -9.239033384347291,
+          "bootstrap_95ci": [
+            -20.668005901727593,
+            -1.2760265142374416
+          ],
+          "arm_lower_fraction": 0.15625,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": 0.18993506818881434,
+          "bootstrap_95ci": [
+            -6.573132715181316,
+            6.421002106213157
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "latent_mpc_viaheadseed_step0",
+          "n": 32,
+          "mean_difference_canvas": -6.456491597243667,
+          "bootstrap_95ci": [
+            -15.836999586185287,
+            0.3347946427437478
+          ],
+          "arm_lower_fraction": 0.125,
+          "median_difference": 0.0
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": 0.18993506818881434,
+          "bootstrap_95ci": [
+            -6.573132715181316,
+            6.421002106213157
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 0.0
+        }
+      ],
+      "snapshots": {
+        "partition_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "d57f261628b261c8abf8458664931efac03e9c0c2f20e9ad5daa9600de0dac66",
+          "training_seed": 1211
+        },
+        "partition_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "842fd11147eb5b7327ac6231cf95039469e0a2622b90ff91dc8a956f39763514",
+          "training_seed": 1211
+        },
+        "blockviahead_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "4cdfa216b27910ee896f0010638cd761667807ab924460c67ee6c528c2f82281",
+          "training_seed": 1211
+        },
+        "blockviahead_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "ed078d5c0e3a8e5e769c2ecafb702545f1c80ea4136b2c6beb19d6033bd8a275",
+          "training_seed": 1211
+        },
+        "noblockterm_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "d57f261628b261c8abf8458664931efac03e9c0c2f20e9ad5daa9600de0dac66",
+          "training_seed": 1211
+        },
+        "noblockterm_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "0c8218e688c50dc919569fae01f0f586200259b5c9b98ace290ac971e65b6c89",
+          "training_seed": 1211
+        },
+        "viaheadseed_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "603ef642dfbdd4401bde6936ba90486b6b4661abb4cdbaedc7e8d7cc31262146",
+          "training_seed": 1212
+        },
+        "viaheadseed_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "45ea274c6dce117fff5b0982f85f3a74c4d914d7311db9fd3dfcfb0665ccba2e",
+          "training_seed": 1212
+        }
+      },
+      "streaming_checks_passed": true,
+      "elapsed_seconds": 874.6065504550934,
+      "result_sha256": "5c171964ddb7a6243c90fd37648ef91764cddbd8aaf51b18b1313c39eb6bd26f"
+    },
+    "position_full": {
+      "registration_id": "control-eval-head-space-position-full-v1",
+      "extends": "control-eval-latent-mpc-v1",
+      "goal_distance": {
+        "space": "heads",
+        "terms": [
+          "agent",
+          "block"
+        ],
+        "description": "mean over the named terms of the mean-squared distance between the belief-path heads on the imagined terminal belief (proprio_head: the agent position four ticks ahead; block_head: the block centroid four ticks ahead) and the embedding heads on the goal embedding (embedding_proprio_head, embedding_block_head), in the proprioception convention; sensorimotor_lab.control.latent_mpc.head_space_errors; the whole-latent mean-squared distance of the original procedure is the registered comparator on the same pairs"
+      },
+      "cem": {
+        "horizon": 4,
+        "candidates": 128,
+        "elites": 16,
+        "iterations": 5,
+        "action_penalty": 0.001,
+        "min_std": 0.05
+      },
+      "episodes": 32,
+      "ticks": 16,
+      "original_script_sha256": "ca43407f4eaf627d1d1c63af94b7d3430e2ec5934a36153db6fe42ada42255f0",
+      "wrapper": {
+        "script_sha256": "79f9276b9c6bbbda5c6d9a6145048041cad3155549e2ab3d7310ef43f94cd684",
+        "original_script_sha256": "ca43407f4eaf627d1d1c63af94b7d3430e2ec5934a36153db6fe42ada42255f0",
+        "planner_class_source_sha256": "13c434266b0b084d21e50a5ca7fc82e3e31b428f879db69f407bf9011188e276",
+        "goal_distance": "head-space (belief-path heads on the imagined terminal belief against the embedding heads on the goal embedding)",
+        "terms": [
+          "agent",
+          "block"
+        ]
+      },
+      "summary": {
+        "hold": {
+          "episodes": 32,
+          "final_distance_mean": 50.0,
+          "final_distance_median": 49.99999999999999,
+          "min_distance_mean": 50.0,
+          "agent_within_20_at_end_rate": 0.0,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.8427048546084817,
+          "path_length_mean": 0.0,
+          "mean_act_seconds": 6.4017577301456186e-06
+        },
+        "random": {
+          "episodes": 32,
+          "final_distance_mean": 55.17594289415867,
+          "final_distance_median": 57.09747234186072,
+          "min_distance_mean": 35.05997758548675,
+          "agent_within_20_at_end_rate": 0.21875,
+          "native_joint_success_rate": 0.21875,
+          "block_displacement_mean": 2.4030481309645135,
+          "path_length_mean": 135.43366851451782,
+          "mean_act_seconds": 2.8949268937426918e-05
+        },
+        "oracle_p": {
+          "episodes": 32,
+          "final_distance_mean": 13.206100137131557,
+          "final_distance_median": 11.393826586000309,
+          "min_distance_mean": 13.206100137131557,
+          "agent_within_20_at_end_rate": 1.0,
+          "native_joint_success_rate": 1.0,
+          "block_displacement_mean": 0.5321999565126013,
+          "path_length_mean": 36.80791200094821,
+          "mean_act_seconds": 2.8661457993924465e-05
+        },
+        "latent_mpc_partition_step0": {
+          "episodes": 32,
+          "final_distance_mean": 148.03367904325864,
+          "final_distance_median": 146.4480012113427,
+          "min_distance_mean": 37.532317582390064,
+          "agent_within_20_at_end_rate": 0.15625,
+          "native_joint_success_rate": 0.15625,
+          "block_displacement_mean": 12.133659685528794,
+          "path_length_mean": 171.38991503488813,
+          "mean_act_seconds": 0.11652093864667169
+        },
+        "latent_mpc_partition_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 44.634104112245396,
+          "final_distance_median": 26.33508142315934,
+          "min_distance_mean": 24.97622136736322,
+          "agent_within_20_at_end_rate": 0.4375,
+          "native_joint_success_rate": 0.4375,
+          "block_displacement_mean": 0.5659844787413149,
+          "path_length_mean": 72.25696542724832,
+          "mean_act_seconds": 0.11791240117219104
+        },
+        "latent_mpc_blockviahead_step0": {
+          "episodes": 32,
+          "final_distance_mean": 148.03367904325864,
+          "final_distance_median": 146.4480012113427,
+          "min_distance_mean": 37.532317582390064,
+          "agent_within_20_at_end_rate": 0.15625,
+          "native_joint_success_rate": 0.15625,
+          "block_displacement_mean": 12.133659685528794,
+          "path_length_mean": 171.38991503488813,
+          "mean_act_seconds": 0.1269624424269733
+        },
+        "latent_mpc_blockviahead_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 32.833392899315484,
+          "final_distance_median": 19.67060956780353,
+          "min_distance_mean": 21.690669351794895,
+          "agent_within_20_at_end_rate": 0.65625,
+          "native_joint_success_rate": 0.65625,
+          "block_displacement_mean": 0.5589327637499696,
+          "path_length_mean": 54.13645584501158,
+          "mean_act_seconds": 0.12664076565104854
+        },
+        "latent_mpc_noblockterm_step0": {
+          "episodes": 32,
+          "final_distance_mean": 148.03367904325864,
+          "final_distance_median": 146.4480012113427,
+          "min_distance_mean": 37.532317582390064,
+          "agent_within_20_at_end_rate": 0.15625,
+          "native_joint_success_rate": 0.15625,
+          "block_displacement_mean": 12.133659685528794,
+          "path_length_mean": 171.38991503488813,
+          "mean_act_seconds": 0.11922939491191115
+        },
+        "latent_mpc_noblockterm_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 40.50534883127996,
+          "final_distance_median": 23.36911761587495,
+          "min_distance_mean": 23.610233671114294,
+          "agent_within_20_at_end_rate": 0.4375,
+          "native_joint_success_rate": 0.4375,
+          "block_displacement_mean": 0.6156408578000723,
+          "path_length_mean": 67.86314049605282,
+          "mean_act_seconds": 0.12503997163728148
+        },
+        "latent_mpc_viaheadseed_step0": {
+          "episodes": 32,
+          "final_distance_mean": 221.9089056952544,
+          "final_distance_median": 234.9148583563013,
+          "min_distance_mean": 43.76629702810017,
+          "agent_within_20_at_end_rate": 0.125,
+          "native_joint_success_rate": 0.125,
+          "block_displacement_mean": 15.608303500082112,
+          "path_length_mean": 218.29664631228908,
+          "mean_act_seconds": 0.12744540781252073
+        },
+        "latent_mpc_viaheadseed_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 31.602110110726194,
+          "final_distance_median": 18.871519931277376,
+          "min_distance_mean": 22.23521313535511,
+          "agent_within_20_at_end_rate": 0.5625,
+          "native_joint_success_rate": 0.5625,
+          "block_displacement_mean": 0.4481324699319006,
+          "path_length_mean": 56.738820562472284,
+          "mean_act_seconds": 0.13101114140547074
+        }
+      },
+      "paired_final_distance": [
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -5.365895887754606,
+          "bootstrap_95ci": [
+            -20.876660831004568,
+            12.454805195470799
+          ],
+          "arm_lower_fraction": 0.78125,
+          "median_difference": -23.664918576840638
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -10.541838781913281,
+          "bootstrap_95ci": [
+            -31.061670712577897,
+            12.304748376468982
+          ],
+          "arm_lower_fraction": 0.65625,
+          "median_difference": -28.999813432391186
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "latent_mpc_partition_step0",
+          "n": 32,
+          "mean_difference_canvas": -103.39957493101323,
+          "bootstrap_95ci": [
+            -139.47142016900003,
+            -69.79268295442905
+          ],
+          "arm_lower_fraction": 0.78125,
+          "median_difference": -95.36979051823906
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "oracle_p",
+          "n": 32,
+          "mean_difference_canvas": 31.428003975113835,
+          "bootstrap_95ci": [
+            15.780435601668156,
+            49.39412076050502
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 14.150618326520728
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -17.166607100684512,
+          "bootstrap_95ci": [
+            -28.589754489333888,
+            -3.474582874441087
+          ],
+          "arm_lower_fraction": 0.875,
+          "median_difference": -30.32939043219647
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -22.34254999484319,
+          "bootstrap_95ci": [
+            -39.55591630576149,
+            -2.644318782093934
+          ],
+          "arm_lower_fraction": 0.75,
+          "median_difference": -28.337838352000663
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "latent_mpc_blockviahead_step0",
+          "n": 32,
+          "mean_difference_canvas": -115.20028614394315,
+          "bootstrap_95ci": [
+            -148.58814473836694,
+            -81.677491659494
+          ],
+          "arm_lower_fraction": 0.875,
+          "median_difference": -113.86832003862867
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "oracle_p",
+          "n": 32,
+          "mean_difference_canvas": 19.627292762183927,
+          "bootstrap_95ci": [
+            8.013705539999163,
+            33.07433747601398
+          ],
+          "arm_lower_fraction": 0.28125,
+          "median_difference": 6.379561960581175
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -9.494651168720033,
+          "bootstrap_95ci": [
+            -23.721283491425815,
+            7.099553472164328
+          ],
+          "arm_lower_fraction": 0.8125,
+          "median_difference": -26.630882384125048
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -14.67059406287871,
+          "bootstrap_95ci": [
+            -34.0512712026166,
+            7.517943577009391
+          ],
+          "arm_lower_fraction": 0.71875,
+          "median_difference": -28.040595334377223
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "latent_mpc_noblockterm_step0",
+          "n": 32,
+          "mean_difference_canvas": -107.52833021197867,
+          "bootstrap_95ci": [
+            -142.88206565230914,
+            -73.41197561899878
+          ],
+          "arm_lower_fraction": 0.875,
+          "median_difference": -96.9311834380984
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "oracle_p",
+          "n": 32,
+          "mean_difference_canvas": 27.29924869414841,
+          "bootstrap_95ci": [
+            13.190099209731176,
+            43.9842467352933
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 12.19833057436891
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -18.397889889273806,
+          "bootstrap_95ci": [
+            -28.247093826318054,
+            -6.518683744376941
+          ],
+          "arm_lower_fraction": 0.875,
+          "median_difference": -31.128480068722624
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -23.57383278343248,
+          "bootstrap_95ci": [
+            -39.52589278995416,
+            -6.276996250829746
+          ],
+          "arm_lower_fraction": 0.75,
+          "median_difference": -27.69639596051841
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "latent_mpc_viaheadseed_step0",
+          "n": 32,
+          "mean_difference_canvas": -190.30679558452817,
+          "bootstrap_95ci": [
+            -226.79682001835107,
+            -150.71146713944987
+          ],
+          "arm_lower_fraction": 0.9375,
+          "median_difference": -189.98504287762734
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "oracle_p",
+          "n": 32,
+          "mean_difference_canvas": 18.396009973594637,
+          "bootstrap_95ci": [
+            8.597449449860846,
+            30.289267594744047
+          ],
+          "arm_lower_fraction": 0.21875,
+          "median_difference": 7.543495059716258
+        }
+      ],
+      "snapshots": {
+        "partition_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "d57f261628b261c8abf8458664931efac03e9c0c2f20e9ad5daa9600de0dac66",
+          "training_seed": 1211
+        },
+        "partition_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "842fd11147eb5b7327ac6231cf95039469e0a2622b90ff91dc8a956f39763514",
+          "training_seed": 1211
+        },
+        "blockviahead_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "4cdfa216b27910ee896f0010638cd761667807ab924460c67ee6c528c2f82281",
+          "training_seed": 1211
+        },
+        "blockviahead_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "ed078d5c0e3a8e5e769c2ecafb702545f1c80ea4136b2c6beb19d6033bd8a275",
+          "training_seed": 1211
+        },
+        "noblockterm_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "d57f261628b261c8abf8458664931efac03e9c0c2f20e9ad5daa9600de0dac66",
+          "training_seed": 1211
+        },
+        "noblockterm_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "0c8218e688c50dc919569fae01f0f586200259b5c9b98ace290ac971e65b6c89",
+          "training_seed": 1211
+        },
+        "viaheadseed_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "603ef642dfbdd4401bde6936ba90486b6b4661abb4cdbaedc7e8d7cc31262146",
+          "training_seed": 1212
+        },
+        "viaheadseed_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "45ea274c6dce117fff5b0982f85f3a74c4d914d7311db9fd3dfcfb0665ccba2e",
+          "training_seed": 1212
+        }
+      },
+      "streaming_checks_passed": true,
+      "elapsed_seconds": 577.637499332428,
+      "result_sha256": "445359d144269f2fc061d86568f283b95c305089051fa78d89f76f84f2043f33"
+    },
+    "position_agent": {
+      "registration_id": "control-eval-head-space-position-agent-v1",
+      "extends": "control-eval-latent-mpc-v1",
+      "goal_distance": {
+        "space": "heads",
+        "terms": [
+          "agent"
+        ],
+        "description": "mean over the named terms of the mean-squared distance between the belief-path heads on the imagined terminal belief (proprio_head: the agent position four ticks ahead; block_head: the block centroid four ticks ahead) and the embedding heads on the goal embedding (embedding_proprio_head, embedding_block_head), in the proprioception convention; sensorimotor_lab.control.latent_mpc.head_space_errors; the whole-latent mean-squared distance of the original procedure is the registered comparator on the same pairs"
+      },
+      "cem": {
+        "horizon": 4,
+        "candidates": 128,
+        "elites": 16,
+        "iterations": 5,
+        "action_penalty": 0.001,
+        "min_std": 0.05
+      },
+      "episodes": 32,
+      "ticks": 16,
+      "original_script_sha256": "ca43407f4eaf627d1d1c63af94b7d3430e2ec5934a36153db6fe42ada42255f0",
+      "wrapper": {
+        "script_sha256": "79f9276b9c6bbbda5c6d9a6145048041cad3155549e2ab3d7310ef43f94cd684",
+        "original_script_sha256": "ca43407f4eaf627d1d1c63af94b7d3430e2ec5934a36153db6fe42ada42255f0",
+        "planner_class_source_sha256": "13c434266b0b084d21e50a5ca7fc82e3e31b428f879db69f407bf9011188e276",
+        "goal_distance": "head-space (belief-path heads on the imagined terminal belief against the embedding heads on the goal embedding)",
+        "terms": [
+          "agent"
+        ]
+      },
+      "summary": {
+        "hold": {
+          "episodes": 32,
+          "final_distance_mean": 50.0,
+          "final_distance_median": 49.99999999999999,
+          "min_distance_mean": 50.0,
+          "agent_within_20_at_end_rate": 0.0,
+          "native_joint_success_rate": 0.0,
+          "block_displacement_mean": 0.8427048546084817,
+          "path_length_mean": 0.0,
+          "mean_act_seconds": 3.893946143307403e-06
+        },
+        "random": {
+          "episodes": 32,
+          "final_distance_mean": 55.17594289415867,
+          "final_distance_median": 57.09747234186072,
+          "min_distance_mean": 35.05997758548675,
+          "agent_within_20_at_end_rate": 0.21875,
+          "native_joint_success_rate": 0.21875,
+          "block_displacement_mean": 2.4030481309645135,
+          "path_length_mean": 135.43366851451782,
+          "mean_act_seconds": 3.259503362500977e-05
+        },
+        "oracle_p": {
+          "episodes": 32,
+          "final_distance_mean": 13.206100137131557,
+          "final_distance_median": 11.393826586000309,
+          "min_distance_mean": 13.206100137131557,
+          "agent_within_20_at_end_rate": 1.0,
+          "native_joint_success_rate": 1.0,
+          "block_displacement_mean": 0.5321999565126013,
+          "path_length_mean": 36.80791200094821,
+          "mean_act_seconds": 4.3939583065366605e-05
+        },
+        "latent_mpc_partition_step0": {
+          "episodes": 32,
+          "final_distance_mean": 141.38596900733927,
+          "final_distance_median": 109.06322398474845,
+          "min_distance_mean": 37.583626789884676,
+          "agent_within_20_at_end_rate": 0.09375,
+          "native_joint_success_rate": 0.09375,
+          "block_displacement_mean": 7.848490638749819,
+          "path_length_mean": 196.58958018894853,
+          "mean_act_seconds": 0.11717361579842292
+        },
+        "latent_mpc_partition_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 45.139232051819576,
+          "final_distance_median": 23.470416181642104,
+          "min_distance_mean": 24.514159918068998,
+          "agent_within_20_at_end_rate": 0.46875,
+          "native_joint_success_rate": 0.46875,
+          "block_displacement_mean": 0.5141882152591543,
+          "path_length_mean": 80.0332296919791,
+          "mean_act_seconds": 0.11610354864574218
+        },
+        "latent_mpc_blockviahead_step0": {
+          "episodes": 32,
+          "final_distance_mean": 141.38596900733927,
+          "final_distance_median": 109.06322398474845,
+          "min_distance_mean": 37.583626789884676,
+          "agent_within_20_at_end_rate": 0.09375,
+          "native_joint_success_rate": 0.09375,
+          "block_displacement_mean": 7.848490638749819,
+          "path_length_mean": 196.58958018894853,
+          "mean_act_seconds": 0.12513858548303838
+        },
+        "latent_mpc_blockviahead_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 33.08518993032342,
+          "final_distance_median": 18.645797766630487,
+          "min_distance_mean": 21.2134432688726,
+          "agent_within_20_at_end_rate": 0.65625,
+          "native_joint_success_rate": 0.65625,
+          "block_displacement_mean": 0.5996694578561155,
+          "path_length_mean": 58.78441297238355,
+          "mean_act_seconds": 0.12591702624929058
+        },
+        "latent_mpc_noblockterm_step0": {
+          "episodes": 32,
+          "final_distance_mean": 141.38596900733927,
+          "final_distance_median": 109.06322398474845,
+          "min_distance_mean": 37.583626789884676,
+          "agent_within_20_at_end_rate": 0.09375,
+          "native_joint_success_rate": 0.09375,
+          "block_displacement_mean": 7.848490638749819,
+          "path_length_mean": 196.58958018894853,
+          "mean_act_seconds": 0.11803099934869957
+        },
+        "latent_mpc_noblockterm_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 41.706919417536625,
+          "final_distance_median": 24.268417165751913,
+          "min_distance_mean": 23.087581537681903,
+          "agent_within_20_at_end_rate": 0.4375,
+          "native_joint_success_rate": 0.4375,
+          "block_displacement_mean": 0.6674312066501444,
+          "path_length_mean": 73.89705421518505,
+          "mean_act_seconds": 0.1192945422813225
+        },
+        "latent_mpc_viaheadseed_step0": {
+          "episodes": 32,
+          "final_distance_mean": 257.23316965791446,
+          "final_distance_median": 289.21985068990205,
+          "min_distance_mean": 43.83236910197755,
+          "agent_within_20_at_end_rate": 0.09375,
+          "native_joint_success_rate": 0.09375,
+          "block_displacement_mean": 13.579586705329774,
+          "path_length_mean": 254.87497623956122,
+          "mean_act_seconds": 0.12614231289063582
+        },
+        "latent_mpc_viaheadseed_step1000": {
+          "episodes": 32,
+          "final_distance_mean": 31.956855996383304,
+          "final_distance_median": 19.10627097209874,
+          "min_distance_mean": 21.832574747590684,
+          "agent_within_20_at_end_rate": 0.53125,
+          "native_joint_success_rate": 0.53125,
+          "block_displacement_mean": 0.40920050845217915,
+          "path_length_mean": 64.46509050018308,
+          "mean_act_seconds": 0.12094643563010604
+        }
+      },
+      "paired_final_distance": [
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -4.860767948180415,
+          "bootstrap_95ci": [
+            -20.953728272524085,
+            13.407715547035778
+          ],
+          "arm_lower_fraction": 0.78125,
+          "median_difference": -26.529583818357885
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -10.036710842339094,
+          "bootstrap_95ci": [
+            -31.30026615632685,
+            13.20702171303955
+          ],
+          "arm_lower_fraction": 0.65625,
+          "median_difference": -30.371510030613116
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "latent_mpc_partition_step0",
+          "n": 32,
+          "mean_difference_canvas": -96.24673695551971,
+          "bootstrap_95ci": [
+            -134.29956187328523,
+            -61.07243713369056
+          ],
+          "arm_lower_fraction": 0.90625,
+          "median_difference": -59.65048620490177
+        },
+        {
+          "arm": "latent_mpc_partition_step1000",
+          "control": "oracle_p",
+          "n": 32,
+          "mean_difference_canvas": 31.933131914688026,
+          "bootstrap_95ci": [
+            15.754872510833733,
+            50.350655168671636
+          ],
+          "arm_lower_fraction": 0.21875,
+          "median_difference": 11.946794214926104
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -16.91481006967657,
+          "bootstrap_95ci": [
+            -29.119999916422685,
+            -1.9519152502169825
+          ],
+          "arm_lower_fraction": 0.875,
+          "median_difference": -31.35420223336949
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -22.09075296383525,
+          "bootstrap_95ci": [
+            -39.733357910603715,
+            -1.4249711426439156
+          ],
+          "arm_lower_fraction": 0.75,
+          "median_difference": -30.69536804068693
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "latent_mpc_blockviahead_step0",
+          "n": 32,
+          "mean_difference_canvas": -108.30077907701585,
+          "bootstrap_95ci": [
+            -143.8749217875033,
+            -74.39502236066902
+          ],
+          "arm_lower_fraction": 0.90625,
+          "median_difference": -79.44934011237241
+        },
+        {
+          "arm": "latent_mpc_blockviahead_step1000",
+          "control": "oracle_p",
+          "n": 32,
+          "mean_difference_canvas": 19.87908979319187,
+          "bootstrap_95ci": [
+            7.6476517193641325,
+            34.509605435675844
+          ],
+          "arm_lower_fraction": 0.40625,
+          "median_difference": 5.909012670142745
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -8.293080582463368,
+          "bootstrap_95ci": [
+            -22.99920054913068,
+            8.614143085161913
+          ],
+          "arm_lower_fraction": 0.8125,
+          "median_difference": -25.731582834248066
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -13.469023476622045,
+          "bootstrap_95ci": [
+            -33.444193825930796,
+            9.11571383674322
+          ],
+          "arm_lower_fraction": 0.71875,
+          "median_difference": -30.003875968916056
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "latent_mpc_noblockterm_step0",
+          "n": 32,
+          "mean_difference_canvas": -99.67904958980266,
+          "bootstrap_95ci": [
+            -137.5380322040438,
+            -63.740870822730926
+          ],
+          "arm_lower_fraction": 0.90625,
+          "median_difference": -57.18806620953172
+        },
+        {
+          "arm": "latent_mpc_noblockterm_step1000",
+          "control": "oracle_p",
+          "n": 32,
+          "mean_difference_canvas": 28.50081928040507,
+          "bootstrap_95ci": [
+            13.930368456779542,
+            45.51793135989489
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 12.982268881354177
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": -18.04314400361669,
+          "bootstrap_95ci": [
+            -28.09567384905184,
+            -5.856865239839316
+          ],
+          "arm_lower_fraction": 0.875,
+          "median_difference": -30.893729027901244
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": -23.21908689777537,
+          "bootstrap_95ci": [
+            -39.44607349795812,
+            -5.683245276680915
+          ],
+          "arm_lower_fraction": 0.71875,
+          "median_difference": -29.273751544638458
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "latent_mpc_viaheadseed_step0",
+          "n": 32,
+          "mean_difference_canvas": -225.27631366153116,
+          "bootstrap_95ci": [
+            -258.94505441818393,
+            -186.49590306565128
+          ],
+          "arm_lower_fraction": 0.9375,
+          "median_difference": -255.10885746050997
+        },
+        {
+          "arm": "latent_mpc_viaheadseed_step1000",
+          "control": "oracle_p",
+          "n": 32,
+          "mean_difference_canvas": 18.750755859251747,
+          "bootstrap_95ci": [
+            8.74654711718371,
+            30.791888967760794
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 7.084314953176754
+        }
+      ],
+      "snapshots": {
+        "partition_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "d57f261628b261c8abf8458664931efac03e9c0c2f20e9ad5daa9600de0dac66",
+          "training_seed": 1211
+        },
+        "partition_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "842fd11147eb5b7327ac6231cf95039469e0a2622b90ff91dc8a956f39763514",
+          "training_seed": 1211
+        },
+        "blockviahead_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "4cdfa216b27910ee896f0010638cd761667807ab924460c67ee6c528c2f82281",
+          "training_seed": 1211
+        },
+        "blockviahead_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "ed078d5c0e3a8e5e769c2ecafb702545f1c80ea4136b2c6beb19d6033bd8a275",
+          "training_seed": 1211
+        },
+        "noblockterm_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "d57f261628b261c8abf8458664931efac03e9c0c2f20e9ad5daa9600de0dac66",
+          "training_seed": 1211
+        },
+        "noblockterm_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "0c8218e688c50dc919569fae01f0f586200259b5c9b98ace290ac971e65b6c89",
+          "training_seed": 1211
+        },
+        "viaheadseed_step0": {
+          "step": 0,
+          "model_safetensors_sha256": "603ef642dfbdd4401bde6936ba90486b6b4661abb4cdbaedc7e8d7cc31262146",
+          "training_seed": 1212
+        },
+        "viaheadseed_step1000": {
+          "step": 1000,
+          "model_safetensors_sha256": "45ea274c6dce117fff5b0982f85f3a74c4d914d7311db9fd3dfcfb0665ccba2e",
+          "training_seed": 1212
+        }
+      },
+      "streaming_checks_passed": true,
+      "elapsed_seconds": 579.7203454971313,
+      "result_sha256": "599200434da2225c08e33a834afbabdca832aed06fbcdb628d6ada6534d8c4c3"
+    }
+  },
+  "interpretation": {
+    "schema_version": 1,
+    "date": "2026-09-28",
+    "unit_label": "T103",
+    "registration": "registration_v1.json",
+    "bands_source": "bands_v1.json",
+    "decision_key": "planner_bound",
+    "registered_next_step": "with an explicit action-conditioned block coordinate as the cost the fixed planner still does not move the block toward its goal on any checkpoint: the bottleneck is the planner's contact and horizon (four ticks, 128 candidates anchored at the agent, no contact in most banks), not the representation; a new representation family is not indicated by this reading; the next unit is a registered planner-side diagnostic (candidate-bank contact fraction, imagination horizon 4 against 8, cost-landscape ranking under the head-space cost on the T38 resets), and the via-head line's registered next reading (the latent loss detached from the block head) stays open",
+    "readings": {
+      "B": {
+        "partition_block": "not_moved",
+        "blockviahead_block": "not_moved",
+        "noblockterm_block": "not_moved",
+        "viaheadseed_block": "not_moved",
+        "partition_full": "not_moved",
+        "blockviahead_full": "not_moved",
+        "noblockterm_full": "not_moved",
+        "viaheadseed_full": "not_moved"
+      },
+      "P": {
+        "partition_full": "same",
+        "blockviahead_full": "same",
+        "noblockterm_full": "same",
+        "viaheadseed_full": "same",
+        "partition_agent": "same",
+        "blockviahead_agent": "same",
+        "noblockterm_agent": "same",
+        "viaheadseed_agent": "same"
+      },
+      "P_counts": {
+        "better": 0,
+        "same": 8,
+        "worse": 0
+      },
+      "C": {
+        "block": false,
+        "full": true
+      }
+    },
+    "bands": {
+      "B": {
+        "partition_block": {
+          "checkpoint": "T94",
+          "cost": "block",
+          "intact_block_head": true,
+          "final_distance_mean": 28.85,
+          "min_distance_mean": 28.75,
+          "block_displacement_mean": 2.01,
+          "block_within_20_at_end_rate": 0.062,
+          "untrained": {
+            "final_distance_mean": 30.11,
+            "block_displacement_mean": 0.42
+          },
+          "whole_latent": {
+            "final_distance_mean": 34.22,
+            "block_displacement_mean": 5.51
+          },
+          "vs_hold": {
+            "mean_difference": -1.2,
+            "ci95": [
+              -3.21,
+              0.0
+            ],
+            "arm_lower_fraction": 0.062
+          },
+          "vs_untrained": {
+            "mean_difference": -1.26,
+            "ci95": [
+              -3.26,
+              -0.01
+            ],
+            "arm_lower_fraction": 0.125
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -5.37,
+            "ci95": [
+              -14.92,
+              0.0
+            ]
+          },
+          "useful": false,
+          "moved_toward_goal": false,
+          "reading": "not_moved",
+          "plans": {
+            "mean_goal_cost": 0.00947,
+            "mean_plan_seconds": 0.0533,
+            "plans": 768
+          },
+          "untrained_plans": {
+            "mean_goal_cost": 0.43999,
+            "mean_plan_seconds": 0.0523,
+            "plans": 768
+          }
+        },
+        "blockviahead_block": {
+          "checkpoint": "T100",
+          "cost": "block",
+          "intact_block_head": false,
+          "final_distance_mean": 29.75,
+          "min_distance_mean": 29.63,
+          "block_displacement_mean": 1.7,
+          "block_within_20_at_end_rate": 0.0,
+          "untrained": {
+            "final_distance_mean": 30.11,
+            "block_displacement_mean": 0.42
+          },
+          "whole_latent": {
+            "final_distance_mean": 30.09,
+            "block_displacement_mean": 0.91
+          },
+          "vs_hold": {
+            "mean_difference": -0.29,
+            "ci95": [
+              -0.7,
+              0.0
+            ],
+            "arm_lower_fraction": 0.094
+          },
+          "vs_untrained": {
+            "mean_difference": -0.35,
+            "ci95": [
+              -0.77,
+              -0.05
+            ],
+            "arm_lower_fraction": 0.156
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -0.34,
+            "ci95": [
+              -0.74,
+              -0.04
+            ]
+          },
+          "useful": false,
+          "moved_toward_goal": false,
+          "reading": "not_moved",
+          "plans": {
+            "mean_goal_cost": 0.00842,
+            "mean_plan_seconds": 0.0601,
+            "plans": 768
+          },
+          "untrained_plans": {
+            "mean_goal_cost": 0.43999,
+            "mean_plan_seconds": 0.0581,
+            "plans": 768
+          }
+        },
+        "noblockterm_block": {
+          "checkpoint": "T101",
+          "cost": "block",
+          "intact_block_head": true,
+          "final_distance_mean": 29.42,
+          "min_distance_mean": 29.32,
+          "block_displacement_mean": 1.56,
+          "block_within_20_at_end_rate": 0.031,
+          "untrained": {
+            "final_distance_mean": 30.11,
+            "block_displacement_mean": 0.42
+          },
+          "whole_latent": {
+            "final_distance_mean": 30.05,
+            "block_displacement_mean": 0.78
+          },
+          "vs_hold": {
+            "mean_difference": -0.63,
+            "ci95": [
+              -1.88,
+              0.0
+            ],
+            "arm_lower_fraction": 0.031
+          },
+          "vs_untrained": {
+            "mean_difference": -0.68,
+            "ci95": [
+              -1.99,
+              0.0
+            ],
+            "arm_lower_fraction": 0.094
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -0.63,
+            "ci95": [
+              -1.88,
+              0.0
+            ]
+          },
+          "useful": false,
+          "moved_toward_goal": false,
+          "reading": "not_moved",
+          "plans": {
+            "mean_goal_cost": 0.01066,
+            "mean_plan_seconds": 0.0836,
+            "plans": 768
+          },
+          "untrained_plans": {
+            "mean_goal_cost": 0.43999,
+            "mean_plan_seconds": 0.0856,
+            "plans": 768
+          }
+        },
+        "viaheadseed_block": {
+          "checkpoint": "T102",
+          "cost": "block",
+          "intact_block_head": false,
+          "final_distance_mean": 31.44,
+          "min_distance_mean": 28.96,
+          "block_displacement_mean": 5.9,
+          "block_within_20_at_end_rate": 0.031,
+          "untrained": {
+            "final_distance_mean": 33.09,
+            "block_displacement_mean": 6.87
+          },
+          "whole_latent": {
+            "final_distance_mean": 30.15,
+            "block_displacement_mean": 0.98
+          },
+          "vs_hold": {
+            "mean_difference": 1.39,
+            "ci95": [
+              -0.96,
+              5.13
+            ],
+            "arm_lower_fraction": 0.094
+          },
+          "vs_untrained": {
+            "mean_difference": -1.66,
+            "ci95": [
+              -7.82,
+              3.85
+            ],
+            "arm_lower_fraction": 0.125
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": 1.29,
+            "ci95": [
+              -1.06,
+              5.06
+            ]
+          },
+          "useful": false,
+          "moved_toward_goal": false,
+          "reading": "not_moved",
+          "plans": {
+            "mean_goal_cost": 0.00762,
+            "mean_plan_seconds": 0.0967,
+            "plans": 768
+          },
+          "untrained_plans": {
+            "mean_goal_cost": 0.02277,
+            "mean_plan_seconds": 0.0921,
+            "plans": 768
+          }
+        },
+        "partition_full": {
+          "checkpoint": "T94",
+          "cost": "full",
+          "intact_block_head": true,
+          "final_distance_mean": 30.05,
+          "min_distance_mean": 29.95,
+          "block_displacement_mean": 0.78,
+          "block_within_20_at_end_rate": 0.0,
+          "untrained": {
+            "final_distance_mean": 39.29,
+            "block_displacement_mean": 13.31
+          },
+          "whole_latent": {
+            "final_distance_mean": 34.22,
+            "block_displacement_mean": 5.51
+          },
+          "vs_hold": {
+            "mean_difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "arm_lower_fraction": 0.0
+          },
+          "vs_untrained": {
+            "mean_difference": -9.24,
+            "ci95": [
+              -20.67,
+              -1.28
+            ],
+            "arm_lower_fraction": 0.156
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -4.17,
+            "ci95": [
+              -12.51,
+              0.0
+            ]
+          },
+          "useful": false,
+          "moved_toward_goal": false,
+          "reading": "not_moved",
+          "plans": {
+            "mean_goal_cost": 0.00464,
+            "mean_plan_seconds": 0.0545,
+            "plans": 768
+          },
+          "untrained_plans": {
+            "mean_goal_cost": 0.27966,
+            "mean_plan_seconds": 0.0532,
+            "plans": 768
+          }
+        },
+        "blockviahead_full": {
+          "checkpoint": "T100",
+          "cost": "full",
+          "intact_block_head": false,
+          "final_distance_mean": 30.05,
+          "min_distance_mean": 29.95,
+          "block_displacement_mean": 0.78,
+          "block_within_20_at_end_rate": 0.0,
+          "untrained": {
+            "final_distance_mean": 39.29,
+            "block_displacement_mean": 13.31
+          },
+          "whole_latent": {
+            "final_distance_mean": 30.09,
+            "block_displacement_mean": 0.91
+          },
+          "vs_hold": {
+            "mean_difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "arm_lower_fraction": 0.0
+          },
+          "vs_untrained": {
+            "mean_difference": -9.24,
+            "ci95": [
+              -20.67,
+              -1.28
+            ],
+            "arm_lower_fraction": 0.156
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -0.04,
+            "ci95": [
+              -0.13,
+              0.0
+            ]
+          },
+          "useful": false,
+          "moved_toward_goal": false,
+          "reading": "not_moved",
+          "plans": {
+            "mean_goal_cost": 0.00468,
+            "mean_plan_seconds": 0.0638,
+            "plans": 768
+          },
+          "untrained_plans": {
+            "mean_goal_cost": 0.27966,
+            "mean_plan_seconds": 0.0592,
+            "plans": 768
+          }
+        },
+        "noblockterm_full": {
+          "checkpoint": "T101",
+          "cost": "full",
+          "intact_block_head": true,
+          "final_distance_mean": 30.05,
+          "min_distance_mean": 29.95,
+          "block_displacement_mean": 0.78,
+          "block_within_20_at_end_rate": 0.0,
+          "untrained": {
+            "final_distance_mean": 39.29,
+            "block_displacement_mean": 13.31
+          },
+          "whole_latent": {
+            "final_distance_mean": 30.05,
+            "block_displacement_mean": 0.78
+          },
+          "vs_hold": {
+            "mean_difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "arm_lower_fraction": 0.0
+          },
+          "vs_untrained": {
+            "mean_difference": -9.24,
+            "ci95": [
+              -20.67,
+              -1.28
+            ],
+            "arm_lower_fraction": 0.156
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -0.0,
+            "ci95": [
+              -0.0,
+              0.0
+            ]
+          },
+          "useful": false,
+          "moved_toward_goal": false,
+          "reading": "not_moved",
+          "plans": {
+            "mean_goal_cost": 0.00484,
+            "mean_plan_seconds": 0.0852,
+            "plans": 768
+          },
+          "untrained_plans": {
+            "mean_goal_cost": 0.27966,
+            "mean_plan_seconds": 0.0861,
+            "plans": 768
+          }
+        },
+        "viaheadseed_full": {
+          "checkpoint": "T102",
+          "cost": "full",
+          "intact_block_head": false,
+          "final_distance_mean": 30.05,
+          "min_distance_mean": 29.95,
+          "block_displacement_mean": 0.78,
+          "block_within_20_at_end_rate": 0.0,
+          "untrained": {
+            "final_distance_mean": 36.5,
+            "block_displacement_mean": 10.92
+          },
+          "whole_latent": {
+            "final_distance_mean": 30.15,
+            "block_displacement_mean": 0.98
+          },
+          "vs_hold": {
+            "mean_difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "arm_lower_fraction": 0.0
+          },
+          "vs_untrained": {
+            "mean_difference": -6.46,
+            "ci95": [
+              -15.84,
+              0.33
+            ],
+            "arm_lower_fraction": 0.125
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -0.1,
+            "ci95": [
+              -0.3,
+              0.0
+            ]
+          },
+          "useful": false,
+          "moved_toward_goal": false,
+          "reading": "not_moved",
+          "plans": {
+            "mean_goal_cost": 0.00388,
+            "mean_plan_seconds": 0.0978,
+            "plans": 768
+          },
+          "untrained_plans": {
+            "mean_goal_cost": 0.04388,
+            "mean_plan_seconds": 0.0946,
+            "plans": 768
+          }
+        }
+      },
+      "P": {
+        "partition_full": {
+          "checkpoint": "T94",
+          "cost": "full",
+          "final_distance_mean": 44.63,
+          "final_distance_median": 26.34,
+          "agent_within_20_at_end_rate": 0.438,
+          "untrained_final_distance_mean": 148.03,
+          "whole_latent_final_distance_mean": 47.52,
+          "vs_hold": {
+            "mean_difference": -5.37,
+            "ci95": [
+              -20.88,
+              12.45
+            ],
+            "arm_lower_fraction": 0.781
+          },
+          "vs_untrained": {
+            "mean_difference": -103.4,
+            "ci95": [
+              -139.47,
+              -69.79
+            ],
+            "arm_lower_fraction": 0.781
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -2.88,
+            "ci95": [
+              -21.85,
+              17.04
+            ]
+          },
+          "usefulness_met": false,
+          "band": "same",
+          "plans": {
+            "mean_goal_cost": 0.00717,
+            "mean_plan_seconds": 0.0845,
+            "plans": 329
+          }
+        },
+        "blockviahead_full": {
+          "checkpoint": "T100",
+          "cost": "full",
+          "final_distance_mean": 32.83,
+          "final_distance_median": 19.67,
+          "agent_within_20_at_end_rate": 0.656,
+          "untrained_final_distance_mean": 148.03,
+          "whole_latent_final_distance_mean": 40.11,
+          "vs_hold": {
+            "mean_difference": -17.17,
+            "ci95": [
+              -28.59,
+              -3.47
+            ],
+            "arm_lower_fraction": 0.875
+          },
+          "vs_untrained": {
+            "mean_difference": -115.2,
+            "ci95": [
+              -148.59,
+              -81.68
+            ],
+            "arm_lower_fraction": 0.875
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -7.28,
+            "ci95": [
+              -18.89,
+              3.97
+            ]
+          },
+          "usefulness_met": true,
+          "band": "same",
+          "plans": {
+            "mean_goal_cost": 0.0052,
+            "mean_plan_seconds": 0.0938,
+            "plans": 243
+          }
+        },
+        "noblockterm_full": {
+          "checkpoint": "T101",
+          "cost": "full",
+          "final_distance_mean": 40.51,
+          "final_distance_median": 23.37,
+          "agent_within_20_at_end_rate": 0.438,
+          "untrained_final_distance_mean": 148.03,
+          "whole_latent_final_distance_mean": 51.28,
+          "vs_hold": {
+            "mean_difference": -9.49,
+            "ci95": [
+              -23.72,
+              7.1
+            ],
+            "arm_lower_fraction": 0.812
+          },
+          "vs_untrained": {
+            "mean_difference": -107.53,
+            "ci95": [
+              -142.88,
+              -73.41
+            ],
+            "arm_lower_fraction": 0.875
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -10.78,
+            "ci95": [
+              -29.0,
+              8.33
+            ]
+          },
+          "usefulness_met": false,
+          "band": "same",
+          "plans": {
+            "mean_goal_cost": 0.00677,
+            "mean_plan_seconds": 0.0884,
+            "plans": 335
+          }
+        },
+        "viaheadseed_full": {
+          "checkpoint": "T102",
+          "cost": "full",
+          "final_distance_mean": 31.6,
+          "final_distance_median": 18.87,
+          "agent_within_20_at_end_rate": 0.562,
+          "untrained_final_distance_mean": 221.91,
+          "whole_latent_final_distance_mean": 37.89,
+          "vs_hold": {
+            "mean_difference": -18.4,
+            "ci95": [
+              -28.25,
+              -6.52
+            ],
+            "arm_lower_fraction": 0.875
+          },
+          "vs_untrained": {
+            "mean_difference": -190.31,
+            "ci95": [
+              -226.8,
+              -150.71
+            ],
+            "arm_lower_fraction": 0.938
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -6.29,
+            "ci95": [
+              -17.27,
+              4.24
+            ]
+          },
+          "usefulness_met": true,
+          "band": "same",
+          "plans": {
+            "mean_goal_cost": 0.00376,
+            "mean_plan_seconds": 0.097,
+            "plans": 275
+          }
+        },
+        "partition_agent": {
+          "checkpoint": "T94",
+          "cost": "agent",
+          "final_distance_mean": 45.14,
+          "final_distance_median": 23.47,
+          "agent_within_20_at_end_rate": 0.469,
+          "untrained_final_distance_mean": 141.39,
+          "whole_latent_final_distance_mean": 47.52,
+          "vs_hold": {
+            "mean_difference": -4.86,
+            "ci95": [
+              -20.95,
+              13.41
+            ],
+            "arm_lower_fraction": 0.781
+          },
+          "vs_untrained": {
+            "mean_difference": -96.25,
+            "ci95": [
+              -134.3,
+              -61.07
+            ],
+            "arm_lower_fraction": 0.906
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -2.38,
+            "ci95": [
+              -21.66,
+              17.99
+            ]
+          },
+          "usefulness_met": false,
+          "band": "same",
+          "plans": {
+            "mean_goal_cost": 0.00912,
+            "mean_plan_seconds": 0.0831,
+            "plans": 315
+          }
+        },
+        "blockviahead_agent": {
+          "checkpoint": "T100",
+          "cost": "agent",
+          "final_distance_mean": 33.09,
+          "final_distance_median": 18.65,
+          "agent_within_20_at_end_rate": 0.656,
+          "untrained_final_distance_mean": 141.39,
+          "whole_latent_final_distance_mean": 40.11,
+          "vs_hold": {
+            "mean_difference": -16.91,
+            "ci95": [
+              -29.12,
+              -1.95
+            ],
+            "arm_lower_fraction": 0.875
+          },
+          "vs_untrained": {
+            "mean_difference": -108.3,
+            "ci95": [
+              -143.87,
+              -74.4
+            ],
+            "arm_lower_fraction": 0.906
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -7.02,
+            "ci95": [
+              -19.12,
+              5.05
+            ]
+          },
+          "usefulness_met": true,
+          "band": "same",
+          "plans": {
+            "mean_goal_cost": 0.00576,
+            "mean_plan_seconds": 0.0937,
+            "plans": 247
+          }
+        },
+        "noblockterm_agent": {
+          "checkpoint": "T101",
+          "cost": "agent",
+          "final_distance_mean": 41.71,
+          "final_distance_median": 24.27,
+          "agent_within_20_at_end_rate": 0.438,
+          "untrained_final_distance_mean": 141.39,
+          "whole_latent_final_distance_mean": 51.28,
+          "vs_hold": {
+            "mean_difference": -8.29,
+            "ci95": [
+              -23.0,
+              8.61
+            ],
+            "arm_lower_fraction": 0.812
+          },
+          "vs_untrained": {
+            "mean_difference": -99.68,
+            "ci95": [
+              -137.54,
+              -63.74
+            ],
+            "arm_lower_fraction": 0.906
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -9.58,
+            "ci95": [
+              -27.81,
+              9.67
+            ]
+          },
+          "usefulness_met": false,
+          "band": "same",
+          "plans": {
+            "mean_goal_cost": 0.00768,
+            "mean_plan_seconds": 0.0868,
+            "plans": 330
+          }
+        },
+        "viaheadseed_agent": {
+          "checkpoint": "T102",
+          "cost": "agent",
+          "final_distance_mean": 31.96,
+          "final_distance_median": 19.11,
+          "agent_within_20_at_end_rate": 0.531,
+          "untrained_final_distance_mean": 257.23,
+          "whole_latent_final_distance_mean": 37.89,
+          "vs_hold": {
+            "mean_difference": -18.04,
+            "ci95": [
+              -28.1,
+              -5.86
+            ],
+            "arm_lower_fraction": 0.875
+          },
+          "vs_untrained": {
+            "mean_difference": -225.28,
+            "ci95": [
+              -258.95,
+              -186.5
+            ],
+            "arm_lower_fraction": 0.938
+          },
+          "vs_whole_latent_paired": {
+            "n": 32,
+            "mean_difference": -5.94,
+            "ci95": [
+              -16.43,
+              4.01
+            ]
+          },
+          "usefulness_met": true,
+          "band": "same",
+          "plans": {
+            "mean_goal_cost": 0.00569,
+            "mean_plan_seconds": 0.0869,
+            "plans": 290
+          }
+        }
+      },
+      "C": {
+        "block": {
+          "ordering_by_displacement": [
+            {
+              "checkpoint": "T102",
+              "intact_head": false,
+              "displacement": 5.9,
+              "final_distance": 31.44
+            },
+            {
+              "checkpoint": "T94",
+              "intact_head": true,
+              "displacement": 2.01,
+              "final_distance": 28.85
+            },
+            {
+              "checkpoint": "T100",
+              "intact_head": false,
+              "displacement": 1.7,
+              "final_distance": 29.75
+            },
+            {
+              "checkpoint": "T101",
+              "intact_head": true,
+              "displacement": 1.56,
+              "final_distance": 29.42
+            }
+          ],
+          "intact_heads_move_at_least_as_far": false
+        },
+        "full": {
+          "ordering_by_displacement": [
+            {
+              "checkpoint": "T94",
+              "intact_head": true,
+              "displacement": 0.78,
+              "final_distance": 30.05
+            },
+            {
+              "checkpoint": "T100",
+              "intact_head": false,
+              "displacement": 0.78,
+              "final_distance": 30.05
+            },
+            {
+              "checkpoint": "T101",
+              "intact_head": true,
+              "displacement": 0.78,
+              "final_distance": 30.05
+            },
+            {
+              "checkpoint": "T102",
+              "intact_head": false,
+              "displacement": 0.78,
+              "final_distance": 30.05
+            }
+          ],
+          "intact_heads_move_at_least_as_far": true
+        }
+      },
+      "Q": {
+        "references": {
+          "block": {
+            "hold": {
+              "final_distance_mean": 30.048,
+              "final_distance_median": 30.0,
+              "min_distance_mean": 29.952,
+              "block_within_20_at_end_rate": 0.0,
+              "block_within_20_and_angle_at_end_rate": 0.0,
+              "block_angle_error_final_mean": 0.001,
+              "agent_distance_to_start_final_mean": 0.0,
+              "native_joint_success_rate": 0.0,
+              "block_displacement_mean": 0.777,
+              "path_length_mean": 0.0,
+              "mean_act_seconds": 0.0
+            },
+            "random": {
+              "final_distance_mean": 30.048,
+              "final_distance_median": 30.0,
+              "min_distance_mean": 29.952,
+              "block_within_20_at_end_rate": 0.0,
+              "block_within_20_and_angle_at_end_rate": 0.0,
+              "block_angle_error_final_mean": 0.001,
+              "agent_distance_to_start_final_mean": 52.742,
+              "native_joint_success_rate": 0.0,
+              "block_displacement_mean": 0.777,
+              "path_length_mean": 225.404,
+              "mean_act_seconds": 0.0
+            },
+            "oracle_push": {
+              "final_distance_mean": 29.859,
+              "final_distance_median": 30.0,
+              "min_distance_mean": 23.092,
+              "block_within_20_at_end_rate": 0.312,
+              "block_within_20_and_angle_at_end_rate": 0.312,
+              "block_angle_error_final_mean": 0.478,
+              "agent_distance_to_start_final_mean": 222.213,
+              "native_joint_success_rate": 0.0,
+              "block_displacement_mean": 23.018,
+              "path_length_mean": 275.73,
+              "mean_act_seconds": 0.0
+            }
+          },
+          "position": {
+            "hold": {
+              "final_distance_mean": 50.0,
+              "final_distance_median": 50.0,
+              "min_distance_mean": 50.0,
+              "agent_within_20_at_end_rate": 0.0,
+              "native_joint_success_rate": 0.0,
+              "block_displacement_mean": 0.843,
+              "path_length_mean": 0.0,
+              "mean_act_seconds": 0.0
+            },
+            "random": {
+              "final_distance_mean": 55.176,
+              "final_distance_median": 57.097,
+              "min_distance_mean": 35.06,
+              "agent_within_20_at_end_rate": 0.219,
+              "native_joint_success_rate": 0.219,
+              "block_displacement_mean": 2.403,
+              "path_length_mean": 135.434,
+              "mean_act_seconds": 0.0
+            },
+            "oracle_p": {
+              "final_distance_mean": 13.206,
+              "final_distance_median": 11.394,
+              "min_distance_mean": 13.206,
+              "agent_within_20_at_end_rate": 1.0,
+              "native_joint_success_rate": 1.0,
+              "block_displacement_mean": 0.532,
+              "path_length_mean": 36.808,
+              "mean_act_seconds": 0.0
+            }
+          }
+        }
+      }
+    },
+    "same_pairs_as_comparators": {
+      "block_block": true,
+      "block_full": true,
+      "position_full": true,
+      "position_agent": true
+    },
+    "results": {
+      "block_block": {
+        "file": "control_block_block_v1.json",
+        "elapsed_seconds": 864.1,
+        "wrapper": {
+          "script_sha256": "787a74187b3f2a33dd0c9f035684ef437a015371e84ba9f381f298898f5c60a4",
+          "original_script_sha256": "6fe3a5d314ffa5430da19f50cf817b09364df0b2fd909c46ab6d069cd74587e0",
+          "planner_class_source_sha256": "13c434266b0b084d21e50a5ca7fc82e3e31b428f879db69f407bf9011188e276",
+          "goal_distance": "head-space (belief-path heads on the imagined terminal belief against the embedding heads on the goal embedding)",
+          "terms": [
+            "block"
+          ]
+        },
+        "streaming_checks_passed": true
+      },
+      "block_full": {
+        "file": "control_block_full_v1.json",
+        "elapsed_seconds": 874.6,
+        "wrapper": {
+          "script_sha256": "787a74187b3f2a33dd0c9f035684ef437a015371e84ba9f381f298898f5c60a4",
+          "original_script_sha256": "6fe3a5d314ffa5430da19f50cf817b09364df0b2fd909c46ab6d069cd74587e0",
+          "planner_class_source_sha256": "13c434266b0b084d21e50a5ca7fc82e3e31b428f879db69f407bf9011188e276",
+          "goal_distance": "head-space (belief-path heads on the imagined terminal belief against the embedding heads on the goal embedding)",
+          "terms": [
+            "agent",
+            "block"
+          ]
+        },
+        "streaming_checks_passed": true
+      },
+      "position_full": {
+        "file": "control_position_full_v1.json",
+        "elapsed_seconds": 577.6,
+        "wrapper": {
+          "script_sha256": "79f9276b9c6bbbda5c6d9a6145048041cad3155549e2ab3d7310ef43f94cd684",
+          "original_script_sha256": "ca43407f4eaf627d1d1c63af94b7d3430e2ec5934a36153db6fe42ada42255f0",
+          "planner_class_source_sha256": "13c434266b0b084d21e50a5ca7fc82e3e31b428f879db69f407bf9011188e276",
+          "goal_distance": "head-space (belief-path heads on the imagined terminal belief against the embedding heads on the goal embedding)",
+          "terms": [
+            "agent",
+            "block"
+          ]
+        },
+        "streaming_checks_passed": true
+      },
+      "position_agent": {
+        "file": "control_position_agent_v1.json",
+        "elapsed_seconds": 579.7,
+        "wrapper": {
+          "script_sha256": "79f9276b9c6bbbda5c6d9a6145048041cad3155549e2ab3d7310ef43f94cd684",
+          "original_script_sha256": "ca43407f4eaf627d1d1c63af94b7d3430e2ec5934a36153db6fe42ada42255f0",
+          "planner_class_source_sha256": "13c434266b0b084d21e50a5ca7fc82e3e31b428f879db69f407bf9011188e276",
+          "goal_distance": "head-space (belief-path heads on the imagined terminal belief against the embedding heads on the goal embedding)",
+          "terms": [
+            "agent"
+          ]
+        },
+        "streaming_checks_passed": true
+      }
+    }
+  },
+  "code_change": {
+    "files": [
+      "src/sensorimotor_lab/control/latent_mpc.py"
+    ],
+    "added": "LatentMPCConfig.cost_space (latent / heads) and head_terms; head_space_goal; head_space_errors; plan_latent under cost_space=heads",
+    "tests": "tests/test_head_space_planner.py (5 tests: the goal in the heads' coordinates and its requirements; the per-step errors as the mean of the named head distances; the CEM under the head cost scores its own rollout, the latent cost unchanged, the weighted mode; invalid configurations; the heads required); the planner and partition test files pass alongside (57)",
+    "public_docs": "documented at closeout"
+  },
+  "provenance": {
+    "registration_sha256": "a5801e0af9eba9f5c8a7c9a5ea4584beb9c4e568a3e8c66e097800325814796a",
+    "registration_preceded_outcomes": true,
+    "interpretation_sha256": "c4506be8ebe66a33c4665415a87862afca2f53fecccfe28f9992f65ba34878ea",
+    "tensor_files_copied_to_workstation": true,
+    "tensor_copy_note": "the snapshots were downloaded for the earlier units' registered CPU follow-ups (receipts v23, v29, v30, v31); no weights are published",
+    "source_identity_semantics": "Recorded execution version; subsequent checkout changes do not relabel this result."
+  },
+  "boundaries": [
+    "A CPU evaluation of a planner cost on existing checkpoints; no training, one seed per checkpoint (two seeds of the via-head structure), 32 cases per task; not a multi-seed conclusion and not a campaign freeze.",
+    "The head-space cost reads the belief-path heads that the objective trains on the same recipe; it is a change of the planner's cost, not of the representation; the whole-latent arms keep their registered results and are the comparators on the same pairs.",
+    "The block-goal usefulness criterion is the registered two-comparator criterion (holding still and the own untrained arm); moved toward the goal is a descriptive reading registered in advance, not a gate.",
+    "The position-side bands read differences against the recorded seed spread of the planner (2.2 canvas units on the via-head recipe); the spread of the other recipes is unmeasured.",
+    "Every earlier registered run, control evaluation and diagnostic keeps its result; this unit does not relabel any of them; no gate is declared."
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-04",
+  "unit_label": "T130",
+  "scope": "replication_package_for_the_sensorimotor_v1_main_stage_result",
+  "report": "sensorimotor_v1_main_stage_report.md",
+  "result_of_record": {
+    "path": "final_access_20261004.json",
+    "sha256": "82ae4d4b53fb80f1c6a35bacbac7946af4f93c4a73d5761ffc798ca1b444cbc6",
+    "decision_key": "main_effects_only",
+    "threshold_percentage_points": 24.6
+  },
+  "protocol": {
+    "id": "sensorimotor-v1",
+    "revision": "draft-2026-09-11.8",
+    "freeze": {
+      "artifact": "../protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "identity_sha256": "09ae1adbfaedf5ae47b0485db50f87330b4e2e900be5c44fb8a6951772309845",
+      "record": "freeze_20261001_v3.json",
+      "supersedes": [
+        "freeze_20261001_v2.json",
+        "freeze_20261001.json"
+      ]
+    }
+  },
+  "source": {
+    "bundle": {
+      "archive_sha256": "839f3e3120e80560bbc40a74a0a872549143d3d211e01d647a5fd49fba9302ab",
+      "manifest_sha256": "5529e567d66084fd0aff451653a280f15ec57c0746d6f8034ff2a5edb680b587",
+      "file_count": 259,
+      "scope": "configs, pyproject.toml, scripts, src of the checkout at the freeze (the bundle form the sessions upload); equals the version-2 snapshot plus scripts/evaluate_dev_loss.py (offline developer loss; not imported by training); the matrix session's bundle must reproduce this manifest hash"
+    },
+    "evaluator_sha256": "f579e91ef2e50d1c1f860efc31b7dfefa2773638412af98ed30d332a064892f2",
+    "po_policy_sha256": "2552222d0157a11fc3f3762466405bf3fb32dd6be28f0f0e5aa5d921af020b7a",
+    "evaluator_flags": [
+      "--split train",
+      "--allow-foreign-corpus"
+    ],
+    "note": "the evaluator of record is the bundle's scripts/evaluate_po_policy.py at the hash above (every final report records it); the checkout's copy was edited after the outcomes to surface the foreign-corpus record at the top level of the report bindings"
+  },
+  "developer_corpus": {
+    "record": "po_cue_index_symbol_corpus_20260930.json",
+    "family_manifest_sha256": "ee00794a059d16028eff2c0de35bdf5b207f5f95e42f06865e20f30b8e388964",
+    "episode_manifest_file_sha256": "aecb1197632b07f0e4fcf6d025e6925f1493140c6556c1ba72c9a21ebf8ca37c",
+    "dataset_id": "po-scripted-developer-ee00794a059d1602",
+    "image_shape": [
+      3,
+      288,
+      224
+    ],
+    "teacher": "evaluator_selected_recorded_correct_route",
+    "cue_assets_sha256": [
+      "85fc34fc448cdd0b7d3f3048a3a56737222017a01779a182c668d5a5b131e81e",
+      "9117218b2c416e805ce7975dbbe3621994f497f5337570973c50394f6234f3a5"
+    ],
+    "split": "600 train / 192 developer episodes; 198 families",
+    "episode_manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+    "note": "episode_manifest_sha256 is the dataset_hash every checkpoint config carries and the training_dataset_hash in the final reports' foreign_corpus record; episode_manifest_file_sha256 is the hash of the manifest file itself"
+  },
+  "final_corpus": {
+    "store_archive_path": "final/public-final-a2-v1/po_cue_index_symbol_final_20261004_v1.zip",
+    "archive_sha256": "875d610de716ecd95783ffd2d220363fbdd0af4851f047737b153bb8f16ec651",
+    "episode_manifest_sha256": "9cd050fddaee1be3697f6f78264fd45d6bde30c589634102ee8f19cb4bfd3483",
+    "family_manifest_sha256": "af19c319da09dc5e581a631ee3d6aeeb871603f06feff7e632a2b38a32d93833",
+    "families_passed": 36,
+    "families_failed": 12,
+    "episodes": 144,
+    "construction_and_validation_reports": [
+      "final/public-final-a2-v1/construction_final_v1.json",
+      "final/public-final-a2-v1/validation_a_final_v1.json",
+      "final/public-final-a2-v1/validation_b_final_v1.json",
+      "final/public-final-a2-v1/po_families_final_v1.json"
+    ],
+    "roots": {
+      "center_root": 360928,
+      "family_root": 360901,
+      "cue_root": 360902,
+      "split_seed": 360903,
+      "derivation": "the registered final-reserved center root (360928) is the developer center root (260928) plus 100,000; the family, cue and split roots follow the same offset from the registered developer roots (260901 / 260902 / 260903); distinct from every earlier root"
+    },
+    "cue_code": "index_symbol",
+    "split_label_note": "every final component carries the train label (builder constraint); the evaluator reads --split train; nothing trains on this corpus"
+  },
+  "checkpoints": [
+    {
+      "key": "final_A00_s1211",
+      "arm": "A00",
+      "seed": 1211,
+      "selected_stage": 4,
+      "store_path": "runs/learning-20260911/public-matrix3-s1211-v1/A00/stage4/step_00001000",
+      "snapshot_manifest_sha256": "e27992eff03c12c1362c40aaec59ec967409ae8a3c6523ab23e0f131ef078958",
+      "config_sha256": "14a568023e472f820fbcb3b4b4e16ebd5d9a9b96247476b16c43189bbc837d1e",
+      "developer_S": 0.9375,
+      "final_F": 0.9583
+    },
+    {
+      "key": "final_A10_s1211",
+      "arm": "A10",
+      "seed": 1211,
+      "selected_stage": 2,
+      "store_path": "runs/learning-20260911/public-matrix3-s1211-v1/A10/stage2/step_00001000",
+      "snapshot_manifest_sha256": "87158d0118b9cbfc0089eaf01ae54e4166bddbd1534b800d83acb422fe6c8ba1",
+      "config_sha256": "d559665c25406c66906dbb00a16cd73c72e98e5b1b7022af5b1b42ba51ff5b67",
+      "developer_S": 0.875,
+      "final_F": 0.9375
+    },
+    {
+      "key": "final_A01_s1211",
+      "arm": "A01",
+      "seed": 1211,
+      "selected_stage": 3,
+      "store_path": "runs/learning-20260911/public-matrix3-s1211-v1/A01/stage3/step_00001000",
+      "snapshot_manifest_sha256": "97e2f49b3a4fb4900d76789eb7ff63cf053c769bf8750ea7da186f852ebbad64",
+      "config_sha256": "0e808f1f74a3bcaa5219cd4dc6b8a504b47f39743d78f6dccec073d7054fea13",
+      "developer_S": 0.4688,
+      "final_F": 0.4167
+    },
+    {
+      "key": "final_A11_s1211",
+      "arm": "A11",
+      "seed": 1211,
+      "selected_stage": 2,
+      "store_path": "runs/learning-20260911/public-matrix3-s1211-v1/A11/stage2/step_00001000",
+      "snapshot_manifest_sha256": "bcfb1272b07f8aadac31e1ddaa29c74e9c7dc34cd56b350c67370c38701f2a9b",
+      "config_sha256": "24c2c42a273f892aa771908711161672c247039e38f4fc2e2cc5d409f0f20f9f",
+      "developer_S": 0.8281,
+      "final_F": 0.7569
+    },
+    {
+      "key": "final_reactive_s1211",
+      "arm": "reactive",
+      "seed": 1211,
+      "selected_stage": 3,
+      "store_path": "runs/learning-20260911/public-matrix3-s1211-v1/reactive/stage3/step_00001000",
+      "snapshot_manifest_sha256": "411e72460537f754565b8c3fa1f52c8c8da004eaec35b95788a33abfbbe98bc9",
+      "config_sha256": "4dbab5df1b1947068a0bd9475e9fc1b1303a48d6a79b802933837e5cfc83bbc7",
+      "developer_S": 0.0,
+      "final_F": 0.0
+    },
+    {
+      "key": "final_A00_s1212",
+      "arm": "A00",
+      "seed": 1212,
+      "selected_stage": 2,
+      "store_path": "runs/learning-20260911/public-matrix3-s1212-v1/A00/stage2/step_00001000",
+      "snapshot_manifest_sha256": "f9be112788c715ce9e4de7b99389fae94998b96f0ec11caf45da2c344730a30e",
+      "config_sha256": "6dad982e39eb94c910e6567e256282fa173eaf46153c1f35f965672f7f109663",
+      "developer_S": 0.7135,
+      "final_F": 0.8056
+    },
+    {
+      "key": "final_A10_s1212",
+      "arm": "A10",
+      "seed": 1212,
+      "selected_stage": 4,
+      "store_path": "runs/learning-20260911/public-matrix3-s1212-v1/A10/stage4/step_00001000",
+      "snapshot_manifest_sha256": "77e1ff8d7187669b53e8e1c435416f114527cd564e9cc13b3ef86d8d3cbab806",
+      "config_sha256": "3c5961f2d14dd92d2512d3bb137951f1af634e293c87860e1ab67fc59bf696fe",
+      "developer_S": 0.0,
+      "final_F": 0.0
+    },
+    {
+      "key": "final_A01_s1212",
+      "arm": "A01",
+      "seed": 1212,
+      "selected_stage": 4,
+      "store_path": "runs/learning-20260911/public-matrix3-s1212-v1/A01/stage4/step_00001000",
+      "snapshot_manifest_sha256": "7dd7bb476044cb8a9ef22e42666d8fbe259f4ceafed4d51ebfe5f6c9d38daa8c",
+      "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb",
+      "developer_S": 0.8438,
+      "final_F": 0.7639
+    },
+    {
+      "key": "final_A11_s1212",
+      "arm": "A11",
+      "seed": 1212,
+      "selected_stage": 4,
+      "store_path": "runs/learning-20260911/public-matrix3-s1212-v1/A11/stage4/step_00001000",
+      "snapshot_manifest_sha256": "97629064554d4956859381b5965b5f4a8c0e5cb9f4fd644ca6aeb6b24ad38dd5",
+      "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb",
+      "developer_S": 0.0,
+      "final_F": 0.0
+    },
+    {
+      "key": "final_reactive_s1212",
+      "arm": "reactive",
+      "seed": 1212,
+      "selected_stage": 4,
+      "store_path": "runs/learning-20260911/public-matrix3-s1212-v1/reactive/stage4/step_00001000",
+      "snapshot_manifest_sha256": "8e89c14a3cee6b2137ce508873eb78768a12ba9aa36e99e5da05e62f596e3fe8",
+      "config_sha256": "02b3fb5e102435072adf35bce6550571b9691b874b88b51be3d64efb25589555",
+      "developer_S": 0.0,
+      "final_F": 0.0
+    },
+    {
+      "key": "final_A00_s1213",
+      "arm": "A00",
+      "seed": 1213,
+      "selected_stage": 4,
+      "store_path": "runs/learning-20260911/public-matrix3-s1213-v1/A00/stage4/step_00001000",
+      "snapshot_manifest_sha256": "f792c66b2993765bf0e93810020af7a1477209e5e8f1494654340f194049798c",
+      "config_sha256": "c525a3d9453492270bcbf6b2eabfced77145ec6a86317a79d540c123459e8fe7",
+      "developer_S": 1.0,
+      "final_F": 1.0
+    },
+    {
+      "key": "final_A10_s1213",
+      "arm": "A10",
+      "seed": 1213,
+      "selected_stage": 3,
+      "store_path": "runs/learning-20260911/public-matrix3-s1213-v1/A10/stage3/step_00001000",
+      "snapshot_manifest_sha256": "29a78556bfcfcb11bb5bf9ab90f5c167882dd6a3f5c5861f6ff8a614cd17f8a3",
+      "config_sha256": "c525a3d9453492270bcbf6b2eabfced77145ec6a86317a79d540c123459e8fe7",
+      "developer_S": 0.5521,
+      "final_F": 0.5972
+    },
+    {
+      "key": "final_A01_s1213",
+      "arm": "A01",
+      "seed": 1213,
+      "selected_stage": 3,
+      "store_path": "runs/learning-20260911/public-matrix3-s1213-v1/A01/stage3/step_00001000",
+      "snapshot_manifest_sha256": "78b861b910c59d396ea041d1050bd7148147ba0f9f0334c0449f533145d8ea9c",
+      "config_sha256": "1e46a5d500bf75aa506d735ac2660337e2bbf7937029d06a4d7c5b707d5ae7f9",
+      "developer_S": 0.9271,
+      "final_F": 0.8958
+    },
+    {
+      "key": "final_A11_s1213",
+      "arm": "A11",
+      "seed": 1213,
+      "selected_stage": 3,
+      "store_path": "runs/learning-20260911/public-matrix3-s1213-v1/A11/stage3/step_00001000",
+      "snapshot_manifest_sha256": "88f767bc47f5567e842c6cbcf046b2518ae87b91edc5bc4a2d8e700a3e044d40",
+      "config_sha256": "1e46a5d500bf75aa506d735ac2660337e2bbf7937029d06a4d7c5b707d5ae7f9",
+      "developer_S": 0.2552,
+      "final_F": 0.2778
+    },
+    {
+      "key": "final_reactive_s1213",
+      "arm": "reactive",
+      "seed": 1213,
+      "selected_stage": 3,
+      "store_path": "runs/learning-20260911/public-matrix3-s1213-v1/reactive/stage3/step_00001000",
+      "snapshot_manifest_sha256": "1278b27af7db530f425c3a332538321c1a464437762b6e6e807337cb8b5163c4",
+      "config_sha256": "6642b8d02aa570b7c19de78960424a8eb3cffa873f4b18f0108ce1801a04cb73",
+      "developer_S": 0.0,
+      "final_F": 0.0
+    }
+  ],
+  "final_reports": [
+    {
+      "checkpoint": "final_A00_s1211",
+      "store_path": "final/public-finaleval-d2-v1/evals/final_A00_s1211.json.gz",
+      "gz_sha256": "e5c7735e99e86293a5b152846c5c707b161ee35009a0fa5c90793365ff2ba5f0",
+      "gz_bytes": 2980415,
+      "report_sha256": "c1d2ffe5a10420e790335d2c343d4ee170bd152850e6ac01594db553b0696039",
+      "report_bytes": 46231927,
+      "evaluation_session": "d2"
+    },
+    {
+      "checkpoint": "final_A00_s1212",
+      "store_path": "final/public-finaleval-e2-v1/evals/final_A00_s1212.json.gz",
+      "gz_sha256": "7addd1e3ba37619eba59d95ba42f13e2b56ec05f6622f30c30ca35f8f4c4c372",
+      "gz_bytes": 3384028,
+      "report_sha256": "1e976ae192fa3bac57b6f6626d94c050ee5e2eb0268e548bf0a887243ba2573f",
+      "report_bytes": 52046621,
+      "evaluation_session": "e2"
+    },
+    {
+      "checkpoint": "final_A00_s1213",
+      "store_path": "final/public-finaleval-f2-v1/evals/final_A00_s1213.json.gz",
+      "gz_sha256": "d3b05ae0574a327e404a819588a43abcd6466db666692ac72763b0a984df0b6d",
+      "gz_bytes": 3098377,
+      "report_sha256": "a53f4dc5377653a86f2c819941652e32b1362f1c80f2dda2f9d0f07bbd71a4ac",
+      "report_bytes": 49574243,
+      "evaluation_session": "f2"
+    },
+    {
+      "checkpoint": "final_A01_s1211",
+      "store_path": "final/public-finaleval-d2-v1/evals/final_A01_s1211.json.gz",
+      "gz_sha256": "cc6783b1c995b35c6550a3c285b8df0bf5b1374ceded2c1f50d1940f63a761df",
+      "gz_bytes": 4287825,
+      "report_sha256": "70c11ef9432d2f2b44202d5c9343c6f999985a7fc3b92440050a49af399b6fbd",
+      "report_bytes": 70372605,
+      "evaluation_session": "d2"
+    },
+    {
+      "checkpoint": "final_A01_s1212",
+      "store_path": "final/public-finaleval-e2-v1/evals/final_A01_s1212.json.gz",
+      "gz_sha256": "e23ca38c2a95ab2fad8f50b13270063802fb35ebe4f8613de8ed0b23915e772e",
+      "gz_bytes": 3577314,
+      "report_sha256": "f46fb9d50a735b91a97aad5f67a51f2c097a99fcc58153d576e5d4d40d0423c2",
+      "report_bytes": 57947579,
+      "evaluation_session": "e2"
+    },
+    {
+      "checkpoint": "final_A01_s1213",
+      "store_path": "final/public-finaleval-f2-v1/evals/final_A01_s1213.json.gz",
+      "gz_sha256": "715605144ac0a2bb06facc5dfd91fa0cbc5439714ec10c15fadd1a7085eea087",
+      "gz_bytes": 3334772,
+      "report_sha256": "211b80bb27d569181b62f3e11fd804fe78e2082ad76cebac4d09122519ff0e3e",
+      "report_bytes": 52447073,
+      "evaluation_session": "f2"
+    },
+    {
+      "checkpoint": "final_A10_s1211",
+      "store_path": "final/public-finaleval-d2-v1/evals/final_A10_s1211.json.gz",
+      "gz_sha256": "fa1cb23765539eaba1c368ac525ad98c245e4bb7ee2fb3cf1230f4fb886a1ac1",
+      "gz_bytes": 3423456,
+      "report_sha256": "ce6afe5d379ce5b321cc15b5084e5f10c885b177841962b006d83b32748737d8",
+      "report_bytes": 51500188,
+      "evaluation_session": "d2"
+    },
+    {
+      "checkpoint": "final_A10_s1212",
+      "store_path": "final/public-finaleval-e2-v1/evals/final_A10_s1212.json.gz",
+      "gz_sha256": "cbdee470140249d4a932d31bffd9a91ae6fe889250547145ed6556a46b362bd4",
+      "gz_bytes": 5323341,
+      "report_sha256": "040210ede1ed69b7f36ccf067025dad28f24eff7b6aa94fb3cebe629c23b9cf9",
+      "report_bytes": 90118953,
+      "evaluation_session": "e2"
+    },
+    {
+      "checkpoint": "final_A10_s1213",
+      "store_path": "final/public-finaleval-f2-v1/evals/final_A10_s1213.json.gz",
+      "gz_sha256": "ff4ac470115b755471c627b1d8173c189702dbc739ea59d3a2aa23c35a22ebb1",
+      "gz_bytes": 4153340,
+      "report_sha256": "473a849571dcf9aad7f21681fbdeca9458ca5df0c50001a730e62fa332ecbf4b",
+      "report_bytes": 65457028,
+      "evaluation_session": "f2"
+    },
+    {
+      "checkpoint": "final_A11_s1211",
+      "store_path": "final/public-finaleval-d2-v1/evals/final_A11_s1211.json.gz",
+      "gz_sha256": "6e2b59a0dc908dfb22baea2d96463513dafa5a1fd0f8e2cf100c5f908c2df5a4",
+      "gz_bytes": 3671803,
+      "report_sha256": "40ba6621734c92d77a482e5fe766a27950da08154f65c198311606e70457b5c6",
+      "report_bytes": 55222361,
+      "evaluation_session": "d2"
+    },
+    {
+      "checkpoint": "final_A11_s1212",
+      "store_path": "final/public-finaleval-e2-v1/evals/final_A11_s1212.json.gz",
+      "gz_sha256": "0917c2d0471025bd730bfccef017251ce44c0ed0eefd9e09d4c2b3c7d9cbc33e",
+      "gz_bytes": 4575182,
+      "report_sha256": "8b88919a875688e26022ca2d8c1130d2d6009b3d908001c14a8fafbe3f0c54e4",
+      "report_bytes": 73081769,
+      "evaluation_session": "e2"
+    },
+    {
+      "checkpoint": "final_A11_s1213",
+      "store_path": "final/public-finaleval-f2-v1/evals/final_A11_s1213.json.gz",
+      "gz_sha256": "56450d0880d8582b946839b74a2ede6d5d5ef575ca2d745b93f55b0cf545f755",
+      "gz_bytes": 3798149,
+      "report_sha256": "d2c0d6ce6e2081f7b2f706cc9dc2279c39463e83ea455ad55c96f82cf72cf07d",
+      "report_bytes": 56481504,
+      "evaluation_session": "f2"
+    },
+    {
+      "checkpoint": "final_reactive_s1211",
+      "store_path": "final/public-finaleval-d2-v1/evals/final_reactive_s1211.json.gz",
+      "gz_sha256": "025b8da084dd36470dd07866ce35eed97361cf12c84a9bfe315c433c33f9eac0",
+      "gz_bytes": 6419207,
+      "report_sha256": "b1a2d142dab1fd9452f6971c23785a453658106002a1838b13bf9aa09364c2f4",
+      "report_bytes": 90505963,
+      "evaluation_session": "d2"
+    },
+    {
+      "checkpoint": "final_reactive_s1212",
+      "store_path": "final/public-finaleval-e2-v1/evals/final_reactive_s1212.json.gz",
+      "gz_sha256": "4ea25f1f5406658147bb0049677a89c42682f35c5948fd6a68e06b0b667d55ef",
+      "gz_bytes": 6688589,
+      "report_sha256": "3f95bc8eb515439e33afebf52dc52413be4d51e2beae5d5011d4b278c2211216",
+      "report_bytes": 91324805,
+      "evaluation_session": "e2"
+    },
+    {
+      "checkpoint": "final_reactive_s1213",
+      "store_path": "final/public-finaleval-f2-v1/evals/final_reactive_s1213.json.gz",
+      "gz_sha256": "53df8f8e7c989e877e3dbec8965058d406a445e5cd6926347b330b3aa026d030",
+      "gz_bytes": 5602311,
+      "report_sha256": "c3190049b83f181e6c3ba7dec3e68e301143a22262eb14fbbaefa3c28e44f27f",
+      "report_bytes": 91617065,
+      "evaluation_session": "f2"
+    }
+  ],
+  "store": {
+    "kind": "private model repository (access on request); paths above are relative to its root",
+    "binding_rule": "bind every download by content: a snapshot's manifest.json sha256 must equal the snapshot_manifest_sha256 here and each payload must match the hash its manifest lists; the history of the store has been squashed, so commit ids in older receipts do not resolve"
+  },
+  "procedure": {
+    "1_corpus": "scripts/validate_po_reachability.py construct -> validate A -> validate B (fresh process) -> the frozen manifest builder -> scripts/collect_po_developer.py with the final roots (center 360928, family 360901, cue 360902, split 360903) and the index-symbol cue code; compare the family and episode manifest hashes with final_corpus above (three independent constructions agreed)",
+    "2_evaluate": "for each checkpoint: scripts/evaluate_po_policy.py --snapshot <dir> --episode-manifest <final>/manifest.json --family-manifest <final>/family_manifest.json --split train --free-horizon 200 --interventions full --device cpu --threads 2 --allow-foreign-corpus --output <report.json>; the report's status must be passed and its metrics block carries full/retained and full/conflict",
+    "3_read": "F(checkpoint) = mean of success_rate over full/retained and full/conflict; per arm the mean and population sd over seeds 1211 / 1212 / 1213; contrasts S10-S00, S11-S01, S01-S00, S11-S10 and I = S11-S10-S01+S00 on the means in percentage points against 24.6; sign agreement on at least two seeds; decision rule as in final_access_20261004.json",
+    "4_expected": {
+      "A00_s1211": 0.9583,
+      "A10_s1211": 0.9375,
+      "A01_s1211": 0.4167,
+      "A11_s1211": 0.7569,
+      "reactive_s1211": 0.0,
+      "A00_s1212": 0.8056,
+      "A10_s1212": 0.0,
+      "A01_s1212": 0.7639,
+      "A11_s1212": 0.0,
+      "reactive_s1212": 0.0,
+      "A00_s1213": 1.0,
+      "A10_s1213": 0.5972,
+      "A01_s1213": 0.8958,
+      "A11_s1213": 0.2778,
+      "reactive_s1213": 0.0
+    }
+  },
+  "compute": {
+    "training_sessions": "GPU: version-3 matrix 9.42 session hours (83.8 compute units at 8.9 per hour) on top of the version-2 matrix 7.06 hours (62.9 units) and the diagnostic pilots; final construction and evaluation on CPU runtimes (0 units)",
+    "protocol_budget_compute_units": 1500.0,
+    "spent_through_final_access_compute_units_approx": 275
+  },
+  "boundaries": [
+    "One evaluation per checkpoint on the final-reserved set; the final episodes were generated, validated and scored only in this unit; the matrix stays admitted whatever the final result; with three seeds the seed spread is descriptive.",
+    "The final corpus archive, the construction / validation reports and the full evaluation reports are on the private hub (see the session uploads)."
+  ]
+}

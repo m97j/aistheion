@@ -1,0 +1,756 @@
+{
+  "schema": "aistheion.contact-cases.v1",
+  "study_id": "sensorimotor-v1",
+  "purpose": "Reserved developer geometry; not a scientific held-out set or training corpus",
+  "engineering_families_excluded": [
+    0,
+    1.5707963267948966,
+    0.3
+  ],
+  "cases": [
+    {
+      "id": "contact-00",
+      "index": 0,
+      "family": "diagonal-0",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": -12,
+      "pair": {
+        "index": 0,
+        "seed": 39000,
+        "start_state": [
+          257.0710678118655,
+          225.9583694396574,
+          250.0,
+          250.0,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          257.0710678118655,
+          225.9583694396574,
+          221.7157287525381,
+          278.2842712474619,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-01",
+      "index": 1,
+      "family": "diagonal-0",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": -12,
+      "pair": {
+        "index": 1,
+        "seed": 39001,
+        "start_state": [
+          291.01219330881975,
+          192.0172439427031,
+          250.0,
+          250.0,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          291.01219330881975,
+          192.0172439427031,
+          221.7157287525381,
+          278.2842712474619,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-02",
+      "index": 2,
+      "family": "diagonal-0",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": 0,
+      "pair": {
+        "index": 2,
+        "seed": 39002,
+        "start_state": [
+          265.55634918610406,
+          234.44365081389594,
+          250.0,
+          250.0,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          265.55634918610406,
+          234.44365081389594,
+          221.7157287525381,
+          278.2842712474619,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-03",
+      "index": 3,
+      "family": "diagonal-0",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": 0,
+      "pair": {
+        "index": 3,
+        "seed": 39003,
+        "start_state": [
+          299.49747468305833,
+          200.50252531694167,
+          250.0,
+          250.0,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          299.49747468305833,
+          200.50252531694167,
+          221.7157287525381,
+          278.2842712474619,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-04",
+      "index": 4,
+      "family": "diagonal-0",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": 12,
+      "pair": {
+        "index": 4,
+        "seed": 39004,
+        "start_state": [
+          274.04163056034264,
+          242.92893218813452,
+          250.0,
+          250.0,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          274.04163056034264,
+          242.92893218813452,
+          221.7157287525381,
+          278.2842712474619,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-05",
+      "index": 5,
+      "family": "diagonal-0",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": 12,
+      "pair": {
+        "index": 5,
+        "seed": 39005,
+        "start_state": [
+          307.9827560572969,
+          208.98780669118025,
+          250.0,
+          250.0,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          307.9827560572969,
+          208.98780669118025,
+          221.7157287525381,
+          278.2842712474619,
+          0.7853981633974483,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-06",
+      "index": 6,
+      "family": "diagonal-1",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": -12,
+      "pair": {
+        "index": 6,
+        "seed": 39006,
+        "start_state": [
+          286.04163056034264,
+          257.0710678118655,
+          262.0,
+          250.0,
+          2.356194490192345,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          286.04163056034264,
+          257.0710678118655,
+          233.7157287525381,
+          221.7157287525381,
+          2.356194490192345,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-07",
+      "index": 7,
+      "family": "diagonal-1",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": -12,
+      "pair": {
+        "index": 7,
+        "seed": 39007,
+        "start_state": [
+          319.9827560572969,
+          291.01219330881975,
+          262.0,
+          250.0,
+          2.356194490192345,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          319.9827560572969,
+          291.01219330881975,
+          233.7157287525381,
+          221.7157287525381,
+          2.356194490192345,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-08",
+      "index": 8,
+      "family": "diagonal-1",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": 0,
+      "pair": {
+        "index": 8,
+        "seed": 39008,
+        "start_state": [
+          277.55634918610406,
+          265.55634918610406,
+          262.0,
+          250.0,
+          2.356194490192345,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          277.55634918610406,
+          265.55634918610406,
+          233.7157287525381,
+          221.7157287525381,
+          2.356194490192345,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-09",
+      "index": 9,
+      "family": "diagonal-1",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": 0,
+      "pair": {
+        "index": 9,
+        "seed": 39009,
+        "start_state": [
+          311.49747468305833,
+          299.49747468305833,
+          262.0,
+          250.0,
+          2.356194490192345,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          311.49747468305833,
+          299.49747468305833,
+          233.7157287525381,
+          221.7157287525381,
+          2.356194490192345,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-10",
+      "index": 10,
+      "family": "diagonal-1",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": 12,
+      "pair": {
+        "index": 10,
+        "seed": 39010,
+        "start_state": [
+          269.0710678118655,
+          274.04163056034264,
+          262.0,
+          250.0,
+          2.356194490192345,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          269.0710678118655,
+          274.04163056034264,
+          233.7157287525381,
+          221.7157287525381,
+          2.356194490192345,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-11",
+      "index": 11,
+      "family": "diagonal-1",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": 12,
+      "pair": {
+        "index": 11,
+        "seed": 39011,
+        "start_state": [
+          303.01219330881975,
+          307.9827560572969,
+          262.0,
+          250.0,
+          2.356194490192345,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          303.01219330881975,
+          307.9827560572969,
+          233.7157287525381,
+          221.7157287525381,
+          2.356194490192345,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-12",
+      "index": 12,
+      "family": "diagonal-2",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": -12,
+      "pair": {
+        "index": 12,
+        "seed": 39012,
+        "start_state": [
+          242.92893218813452,
+          286.04163056034264,
+          250.0,
+          262.0,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          242.92893218813452,
+          286.04163056034264,
+          278.2842712474619,
+          233.7157287525381,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-13",
+      "index": 13,
+      "family": "diagonal-2",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": -12,
+      "pair": {
+        "index": 13,
+        "seed": 39013,
+        "start_state": [
+          208.98780669118025,
+          319.9827560572969,
+          250.0,
+          262.0,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          208.98780669118025,
+          319.9827560572969,
+          278.2842712474619,
+          233.7157287525381,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-14",
+      "index": 14,
+      "family": "diagonal-2",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": 0,
+      "pair": {
+        "index": 14,
+        "seed": 39014,
+        "start_state": [
+          234.44365081389594,
+          277.55634918610406,
+          250.0,
+          262.0,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          234.44365081389594,
+          277.55634918610406,
+          278.2842712474619,
+          233.7157287525381,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-15",
+      "index": 15,
+      "family": "diagonal-2",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": 0,
+      "pair": {
+        "index": 15,
+        "seed": 39015,
+        "start_state": [
+          200.50252531694167,
+          311.49747468305833,
+          250.0,
+          262.0,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          200.50252531694167,
+          311.49747468305833,
+          278.2842712474619,
+          233.7157287525381,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-16",
+      "index": 16,
+      "family": "diagonal-2",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": 12,
+      "pair": {
+        "index": 16,
+        "seed": 39016,
+        "start_state": [
+          225.9583694396574,
+          269.0710678118655,
+          250.0,
+          262.0,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          225.9583694396574,
+          269.0710678118655,
+          278.2842712474619,
+          233.7157287525381,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-17",
+      "index": 17,
+      "family": "diagonal-2",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": 12,
+      "pair": {
+        "index": 17,
+        "seed": 39017,
+        "start_state": [
+          192.0172439427031,
+          303.01219330881975,
+          250.0,
+          262.0,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          192.0172439427031,
+          303.01219330881975,
+          278.2842712474619,
+          233.7157287525381,
+          3.9269908169872414,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-18",
+      "index": 18,
+      "family": "diagonal-3",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": -12,
+      "pair": {
+        "index": 18,
+        "seed": 39018,
+        "start_state": [
+          237.9583694396574,
+          254.92893218813452,
+          262.0,
+          262.0,
+          5.497787143782138,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          237.9583694396574,
+          254.92893218813452,
+          290.2842712474619,
+          290.2842712474619,
+          5.497787143782138,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-19",
+      "index": 19,
+      "family": "diagonal-3",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": -12,
+      "pair": {
+        "index": 19,
+        "seed": 39019,
+        "start_state": [
+          204.0172439427031,
+          220.98780669118025,
+          262.0,
+          262.0,
+          5.497787143782138,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          204.0172439427031,
+          220.98780669118025,
+          290.2842712474619,
+          290.2842712474619,
+          5.497787143782138,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-20",
+      "index": 20,
+      "family": "diagonal-3",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": 0,
+      "pair": {
+        "index": 20,
+        "seed": 39020,
+        "start_state": [
+          246.44365081389594,
+          246.44365081389597,
+          262.0,
+          262.0,
+          5.497787143782138,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          246.44365081389594,
+          246.44365081389597,
+          290.2842712474619,
+          290.2842712474619,
+          5.497787143782138,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-21",
+      "index": 21,
+      "family": "diagonal-3",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": 0,
+      "pair": {
+        "index": 21,
+        "seed": 39021,
+        "start_state": [
+          212.50252531694167,
+          212.50252531694167,
+          262.0,
+          262.0,
+          5.497787143782138,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          212.50252531694167,
+          212.50252531694167,
+          290.2842712474619,
+          290.2842712474619,
+          5.497787143782138,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-22",
+      "index": 22,
+      "family": "diagonal-3",
+      "split": "reserved_developer",
+      "mode": "near_reset",
+      "prefix_ticks": 0,
+      "lateral_offset": 12,
+      "pair": {
+        "index": 22,
+        "seed": 39022,
+        "start_state": [
+          254.92893218813452,
+          237.9583694396574,
+          262.0,
+          262.0,
+          5.497787143782138,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          254.92893218813452,
+          237.9583694396574,
+          290.2842712474619,
+          290.2842712474619,
+          5.497787143782138,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "contact-23",
+      "index": 23,
+      "family": "diagonal-3",
+      "split": "reserved_developer",
+      "mode": "approach_prefix",
+      "prefix_ticks": 2,
+      "lateral_offset": 12,
+      "pair": {
+        "index": 23,
+        "seed": 39023,
+        "start_state": [
+          220.98780669118023,
+          204.01724394270312,
+          262.0,
+          262.0,
+          5.497787143782138,
+          0.0,
+          0.0
+        ],
+        "goal_state": [
+          220.98780669118023,
+          204.01724394270312,
+          290.2842712474619,
+          290.2842712474619,
+          5.497787143782138,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

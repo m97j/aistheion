@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-03",
+  "unit_label": "T127",
+  "scope": "second_3e-4_cycle_on_the_two_unresolved_learning_rate_pilot_runs_developer_result",
+  "registration_id": "t127-second-3e-4-cycle-v1",
+  "question": "T126 showed the 3e-4 cycle descends monotonically to its end on all three parents (end = argmin) and leaves A01 seed 1213 at a dev loss of 0.44 (S 0.02) and A00 seed 1212 at 0.13 (S 0.68). Does a second identical 3e-4 cycle from those ends continue the descent, so that the hard parent reaches the low-loss band and the other one improves further?",
+  "change": "none against T126: the registered 3e-4 cycle (optimizer reset, cosine warmup 50, floor ratio 0.1, 1,000 BC updates, fp32, batch 8, eval_batches 8, the parent's seed) applied a second time from the T126 cycle-2 end weights of L2 and L3 (hub revision f8667f49, hashes below)",
+  "design": {
+    "runs": [
+      {
+        "run": "M2",
+        "arm": "A01",
+        "temporal": "hybrid",
+        "seed": 1213,
+        "treatment": "lr3e-4",
+        "updates": 1000,
+        "cycle": 3,
+        "from": "L2"
+      },
+      {
+        "run": "M3",
+        "arm": "A00",
+        "temporal": "attention",
+        "seed": 1212,
+        "treatment": "lr3e-4",
+        "updates": 1000,
+        "cycle": 3,
+        "from": "L3"
+      }
+    ],
+    "session": "one G4 session (sensorimotor-g4-lr2-20261003) with collection and release in the same chain immediately after the finish poll",
+    "stages_per_run": 1,
+    "developer_evaluation": {
+      "script": "scripts/evaluate_po_policy.py",
+      "script_sha256": "35957c5d5b0970b5cf8ba7e92f4eddf8a23e4d70bda5a985b90b7ff934a55c04",
+      "po_policy_sha256": "2552222d0157a11fc3f3762466405bf3fb32dd6be28f0f0e5aa5d921af020b7a",
+      "interventions": [
+        "full"
+      ],
+      "episodes": 192,
+      "free_horizon": 200,
+      "device": "cpu",
+      "threads": 3,
+      "snapshot": "the cycle-3 step-1,000 snapshot of every run, plus the logged-dev-loss argmin snapshot when it is not the end"
+    }
+  },
+  "readings_registered": {
+    "D": "per run: the logged dev BC loss at cycle-3 steps 250 / 500 / 750 / 1,000; the end against the cycle-2 end",
+    "C": "per run: whether the descent continues: cycle-3 end < cycle-2 end, and whether the end is the argmin of the cycle",
+    "S": "per run: the first-choice rate of the cycle-3 end (and of the argmin snapshot when different) against the cycle-2 end and the parent",
+    "L": "the T123 bands on the new points"
+  },
+  "decision_rule": {
+    "second_cycle_continues_descent": "both runs end below their cycle-2 end, and M2 reaches a logged dev loss <= 0.10 with S >= 0.50",
+    "second_cycle_partial": "both runs end below their cycle-2 end but M2 does not reach both thresholds",
+    "second_cycle_stalls": "at least one run does not end below its cycle-2 end",
+    "consequence": "continues -> register freeze version 3 as stage 2 = up to three 3e-4 cycles with the logged dev-loss checkpoint rule and rerun the matrix; partial -> the same freeze with the note that the hard seed needs the third cycle, whether to rerun is decided separately; stalls -> the data side is next (more training episodes); the final-access evaluation is not run by this unit"
+  },
+  "decision_key": "second_cycle_stalls",
+  "readings": {
+    "runs": {
+      "M2": {
+        "arm": "A01",
+        "seed": 1213,
+        "from": "L2",
+        "status": "completed",
+        "updates": 1000,
+        "dev_bc_series": {
+          "250": 2.46948,
+          "500": 2.32098,
+          "750": 2.61686,
+          "1000": 1.10441
+        },
+        "dev_bc_end": 1.10441,
+        "argmin_step": 1000,
+        "dev_bc_argmin": 1.10441,
+        "cycle2_end": 0.44325,
+        "cycle2_S": 0.0208,
+        "parent_S": 0.0,
+        "descent_continues": false,
+        "end_is_argmin": true,
+        "nonfinite": false,
+        "S_end": 0.0,
+        "detail_end": {
+          "by_treatment": {
+            "conflict": 0.0,
+            "retained": 0.0
+          },
+          "wrong_first_choices": 0,
+          "deadlines": 192
+        },
+        "S_argmin": null,
+        "excluded": false
+      },
+      "M3": {
+        "arm": "A00",
+        "seed": 1212,
+        "from": "L3",
+        "status": "completed",
+        "updates": 1000,
+        "dev_bc_series": {
+          "250": 1.60273,
+          "500": 1.05146,
+          "750": 0.9289,
+          "1000": 0.04141
+        },
+        "dev_bc_end": 0.04141,
+        "argmin_step": 1000,
+        "dev_bc_argmin": 0.04141,
+        "cycle2_end": 0.13275,
+        "cycle2_S": 0.6771,
+        "parent_S": 0.3125,
+        "descent_continues": true,
+        "end_is_argmin": true,
+        "nonfinite": false,
+        "S_end": 0.9479,
+        "detail_end": {
+          "by_treatment": {
+            "conflict": 0.9583,
+            "retained": 0.9375
+          },
+          "wrong_first_choices": 0,
+          "deadlines": 10
+        },
+        "S_argmin": null,
+        "excluded": false
+      }
+    },
+    "D_dev_loss": {
+      "M2": {
+        "series": {
+          "250": 2.46948,
+          "500": 2.32098,
+          "750": 2.61686,
+          "1000": 1.10441
+        },
+        "end": 1.10441,
+        "cycle2_end": 0.44325
+      },
+      "M3": {
+        "series": {
+          "250": 1.60273,
+          "500": 1.05146,
+          "750": 0.9289,
+          "1000": 0.04141
+        },
+        "end": 0.04141,
+        "cycle2_end": 0.13275
+      }
+    },
+    "C_descent": {
+      "M2": {
+        "continues": false,
+        "end_is_argmin": true,
+        "argmin_step": 1000
+      },
+      "M3": {
+        "continues": true,
+        "end_is_argmin": true,
+        "argmin_step": 1000
+      }
+    },
+    "S_first_choice": {
+      "M2": {
+        "end": 0.0,
+        "argmin": null,
+        "argmin_step": 1000,
+        "cycle2": 0.0208,
+        "parent": 0.0
+      },
+      "M3": {
+        "end": 0.9479,
+        "argmin": null,
+        "argmin_step": 1000,
+        "cycle2": 0.6771,
+        "parent": 0.3125
+      }
+    },
+    "L_bands": {
+      "points": [
+        {
+          "key": "M2_end",
+          "dev_bc": 1.10441,
+          "S": 0.0
+        },
+        {
+          "key": "M3_end",
+          "dev_bc": 0.04141,
+          "S": 0.9479
+        }
+      ],
+      "low_band_holds": true,
+      "high_band_holds": true
+    }
+  },
+  "note": "dev_bc = the single-batch dev BC loss logged by the trainer (8 batches of 8); S = macro over the two treatments of the full-history first-choice rate on the 192 developer episodes",
+  "session": {
+    "name": "sensorimotor-g4-lr2-20261003",
+    "hours": 0.249,
+    "compute_units_at_8_9": 2.22,
+    "pipeline_seconds": 747,
+    "collection": [
+      54,
+      54
+    ]
+  },
+  "environment": {
+    "M2": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    },
+    "M3": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    }
+  },
+  "deviations": [
+    {
+      "kind": "host_runtime_image",
+      "detail": "torch 2.11.0+cu130 (CUDA 13.0) as in the T124 / T126 sessions, against 2.11.0+cu128 in the matrix sessions; fp32"
+    },
+    {
+      "kind": "source_bundle",
+      "detail": "the bundle equals the T126 bundle: the matrix source snapshot plus the added evaluation script scripts/evaluate_dev_loss.py, which training does not import"
+    }
+  ],
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_session": true,
+      "pipeline_hash_matches_registration": true,
+      "freeze_identity_in_session": true,
+      "training_code_identical_to_matrix_snapshot": true,
+      "start_snapshots_verified_on_host": true,
+      "collection_complete_before_release": true,
+      "every_run_completed_registered_updates": true,
+      "eval_registrations_preceded_results": true,
+      "evaluator_unchanged_since_registration": true
+    },
+    "registration_sha256": "e5716cb279467767cebce109b1152bb5ec3374de15d347aadc47e40414455482"
+  },
+  "reference_results": [
+    "stage2_learning_rate_20261002.json",
+    "warm_restart_20261002.json",
+    "dense_dev_loss_selection_20261002.json",
+    "matrix_20261001.json"
+  ],
+  "boundaries": [
+    "A continuation of two existing runs, one seed each; no relabel of T122-T126; no gate; no final-reserved family touched."
+  ]
+}

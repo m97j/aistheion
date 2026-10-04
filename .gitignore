@@ -1,0 +1,46 @@
+# Private workspace records, historical evidence, and generated runs.
+/work/
+/artifacts/
+/evidence/
+/experiments/
+/data/local/
+
+# Local workspace notes are not public project documentation.
+/NOTES.md
+
+# Secrets and local environment configuration.
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+/secrets/
+/.secrets/
+
+# Python environments and caches.
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.cache/
+
+# Training outputs, experiment tracker state, and downloaded binary data.
+/outputs/
+/multirun/
+/runs/
+/checkpoints/
+/wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.hdf5
+*.h5

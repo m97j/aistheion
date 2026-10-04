@@ -1,0 +1,72 @@
+{
+  "schema": "aistheion.visual-staging.v1",
+  "unit": "T72",
+  "horizon": 24,
+  "resolution": 96,
+  "blackout": [
+    1,
+    4
+  ],
+  "arms": [
+    "initial_live",
+    "initial_blackout",
+    "shared_initial_blackout",
+    "wait_reveal"
+  ],
+  "approach_ticks": 4,
+  "terminal_offset": 0,
+  "criteria": {
+    "success_distance": 20.0,
+    "success_angle_degrees": 20.0,
+    "competent_min": 6,
+    "active_block_motion_min": 1.0,
+    "active_cases_min": 6,
+    "paired_alias_min": 4,
+    "retain_original_successes": true
+  },
+  "budget": {
+    "native_attempts": 1700,
+    "phase_seconds": 300,
+    "complete_runs": 2,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "scientific_admission": false,
+  "deployable_baseline": false,
+  "information": {
+    "actor": [
+      "scene_rgb",
+      "proprio",
+      "goal_rgb",
+      "elapsed_tick"
+    ],
+    "packet_audit": [
+      "scene_rgb",
+      "goal_rgb",
+      "proprio",
+      "previous_applied_action",
+      "elapsed_tick"
+    ],
+    "evaluator_only": [
+      "numeric_state",
+      "numeric_goal",
+      "family_id",
+      "case_id",
+      "contacts",
+      "reward",
+      "success"
+    ],
+    "donor": "First variant initial raw scene from pinned T71 artifacts in the same ancestor family; same donor for both variants. Evaluation-derived diagnostic, not deployable.",
+    "wait": "No scene supplied before tick4. Capture at4 and execute four rear actions at4..7; terminal8..23. No horizon extension.",
+    "initial": "Capture at0 before commonhold. Four rear actions at1..4; terminal5..23. Later images and goals do not refresh the stored plan.",
+    "missing": "A missing/ambiguous single capture holds for the rest of the episode. No retry, outcome-dependent fallback or resampling."
+  },
+  "decision_rules": [
+    "All eight inherited engineering cases, original endpoint, horizon, bounds and blackout unchanged. Central T71 program chosen prospectively after engineering outcomes, not held-out selection.",
+    "initial_live and initial_blackout must reproduce exactly: the controller ignores images after capture. This verifies no later-vision dependence, not a learned memory benefit.",
+    "Report competence >=6/8 with retention of all T68 original live successes; >=6 active cases with >=1 unit block translation during [1,4); all four paired current-packet aliases.",
+    "Report waiting/shared-donor coverage of initial_blackout successes and >=6/8 shortcut condition separately. Do not infer memory necessity from weak shortcut failure.",
+    "Task remains unadmitted even if these necessary checks pass; no proof of incompatible successful actions or world-model utility is supplied.",
+    "Count all 32 rollouts *24 actions =768 per run,1536 for two complete processes. Reset/serialization charged to native time; startup/hashing/tests excluded. No extra native arms or parameter changes."
+  ]
+}

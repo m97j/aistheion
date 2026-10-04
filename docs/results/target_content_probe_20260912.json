@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-12",
+  "scope": "registered_cpu_target_content_probe_on_existing_checkpoints_developer_split_no_training",
+  "status": "measured",
+  "overall_decision": "online_target_embedding_encodes_agent_position_only_coarsely_r2_0.95_residual_3.9_pixels_against_a_four_tick_displacement_of_5.3_pixels; its_four_tick_change_carries_the_displacement_at_r2_0.47; resolution_criterion_not_met; detached_target_embedding_has_no_linear_position_content_r2_negative; untrained_baseline_has_none; next_single_change_make_the_prediction_target_include_proprioception_explicitly",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../training/latent_information_diagnostics.md",
+  "question": "Does the embedding target encode the agent position, the quantity the candidate actions control, finely enough for a four-tick displacement (rms 0.121 normalized, about 5.8 pixels of the 96-pixel frame) to be visible in it, and does the four-tick embedding change encode the four-tick agent displacement?",
+  "method": {
+    "script": "private workspace script: target_content_probe.py",
+    "script_sha256": "091dd4149a9c09c531970c6ed518f59588b75c448134c3db237b33a18d7fa814",
+    "readouts": [
+      "position p_t from the frame embedding z_t, from the pooled feature, from the belief",
+      "four-tick displacement from z_{t+4} - z_t, from [z_t, z_{t+4}], from z_{t+4} alone",
+      "future position p_{t+4} from the model's four-tick prediction and from the true future embedding",
+      "four-tick displacement from prediction minus current embedding"
+    ],
+    "fit": "linear map with intercept by least squares; two-fold cross-validation over windows split by episode identity; R^2 and residual rms reported in normalized units and frame pixels (48 pixels per unit)"
+  },
+  "snapshots": [
+    {
+      "label": "horizon4_step0",
+      "snapshot": "runs/learning-20260911/public-latent-horizon4-v1/step_00000000",
+      "commit_oid": "623c7fa28efd0d4dab99b9e8b25635993d0a7d94",
+      "role": "untrained baseline (random features can also read out position)"
+    },
+    {
+      "label": "horizon4_step1000",
+      "snapshot": "runs/learning-20260911/public-latent-horizon4-v1/step_00001000",
+      "commit_oid": "7f13049d30ac4cd4ff0279f3a6d25e1eacb4d1fd",
+      "role": "online-target four-tick pilot"
+    },
+    {
+      "label": "stopgrad_step1000",
+      "snapshot": "runs/learning-20260911/public-latent-stopgrad-v1/step_00001000",
+      "commit_oid": "b7f7598f693b037bc7a80bace5f78d6ea0404940",
+      "role": "detached-target pilot"
+    }
+  ],
+  "data": {
+    "manifest_sha256": "c226893e1430b10189b38b5bc7da9d36ee3e77515532b24ed1297f5f1b7d9675",
+    "dataset_id": "lerobot-pusht-7628202a2180-first206-rgb96-v1",
+    "split": "dev",
+    "test_payloads_read": false,
+    "selection": "seed 4217, batch 8, 16 batches, 128 windows, stride 8 (the developer diagnostic selection)"
+  },
+  "results": {
+    "horizon4_step0": {
+      "prediction_horizon": 4,
+      "windows": 128,
+      "latent_dim": 192,
+      "displacement_rms_four_ticks": 0.10958336404873759,
+      "displacement_rms_four_ticks_pixels": 5.260001474339404,
+      "readouts": {
+        "position_from_embedding": {
+          "cv_r2_mean": -0.06184281940108538,
+          "cv_r2_folds": [
+            -0.021798447697092493,
+            -0.10188719110507827
+          ],
+          "residual_rms": 0.39455963815514505,
+          "residual_rms_pixels": 18.938862631446963,
+          "target_rms": 0.3836410076291283,
+          "target_rms_pixels": 18.414768366198157,
+          "samples": 2176,
+          "features": 192
+        },
+        "position_from_pooled": {
+          "cv_r2_mean": -0.10766136261209347,
+          "cv_r2_folds": [
+            -0.0013142316877952087,
+            -0.21400849353639173
+          ],
+          "residual_rms": 0.40234920870304586,
+          "residual_rms_pixels": 19.312762017746202,
+          "target_rms": 0.3836410076291283,
+          "target_rms_pixels": 18.414768366198157,
+          "samples": 2176,
+          "features": 192
+        },
+        "position_from_belief": {
+          "cv_r2_mean": 0.9954925453512085,
+          "cv_r2_folds": [
+            0.9960502075023546,
+            0.9949348832000622
+          ],
+          "residual_rms": 0.025685676046531256,
+          "residual_rms_pixels": 1.2329124502335003,
+          "target_rms": 0.38436544861736105,
+          "target_rms_pixels": 18.44954153363333,
+          "samples": 2048,
+          "features": 192
+        },
+        "displacement_from_embedding_change": {
+          "cv_r2_mean": -1.5597096845323453,
+          "cv_r2_folds": [
+            -0.9782381090713452,
+            -2.1411812599933455
+          ],
+          "residual_rms": 0.17249194042842803,
+          "residual_rms_pixels": 8.279613140564546,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "displacement_from_embedding_pair": {
+          "cv_r2_mean": -6.008232034064868,
+          "cv_r2_folds": [
+            -5.480939142736192,
+            -6.535524925393544
+          ],
+          "residual_rms": 0.2878773047432356,
+          "residual_rms_pixels": 13.818110627675308,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 384
+        },
+        "displacement_from_future_embedding_only": {
+          "cv_r2_mean": -2.140965069562091,
+          "cv_r2_folds": [
+            -1.9887673660323992,
+            -2.293162773091783
+          ],
+          "residual_rms": 0.1928944032227558,
+          "residual_rms_pixels": 9.25893135469228,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "future_position_from_prediction": {
+          "cv_r2_mean": 0.9753933871958427,
+          "cv_r2_folds": [
+            0.9703431249612509,
+            0.9804436494304345
+          ],
+          "residual_rms": 0.05941837486376601,
+          "residual_rms_pixels": 2.852081993460769,
+          "target_rms": 0.38032710256504426,
+          "target_rms_pixels": 18.255700923122124,
+          "samples": 1664,
+          "features": 192
+        },
+        "displacement_from_prediction_minus_embedding": {
+          "cv_r2_mean": 0.5960512265642575,
+          "cv_r2_folds": [
+            0.6417619211066403,
+            0.5503405320218745
+          ],
+          "residual_rms": 0.06900570388713163,
+          "residual_rms_pixels": 3.3122737865823186,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "future_position_from_true_future_embedding": {
+          "cv_r2_mean": 0.023033637346762337,
+          "cv_r2_folds": [
+            0.09036709389404174,
+            -0.044299819200517065
+          ],
+          "residual_rms": 0.3750217325275893,
+          "residual_rms_pixels": 18.001043161324287,
+          "target_rms": 0.38032710256504426,
+          "target_rms_pixels": 18.255700923122124,
+          "samples": 1664,
+          "features": 192
+        }
+      }
+    },
+    "horizon4_step1000": {
+      "prediction_horizon": 4,
+      "windows": 128,
+      "latent_dim": 192,
+      "displacement_rms_four_ticks": 0.10958336404873759,
+      "displacement_rms_four_ticks_pixels": 5.260001474339404,
+      "readouts": {
+        "position_from_embedding": {
+          "cv_r2_mean": 0.9537942393275489,
+          "cv_r2_folds": [
+            0.9635446289058645,
+            0.9440438497492333
+          ],
+          "residual_rms": 0.08170974864652299,
+          "residual_rms_pixels": 3.9220679350331036,
+          "target_rms": 0.3836410076291283,
+          "target_rms_pixels": 18.414768366198157,
+          "samples": 2176,
+          "features": 192
+        },
+        "position_from_pooled": {
+          "cv_r2_mean": 0.9510140089155799,
+          "cv_r2_folds": [
+            0.9559967530861057,
+            0.9460312647450541
+          ],
+          "residual_rms": 0.08459574567332775,
+          "residual_rms_pixels": 4.060595792319733,
+          "target_rms": 0.3836410076291283,
+          "target_rms_pixels": 18.414768366198157,
+          "samples": 2176,
+          "features": 192
+        },
+        "position_from_belief": {
+          "cv_r2_mean": 0.9971067481677027,
+          "cv_r2_folds": [
+            0.9965172249477369,
+            0.9976962713876685
+          ],
+          "residual_rms": 0.02057767398804059,
+          "residual_rms_pixels": 0.9877283514259484,
+          "target_rms": 0.38436544861736105,
+          "target_rms_pixels": 18.44954153363333,
+          "samples": 2048,
+          "features": 192
+        },
+        "displacement_from_embedding_change": {
+          "cv_r2_mean": 0.4727371261407389,
+          "cv_r2_folds": [
+            0.5497647773661432,
+            0.3957094749153346
+          ],
+          "residual_rms": 0.07870670899796006,
+          "residual_rms_pixels": 3.777922031902083,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "displacement_from_embedding_pair": {
+          "cv_r2_mean": -1.1928353166140162,
+          "cv_r2_folds": [
+            -1.2874503285446073,
+            -1.0982203046834251
+          ],
+          "residual_rms": 0.1614412506497757,
+          "residual_rms_pixels": 7.749180031189234,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 384
+        },
+        "displacement_from_future_embedding_only": {
+          "cv_r2_mean": -3.832729085682146,
+          "cv_r2_folds": [
+            -4.5727468807750205,
+            -3.0927112905892713
+          ],
+          "residual_rms": 0.2394783494610347,
+          "residual_rms_pixels": 11.494960774129666,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "future_position_from_prediction": {
+          "cv_r2_mean": 0.9360765550327215,
+          "cv_r2_folds": [
+            0.9280741112290989,
+            0.9440789988363439
+          ],
+          "residual_rms": 0.09600544766867979,
+          "residual_rms_pixels": 4.6082614880966295,
+          "target_rms": 0.38032710256504426,
+          "target_rms_pixels": 18.255700923122124,
+          "samples": 1664,
+          "features": 192
+        },
+        "displacement_from_prediction_minus_embedding": {
+          "cv_r2_mean": 0.34378108098828103,
+          "cv_r2_folds": [
+            0.41322140722513767,
+            0.2743407547514244
+          ],
+          "residual_rms": 0.08798136857477426,
+          "residual_rms_pixels": 4.223105691589165,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "future_position_from_true_future_embedding": {
+          "cv_r2_mean": 0.9578260452171765,
+          "cv_r2_folds": [
+            0.9673720157343378,
+            0.9482800747000153
+          ],
+          "residual_rms": 0.07731784006567813,
+          "residual_rms_pixels": 3.71125632315255,
+          "target_rms": 0.38032710256504426,
+          "target_rms_pixels": 18.255700923122124,
+          "samples": 1664,
+          "features": 192
+        }
+      }
+    },
+    "stopgrad_step1000": {
+      "prediction_horizon": 4,
+      "windows": 128,
+      "latent_dim": 192,
+      "displacement_rms_four_ticks": 0.10958336404873759,
+      "displacement_rms_four_ticks_pixels": 5.260001474339404,
+      "readouts": {
+        "position_from_embedding": {
+          "cv_r2_mean": -0.6909833098519527,
+          "cv_r2_folds": [
+            -0.46327844154555464,
+            -0.9186881781583507
+          ],
+          "residual_rms": 0.4963729329415487,
+          "residual_rms_pixels": 23.82590078119434,
+          "target_rms": 0.3836410076291283,
+          "target_rms_pixels": 18.414768366198157,
+          "samples": 2176,
+          "features": 192
+        },
+        "position_from_pooled": {
+          "cv_r2_mean": -1.3519514469103138,
+          "cv_r2_folds": [
+            -0.532155906484509,
+            -2.171746987336119
+          ],
+          "residual_rms": 0.5761474413246807,
+          "residual_rms_pixels": 27.655077183584673,
+          "target_rms": 0.3836410076291283,
+          "target_rms_pixels": 18.414768366198157,
+          "samples": 2176,
+          "features": 192
+        },
+        "position_from_belief": {
+          "cv_r2_mean": 0.9167373449878924,
+          "cv_r2_folds": [
+            0.9178354487467567,
+            0.9156392412290281
+          ],
+          "residual_rms": 0.11072833730840337,
+          "residual_rms_pixels": 5.314960190803362,
+          "target_rms": 0.38436544861736105,
+          "target_rms_pixels": 18.44954153363333,
+          "samples": 2048,
+          "features": 192
+        },
+        "displacement_from_embedding_change": {
+          "cv_r2_mean": -3.883295533375535,
+          "cv_r2_folds": [
+            -2.8756668571185706,
+            -4.890924209632499
+          ],
+          "residual_rms": 0.23861775068308316,
+          "residual_rms_pixels": 11.453652032787993,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "displacement_from_embedding_pair": {
+          "cv_r2_mean": -18.844864590149562,
+          "cv_r2_folds": [
+            -12.765510759444048,
+            -24.92421842085508
+          ],
+          "residual_rms": 0.47690419330653333,
+          "residual_rms_pixels": 22.8914012787136,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 384
+        },
+        "displacement_from_future_embedding_only": {
+          "cv_r2_mean": -5.52933742183542,
+          "cv_r2_folds": [
+            -3.767045545486795,
+            -7.291629298184045
+          ],
+          "residual_rms": 0.27450826377602766,
+          "residual_rms_pixels": 13.176396661249328,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "future_position_from_prediction": {
+          "cv_r2_mean": 0.3984972973023118,
+          "cv_r2_folds": [
+            0.44179903440638346,
+            0.35519556019824017
+          ],
+          "residual_rms": 0.2942367200996688,
+          "residual_rms_pixels": 14.123362564784102,
+          "target_rms": 0.38032710256504426,
+          "target_rms_pixels": 18.255700923122124,
+          "samples": 1664,
+          "features": 192
+        },
+        "displacement_from_prediction_minus_embedding": {
+          "cv_r2_mean": -3.314742545810286,
+          "cv_r2_folds": [
+            -3.30619593103828,
+            -3.3232891605822923
+          ],
+          "residual_rms": 0.22633236842829813,
+          "residual_rms_pixels": 10.863953684558311,
+          "target_rms": 0.10894023347262284,
+          "target_rms_pixels": 5.229131206685897,
+          "samples": 1664,
+          "features": 192
+        },
+        "future_position_from_true_future_embedding": {
+          "cv_r2_mean": -0.6614746162248646,
+          "cv_r2_folds": [
+            -0.470791299214248,
+            -0.8521579332354812
+          ],
+          "residual_rms": 0.4882907860464816,
+          "residual_rms_pixels": 23.437957730231116,
+          "target_rms": 0.38032710256504426,
+          "target_rms_pixels": 18.255700923122124,
+          "samples": 1664,
+          "features": 192
+        }
+      }
+    }
+  },
+  "pixels_per_normalized_unit": 48.0,
+  "cross_validation": "two-fold over windows split by episode identity (sorted ids, alternating)",
+  "interpretation": {
+    "decision_key": "online_target_embedding_encodes_agent_position_only_coarsely_r2_0.95_residual_3.9_pixels_against_a_four_tick_displacement_of_5.3_pixels; its_four_tick_change_carries_the_displacement_at_r2_0.47; resolution_criterion_not_met; detached_target_embedding_has_no_linear_position_content_r2_negative; untrained_baseline_has_none; next_single_change_make_the_prediction_target_include_proprioception_explicitly",
+    "summary": "On the fixed developer selection (128 windows, 2,176 observations, two-fold cross-validation by episode), the four-tick online-target embedding encodes the agent position linearly with R^2 0.954 and a residual of 3.9 pixels of the 96-pixel frame (position spread 18.4 pixels), the pooled feature 0.951 / 4.1 pixels, while the untrained embedding does not (R^2 -0.06) and the belief, which receives proprioception directly, does (0.997 / 1.0 pixel). The four-tick agent displacement has rms 5.3 pixels on this selection, so the target resolves the position to about three quarters of the displacement the candidate actions produce, not to well under half of it: the predeclared resolution criterion is not met. The target's own four-tick change carries the displacement at R^2 0.47 (residual 3.8 pixels), between the predeclared thresholds; the future embedding alone or the pair do not (negative R^2), so the displacement is carried as a difference signal only. The model's own four-tick prediction carries the future position at R^2 0.94 (4.6 pixels) and the displacement at 0.34. The detached-target embedding has no linear position content at all (R^2 -0.69 from the embedding, -1.35 from the pooled feature) although the belief still reads it out (0.92), which explains why the belief path could not predict that target: it encodes something other than the agent position. Under the predeclared rule the target does not resolve the quantity the candidates control, so the next single change makes the prediction target include proprioception explicitly. This is a probe of existing checkpoints; it relabels no pilot and passes no gate.",
+    "findings": [
+      {
+        "id": "position_content",
+        "statement": "Position readout (cross-validated R^2 / residual pixels): untrained step 0: embedding -0.06 / 18.9, pooled -0.11 / 19.3, belief 0.996 / 1.2; four-tick online target step 1,000: embedding 0.954 / 3.9, pooled 0.951 / 4.1, belief 0.997 / 1.0; detached target step 1,000: embedding -0.69 / 23.8, pooled -1.35 / 27.7, belief 0.917 / 5.3. Position spread on the selection 18.4 pixels rms; four-tick displacement 5.26 pixels rms (0.110 normalized)."
+      },
+      {
+        "id": "displacement_content",
+        "statement": "Four-tick displacement readout (R^2 / residual pixels): from z_{t+4} - z_t: untrained -1.56 / 8.3, online target 0.473 / 3.8, detached -3.88 / 11.5; from [z_t, z_{t+4}]: -6.0, -1.19, -18.8; from z_{t+4} alone: -2.1, -3.8, -5.5. Negative cross-validated R^2 values are overfits of a 192- or 384-feature readout to 1,664 samples with no transferable signal."
+      },
+      {
+        "id": "prediction_content",
+        "statement": "From the model's four-tick prediction: future position R^2 0.975 / 2.9 pixels (untrained; the untrained predictor passes the belief's proprioception through), 0.936 / 4.6 (online target), 0.399 / 14.1 (detached); displacement from prediction minus current embedding 0.60 / 3.3, 0.34 / 4.2, -3.3 / 10.9. The untrained model's prediction reads out position better than the trained online-target model's, because the untrained belief is proprioception-dominated and the trained prediction has to match a target that carries position only at 3.9 pixels."
+      },
+      {
+        "id": "reading",
+        "statement": "Resolution: 3.9 pixels against a 5.3-pixel displacement, ratio 0.75, above the predeclared 'well under half'. Content: 0.47, between 0.2 and 0.5. Baseline: no position content untrained, so the online target's position content is learned, but at a resolution the candidates' effect barely exceeds. The detached target has no position content, consistent with its unpredictability from a position-informed belief."
+      }
+    ],
+    "not_established": [
+      "What the detached-target embedding encodes instead of the agent position (block pose is not in the corpus's proprioception and was not probed).",
+      "Whether a nonlinear readout would resolve the position better; the probe is linear by registration.",
+      "Any control usefulness or multi-seed conclusion."
+    ],
+    "decision": "No gate changes. The target, not the candidate path, is the measured limit: the online-target embedding carries the agent position at about 4 pixels, coarser than the four-tick displacement the candidates produce, and the detached target carries none. By the predeclared rule the next single change, relative to the four-tick pilot, makes the prediction target include proprioception explicitly: an auxiliary term that predicts the agent position at tick t+4 from the rolled belief through the existing proprioception head, added to the latent objective at unit weight, so that the transition receives a high-resolution target in which the packed actions carry 29 percent of the variance; the latent term, its regularizer and the diagnostics are unchanged, and the candidate interventions are extended to the position prediction. The alternative is to append the proprioception embedding to the latent target itself. Both need a separate decision."
+  },
+  "provenance": {
+    "registration_sha256": "b3d6d7657d20716a0889acb1197fecd9f6a06a7c3ba4cdc333269bb4eebe09a4",
+    "raw_result_sha256": "265d5d9d2c3ef45a1da8bc0e28232e9ded3ba56620b8e63ccf9eaac598493cdf",
+    "checks": {
+      "script_hash_unchanged_since_registration": true,
+      "snapshots_match_registration_commits": true,
+      "all_registered_snapshots_measured": true,
+      "selection_matches": true,
+      "no_gpu_no_training": true,
+      "registration_preceded_outcomes": true
+    },
+    "all_checks_passed": true,
+    "test_payloads_read": false,
+    "gpu_used": false,
+    "training_performed": false,
+    "weights_downloaded_for_this_probe": [
+      {
+        "snapshot": "runs/learning-20260911/public-latent-horizon4-v1/step_00000000",
+        "commit_oid": "623c7fa28efd0d4dab99b9e8b25635993d0a7d94"
+      },
+      {
+        "snapshot": "runs/learning-20260911/public-latent-horizon4-v1/step_00001000",
+        "commit_oid": "7f13049d30ac4cd4ff0279f3a6d25e1eacb4d1fd"
+      },
+      {
+        "snapshot": "runs/learning-20260911/public-latent-stopgrad-v1/step_00001000",
+        "commit_oid": "b7f7598f693b037bc7a80bace5f78d6ea0404940"
+      }
+    ],
+    "tensor_copy_disclosure": "Three checkpoints were downloaded from the private Hub repository at their immutable commits for this CPU probe; no other weights left the training hosts."
+  },
+  "boundaries": [
+    "Linear readouts on the developer selection of existing checkpoints; not a model result and not a multi-seed conclusion.",
+    "Negative cross-validated R^2 values denote readouts with no transferable signal, not a physical quantity.",
+    "No pilot is relabeled and no gate changes."
+  ]
+}

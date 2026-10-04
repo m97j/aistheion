@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-01",
+  "unit_label": "T118",
+  "scope": "amended_reveal_control_form_and_the_x_re_read_on_the_index_symbol_adapter_selection_checkpoints",
+  "registration_id": "po-bc-sym-reveal-form-v1",
+  "amendment": {
+    "label": "A4 (evaluation amendment): the reveal control's form",
+    "what_changes": "the registered reveal control (X) composed the required target's cue panel into every observation from the decision tick on (visible_latest_cue); the amended form re-shows the required cue from the decision tick for the length of one registered cue window (two observations, the training-time panel timing) and leaves the panel blank afterwards as in training (visible_cue_at_decision, scripts/evaluate_po_policy.py --interventions; src/sensorimotor_lab/environments/po_policy.py); the original form stays available and its T117 reading stands as recorded",
+    "why": "T117 read X = 0.00 with every episode at the deadline and no wrong first choice on a checkpoint that reaches the required target first in 81 percent of the episodes under the training-time panel timing; on a policy whose belief is dominated by the panel (cue separation at the decision about 1) a panel lit at every free tick is an input outside the training distribution, so the original form cannot read whether the endpoint is reachable with the cue visible; the amended form keeps the rule's purpose (the required target made visible at the decision) inside the training distribution of the panel timing",
+    "what_is_unchanged": "the T117 checkpoints (no training; the same step-1,000 snapshots, receipt v37), the corpus, the evaluator's other interventions, the free horizon 200, the developer split, the thresholds of V / R / X",
+    "prior_x_reading_original_form": 0.0
+  },
+  "readings_registered": [
+    "X2 (the reveal reading under the amended form, the primary reading): the selected checkpoint (discretized-lr0.001) under visible_cue_at_decision over the 192 developer episodes (both treatments, free horizon 200): at or above 0.90 reads reveal_restores; below reads endpoint_or_task_defect (the T117 X reading then stands with the amended form confirming it, and the defect is located by the closed-loop records: wrong first choices read the cue side, deadlines read the execution side).",
+    "X2-other (descriptive): the same reading on the other adapter's best checkpoint (deterministic-lr0.001).",
+    "C2 (the control band amendment, a re-read of the T117 rates; the T117 C reading by its registered letter stays recorded): register_needed iff the register arm exceeds the no-register control by at least 0.10 and the register arm reads above chance (0.50); register_unneeded iff the control is within 0.10 of the register arm or above it; indeterminate iff the register arm reads at or below 0.50. The T117 rates are register arm 0.557 and control 0.234, so the amended band reads register_needed; the band is registered here so that the next control reading is not swallowed by an absolute-rate ceiling.",
+    "Decision: if X2 reads reveal_restores, the T117 key adapter_selected_not_admitted is amended to adapter_selected_viable in a T117 amendment record (the X rule satisfied under the amended form; V and R unchanged) and the line proceeds to the profiling unit with discretized lr 1e-3 + the register; if X2 reads endpoint_or_task_defect, the T117 key stands and the next registered change is on the execution side (the free horizon or the route teacher) or on the endpoint, chosen from the closed-loop records."
+  ],
+  "evaluation": {
+    "script": {
+      "path": "scripts/evaluate_po_policy.py",
+      "sha256": "35957c5d5b0970b5cf8ba7e92f4eddf8a23e4d70bda5a985b90b7ff934a55c04"
+    },
+    "po_policy_sha256": "2552222d0157a11fc3f3762466405bf3fb32dd6be28f0f0e5aa5d921af020b7a",
+    "episode_manifest": "po_cue_index_symbol_20260930_v1/manifest.json",
+    "episode_manifest_file_sha256": "aecb1197632b07f0e4fcf6d025e6925f1493140c6556c1ba72c9a21ebf8ca37c",
+    "family_manifest": "po_cue_index_symbol_20260930_v1/family_manifest.json",
+    "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a",
+    "split": "dev",
+    "free_horizon": 200,
+    "device": "cpu",
+    "threads": 3,
+    "episodes": 192,
+    "interventions": [
+      "visible_cue_at_decision"
+    ],
+    "arms": [
+      "discretized-lr0.001",
+      "deterministic-lr0.001"
+    ]
+  },
+  "outcome": {
+    "X2": {
+      "arm": "discretized-lr0.001",
+      "rate": 0.474,
+      "reading": "endpoint_or_task_defect",
+      "threshold": 0.9,
+      "detail": {
+        "rate": 0.474,
+        "episodes": 192,
+        "successes": 91,
+        "wrong_first_choices": 27,
+        "deadlines": 74,
+        "by_treatment": {
+          "conflict": 0.4479,
+          "retained": 0.5
+        },
+        "elapsed_seconds": 374.5,
+        "status": "passed",
+        "intervention": [
+          "visible_cue_at_decision"
+        ],
+        "t117_full_rate": 0.8073,
+        "t117_original_reveal_rate": 0.0
+      },
+      "defect_side": "mixed (27 wrong, 74 deadlines)"
+    },
+    "X2_other": {
+      "deterministic-lr0.001": {
+        "rate": 0.0,
+        "episodes": 192,
+        "successes": 0,
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "elapsed_seconds": 533.1,
+        "status": "passed",
+        "intervention": [
+          "visible_cue_at_decision"
+        ],
+        "t117_full_rate": 0.5573,
+        "t117_original_reveal_rate": 0.0
+      }
+    },
+    "C2": {
+      "band": "register_needed iff register - control >= 0.10 and register > 0.50; register_unneeded iff within 0.10 or below; indeterminate iff register <= 0.50",
+      "register_arm": "deterministic-lr0.001",
+      "control_arm": "deterministic-lr0.001-noreg",
+      "register_full_rate": 0.5573,
+      "control_full_rate": 0.2344,
+      "difference": 0.3229,
+      "reading": "register_needed",
+      "t117_reading_by_its_letter": "indeterminate"
+    },
+    "T117_X_original_form": 0.0
+  },
+  "decision_key": "x_fails_under_amended_form",
+  "decision": "the T117 key stands (adapter_selected_not_admitted); the amended form confirms the X failure and locates it on the mixed (27 wrong, 74 deadlines) side; the next registered change is on that side",
+  "descriptive_note": {
+    "kind": "descriptive_reading_after_the_registered_one",
+    "observation": "under the amended form the selected checkpoint reads 0.4740 against 0.81 under the full history, with 27 wrong first choices (the full-history and the original-form readings had none in 1,344 developer episodes) and 74 deadlines: re-showing the required cue at the decision ticks lowers the rate and produces wrong first choices, so a panel shown at any time outside the training-time cue windows perturbs this policy's decision and execution; the deterministic checkpoint reads 0.00 (all deadlines) under both forms",
+    "reading": "an evaluator-side reveal (a panel composed into the trained policy's observations at the decision) cannot read the reveal rule on a policy trained without such a presentation: both forms perturb the policy rather than inform it; the T106 registration names the reveal as one of 'the four learned controls', which the adapter-selection units since T107 implemented as an input intervention",
+    "next_direction": "a learned reveal control: a corpus treatment whose contract shows the required cue at the decision tick (a registered third treatment, cue windows [[0, 2], [18, 19]], the same families and split), one trained arm with the selected configuration, evaluated under the full history (the cue visible at the decision by its own contract); its rate against 0.90 is the X reading the rule names; registration and a separate decision required (GPU for the one arm)"
+  },
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_evaluations": true,
+      "eval_registrations_preceded_results": true,
+      "evaluations_passed_on_the_registered_checkpoints": true,
+      "source_pins_unchanged_at_closeout": true,
+      "t117_inputs_unchanged": true,
+      "no_training_no_gpu": true
+    },
+    "registration_sha256": "d24cdd2630576cecbcc2e232bb5a0ae6f0eb36ae173a50a5016405eaa77f2422"
+  },
+  "code_change": {
+    "files": [
+      "src/sensorimotor_lab/environments/po_policy.py (INTERVENTIONS + visible_cue_at_decision)",
+      "tests/test_po_policy.py (+1 case, +1 test)"
+    ],
+    "suite": "full suite 1942 passed, 3 skipped, 1 warning (2026-10-01, suite_t118.log)"
+  },
+  "reference_results": [
+    "po_bc_adapter_selection_sym_20261001.json",
+    "po_cue_index_symbol_corpus_20260930.json"
+  ],
+  "boundaries": [
+    "No training and no GPU: the same step-1,000 checkpoints as the adapter selection, one evaluation each under the amended reveal form; the original form's reading stays recorded.",
+    "The amended form keeps the rule's purpose (the required target made visible at the decision) inside the training-time panel timing; it is an evaluation-form amendment, not a task or endpoint change.",
+    "The control band amendment is a re-read of recorded rates under a registered band; the original reading by its own letter stays recorded.",
+    "Developer families only; no gate is declared; the main protocol stays draft-2026-09-11.8."
+  ]
+}

@@ -1,0 +1,934 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-17",
+  "unit_label": "T90",
+  "scope": "registered_cpu_native_candidate_replay_of_the_block_head",
+  "registration_id": "native-block-replay-t49-v1",
+  "status": "measured",
+  "public_report": "../training/native_block_replay.md",
+  "purpose": "Read, on the paired native collection the closed frozen-coordinate branch used, whether the belief path of the block-centroid pilots (T88 at weights 14/27, T89 at 1/10) predicts the realized block displacement under candidate actions: the model's own transition rolled four ticks from a prefix-only belief and read by the block head, against the realized hard label, scored by the branch's own measure (group-macro displacement RMS against zero-displacement persistence, audit groups held out from every fit of this line) and by the candidate-response readings the branch diagnosed (within-group predicted spread, candidate-centered error, action interventions).",
+  "procedure": {
+    "belief": "prefix only: three real observations, normalized proprioception, previous actions [0, a0, a1]; direct observe must equal the streamed observe within extraction_tolerance (the paired-utility extraction convention)",
+    "rollout": "four residual production transition steps from the decision belief with each candidate's four executed normalized absolute-target actions; the block head reads the rolled belief as in training",
+    "extraction_tolerance": 0.0001,
+    "groups": {
+      "fit": 48,
+      "calibration": 12,
+      "audit": 12,
+      "candidates_per_group": 49,
+      "keep_rule": "future_valid[:, -1] and prefix_valid[2] (the T51 qualification rule); terminal candidates raise"
+    },
+    "quantities": "per role, group-macro RMS in canvas units: displacement against the prefix hard-label anchor (the T50 paired-utility measure; identical to the absolute endpoint error), displacement against the model's own anchor (embedding block head on the decision frame; the readout-anchor form of the T51/T52 branch), persistence (zero displacement), anchor readout; zero-action, reassigned-candidate (roll by one) and seeded-derangement interventions as MSE ratios over the factual; within-group predicted and actual candidate spread and their ratio aggregated as the candidate-response diagnostic (sqrt of the group-mean energy); candidate-centered RMS and its explained fraction; moving>5 stratum with the number of groups it covers; coverage counts (prefix-invalid groups, rows dropped by the keep rule)"
+  },
+  "data": {
+    "collection": "paired native collection (72 initial-state groups x 49 candidates; roles fit 48 / calibration 12 / audit 12)",
+    "collection_manifest_sha256": "961471107abf368593bbdb600ab9a9340f2001b8f34cbcad7140c8f1a4c2966c",
+    "public_record": "paired_native_collection_20260914.json"
+  },
+  "snapshots": {
+    "blockpos_step0": {
+      "step": 0,
+      "model_safetensors_sha256": "dfb883edac45de3b422e0a5eb1dd95b2fc2bb5b56a41246cb031df58e197f872",
+      "commit_oid": "4b3f1635be538c27175fe2d11a6daa8705759472",
+      "hub_snapshot": "runs/learning-20260911/public-latent-blockpos-v1/step_00000000"
+    },
+    "blockpos_step1000": {
+      "step": 1000,
+      "model_safetensors_sha256": "814a545229147a9e17e3fcc7618c824cbabdc430c2a3f825114ddb99d9e43012",
+      "commit_oid": "928231c26427bef10469b111853302db049437d6",
+      "hub_snapshot": "runs/learning-20260911/public-latent-blockpos-v1/step_00001000"
+    },
+    "blockpar_step0": {
+      "step": 0,
+      "model_safetensors_sha256": "dfb883edac45de3b422e0a5eb1dd95b2fc2bb5b56a41246cb031df58e197f872",
+      "commit_oid": "df2d20e0e1ac850efbbc1ef3daaad06362153baf",
+      "hub_snapshot": "runs/learning-20260911/public-latent-blockpar-v1/step_00000000"
+    },
+    "blockpar_step1000": {
+      "step": 1000,
+      "model_safetensors_sha256": "5255fbab14ee898842c54df860f90852eae088ff88d2de15f331f9ca77a78c84",
+      "commit_oid": "7220f796ddf24d768564d60ec46a547418a8a64c",
+      "hub_snapshot": "runs/learning-20260911/public-latent-blockpar-v1/step_00001000"
+    }
+  },
+  "references": {
+    "native_audit_persistence_rms": 13.648,
+    "branch_bound_0p8_persistence": 10.918,
+    "t50_direct_head_native_audit_rms": [
+      8.141,
+      8.175
+    ],
+    "frozen_branch_best_native_audit_displacement_rms": 11.33,
+    "t53_predicted_candidate_spread": [
+      1.02,
+      1.04
+    ],
+    "t53_actual_candidate_spread_legacy_bank": 9.394,
+    "t44_explicit_probe_zero_slot_over_packed_mse": 1.6,
+    "sources": [
+      "docs/training/paired_data_utility.md",
+      "docs/training/anchored_h4_dynamics.md",
+      "docs/training/displacement_h4_dynamics.md",
+      "docs/training/candidate_response.md",
+      "docs/training/endpoint_balance.md"
+    ]
+  },
+  "predeclared_reading": [
+    "R1 (primary, audit groups, hard-label anchor): displacement RMS at or below 10.918 (0.8 x the native audit persistence 13.648, the closed branch's bound) retained; below persistence but above the bound partial; at or above persistence dominated. Reported for both trained checkpoints (T88 14/27, T89 1/10) with their step-0 heads as the untrained floor; the T50 direct head (8.14-8.18) is the reference for information present in a frozen belief; calibration and fit are reported for context (fit groups were never used to fit anything here either).",
+    "R2 (candidate response, audit): within-group predicted candidate spread at or above half the actual spread of the same groups retained (T53 frozen branch 1.02-1.04 against 9.394); candidate-centered RMS below the actual spread retained.",
+    "R3 (action use, audit): zero-action displacement MSE over factual at or above 1.3 retained (explicit-probe ceiling about 1.6), at or below 1.1 dominated; reassigned-candidate (roll) ratio at or above 1.2 retained; the seeded-derangement ratio is reported alongside as the stronger reassignment.",
+    "R4 (anchor and domain): anchor readout RMS (embedding block head on the decision frame against the hard label) reported; displacement against the model's own anchor reported alongside the hard-anchor displacement (the T51 identity separates anchor error from displacement error); the candidate-centered explained fraction (1 - centered MSE / actual spread energy) is reported as the T52-style centered reading.",
+    "Decision key, read only after the audit numbers: 'block dynamics in the belief path' iff R1 retained and R2 and R3 retained for a trained checkpoint; 'action-conditioned but imprecise' iff R3 retained and R1 partial or dominated; 'not carried' iff R1 dominated and R3 dominated; the reading names the checkpoint. No gate is declared; the closed branch keeps its result; a positive reading on audit is a developer diagnostic on twelve initial-state groups already inspected by earlier units, not fresh holdout evidence."
+  ],
+  "results": {
+    "blockpos_step0": {
+      "audit": {
+        "rows": 588,
+        "groups": 12,
+        "displacement_rms": 267.0667960560675,
+        "displacement_rms_own_anchor": 167.58535077449028,
+        "persistence_rms": 13.647993140236009,
+        "anchor_readout_rms": 136.88147319873025,
+        "zero_action_displacement_rms": 267.8141177206034,
+        "reassigned_displacement_rms": 267.07575704986164,
+        "derangement_displacement_rms": 267.0809230386172,
+        "displacement_mse": 71324.67355565316,
+        "zero_action_displacement_mse": 71724.40165046522,
+        "reassigned_displacement_mse": 71329.46000375671,
+        "derangement_displacement_mse": 71332.21945115976,
+        "persistence_mse": 186.26771675592917,
+        "zero_over_factual_mse": 1.005604345241064,
+        "reassigned_over_factual_mse": 1.000067107886583,
+        "derangement_over_factual_mse": 1.0001057964254223,
+        "prediction_over_persistence_mse": 382.9148432044803,
+        "moving_gt5_fraction": 0.5561224489795918,
+        "groups_with_moving_pairs": 12,
+        "moving_displacement_rms": 268.35556803913323,
+        "moving_persistence_rms": 18.123606238421303,
+        "predicted_candidate_spread": 0.764071341953534,
+        "actual_candidate_spread": 9.855227705570636,
+        "spread_ratio": 0.07752954723934437,
+        "candidate_centered_rms": 9.507746720621004,
+        "centered_explained_fraction": 0.06927392410535549
+      },
+      "calibration": {
+        "rows": 588,
+        "groups": 12,
+        "displacement_rms": 272.7589303112616,
+        "displacement_rms_own_anchor": 177.06694893184044,
+        "persistence_rms": 13.079205074457635,
+        "anchor_readout_rms": 117.26394062294344,
+        "zero_action_displacement_rms": 273.2180404688174,
+        "reassigned_displacement_rms": 272.76877405569553,
+        "derangement_displacement_rms": 272.7716713099887,
+        "displacement_mse": 74397.43406454368,
+        "zero_action_displacement_mse": 74648.09763762033,
+        "reassigned_displacement_mse": 74402.80409984708,
+        "derangement_displacement_mse": 74404.3846692445,
+        "persistence_mse": 171.06560537971833,
+        "zero_over_factual_mse": 1.0033692502467113,
+        "reassigned_over_factual_mse": 1.0000721803832475,
+        "derangement_over_factual_mse": 1.000093425328282,
+        "prediction_over_persistence_mse": 434.9058590673557,
+        "moving_gt5_fraction": 0.5544217687074829,
+        "groups_with_moving_pairs": 12,
+        "moving_displacement_rms": 273.6632328947551,
+        "moving_persistence_rms": 17.335611493815907,
+        "predicted_candidate_spread": 0.6878492530537074,
+        "actual_candidate_spread": 9.393713765294724,
+        "spread_ratio": 0.07322442116503285,
+        "candidate_centered_rms": 9.072058087228804,
+        "centered_explained_fraction": 0.06731068996475831
+      },
+      "fit": {
+        "rows": 2351,
+        "groups": 48,
+        "displacement_rms": 257.5074717834565,
+        "displacement_rms_own_anchor": 158.91793136578843,
+        "persistence_rms": 13.306909005591796,
+        "anchor_readout_rms": 131.48050257344235,
+        "zero_action_displacement_rms": 258.40819627330086,
+        "reassigned_displacement_rms": 257.51711834747937,
+        "derangement_displacement_rms": 257.52037722283063,
+        "displacement_mse": 66310.09802430763,
+        "zero_action_displacement_mse": 66774.79590122079,
+        "reassigned_displacement_mse": 66315.0662419897,
+        "derangement_displacement_mse": 66316.74468498898,
+        "persistence_mse": 177.07382728310006,
+        "zero_over_factual_mse": 1.0070079503840095,
+        "reassigned_over_factual_mse": 1.0000749239984572,
+        "derangement_over_factual_mse": 1.0001002360255735,
+        "prediction_over_persistence_mse": 374.47712652809577,
+        "moving_gt5_fraction": 0.5635899617184177,
+        "groups_with_moving_pairs": 48,
+        "moving_displacement_rms": 257.88845356881535,
+        "moving_persistence_rms": 17.541768410687645,
+        "predicted_candidate_spread": 0.7433554608804861,
+        "actual_candidate_spread": 9.236604573607806,
+        "spread_ratio": 0.08047929896279324,
+        "candidate_centered_rms": 8.904983038013398,
+        "centered_explained_fraction": 0.0705169164709375
+      }
+    },
+    "blockpos_step1000": {
+      "audit": {
+        "rows": 588,
+        "groups": 12,
+        "displacement_rms": 10.941219477971032,
+        "displacement_rms_own_anchor": 12.797425664284898,
+        "persistence_rms": 13.647993140236009,
+        "anchor_readout_rms": 10.72366698017816,
+        "zero_action_displacement_rms": 14.32633721859354,
+        "reassigned_displacement_rms": 11.551199857288532,
+        "derangement_displacement_rms": 11.83586053835108,
+        "displacement_mse": 119.7102836651327,
+        "zero_action_displacement_mse": 205.2439381008585,
+        "reassigned_displacement_mse": 133.4302181430226,
+        "derangement_displacement_mse": 140.08759468329632,
+        "persistence_mse": 186.26771675592917,
+        "zero_over_factual_mse": 1.7145054862203009,
+        "reassigned_over_factual_mse": 1.1146094893256528,
+        "derangement_over_factual_mse": 1.170221892341057,
+        "prediction_over_persistence_mse": 0.6426786442118245,
+        "moving_gt5_fraction": 0.5561224489795918,
+        "groups_with_moving_pairs": 12,
+        "moving_displacement_rms": 12.14346322792942,
+        "moving_persistence_rms": 18.123606238421303,
+        "predicted_candidate_spread": 1.7871215740045148,
+        "actual_candidate_spread": 9.855227705570636,
+        "spread_ratio": 0.18133742084866794,
+        "candidate_centered_rms": 8.982955326182248,
+        "centered_explained_fraction": 0.1691834226368114
+      },
+      "calibration": {
+        "rows": 588,
+        "groups": 12,
+        "displacement_rms": 11.635056134569156,
+        "displacement_rms_own_anchor": 12.349497689258149,
+        "persistence_rms": 13.079205074457635,
+        "anchor_readout_rms": 5.241853112265971,
+        "zero_action_displacement_rms": 12.789076957157452,
+        "reassigned_displacement_rms": 12.183976880882891,
+        "derangement_displacement_rms": 12.406688931419442,
+        "displacement_mse": 135.37453125457534,
+        "zero_action_displacement_mse": 163.5604894160957,
+        "reassigned_displacement_mse": 148.4492926338888,
+        "derangement_displacement_mse": 153.9259302410057,
+        "persistence_mse": 171.06560537971833,
+        "zero_over_factual_mse": 1.2082072447476544,
+        "reassigned_over_factual_mse": 1.0965821359316548,
+        "derangement_over_factual_mse": 1.1370375861286932,
+        "prediction_over_persistence_mse": 0.7913603143897999,
+        "moving_gt5_fraction": 0.5544217687074829,
+        "groups_with_moving_pairs": 12,
+        "moving_displacement_rms": 13.815851390460812,
+        "moving_persistence_rms": 17.335611493815907,
+        "predicted_candidate_spread": 1.7294535523932484,
+        "actual_candidate_spread": 9.393713765294724,
+        "spread_ratio": 0.1841075420865762,
+        "candidate_centered_rms": 8.588882042285935,
+        "centered_explained_fraction": 0.16401471870728423
+      },
+      "fit": {
+        "rows": 2351,
+        "groups": 48,
+        "displacement_rms": 12.782978087866473,
+        "displacement_rms_own_anchor": 12.653396934873651,
+        "persistence_rms": 13.306909005591796,
+        "anchor_readout_rms": 6.74712769401461,
+        "zero_action_displacement_rms": 14.282977068418386,
+        "reassigned_displacement_rms": 13.288079781038268,
+        "derangement_displacement_rms": 13.466875541772243,
+        "displacement_mse": 163.40452879487438,
+        "zero_action_displacement_mse": 204.00343393696548,
+        "reassigned_displacement_mse": 176.57306426723804,
+        "derangement_displacement_mse": 181.35673685758346,
+        "persistence_mse": 177.07382728310006,
+        "zero_over_factual_mse": 1.2484564255440918,
+        "reassigned_over_factual_mse": 1.0805885587717978,
+        "derangement_over_factual_mse": 1.1098635894311406,
+        "prediction_over_persistence_mse": 0.9228045234128721,
+        "moving_gt5_fraction": 0.5635899617184177,
+        "groups_with_moving_pairs": 48,
+        "moving_displacement_rms": 15.2436770376578,
+        "moving_persistence_rms": 17.541768410687645,
+        "predicted_candidate_spread": 1.7722085727867838,
+        "actual_candidate_spread": 9.236604573607806,
+        "spread_ratio": 0.19186797038498327,
+        "candidate_centered_rms": 8.402087153070951,
+        "centered_explained_fraction": 0.17253494669938507
+      }
+    },
+    "blockpar_step0": {
+      "audit": {
+        "rows": 588,
+        "groups": 12,
+        "displacement_rms": 267.0667960560675,
+        "displacement_rms_own_anchor": 167.58535077449028,
+        "persistence_rms": 13.647993140236009,
+        "anchor_readout_rms": 136.88147319873025,
+        "zero_action_displacement_rms": 267.8141177206034,
+        "reassigned_displacement_rms": 267.07575704986164,
+        "derangement_displacement_rms": 267.0809230386172,
+        "displacement_mse": 71324.67355565316,
+        "zero_action_displacement_mse": 71724.40165046522,
+        "reassigned_displacement_mse": 71329.46000375671,
+        "derangement_displacement_mse": 71332.21945115976,
+        "persistence_mse": 186.26771675592917,
+        "zero_over_factual_mse": 1.005604345241064,
+        "reassigned_over_factual_mse": 1.000067107886583,
+        "derangement_over_factual_mse": 1.0001057964254223,
+        "prediction_over_persistence_mse": 382.9148432044803,
+        "moving_gt5_fraction": 0.5561224489795918,
+        "groups_with_moving_pairs": 12,
+        "moving_displacement_rms": 268.35556803913323,
+        "moving_persistence_rms": 18.123606238421303,
+        "predicted_candidate_spread": 0.764071341953534,
+        "actual_candidate_spread": 9.855227705570636,
+        "spread_ratio": 0.07752954723934437,
+        "candidate_centered_rms": 9.507746720621004,
+        "centered_explained_fraction": 0.06927392410535549
+      },
+      "calibration": {
+        "rows": 588,
+        "groups": 12,
+        "displacement_rms": 272.7589303112616,
+        "displacement_rms_own_anchor": 177.06694893184044,
+        "persistence_rms": 13.079205074457635,
+        "anchor_readout_rms": 117.26394062294344,
+        "zero_action_displacement_rms": 273.2180404688174,
+        "reassigned_displacement_rms": 272.76877405569553,
+        "derangement_displacement_rms": 272.7716713099887,
+        "displacement_mse": 74397.43406454368,
+        "zero_action_displacement_mse": 74648.09763762033,
+        "reassigned_displacement_mse": 74402.80409984708,
+        "derangement_displacement_mse": 74404.3846692445,
+        "persistence_mse": 171.06560537971833,
+        "zero_over_factual_mse": 1.0033692502467113,
+        "reassigned_over_factual_mse": 1.0000721803832475,
+        "derangement_over_factual_mse": 1.000093425328282,
+        "prediction_over_persistence_mse": 434.9058590673557,
+        "moving_gt5_fraction": 0.5544217687074829,
+        "groups_with_moving_pairs": 12,
+        "moving_displacement_rms": 273.6632328947551,
+        "moving_persistence_rms": 17.335611493815907,
+        "predicted_candidate_spread": 0.6878492530537074,
+        "actual_candidate_spread": 9.393713765294724,
+        "spread_ratio": 0.07322442116503285,
+        "candidate_centered_rms": 9.072058087228804,
+        "centered_explained_fraction": 0.06731068996475831
+      },
+      "fit": {
+        "rows": 2351,
+        "groups": 48,
+        "displacement_rms": 257.5074717834565,
+        "displacement_rms_own_anchor": 158.91793136578843,
+        "persistence_rms": 13.306909005591796,
+        "anchor_readout_rms": 131.48050257344235,
+        "zero_action_displacement_rms": 258.40819627330086,
+        "reassigned_displacement_rms": 257.51711834747937,
+        "derangement_displacement_rms": 257.52037722283063,
+        "displacement_mse": 66310.09802430763,
+        "zero_action_displacement_mse": 66774.79590122079,
+        "reassigned_displacement_mse": 66315.0662419897,
+        "derangement_displacement_mse": 66316.74468498898,
+        "persistence_mse": 177.07382728310006,
+        "zero_over_factual_mse": 1.0070079503840095,
+        "reassigned_over_factual_mse": 1.0000749239984572,
+        "derangement_over_factual_mse": 1.0001002360255735,
+        "prediction_over_persistence_mse": 374.47712652809577,
+        "moving_gt5_fraction": 0.5635899617184177,
+        "groups_with_moving_pairs": 48,
+        "moving_displacement_rms": 257.88845356881535,
+        "moving_persistence_rms": 17.541768410687645,
+        "predicted_candidate_spread": 0.7433554608804861,
+        "actual_candidate_spread": 9.236604573607806,
+        "spread_ratio": 0.08047929896279324,
+        "candidate_centered_rms": 8.904983038013398,
+        "centered_explained_fraction": 0.0705169164709375
+      }
+    },
+    "blockpar_step1000": {
+      "audit": {
+        "rows": 588,
+        "groups": 12,
+        "displacement_rms": 16.67971219678137,
+        "displacement_rms_own_anchor": 14.80313127129694,
+        "persistence_rms": 13.647993140236009,
+        "anchor_readout_rms": 8.177424185429713,
+        "zero_action_displacement_rms": 17.88146105522515,
+        "reassigned_displacement_rms": 16.79605279137197,
+        "derangement_displacement_rms": 16.83534465509978,
+        "displacement_mse": 278.2127989674572,
+        "zero_action_displacement_mse": 319.7466494695337,
+        "reassigned_displacement_mse": 282.10738937055413,
+        "derangement_displacement_mse": 283.42882965599676,
+        "persistence_mse": 186.26771675592917,
+        "zero_over_factual_mse": 1.1492880653090827,
+        "reassigned_over_factual_mse": 1.0139986025716685,
+        "derangement_over_factual_mse": 1.0187483491338214,
+        "prediction_over_persistence_mse": 1.4936179162597767,
+        "moving_gt5_fraction": 0.5561224489795918,
+        "groups_with_moving_pairs": 12,
+        "moving_displacement_rms": 16.015299011783398,
+        "moving_persistence_rms": 18.123606238421303,
+        "predicted_candidate_spread": 1.224863343706781,
+        "actual_candidate_spread": 9.855227705570636,
+        "spread_ratio": 0.12428564618699077,
+        "candidate_centered_rms": 9.679613779704923,
+        "centered_explained_fraction": 0.0353212054576193
+      },
+      "calibration": {
+        "rows": 588,
+        "groups": 12,
+        "displacement_rms": 12.98837109874265,
+        "displacement_rms_own_anchor": 12.260383104508287,
+        "persistence_rms": 13.079205074457635,
+        "anchor_readout_rms": 3.874471883309174,
+        "zero_action_displacement_rms": 14.542569072768323,
+        "reassigned_displacement_rms": 13.11925056754561,
+        "derangement_displacement_rms": 13.173524415892109,
+        "displacement_mse": 168.69778379865338,
+        "zero_action_displacement_mse": 211.48631523623771,
+        "reassigned_displacement_mse": 172.1147354540458,
+        "derangement_displacement_mse": 173.54174553610554,
+        "persistence_mse": 171.06560537971833,
+        "zero_over_factual_mse": 1.2536401514832816,
+        "reassigned_over_factual_mse": 1.0202548698533627,
+        "derangement_over_factual_mse": 1.0287138433497953,
+        "prediction_over_persistence_mse": 0.9861584005983608,
+        "moving_gt5_fraction": 0.5544217687074829,
+        "groups_with_moving_pairs": 12,
+        "moving_displacement_rms": 14.015570871716303,
+        "moving_persistence_rms": 17.335611493815907,
+        "predicted_candidate_spread": 1.18229454169072,
+        "actual_candidate_spread": 9.393713765294724,
+        "spread_ratio": 0.1258601838666548,
+        "candidate_centered_rms": 9.199478852968593,
+        "centered_explained_fraction": 0.04092668952661627
+      },
+      "fit": {
+        "rows": 2351,
+        "groups": 48,
+        "displacement_rms": 14.732091382705947,
+        "displacement_rms_own_anchor": 13.47746344633016,
+        "persistence_rms": 13.306909005591796,
+        "anchor_readout_rms": 5.675594211013461,
+        "zero_action_displacement_rms": 15.953546124153098,
+        "reassigned_displacement_rms": 14.864680360375987,
+        "derangement_displacement_rms": 14.925423803747172,
+        "displacement_mse": 217.03451650839884,
+        "zero_action_displacement_mse": 254.51563393548034,
+        "reassigned_displacement_mse": 220.95872221614758,
+        "derangement_displacement_mse": 222.76827572146271,
+        "persistence_mse": 177.07382728310006,
+        "zero_over_factual_mse": 1.1726965739370356,
+        "reassigned_over_factual_mse": 1.0180810212627949,
+        "derangement_over_factual_mse": 1.0264186513062865,
+        "prediction_over_persistence_mse": 1.2256724770590228,
+        "moving_gt5_fraction": 0.5635899617184177,
+        "groups_with_moving_pairs": 48,
+        "moving_displacement_rms": 16.402225259407608,
+        "moving_persistence_rms": 17.541768410687645,
+        "predicted_candidate_spread": 1.2142870625487014,
+        "actual_candidate_spread": 9.236604573607806,
+        "spread_ratio": 0.13146465812971384,
+        "candidate_centered_rms": 9.006558581749548,
+        "centered_explained_fraction": 0.04919150501472247
+      }
+    }
+  },
+  "interpretation": {
+    "decision_key": {
+      "blockpos_step1000": "partial",
+      "blockpar_step1000": "partial"
+    },
+    "summary": {
+      "best_trained_checkpoint_on_audit": "blockpos_step1000",
+      "audit_displacement_rms": {
+        "blockpos_step0": 267.067,
+        "blockpos_step1000": 10.941,
+        "blockpar_step0": 267.067,
+        "blockpar_step1000": 16.68
+      },
+      "audit_persistence_rms": 13.648,
+      "audit_zero_action_ratio": {
+        "blockpos_step0": 1.006,
+        "blockpos_step1000": 1.715,
+        "blockpar_step0": 1.006,
+        "blockpar_step1000": 1.149
+      },
+      "audit_spread_ratio": {
+        "blockpos_step0": 0.078,
+        "blockpos_step1000": 0.181,
+        "blockpar_step0": 0.078,
+        "blockpar_step1000": 0.124
+      },
+      "audit_anchor_readout_rms": {
+        "blockpos_step0": 136.881,
+        "blockpos_step1000": 10.724,
+        "blockpar_step0": 136.881,
+        "blockpar_step1000": 8.177
+      }
+    },
+    "audit": {
+      "blockpos_step0": {
+        "R1": {
+          "band": "dominated",
+          "displacement_rms": 267.067,
+          "displacement_rms_own_anchor": 167.585,
+          "persistence_rms": 13.648,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 382.915
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 0.764,
+          "actual_candidate_spread": 9.855,
+          "spread_ratio": 0.078,
+          "candidate_centered_rms": 9.508
+        },
+        "R3": {
+          "band": "dominated",
+          "zero_over_factual_mse": 1.006,
+          "reassigned_over_factual_mse": 1.0,
+          "zero_action_displacement_rms": 267.814,
+          "reassigned_displacement_rms": 267.076
+        },
+        "R4": {
+          "anchor_readout_rms": 136.881,
+          "derangement_over_factual_mse": 1.0,
+          "centered_explained_fraction": 0.069
+        },
+        "moving": {
+          "fraction": 0.556,
+          "displacement_rms": 268.356,
+          "persistence_rms": 18.124
+        },
+        "key": "not_carried"
+      },
+      "blockpos_step1000": {
+        "R1": {
+          "band": "partial",
+          "displacement_rms": 10.941,
+          "displacement_rms_own_anchor": 12.797,
+          "persistence_rms": 13.648,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 0.643
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 1.787,
+          "actual_candidate_spread": 9.855,
+          "spread_ratio": 0.181,
+          "candidate_centered_rms": 8.983
+        },
+        "R3": {
+          "band": "partial",
+          "zero_over_factual_mse": 1.715,
+          "reassigned_over_factual_mse": 1.115,
+          "zero_action_displacement_rms": 14.326,
+          "reassigned_displacement_rms": 11.551
+        },
+        "R4": {
+          "anchor_readout_rms": 10.724,
+          "derangement_over_factual_mse": 1.17,
+          "centered_explained_fraction": 0.169
+        },
+        "moving": {
+          "fraction": 0.556,
+          "displacement_rms": 12.143,
+          "persistence_rms": 18.124
+        },
+        "key": "partial"
+      },
+      "blockpar_step0": {
+        "R1": {
+          "band": "dominated",
+          "displacement_rms": 267.067,
+          "displacement_rms_own_anchor": 167.585,
+          "persistence_rms": 13.648,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 382.915
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 0.764,
+          "actual_candidate_spread": 9.855,
+          "spread_ratio": 0.078,
+          "candidate_centered_rms": 9.508
+        },
+        "R3": {
+          "band": "dominated",
+          "zero_over_factual_mse": 1.006,
+          "reassigned_over_factual_mse": 1.0,
+          "zero_action_displacement_rms": 267.814,
+          "reassigned_displacement_rms": 267.076
+        },
+        "R4": {
+          "anchor_readout_rms": 136.881,
+          "derangement_over_factual_mse": 1.0,
+          "centered_explained_fraction": 0.069
+        },
+        "moving": {
+          "fraction": 0.556,
+          "displacement_rms": 268.356,
+          "persistence_rms": 18.124
+        },
+        "key": "not_carried"
+      },
+      "blockpar_step1000": {
+        "R1": {
+          "band": "dominated",
+          "displacement_rms": 16.68,
+          "displacement_rms_own_anchor": 14.803,
+          "persistence_rms": 13.648,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 1.494
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 1.225,
+          "actual_candidate_spread": 9.855,
+          "spread_ratio": 0.124,
+          "candidate_centered_rms": 9.68
+        },
+        "R3": {
+          "band": "partial",
+          "zero_over_factual_mse": 1.149,
+          "reassigned_over_factual_mse": 1.014,
+          "zero_action_displacement_rms": 17.881,
+          "reassigned_displacement_rms": 16.796
+        },
+        "R4": {
+          "anchor_readout_rms": 8.177,
+          "derangement_over_factual_mse": 1.019,
+          "centered_explained_fraction": 0.035
+        },
+        "moving": {
+          "fraction": 0.556,
+          "displacement_rms": 16.015,
+          "persistence_rms": 18.124
+        },
+        "key": "partial"
+      }
+    },
+    "calibration": {
+      "blockpos_step0": {
+        "R1": {
+          "band": "dominated",
+          "displacement_rms": 272.759,
+          "displacement_rms_own_anchor": 177.067,
+          "persistence_rms": 13.079,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 434.906
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 0.688,
+          "actual_candidate_spread": 9.394,
+          "spread_ratio": 0.073,
+          "candidate_centered_rms": 9.072
+        },
+        "R3": {
+          "band": "dominated",
+          "zero_over_factual_mse": 1.003,
+          "reassigned_over_factual_mse": 1.0,
+          "zero_action_displacement_rms": 273.218,
+          "reassigned_displacement_rms": 272.769
+        },
+        "R4": {
+          "anchor_readout_rms": 117.264,
+          "derangement_over_factual_mse": 1.0,
+          "centered_explained_fraction": 0.067
+        },
+        "moving": {
+          "fraction": 0.554,
+          "displacement_rms": 273.663,
+          "persistence_rms": 17.336
+        },
+        "key": "not_carried"
+      },
+      "blockpos_step1000": {
+        "R1": {
+          "band": "partial",
+          "displacement_rms": 11.635,
+          "displacement_rms_own_anchor": 12.349,
+          "persistence_rms": 13.079,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 0.791
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 1.729,
+          "actual_candidate_spread": 9.394,
+          "spread_ratio": 0.184,
+          "candidate_centered_rms": 8.589
+        },
+        "R3": {
+          "band": "partial",
+          "zero_over_factual_mse": 1.208,
+          "reassigned_over_factual_mse": 1.097,
+          "zero_action_displacement_rms": 12.789,
+          "reassigned_displacement_rms": 12.184
+        },
+        "R4": {
+          "anchor_readout_rms": 5.242,
+          "derangement_over_factual_mse": 1.137,
+          "centered_explained_fraction": 0.164
+        },
+        "moving": {
+          "fraction": 0.554,
+          "displacement_rms": 13.816,
+          "persistence_rms": 17.336
+        },
+        "key": "partial"
+      },
+      "blockpar_step0": {
+        "R1": {
+          "band": "dominated",
+          "displacement_rms": 272.759,
+          "displacement_rms_own_anchor": 177.067,
+          "persistence_rms": 13.079,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 434.906
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 0.688,
+          "actual_candidate_spread": 9.394,
+          "spread_ratio": 0.073,
+          "candidate_centered_rms": 9.072
+        },
+        "R3": {
+          "band": "dominated",
+          "zero_over_factual_mse": 1.003,
+          "reassigned_over_factual_mse": 1.0,
+          "zero_action_displacement_rms": 273.218,
+          "reassigned_displacement_rms": 272.769
+        },
+        "R4": {
+          "anchor_readout_rms": 117.264,
+          "derangement_over_factual_mse": 1.0,
+          "centered_explained_fraction": 0.067
+        },
+        "moving": {
+          "fraction": 0.554,
+          "displacement_rms": 273.663,
+          "persistence_rms": 17.336
+        },
+        "key": "not_carried"
+      },
+      "blockpar_step1000": {
+        "R1": {
+          "band": "partial",
+          "displacement_rms": 12.988,
+          "displacement_rms_own_anchor": 12.26,
+          "persistence_rms": 13.079,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 0.986
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 1.182,
+          "actual_candidate_spread": 9.394,
+          "spread_ratio": 0.126,
+          "candidate_centered_rms": 9.199
+        },
+        "R3": {
+          "band": "partial",
+          "zero_over_factual_mse": 1.254,
+          "reassigned_over_factual_mse": 1.02,
+          "zero_action_displacement_rms": 14.543,
+          "reassigned_displacement_rms": 13.119
+        },
+        "R4": {
+          "anchor_readout_rms": 3.874,
+          "derangement_over_factual_mse": 1.029,
+          "centered_explained_fraction": 0.041
+        },
+        "moving": {
+          "fraction": 0.554,
+          "displacement_rms": 14.016,
+          "persistence_rms": 17.336
+        },
+        "key": "partial"
+      }
+    },
+    "fit": {
+      "blockpos_step0": {
+        "R1": {
+          "band": "dominated",
+          "displacement_rms": 257.507,
+          "displacement_rms_own_anchor": 158.918,
+          "persistence_rms": 13.307,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 374.477
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 0.743,
+          "actual_candidate_spread": 9.237,
+          "spread_ratio": 0.08,
+          "candidate_centered_rms": 8.905
+        },
+        "R3": {
+          "band": "dominated",
+          "zero_over_factual_mse": 1.007,
+          "reassigned_over_factual_mse": 1.0,
+          "zero_action_displacement_rms": 258.408,
+          "reassigned_displacement_rms": 257.517
+        },
+        "R4": {
+          "anchor_readout_rms": 131.481,
+          "derangement_over_factual_mse": 1.0,
+          "centered_explained_fraction": 0.071
+        },
+        "moving": {
+          "fraction": 0.564,
+          "displacement_rms": 257.888,
+          "persistence_rms": 17.542
+        },
+        "key": "not_carried"
+      },
+      "blockpos_step1000": {
+        "R1": {
+          "band": "partial",
+          "displacement_rms": 12.783,
+          "displacement_rms_own_anchor": 12.653,
+          "persistence_rms": 13.307,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 0.923
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 1.772,
+          "actual_candidate_spread": 9.237,
+          "spread_ratio": 0.192,
+          "candidate_centered_rms": 8.402
+        },
+        "R3": {
+          "band": "partial",
+          "zero_over_factual_mse": 1.248,
+          "reassigned_over_factual_mse": 1.081,
+          "zero_action_displacement_rms": 14.283,
+          "reassigned_displacement_rms": 13.288
+        },
+        "R4": {
+          "anchor_readout_rms": 6.747,
+          "derangement_over_factual_mse": 1.11,
+          "centered_explained_fraction": 0.173
+        },
+        "moving": {
+          "fraction": 0.564,
+          "displacement_rms": 15.244,
+          "persistence_rms": 17.542
+        },
+        "key": "partial"
+      },
+      "blockpar_step0": {
+        "R1": {
+          "band": "dominated",
+          "displacement_rms": 257.507,
+          "displacement_rms_own_anchor": 158.918,
+          "persistence_rms": 13.307,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 374.477
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 0.743,
+          "actual_candidate_spread": 9.237,
+          "spread_ratio": 0.08,
+          "candidate_centered_rms": 8.905
+        },
+        "R3": {
+          "band": "dominated",
+          "zero_over_factual_mse": 1.007,
+          "reassigned_over_factual_mse": 1.0,
+          "zero_action_displacement_rms": 258.408,
+          "reassigned_displacement_rms": 257.517
+        },
+        "R4": {
+          "anchor_readout_rms": 131.481,
+          "derangement_over_factual_mse": 1.0,
+          "centered_explained_fraction": 0.071
+        },
+        "moving": {
+          "fraction": 0.564,
+          "displacement_rms": 257.888,
+          "persistence_rms": 17.542
+        },
+        "key": "not_carried"
+      },
+      "blockpar_step1000": {
+        "R1": {
+          "band": "dominated",
+          "displacement_rms": 14.732,
+          "displacement_rms_own_anchor": 13.477,
+          "persistence_rms": 13.307,
+          "bound": 10.918,
+          "prediction_over_persistence_mse": 1.226
+        },
+        "R2": {
+          "spread_ratio_at_least_0.5": false,
+          "centered_below_actual_spread": true,
+          "predicted_candidate_spread": 1.214,
+          "actual_candidate_spread": 9.237,
+          "spread_ratio": 0.131,
+          "candidate_centered_rms": 9.007
+        },
+        "R3": {
+          "band": "partial",
+          "zero_over_factual_mse": 1.173,
+          "reassigned_over_factual_mse": 1.018,
+          "zero_action_displacement_rms": 15.954,
+          "reassigned_displacement_rms": 14.865
+        },
+        "R4": {
+          "anchor_readout_rms": 5.676,
+          "derangement_over_factual_mse": 1.026,
+          "centered_explained_fraction": 0.049
+        },
+        "moving": {
+          "fraction": 0.564,
+          "displacement_rms": 16.402,
+          "persistence_rms": 17.542
+        },
+        "key": "partial"
+      }
+    },
+    "extraction_max_gap": {
+      "blockpos_step0": 2.0265579223632812e-06,
+      "blockpos_step1000": 9.5367431640625e-07,
+      "blockpar_step0": 2.0265579223632812e-06,
+      "blockpar_step1000": 1.1920928955078125e-06
+    },
+    "elapsed_seconds": 44.0
+  },
+  "provenance": {
+    "registration_sha256": "5e61230be16d4b6b01cd009d183698e9b220e0599f316f9d0370b07c7d28b2b5",
+    "registration_preceded_outcomes": true,
+    "script_sha256": "db37403c1e2764e105ab767f82977696ca5d878cd133c24edb4baaa6922ab689",
+    "result_sha256": "e1316b6bd10749d6bd2abde222129b3931048386168cde311b56a9c888581022",
+    "predictions_npz_sha256": "fedbb8b2d1c7b3bf5127cea994b4aaaf9832583552ce81feb161c467f831a4fc",
+    "no_training_no_simulator_no_gpu": true
+  },
+  "boundaries": [
+    "A CPU diagnostic on two existing single-seed checkpoints and existing paired native data; twelve audit initial-state groups already inspected by earlier units, not fresh holdout evidence.",
+    "The block label is the visible colour centroid, not the physical pose; the anchor is the hard label of the decision frame, and the model's own anchor is reported alongside.",
+    "Persistence is zero displacement over four ticks; group-macro RMS averages equally over initial-state groups.",
+    "No gate is declared; the closed frozen-coordinate branch keeps its result; nothing is adopted by this run."
+  ]
+}

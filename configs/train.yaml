@@ -1,0 +1,52 @@
+defaults:
+  - model: reference
+  - data: pusht_local
+  - stage: joint_debug
+  - objective: pixel
+  - tracking: disabled
+  - checkpoint: local
+  - _self_
+
+seed: 0
+run_name: local-development
+output_root: work/runs
+resume: null
+weights_from: null
+device: cpu
+precision: fp32
+threads: 2
+
+amp:
+  init_scale: 65536.0
+  max_retries: 16
+
+train:
+  steps: 40
+  batch_size: 4
+  paired_batches: false  # every batch holds whole developer pairs as adjacent rows (needs data.pair_episodes)
+  accumulation_steps: 1
+  eval_every: 20
+  checkpoint_every: 20
+  eval_batches: 8
+  profile_warmup: 5
+
+optimizer:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.01
+  grouped_weight_decay: true
+  clip_norm: 1.0
+
+scheduler:
+  name: cosine
+  warmup_steps: 4
+  min_lr_ratio: 0.1
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: ${output_root}/hydra/${now:%Y-%m-%d}/${now:%H-%M-%S-%f}
+  sweep:
+    dir: ${output_root}/sweeps/${now:%Y-%m-%d}/${now:%H-%M-%S-%f}
+    subdir: ${hydra.job.num}

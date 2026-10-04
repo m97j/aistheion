@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-23",
+  "unit_label": "T92'",
+  "scope": "registered_exact_rerun_of_the_block_centroid_pilot_for_run_to_run_spread",
+  "run_id": "public-latent-blockpos-rerun-v1",
+  "status": "completed-pilot-awaiting-scientific-review",
+  "public_report": "../training/single_treatment_pilots.md",
+  "reference_results": [
+    "public_learning_blockpos_20260917.json"
+  ],
+  "treatment": {
+    "hydra_override": "model.latent_standardization=batch model.vision_pool=flatten model.fusion_normalization=rms model.prediction_horizon=4 objective.proprio_weight=1.0 objective.pixel_weight=0.0 objective.reconstruction_weight=18.0 objective.reconstruction_weighting=foreground model.pixel_head=conv model.embedding_proprio_head=true objective.embedding_proprio_weight=10.0 model.block_head=true objective.block_weight=14.0 objective.embedding_block_weight=27.0",
+    "unique_parameters": 13121981,
+    "pipeline_change": "run identity only (run id, Hub prefix, bytecode prefix, snapshot label, purpose)",
+    "code_change": {
+      "files": [],
+      "note": "none; the T88 bundle reused byte for byte"
+    }
+  },
+  "hypothesis": "The accelerator's nondeterministic kernels and the bf16 training make two runs of the same registered pipeline differ; the size of that difference on every reading is unknown and every single-seed comparison of the line has assumed it small. If the floor is small (whole-latent candidate ratios within 0.1, block path within 0.1, control final distance within a few units) the T91-minus-T88 and T88-minus-T89 readings stand as attributable; if it is of the order of those differences, the line's single-seed conclusions are downgraded to trajectory-level and any next pilot needs a second seed or a paired design.",
+  "source": {
+    "archive_sha256": "650240a05ccd38d12ee4930c1756e501da5b59a074ec0fe0a2556b0bf4e15d64",
+    "manifest_sha256": "fe7b3f999cb3ef88ddb7213ae851de93926caa33ecd4b21bbc8cdcb3c73a5f82",
+    "identical_to_blockpos_bundle": true
+  },
+  "pipeline_sha256": "a4e38617b381c9809a98833c3e9494d198207498c9f650d8375e9ae3cd070aa2",
+  "runtime": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8"
+  },
+  "result": {
+    "step_0_and_step_1000_weights_identical_to_the_original": true,
+    "training_ledger_identical": true,
+    "g4_readings_identical": true,
+    "cpu_battery_identical": true,
+    "run_to_run_floor": "zero on every registered reading: the training pipeline (seeded, bf16, this accelerator runtime) and every CPU procedure are deterministic",
+    "consequence": "a difference between two registered runs of this line that share the runtime is caused by their registered change; the spread across training seeds is a separate quantity (measured once on the position-target recipe by its second-seed replication) and remains the caveat of every single-seed band"
+  },
+  "spread_table": {
+    "g4": {
+      "latent_prediction_over_persistence": {
+        "t88": 0.7322,
+        "rerun": 0.7322,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_candidate_zero": {
+        "t88": 1.2669,
+        "rerun": 1.2669,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_candidate_shuffle": {
+        "t88": 1.1538,
+        "rerun": 1.1538,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "embedding_effective_rank": {
+        "t88": 4.3238,
+        "rerun": 4.3238,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "population_std_mean": {
+        "t88": 0.8852,
+        "rerun": 0.8852,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "position_prediction_over_persistence": {
+        "t88": 0.2369,
+        "rerun": 0.2369,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "position_candidate_zero": {
+        "t88": 7.9362,
+        "rerun": 7.9362,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "position_candidate_shuffle": {
+        "t88": 5.2205,
+        "rerun": 5.2205,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "block_prediction_over_persistence": {
+        "t88": 0.7627,
+        "rerun": 0.7627,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "block_candidate_zero": {
+        "t88": 2.3829,
+        "rerun": 2.3829,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "block_candidate_shuffle": {
+        "t88": 1.6829,
+        "rerun": 1.6829,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "embedding_proprio_over_batch_mean": {
+        "t88": 0.0181,
+        "rerun": 0.0181,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "embedding_block_over_batch_mean": {
+        "t88": 0.0197,
+        "rerun": 0.0197,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_intervention_candidate_zero": {
+        "t88": 1.2669,
+        "rerun": 1.2669,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_intervention_candidate_shuffle": {
+        "t88": 1.1538,
+        "rerun": 1.1538,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_intervention_previous_action_zero": {
+        "t88": 1.1567,
+        "rerun": 1.1567,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_intervention_previous_action_roll_batch": {
+        "t88": 1.2561,
+        "rerun": 1.2561,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_intervention_proprio_zero": {
+        "t88": 1.3292,
+        "rerun": 1.3292,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_intervention_proprio_roll_batch": {
+        "t88": 1.1874,
+        "rerun": 1.1874,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_intervention_rgb_roll_batch": {
+        "t88": 8.4077,
+        "rerun": 8.4077,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "latent_intervention_rgb_static_first_frame": {
+        "t88": 3.2154,
+        "rerun": 3.2154,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "stage_rank_mean_pool": {
+        "t88": 8.9922,
+        "rerun": 8.9922,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "stage_rank_pooled": {
+        "t88": 9.9133,
+        "rerun": 9.9133,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "stage_rank_embeddings": {
+        "t88": 4.3238,
+        "rerun": 4.3238,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "stage_rank_fused": {
+        "t88": 5.0044,
+        "rerun": 5.0044,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "stage_rank_belief": {
+        "t88": 5.7824,
+        "rerun": 5.7824,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "stage_rank_next_latent": {
+        "t88": 3.9673,
+        "rerun": 3.9673,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_prediction_transition": {
+        "t88": 0.4051,
+        "rerun": 0.4051,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_prediction_latent_projector": {
+        "t88": 0.407,
+        "rerun": 0.407,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_prediction_vision.spatial_pool": {
+        "t88": 0.2913,
+        "rerun": 0.2913,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_proprio_transition": {
+        "t88": 0.3515,
+        "rerun": 0.3515,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_proprio_latent_projector": {
+        "t88": 0.0,
+        "rerun": 0.0,
+        "difference": 0.0,
+        "relative": null
+      },
+      "gradient_l2_proprio_vision.spatial_pool": {
+        "t88": 0.1207,
+        "rerun": 0.1207,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_block_transition": {
+        "t88": 0.149,
+        "rerun": 0.149,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_block_latent_projector": {
+        "t88": 0.0,
+        "rerun": 0.0,
+        "difference": 0.0,
+        "relative": null
+      },
+      "gradient_l2_block_vision.spatial_pool": {
+        "t88": 0.0313,
+        "rerun": 0.0313,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_embedding_proprio_transition": {
+        "t88": 0.0,
+        "rerun": 0.0,
+        "difference": 0.0,
+        "relative": null
+      },
+      "gradient_l2_embedding_proprio_latent_projector": {
+        "t88": 0.5221,
+        "rerun": 0.5221,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_embedding_proprio_vision.spatial_pool": {
+        "t88": 0.1247,
+        "rerun": 0.1247,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_embedding_block_transition": {
+        "t88": 0.0,
+        "rerun": 0.0,
+        "difference": 0.0,
+        "relative": null
+      },
+      "gradient_l2_embedding_block_latent_projector": {
+        "t88": 0.4118,
+        "rerun": 0.4118,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_embedding_block_vision.spatial_pool": {
+        "t88": 0.0368,
+        "rerun": 0.0368,
+        "difference": 0.0,
+        "relative": 0.0
+      },
+      "gradient_l2_reconstruction_transition": {
+        "t88": 0.0,
+        "rerun": 0.0,
+        "difference": 0.0,
+        "relative": null
+      },
+      "gradient_l2_reconstruction_latent_projector": {
+        "t88": 0.0,
+        "rerun": 0.0,
+        "difference": 0.0,
+        "relative": null
+      },
+      "gradient_l2_reconstruction_vision.spatial_pool": {
+        "t88": 0.1528,
+        "rerun": 0.1528,
+        "difference": 0.0,
+        "relative": 0.0
+      }
+    },
+    "cpu": [
+      {
+        "reading": "block head native readout rms (vs soft locator)",
+        "t88_original": 38.6674,
+        "rerun": 38.6674,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "block head corpus readout rms",
+        "t88_original": 8.5872,
+        "rerun": 8.5872,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "agent head native readout rms",
+        "t88_original": 89.6193,
+        "rerun": 89.6193,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 89.6193
+      },
+      {
+        "reading": "agent head native readout median",
+        "t88_original": 21.9786,
+        "rerun": 21.9786,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 21.9786
+      },
+      {
+        "reading": "render-and-locate block rms",
+        "t88_original": 27.6053,
+        "rerun": 27.6053,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 27.6053
+      },
+      {
+        "reading": "stage readout embedding block rms",
+        "t88_original": 42.4505,
+        "rerun": 42.4505,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 42.4505
+      },
+      {
+        "reading": "stage readout embedding agent rms",
+        "t88_original": 35.6953,
+        "rerun": 35.6953,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 35.6953
+      },
+      {
+        "reading": "stage readout belief block rms",
+        "t88_original": 41.121,
+        "rerun": 41.121,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 41.121
+      },
+      {
+        "reading": "stage readout belief agent rms",
+        "t88_original": 7.6669,
+        "rerun": 7.6669,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 7.6669
+      },
+      {
+        "reading": "block subspace share of target variance",
+        "t88_original": 0.0018,
+        "rerun": 0.0018,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "block subspace prediction_over_persistence",
+        "t88_original": 1.7872,
+        "rerun": 1.7872,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "block complement prediction_over_persistence",
+        "t88_original": 0.7793,
+        "rerun": 0.7793,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "block subspace zero_over_prediction",
+        "t88_original": 1.3855,
+        "rerun": 1.3855,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "block complement zero_over_prediction",
+        "t88_original": 1.2801,
+        "rerun": 1.2801,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "block subspace shuffle_over_prediction",
+        "t88_original": 1.2136,
+        "rerun": 1.2136,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "block complement shuffle_over_prediction",
+        "t88_original": 1.192,
+        "rerun": 1.192,
+        "difference": 0.0,
+        "t88_arm_in_this_run": null
+      },
+      {
+        "reading": "agent subspace share of target variance",
+        "t88_original": 0.007,
+        "rerun": 0.007,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 0.007
+      },
+      {
+        "reading": "agent subspace prediction_over_persistence",
+        "t88_original": 0.668,
+        "rerun": 0.668,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 0.668
+      },
+      {
+        "reading": "agent complement prediction_over_persistence",
+        "t88_original": 0.781,
+        "rerun": 0.781,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 0.781
+      },
+      {
+        "reading": "agent subspace zero_over_prediction",
+        "t88_original": 1.5158,
+        "rerun": 1.5158,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 1.5158
+      },
+      {
+        "reading": "agent complement zero_over_prediction",
+        "t88_original": 1.2785,
+        "rerun": 1.2785,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 1.2785
+      },
+      {
+        "reading": "agent subspace shuffle_over_prediction",
+        "t88_original": 1.432,
+        "rerun": 1.432,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 1.432
+      },
+      {
+        "reading": "agent complement shuffle_over_prediction",
+        "t88_original": 1.1902,
+        "rerun": 1.1902,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 1.1902
+      },
+      {
+        "reading": "position-goal control final distance",
+        "t88_original": 81.5411,
+        "rerun": 81.5411,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 81.5411
+      },
+      {
+        "reading": "block-goal control final distance",
+        "t88_original": 29.2479,
+        "rerun": 29.2479,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 29.2479
+      },
+      {
+        "reading": "block-goal control block displacement",
+        "t88_original": 2.3485,
+        "rerun": 2.3485,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 2.3485
+      },
+      {
+        "reading": "native replay audit displacement_rms",
+        "t88_original": 10.9412,
+        "rerun": 10.9412,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 10.9412
+      },
+      {
+        "reading": "native replay audit zero_over_factual_mse",
+        "t88_original": 1.7145,
+        "rerun": 1.7145,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 1.7145
+      },
+      {
+        "reading": "native replay audit spread_ratio",
+        "t88_original": 0.1813,
+        "rerun": 0.1813,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 0.1813
+      },
+      {
+        "reading": "native replay audit centered_explained_fraction",
+        "t88_original": 0.1692,
+        "rerun": 0.1692,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 0.1692
+      },
+      {
+        "reading": "native replay audit displacement_rms_own_anchor",
+        "t88_original": 12.7974,
+        "rerun": 12.7974,
+        "difference": 0.0,
+        "t88_arm_in_this_run": 12.7974
+      }
+    ],
+    "paired_controls": {
+      "rerun_minus_t88_position": {
+        "n": 32,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "t88_arm_rerun_minus_t88_original_position": {
+        "n": 32,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "rerun_minus_t88_block": {
+        "n": 32,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "line_differences_against_floor": {
+    "latent_candidate_zero": {
+      "floor": 0.0,
+      "t91": {
+        "value": 1.762,
+        "difference_from_t88": 0.4951,
+        "exceeds_floor": true
+      },
+      "t89": {
+        "value": 1.288,
+        "difference_from_t88": 0.0211,
+        "exceeds_floor": true
+      }
+    },
+    "latent_candidate_shuffle": {
+      "floor": 0.0,
+      "t91": {
+        "value": 1.489,
+        "difference_from_t88": 0.3352,
+        "exceeds_floor": true
+      },
+      "t89": {
+        "value": 1.199,
+        "difference_from_t88": 0.0452,
+        "exceeds_floor": true
+      }
+    },
+    "latent_prediction_over_persistence": {
+      "floor": 0.0,
+      "t91": {
+        "value": 0.702,
+        "difference_from_t88": -0.0302,
+        "exceeds_floor": true
+      },
+      "t89": {
+        "value": 0.649,
+        "difference_from_t88": -0.0832,
+        "exceeds_floor": true
+      }
+    },
+    "block_prediction_over_persistence": {
+      "floor": 0.0,
+      "t91": {
+        "value": 1.084,
+        "difference_from_t88": 0.3213,
+        "exceeds_floor": true
+      },
+      "t89": {
+        "value": 0.973,
+        "difference_from_t88": 0.2103,
+        "exceeds_floor": true
+      }
+    },
+    "position_prediction_over_persistence": {
+      "floor": 0.0,
+      "t91": {
+        "value": 0.216,
+        "difference_from_t88": -0.0209,
+        "exceeds_floor": true
+      },
+      "t89": {
+        "value": 0.104,
+        "difference_from_t88": -0.1329,
+        "exceeds_floor": true
+      }
+    },
+    "embedding_effective_rank": {
+      "floor": 0.0,
+      "t91": {
+        "value": 4.02,
+        "difference_from_t88": -0.3038,
+        "exceeds_floor": true
+      },
+      "t89": {
+        "value": 5.78,
+        "difference_from_t88": 1.4562,
+        "exceeds_floor": true
+      }
+    }
+  },
+  "hub_receipts": [
+    {
+      "step": 0,
+      "commit_oid": "b5f30db805727d86a5a6108e40be29585efe28d5"
+    },
+    {
+      "step": 250,
+      "commit_oid": "0e77ea49d89d806d7a4338fed8970b846f652073"
+    },
+    {
+      "step": 500,
+      "commit_oid": "c163be3e86cb7a285a54d50bb79bc5db928ee29b"
+    },
+    {
+      "step": 750,
+      "commit_oid": "49aaab8a01d33f431e321fc84025d050943700c3"
+    },
+    {
+      "step": 1000,
+      "commit_oid": "4b2811957a22ff9487a5b0e695995b0f0c292029"
+    }
+  ],
+  "provenance": {
+    "registration_sha256": "821d93965907f6137bd4d24c7e4b5f935d7672e345be4b090f66cbf2e08319bb",
+    "registration_preceded_outcomes": true,
+    "status_sha256": "fb37399e7f1a517da405d93baaafcd53bcf2125f7bff43f3232fe58d531be1f8",
+    "tensor_copy_note": "the step-0 and step-1,000 snapshots were downloaded for the CPU follow-ups (receipt v22); no weights are published"
+  },
+  "boundaries": [
+    "No treatment; the unit measures reproducibility, not a scientific effect.",
+    "Determinism was observed on one accelerator runtime and one CPU environment; a different runtime, driver or kernel selection may not reproduce bit for bit.",
+    "Zero run-to-run spread does not measure the spread across training seeds."
+  ]
+}

@@ -1,0 +1,2057 @@
+{
+  "unit": "T84",
+  "date": "2026-09-16",
+  "status": "COMPLETE_OFFLINE_VALIDATION",
+  "registry_sha256": "0e61cccbe511f3208788d9c26293fe9de775bb6aa7e83d8dc61c6a00e156f9cf",
+  "raw_passes": 2,
+  "retained_passes": 0,
+  "pairs": [
+    {
+      "friction": 0.0,
+      "family_id": "contact-bank-75-engineering-a0-rotation",
+      "raw_finite_screen": true,
+      "retained_finite_screen": false,
+      "status": "BLOCKED_RETAINED_REFERENCE",
+      "blockers": [
+        {
+          "unit": "T79",
+          "kind": "delayed"
+        },
+        {
+          "unit": "T81",
+          "kind": "delayed"
+        }
+      ],
+      "complete": true,
+      "references": [
+        {
+          "unit": "T79",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": true,
+              "excess": [
+                0.7561372394910428,
+                0.7561082135076624
+              ],
+              "metrics": [
+                {
+                  "distance": 19.239278738474656,
+                  "angle": 0.10962822995276023,
+                  "cost": 19.861696873679698,
+                  "success": true
+                },
+                {
+                  "distance": 19.2392368457702,
+                  "angle": 0.10962859724425433,
+                  "cost": 19.861660399082226,
+                  "success": true
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.41833523838581144,
+                45.848623015230785
+              ],
+              "metrics": [
+                {
+                  "distance": 19.41476650780575,
+                  "angle": 0.04580857886511369,
+                  "cost": 19.523894872574466,
+                  "success": true
+                },
+                {
+                  "distance": 42.07019671157892,
+                  "angle": 1.0997515824243784,
+                  "cost": 64.95417520080535,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                45.84862911166168,
+                0.4183423436221503
+              ],
+              "metrics": [
+                {
+                  "distance": 42.070216582987314,
+                  "angle": 1.0997516020979834,
+                  "cost": 64.95418874585033,
+                  "success": false
+                },
+                {
+                  "distance": 19.414766546145145,
+                  "angle": 0.045808498569322786,
+                  "cost": 19.523894529196713,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T81",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": true,
+              "excess": [
+                0.7561372394910428,
+                0.7561082135076624
+              ],
+              "metrics": [
+                {
+                  "distance": 19.239278738474656,
+                  "angle": 0.10962822995276023,
+                  "cost": 19.861696873679698,
+                  "success": true
+                },
+                {
+                  "distance": 19.2392368457702,
+                  "angle": 0.10962859724425433,
+                  "cost": 19.861660399082226,
+                  "success": true
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.41833523838581144,
+                45.848623015230785
+              ],
+              "metrics": [
+                {
+                  "distance": 19.41476650780575,
+                  "angle": 0.04580857886511369,
+                  "cost": 19.523894872574466,
+                  "success": true
+                },
+                {
+                  "distance": 42.07019671157892,
+                  "angle": 1.0997515824243784,
+                  "cost": 64.95417520080535,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                45.84862911166168,
+                0.4183423436221503
+              ],
+              "metrics": [
+                {
+                  "distance": 42.070216582987314,
+                  "angle": 1.0997516020979834,
+                  "cost": 64.95418874585033,
+                  "success": false
+                },
+                {
+                  "distance": 19.414766546145145,
+                  "angle": 0.045808498569322786,
+                  "cost": 19.523894529196713,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T83",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                2.3886773036759763,
+                2.388683510911271
+              ],
+              "metrics": [
+                {
+                  "distance": 20.47704323486869,
+                  "angle": 0.14519960190807346,
+                  "cost": 21.49423693786463,
+                  "success": false
+                },
+                {
+                  "distance": 20.477042148544427,
+                  "angle": 0.1451995868150786,
+                  "cost": 21.494235696485834,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.0,
+                45.28028580779872
+              ],
+              "metrics": [
+                {
+                  "distance": 18.623839255741345,
+                  "angle": 0.09473815848176947,
+                  "cost": 19.105559634188655,
+                  "success": true
+                },
+                {
+                  "distance": 42.29564856889476,
+                  "angle": 1.0787771417687235,
+                  "cost": 64.38583799337329,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                45.28031054667123,
+                0.0
+              ],
+              "metrics": [
+                {
+                  "distance": 42.295673910565434,
+                  "angle": 1.0787775997980322,
+                  "cost": 64.38587018085988,
+                  "success": false
+                },
+                {
+                  "distance": 18.623832879894366,
+                  "angle": 0.0947380356366212,
+                  "cost": 19.105552185574563,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "competence": {
+        "T79": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "fab542e3dc5a4f9528cf8586d745cd46fcfbae7a47a045eee347c6e691b36a39"
+        },
+        "T81": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "fab542e3dc5a4f9528cf8586d745cd46fcfbae7a47a045eee347c6e691b36a39"
+        },
+        "T83": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "fab542e3dc5a4f9528cf8586d745cd46fcfbae7a47a045eee347c6e691b36a39"
+        }
+      },
+      "bottleneck": "known_delayed_success"
+    },
+    {
+      "friction": 0.0,
+      "family_id": "contact-bank-75-engineering-a0-translation",
+      "raw_finite_screen": false,
+      "retained_finite_screen": false,
+      "status": "RAW_SCREEN_FAILED",
+      "blockers": [],
+      "complete": true,
+      "references": [
+        {
+          "unit": "T79",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                28.597147434939217,
+                32.748369897753065
+              ],
+              "metrics": [
+                {
+                  "distance": 64.06775489309142,
+                  "angle": 0.17442842458954377,
+                  "cost": 64.54679232567207,
+                  "success": false
+                },
+                {
+                  "distance": 83.88643880657594,
+                  "angle": 0.03292745158007859,
+                  "cost": 83.89952416558282,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -6.013760562853559,
+                71.18036598238582
+              ],
+              "metrics": [
+                {
+                  "distance": 19.06093942809884,
+                  "angle": 0.5129617503659767,
+                  "cost": 29.935884327879297,
+                  "success": false
+                },
+                {
+                  "distance": 122.33152025021558,
+                  "angle": 0.0,
+                  "cost": 122.33152025021558,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                51.93095110901342,
+                -12.754929189253161
+              ],
+              "metrics": [
+                {
+                  "distance": 87.88059599974628,
+                  "angle": 0.0,
+                  "cost": 87.88059599974628,
+                  "success": false
+                },
+                {
+                  "distance": 33.88067733715759,
+                  "angle": 0.40146017649779964,
+                  "cost": 38.39622507857659,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T81",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                30.343974629294692,
+                32.748369897753065
+              ],
+              "metrics": [
+                {
+                  "distance": 65.86943893540646,
+                  "angle": 0.16638643611761061,
+                  "cost": 66.29361952002755,
+                  "success": false
+                },
+                {
+                  "distance": 83.88643880657594,
+                  "angle": 0.03292745158007859,
+                  "cost": 83.89952416558282,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -5.643666055150931,
+                71.18036598238582
+              ],
+              "metrics": [
+                {
+                  "distance": 18.997852629418194,
+                  "angle": 0.5247145955112571,
+                  "cost": 30.305978835581925,
+                  "success": false
+                },
+                {
+                  "distance": 122.33152025021558,
+                  "angle": 0.0,
+                  "cost": 122.33152025021558,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                51.93095110901342,
+                -6.900881917681247
+              ],
+              "metrics": [
+                {
+                  "distance": 87.88059599974628,
+                  "angle": 0.0,
+                  "cost": 87.88059599974628,
+                  "success": false
+                },
+                {
+                  "distance": 41.19096169078021,
+                  "angle": 0.35927999195303784,
+                  "cost": 44.25027235014851,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T83",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                34.118582963517724,
+                32.269236411874246
+              ],
+              "metrics": [
+                {
+                  "distance": 69.73622097784649,
+                  "angle": 0.15139848224713592,
+                  "cost": 70.06822785425058,
+                  "success": false
+                },
+                {
+                  "distance": 83.4169671284096,
+                  "angle": 0.016794711870248058,
+                  "cost": 83.420390679704,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.0,
+                71.18036598238582
+              ],
+              "metrics": [
+                {
+                  "distance": 28.478979361148635,
+                  "angle": 0.48753585613857453,
+                  "cost": 35.949644890732856,
+                  "success": false
+                },
+                {
+                  "distance": 122.33152025021558,
+                  "angle": 0.0,
+                  "cost": 122.33152025021558,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                51.93095110901342,
+                0.0
+              ],
+              "metrics": [
+                {
+                  "distance": 87.88059599974628,
+                  "angle": 0.0,
+                  "cost": 87.88059599974628,
+                  "success": false
+                },
+                {
+                  "distance": 49.20745747628154,
+                  "angle": 0.31036952221764746,
+                  "cost": 51.15115426782975,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "competence": {
+        "T79": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "cb7edc6a2634fb9982f1739ead317aa5db0f2f410954c3057e17ae0d08cc851e"
+        },
+        "T81": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "cb7edc6a2634fb9982f1739ead317aa5db0f2f410954c3057e17ae0d08cc851e"
+        },
+        "T83": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "cb7edc6a2634fb9982f1739ead317aa5db0f2f410954c3057e17ae0d08cc851e"
+        }
+      },
+      "bottleneck": "no_complete_paired_competence_witness"
+    },
+    {
+      "friction": 0.0,
+      "family_id": "contact-bank-75-engineering-a1-rotation",
+      "raw_finite_screen": true,
+      "retained_finite_screen": false,
+      "status": "BLOCKED_RETAINED_REFERENCE",
+      "blockers": [
+        {
+          "unit": "T79",
+          "kind": "delayed"
+        },
+        {
+          "unit": "T81",
+          "kind": "delayed"
+        }
+      ],
+      "complete": true,
+      "references": [
+        {
+          "unit": "T79",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": true,
+              "excess": [
+                0.7558860016578244,
+                0.7562195721115437
+              ],
+              "metrics": [
+                {
+                  "distance": 19.23925206136159,
+                  "angle": 0.10962846601534615,
+                  "cost": 19.86167367107777,
+                  "success": true
+                },
+                {
+                  "distance": 19.239255671715974,
+                  "angle": 0.10962833414782747,
+                  "cost": 19.861675694384687,
+                  "success": true
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.4182501153039091,
+                45.8488466125757
+              ],
+              "metrics": [
+                {
+                  "distance": 19.414917304347792,
+                  "angle": 0.045807096785129175,
+                  "cost": 19.524037784723856,
+                  "success": true
+                },
+                {
+                  "distance": 42.0703498589978,
+                  "angle": 1.0997524090632638,
+                  "cost": 64.95430273484884,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                45.848427059469095,
+                0.4184331043651035
+              ],
+              "metrics": [
+                {
+                  "distance": 42.070238144441895,
+                  "angle": 1.099751952620287,
+                  "cost": 64.95421472888904,
+                  "success": false
+                },
+                {
+                  "distance": 19.414761561038542,
+                  "angle": 0.045808425889778626,
+                  "cost": 19.523889226638246,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T81",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": true,
+              "excess": [
+                0.7558860016578244,
+                0.7562195721115437
+              ],
+              "metrics": [
+                {
+                  "distance": 19.23925206136159,
+                  "angle": 0.10962846601534615,
+                  "cost": 19.86167367107777,
+                  "success": true
+                },
+                {
+                  "distance": 19.239255671715974,
+                  "angle": 0.10962833414782747,
+                  "cost": 19.861675694384687,
+                  "success": true
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.4182501153039091,
+                45.8488466125757
+              ],
+              "metrics": [
+                {
+                  "distance": 19.414917304347792,
+                  "angle": 0.045807096785129175,
+                  "cost": 19.524037784723856,
+                  "success": true
+                },
+                {
+                  "distance": 42.0703498589978,
+                  "angle": 1.0997524090632638,
+                  "cost": 64.95430273484884,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                45.848427059469095,
+                0.4184331043651035
+              ],
+              "metrics": [
+                {
+                  "distance": 42.070238144441895,
+                  "angle": 1.099751952620287,
+                  "cost": 64.95421472888904,
+                  "success": false
+                },
+                {
+                  "distance": 19.414761561038542,
+                  "angle": 0.045808425889778626,
+                  "cost": 19.523889226638246,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T83",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                2.3884682404162696,
+                2.3887719394156974
+              ],
+              "metrics": [
+                {
+                  "distance": 20.477065767733976,
+                  "angle": 0.14519941955029125,
+                  "cost": 21.494255909836216,
+                  "success": false
+                },
+                {
+                  "distance": 20.4770346668948,
+                  "angle": 0.14519954973688076,
+                  "cost": 21.49422806168884,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.0,
+                45.280607398287174
+              ],
+              "metrics": [
+                {
+                  "distance": 18.62410035833981,
+                  "angle": 0.09473552089492454,
+                  "cost": 19.105787669419946,
+                  "success": true
+                },
+                {
+                  "distance": 42.29591018790091,
+                  "angle": 1.0787787235323094,
+                  "cost": 64.38606352056031,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                45.28003902985069,
+                0.0
+              ],
+              "metrics": [
+                {
+                  "distance": 42.29560286575776,
+                  "angle": 1.0787776937710944,
+                  "cost": 64.38582669927064,
+                  "success": false
+                },
+                {
+                  "distance": 18.623726541524725,
+                  "angle": 0.09473879189479284,
+                  "cost": 19.105456122273143,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "competence": {
+        "T79": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "ea640076a216e928be6ca814295fcd4c37120c5ecb73b0d8de7b2afc10799824"
+        },
+        "T81": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "ea640076a216e928be6ca814295fcd4c37120c5ecb73b0d8de7b2afc10799824"
+        },
+        "T83": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "ea640076a216e928be6ca814295fcd4c37120c5ecb73b0d8de7b2afc10799824"
+        }
+      },
+      "bottleneck": "known_delayed_success"
+    },
+    {
+      "friction": 0.0,
+      "family_id": "contact-bank-75-engineering-a1-translation",
+      "raw_finite_screen": false,
+      "retained_finite_screen": false,
+      "status": "RAW_SCREEN_FAILED",
+      "blockers": [],
+      "complete": true,
+      "references": [
+        {
+          "unit": "T79",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                0.6672746377043808,
+                -0.6895584995242174
+              ],
+              "metrics": [
+                {
+                  "distance": 24.100855029550814,
+                  "angle": 0.13660656383037617,
+                  "cost": 24.87248386371069,
+                  "success": false
+                },
+                {
+                  "distance": 36.08344269671268,
+                  "angle": 0.014277084232183768,
+                  "cost": 36.089161849420215,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -0.9618618924063966,
+                38.83287827644594
+              ],
+              "metrics": [
+                {
+                  "distance": 21.662076232116366,
+                  "angle": 0.18725785824298757,
+                  "cost": 23.243347333599914,
+                  "success": false
+                },
+                {
+                  "distance": 17.230794906566874,
+                  "angle": 1.6360466583909155,
+                  "cost": 75.61159862539037,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                17.08901301935132,
+                -0.1018402318643794
+              ],
+              "metrics": [
+                {
+                  "distance": 41.29422224535763,
+                  "angle": 0.0,
+                  "cost": 41.29422224535763,
+                  "success": false
+                },
+                {
+                  "distance": 36.675736671568075,
+                  "angle": 0.006435807256393922,
+                  "cost": 36.67688011708005,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T81",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                0.6045680663070101,
+                -0.6138306169940648
+              ],
+              "metrics": [
+                {
+                  "distance": 24.024588866546654,
+                  "angle": 0.13760594856433528,
+                  "cost": 24.80977729231332,
+                  "success": false
+                },
+                {
+                  "distance": 36.16074322650878,
+                  "angle": 0.0121695558340984,
+                  "cost": 36.16488973195037,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -0.7600120396582852,
+                38.83287827644594
+              ],
+              "metrics": [
+                {
+                  "distance": 21.76929873187272,
+                  "angle": 0.1934417369511543,
+                  "cost": 23.445197186348025,
+                  "success": false
+                },
+                {
+                  "distance": 17.230794906566874,
+                  "angle": 1.6360466583909155,
+                  "cost": 75.61159862539037,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                17.08901301935132,
+                -0.06996368894306926
+              ],
+              "metrics": [
+                {
+                  "distance": 41.29422224535763,
+                  "angle": 0.0,
+                  "cost": 41.29422224535763,
+                  "success": false
+                },
+                {
+                  "distance": 36.70751452154464,
+                  "angle": 0.006710712783759121,
+                  "cost": 36.70875666000136,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T83",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                1.6208977683330765,
+                -4.049401545685072
+              ],
+              "metrics": [
+                {
+                  "distance": 24.99175897485974,
+                  "angle": 0.1447002620584854,
+                  "cost": 25.826106994339387,
+                  "success": false
+                },
+                {
+                  "distance": 31.077715109775742,
+                  "angle": 0.22812594840635292,
+                  "cost": 32.72931880325936,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.0,
+                38.83287827644594
+              ],
+              "metrics": [
+                {
+                  "distance": 22.139811144212217,
+                  "angle": 0.2174157037422937,
+                  "cost": 24.20520922600631,
+                  "success": false
+                },
+                {
+                  "distance": 17.230794906566874,
+                  "angle": 1.6360466583909155,
+                  "cost": 75.61159862539037,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                17.08901301935132,
+                0.0
+              ],
+              "metrics": [
+                {
+                  "distance": 41.29422224535763,
+                  "angle": 0.0,
+                  "cost": 41.29422224535763,
+                  "success": false
+                },
+                {
+                  "distance": 36.77659839372277,
+                  "angle": 0.008779355489347829,
+                  "cost": 36.77872034894443,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "competence": {
+        "T79": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "16051ce73c6eb8a6613bd3de55cad24bab94f620cf68f5b977aafd3871be0a83"
+        },
+        "T81": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "16051ce73c6eb8a6613bd3de55cad24bab94f620cf68f5b977aafd3871be0a83"
+        },
+        "T83": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "16051ce73c6eb8a6613bd3de55cad24bab94f620cf68f5b977aafd3871be0a83"
+        }
+      },
+      "bottleneck": "no_complete_paired_competence_witness"
+    },
+    {
+      "friction": 1.0,
+      "family_id": "contact-bank-75-engineering-a0-rotation",
+      "raw_finite_screen": false,
+      "retained_finite_screen": false,
+      "status": "BLOCKED_RETAINED_REFERENCE",
+      "blockers": [
+        {
+          "unit": "T79",
+          "kind": "delayed"
+        },
+        {
+          "unit": "T81",
+          "kind": "delayed"
+        }
+      ],
+      "complete": true,
+      "references": [
+        {
+          "unit": "T79",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": true,
+              "excess": [
+                -94.47776198627894,
+                -94.47795180379983
+              ],
+              "metrics": [
+                {
+                  "distance": 17.13183679052067,
+                  "angle": 0.19904092519467165,
+                  "cost": 19.331964304469892,
+                  "success": true
+                },
+                {
+                  "distance": 17.13180726486778,
+                  "angle": 0.19904097880146976,
+                  "cost": 19.33193925673591,
+                  "success": true
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -94.34991643020726,
+                -56.89615071510112
+              ],
+              "metrics": [
+                {
+                  "distance": 19.297057055057167,
+                  "angle": 0.0558118037973232,
+                  "cost": 19.459809860541576,
+                  "success": true
+                },
+                {
+                  "distance": 34.307360405351695,
+                  "angle": 1.0091382124929718,
+                  "cost": 56.91374034543461,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                -56.89607016397544,
+                -94.35007135112275
+              ],
+              "metrics": [
+                {
+                  "distance": 34.30733701812523,
+                  "angle": 1.0091362595514166,
+                  "cost": 56.91365612677339,
+                  "success": false
+                },
+                {
+                  "distance": 19.297054286193156,
+                  "angle": 0.055813972313999205,
+                  "cost": 19.459819709412987,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T81",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": true,
+              "excess": [
+                -94.47776198627894,
+                -94.47795180379983
+              ],
+              "metrics": [
+                {
+                  "distance": 17.13183679052067,
+                  "angle": 0.19904092519467165,
+                  "cost": 19.331964304469892,
+                  "success": true
+                },
+                {
+                  "distance": 17.13180726486778,
+                  "angle": 0.19904097880146976,
+                  "cost": 19.33193925673591,
+                  "success": true
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -94.34991643020726,
+                -56.89615071510112
+              ],
+              "metrics": [
+                {
+                  "distance": 19.297057055057167,
+                  "angle": 0.0558118037973232,
+                  "cost": 19.459809860541576,
+                  "success": true
+                },
+                {
+                  "distance": 34.307360405351695,
+                  "angle": 1.0091382124929718,
+                  "cost": 56.91374034543461,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                -56.89607016397544,
+                -94.35007135112275
+              ],
+              "metrics": [
+                {
+                  "distance": 34.30733701812523,
+                  "angle": 1.0091362595514166,
+                  "cost": 56.91365612677339,
+                  "success": false
+                },
+                {
+                  "distance": 19.297054286193156,
+                  "angle": 0.055813972313999205,
+                  "cost": 19.459819709412987,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T83",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                -61.46422064226188,
+                -61.4644082672564
+              ],
+              "metrics": [
+                {
+                  "distance": 51.9883332156163,
+                  "angle": 0.13565601206287559,
+                  "cost": 52.34550564848695,
+                  "success": false
+                },
+                {
+                  "distance": 51.98831116951652,
+                  "angle": 0.13565582922047437,
+                  "cost": 52.34548279327933,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.0,
+                3.327462994709194
+              ],
+              "metrics": [
+                {
+                  "distance": 113.75112802701547,
+                  "angle": 0.08114815274956566,
+                  "cost": 113.80972629074883,
+                  "success": false
+                },
+                {
+                  "distance": 107.62240972374028,
+                  "angle": 1.0276610481025585,
+                  "cost": 117.13735405524493,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                3.3278016059692135,
+                0.0
+              ],
+              "metrics": [
+                {
+                  "distance": 107.62259785343238,
+                  "angle": 1.027661104016076,
+                  "cost": 117.13752789671804,
+                  "success": false
+                },
+                {
+                  "distance": 113.7512929984646,
+                  "angle": 0.08114807190902873,
+                  "cost": 113.80989106053573,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "competence": {
+        "T79": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "0a7af7554a61a9cc43f92ca007e5c0a8c2dc61af02632a1894f0a3fa26caf10f"
+        },
+        "T81": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "0a7af7554a61a9cc43f92ca007e5c0a8c2dc61af02632a1894f0a3fa26caf10f"
+        },
+        "T83": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "0a7af7554a61a9cc43f92ca007e5c0a8c2dc61af02632a1894f0a3fa26caf10f"
+        }
+      },
+      "bottleneck": "known_delayed_success"
+    },
+    {
+      "friction": 1.0,
+      "family_id": "contact-bank-75-engineering-a0-translation",
+      "raw_finite_screen": false,
+      "retained_finite_screen": false,
+      "status": "RAW_SCREEN_FAILED",
+      "blockers": [],
+      "complete": true,
+      "references": [
+        {
+          "unit": "T79",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                59.868951613769326,
+                34.07025775420854
+              ],
+              "metrics": [
+                {
+                  "distance": 72.01274979937573,
+                  "angle": 0.013694684026368087,
+                  "cost": 72.01538662687244,
+                  "success": false
+                },
+                {
+                  "distance": 153.71230727574948,
+                  "angle": 1.2061525408537275,
+                  "cost": 163.01365406138663,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -7.3082808934880505,
+                -18.217695993079303
+              ],
+              "metrics": [
+                {
+                  "distance": 4.294907316907857,
+                  "angle": 0.049498753815562235,
+                  "cost": 4.838154119615068,
+                  "success": true
+                },
+                {
+                  "distance": 55.974809294169376,
+                  "angle": 2.1230075841212948,
+                  "cost": 110.72570031409879,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                75.73416098664316,
+                46.78610877178744
+              ],
+              "metrics": [
+                {
+                  "distance": 87.88059599974628,
+                  "angle": 0.0,
+                  "cost": 87.88059599974628,
+                  "success": false
+                },
+                {
+                  "distance": 160.26334383650695,
+                  "angle": 1.6019308685072549,
+                  "cost": 175.72950507896553,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T81",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                59.835676526751925,
+                -15.153120628455099
+              ],
+              "metrics": [
+                {
+                  "distance": 71.98144840380483,
+                  "angle": 0.0068661785700290245,
+                  "cost": 71.98211153985504,
+                  "success": false
+                },
+                {
+                  "distance": 105.9475809868991,
+                  "angle": 0.9225131862456779,
+                  "cost": 113.79027567872299,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -10.884556176121814,
+                -18.217695993079303
+              ],
+              "metrics": [
+                {
+                  "distance": 1.1615615625674995,
+                  "angle": 0.01095699642512793,
+                  "cost": 1.2618788369813048,
+                  "success": true
+                },
+                {
+                  "distance": 55.974809294169376,
+                  "angle": 2.1230075841212948,
+                  "cost": 110.72570031409879,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                75.73416098664316,
+                10.880862163916902
+              ],
+              "metrics": [
+                {
+                  "distance": 87.88059599974628,
+                  "angle": 0.0,
+                  "cost": 87.88059599974628,
+                  "success": false
+                },
+                {
+                  "distance": 126.60785270555364,
+                  "angle": 1.3186740235499403,
+                  "cost": 139.824258471095,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T83",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                59.88998891997083,
+                -52.586094535978376
+              ],
+              "metrics": [
+                {
+                  "distance": 72.03477932850225,
+                  "angle": 0.010816999870097987,
+                  "cost": 72.03642393307395,
+                  "success": false
+                },
+                {
+                  "distance": 72.79363781458524,
+                  "angle": 0.5123289006758034,
+                  "cost": 76.35730177119972,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.0,
+                -18.217695993079303
+              ],
+              "metrics": [
+                {
+                  "distance": 11.264058297508802,
+                  "angle": 0.10099963133500856,
+                  "cost": 12.146435013103119,
+                  "success": true
+                },
+                {
+                  "distance": 55.974809294169376,
+                  "angle": 2.1230075841212948,
+                  "cost": 110.72570031409879,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                75.73416098664316,
+                0.0
+              ],
+              "metrics": [
+                {
+                  "distance": 87.88059599974628,
+                  "angle": 0.0,
+                  "cost": 87.88059599974628,
+                  "success": false
+                },
+                {
+                  "distance": 117.92296926141005,
+                  "angle": 1.1590913367013247,
+                  "cost": 128.9433963071781,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "competence": {
+        "T79": {
+          "pair_qualified": false,
+          "endpoint_successes": 1,
+          "condition_sha256": "890ed246549dce93ecc1666b5acb192e0160c065d465a9071f018a5a4b8f5f04"
+        },
+        "T81": {
+          "pair_qualified": false,
+          "endpoint_successes": 1,
+          "condition_sha256": "890ed246549dce93ecc1666b5acb192e0160c065d465a9071f018a5a4b8f5f04"
+        },
+        "T83": {
+          "pair_qualified": false,
+          "endpoint_successes": 1,
+          "condition_sha256": "890ed246549dce93ecc1666b5acb192e0160c065d465a9071f018a5a4b8f5f04"
+        }
+      },
+      "bottleneck": "no_complete_paired_competence_witness"
+    },
+    {
+      "friction": 1.0,
+      "family_id": "contact-bank-75-engineering-a1-rotation",
+      "raw_finite_screen": false,
+      "retained_finite_screen": false,
+      "status": "BLOCKED_RETAINED_REFERENCE",
+      "blockers": [
+        {
+          "unit": "T79",
+          "kind": "delayed"
+        },
+        {
+          "unit": "T81",
+          "kind": "delayed"
+        }
+      ],
+      "complete": true,
+      "references": [
+        {
+          "unit": "T79",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": true,
+              "excess": [
+                -95.28136944062811,
+                -94.47770588326978
+              ],
+              "metrics": [
+                {
+                  "distance": 17.13177793351653,
+                  "angle": 0.19904141811945664,
+                  "cost": 19.33192242304184,
+                  "success": true
+                },
+                {
+                  "distance": 17.13185925171564,
+                  "angle": 0.19904075554575495,
+                  "cost": 19.331980672353527,
+                  "success": true
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -95.15332040085178,
+                -56.89585122324435
+              ],
+              "metrics": [
+                {
+                  "distance": 19.29721580989847,
+                  "angle": 0.05581252268837478,
+                  "cost": 19.45997146281816,
+                  "success": true
+                },
+                {
+                  "distance": 34.30753713779746,
+                  "angle": 1.009137890902041,
+                  "cost": 56.91383533237895,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                -57.69957661517824,
+                -94.34992491666264
+              ],
+              "metrics": [
+                {
+                  "distance": 34.307360367444225,
+                  "angle": 1.0091375141532812,
+                  "cost": 56.913715248491705,
+                  "success": false
+                },
+                {
+                  "distance": 19.29700007772816,
+                  "angle": 0.055813229306252765,
+                  "cost": 19.459761638960664,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T81",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": true,
+              "excess": [
+                -95.28136944062811,
+                -94.47770588326978
+              ],
+              "metrics": [
+                {
+                  "distance": 17.13177793351653,
+                  "angle": 0.19904141811945664,
+                  "cost": 19.33192242304184,
+                  "success": true
+                },
+                {
+                  "distance": 17.13185925171564,
+                  "angle": 0.19904075554575495,
+                  "cost": 19.331980672353527,
+                  "success": true
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                -95.15332040085178,
+                -56.89585122324435
+              ],
+              "metrics": [
+                {
+                  "distance": 19.29721580989847,
+                  "angle": 0.05581252268837478,
+                  "cost": 19.45997146281816,
+                  "success": true
+                },
+                {
+                  "distance": 34.30753713779746,
+                  "angle": 1.009137890902041,
+                  "cost": 56.91383533237895,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                -57.69957661517824,
+                -94.34992491666264
+              ],
+              "metrics": [
+                {
+                  "distance": 34.307360367444225,
+                  "angle": 1.0091375141532812,
+                  "cost": 56.913715248491705,
+                  "success": false
+                },
+                {
+                  "distance": 19.29700007772816,
+                  "angle": 0.055813229306252765,
+                  "cost": 19.459761638960664,
+                  "success": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T83",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                -62.267847858651784,
+                -61.464242963874675
+              ],
+              "metrics": [
+                {
+                  "distance": 51.988267918860075,
+                  "angle": 0.1356566233052252,
+                  "cost": 52.34544400501816,
+                  "success": false
+                },
+                {
+                  "distance": 51.98827110136317,
+                  "angle": 0.13565594226081235,
+                  "cost": 52.34544359174863,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.0,
+                3.327959467146897
+              ],
+              "metrics": [
+                {
+                  "distance": 114.30954953377478,
+                  "angle": 0.1853039641161942,
+                  "cost": 114.61329186366994,
+                  "success": false
+                },
+                {
+                  "distance": 107.62272601941667,
+                  "angle": 1.027661124888743,
+                  "cost": 117.1376460227702,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                2.5240317794376352,
+                0.0
+              ],
+              "metrics": [
+                {
+                  "distance": 107.62237465016639,
+                  "angle": 1.02766115012259,
+                  "cost": 117.13732364310758,
+                  "success": false
+                },
+                {
+                  "distance": 113.75108841046267,
+                  "angle": 0.08114805650009371,
+                  "cost": 113.8096865556233,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "competence": {
+        "T79": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "73c3e29ef862cd0c8f253425bd19624d400f3972c92ac9bc4891ab8e57ab3bb8"
+        },
+        "T81": {
+          "pair_qualified": true,
+          "endpoint_successes": 2,
+          "condition_sha256": "73c3e29ef862cd0c8f253425bd19624d400f3972c92ac9bc4891ab8e57ab3bb8"
+        },
+        "T83": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "73c3e29ef862cd0c8f253425bd19624d400f3972c92ac9bc4891ab8e57ab3bb8"
+        }
+      },
+      "bottleneck": "known_delayed_success"
+    },
+    {
+      "friction": 1.0,
+      "family_id": "contact-bank-75-engineering-a1-translation",
+      "raw_finite_screen": false,
+      "retained_finite_screen": false,
+      "status": "RAW_SCREEN_FAILED",
+      "blockers": [],
+      "complete": true,
+      "references": [
+        {
+          "unit": "T79",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                17.114875654357103,
+                44.16886836043767
+              ],
+              "metrics": [
+                {
+                  "distance": 41.29422224535763,
+                  "angle": 0.0,
+                  "cost": 41.29422224535763,
+                  "success": false
+                },
+                {
+                  "distance": 147.32512422652218,
+                  "angle": 1.1483905710881182,
+                  "cost": 156.1257956216156,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                12.272735356013602,
+                -4.327319127572963
+              ],
+              "metrics": [
+                {
+                  "distance": 23.181588830901894,
+                  "angle": 0.625139280301771,
+                  "cost": 36.45208194701413,
+                  "success": false
+                },
+                {
+                  "distance": 19.849885570850027,
+                  "angle": 2.3507408435406347,
+                  "cost": 107.62960813360496,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                17.114875654357103,
+                23.845143264781143
+              ],
+              "metrics": [
+                {
+                  "distance": 41.29422224535763,
+                  "angle": 0.0,
+                  "cost": 41.29422224535763,
+                  "success": false
+                },
+                {
+                  "distance": 133.14679628498757,
+                  "angle": 0.5938503773737556,
+                  "cost": 135.80207052595907,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T81",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                17.114875654357103,
+                -1.6575326910185026
+              ],
+              "metrics": [
+                {
+                  "distance": 41.29422224535763,
+                  "angle": 0.0,
+                  "cost": 41.29422224535763,
+                  "success": false
+                },
+                {
+                  "distance": 107.0045877572418,
+                  "angle": 0.5946156104334026,
+                  "cost": 110.29939457015942,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.6860234236608669,
+                19.081483455926133
+              ],
+              "metrics": [
+                {
+                  "distance": 22.73116741412939,
+                  "angle": 0.22397161852479064,
+                  "cost": 24.865370014661394,
+                  "success": false
+                },
+                {
+                  "distance": 45.885627435335614,
+                  "angle": 2.7275978015421902,
+                  "cost": 131.03841071710406,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                17.114875654357103,
+                23.845143264781143
+              ],
+              "metrics": [
+                {
+                  "distance": 41.29422224535763,
+                  "angle": 0.0,
+                  "cost": 41.29422224535763,
+                  "success": false
+                },
+                {
+                  "distance": 133.14679628498757,
+                  "angle": 0.5938503773737556,
+                  "cost": 135.80207052595907,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "unit": "T83",
+          "status": "compatible_verified",
+          "candidates": [
+            {
+              "kind": "delayed",
+              "comparable": false,
+              "excess": [
+                17.114875654357103,
+                -52.31808671166413
+              ],
+              "metrics": [
+                {
+                  "distance": 41.29422224535763,
+                  "angle": 0.0,
+                  "cost": 41.29422224535763,
+                  "success": false
+                },
+                {
+                  "distance": 59.51532834103996,
+                  "angle": 0.08525052274858336,
+                  "cost": 59.638840549513795,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor0",
+              "comparable": false,
+              "excess": [
+                0.0,
+                22.30654712858947
+              ],
+              "metrics": [
+                {
+                  "distance": 22.94328997946725,
+                  "angle": 0.16959828569743696,
+                  "cost": 24.179346591000527,
+                  "success": false
+                },
+                {
+                  "distance": 49.05169353271929,
+                  "angle": 2.777387698547223,
+                  "cost": 134.2634743897674,
+                  "success": false
+                }
+              ]
+            },
+            {
+              "kind": "donor1",
+              "comparable": false,
+              "excess": [
+                41.973441295625946,
+                0.0
+              ],
+              "metrics": [
+                {
+                  "distance": 57.77178550246829,
+                  "angle": 0.716166800706695,
+                  "cost": 66.15278788662647,
+                  "success": false
+                },
+                {
+                  "distance": 111.41108453015666,
+                  "angle": 0.24537580709121753,
+                  "cost": 111.95692726117792,
+                  "success": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "competence": {
+        "T79": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "c074c354b23be936bf317042ee3956e6f6777b07b362f437703cf80094365a94"
+        },
+        "T81": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "c074c354b23be936bf317042ee3956e6f6777b07b362f437703cf80094365a94"
+        },
+        "T83": {
+          "pair_qualified": false,
+          "endpoint_successes": 0,
+          "condition_sha256": "c074c354b23be936bf317042ee3956e6f6777b07b362f437703cf80094365a94"
+        }
+      },
+      "bottleneck": "no_complete_paired_competence_witness"
+    }
+  ],
+  "sources": [
+    {
+      "unit": "T79",
+      "verified": true,
+      "files_verified": 325,
+      "archival_audit_sha256": "6173a6fcc7932b745887d59ac17e4c7c4e2a657fe2a9a80699c3700b1c942646",
+      "complete_environment_lock": false
+    },
+    {
+      "unit": "T81",
+      "verified": true,
+      "files_verified": 325,
+      "archival_audit_sha256": "4941cabd784b2602ca225eec6985b136500ddd1b10eea6c3c766f3fd9b336d9c",
+      "complete_environment_lock": false
+    },
+    {
+      "unit": "T83",
+      "verified": true,
+      "files_verified": 325,
+      "archival_audit_sha256": "0a63038603ecb77fcd333f81cec92e778479819694ec49693e9fae9ba5a48ede",
+      "complete_environment_lock": false
+    }
+  ],
+  "verification": {
+    "unit": "T84",
+    "audit_pass": true,
+    "input_pins_verified": 1848,
+    "source_pins_verified": 4,
+    "registry_sources": 3,
+    "pairs_checked": 8,
+    "reference_candidates_checked": 72,
+    "compatible_blockers": 8,
+    "array_comparisons": 144,
+    "raw_passes": 2,
+    "retained_passes": 0,
+    "independent_process_bytes_exact": true,
+    "new_native_actions": 0,
+    "new_space_steps": 0,
+    "scientific_admission": false
+  },
+  "tests": {
+    "passed": 23
+  },
+  "new_native_actions": 0,
+  "new_resets": 0,
+  "new_space_steps": 0,
+  "gpu_hours": 0,
+  "training_updates": 0,
+  "scientific_admission": false,
+  "decision": "Do not freeze the existing contact-bank cohort as the main-study task. Stop this handcrafted correction sequence.",
+  "next_proposal": "configs/evaluation/task_admission_redesign_proposal_v1.json"
+}

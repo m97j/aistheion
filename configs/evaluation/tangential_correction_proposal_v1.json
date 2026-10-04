@@ -1,0 +1,36 @@
+{
+  "unit": "T83",
+  "date": "2026-09-16",
+  "status": "DRAFT_NOT_IMPLEMENTED_NOT_EXECUTED",
+  "question": "Does bounding only tangential push-position correction improve whole-case competence while retaining normal acquisition?",
+  "parent": "Original T79 controller; T81 remains an archived non-adopted reference.",
+  "treatment": "In every original push command: c_n=(c dot n_world)*n_world; c_t=c-c_n; c_star=c_n+c_t*min(1,0.5*norm(d)/max(norm(c_t),1e-12)). No proximity gate. Zero d zeroes only c_t.",
+  "rationale": "Contact can be reacquired within a control despite an outside-gate start. Separate normal closure from tangential positioning rather than fit a distance margin.",
+  "preserved": [
+    "original normal correction including outward sign during penetration",
+    "surface velocity and planned impulse",
+    "selection, navigation, switches and approach/retreat",
+    "140 speed and0.4 command caps",
+    "all8 cases,materials0/1,24 deadline,endpoint and relative-hold gates",
+    "same privileged scope; no new contact sensor or native query"
+  ],
+  "limitations": [
+    "Only tangential norm is bounded; T81 whole-vector nonreversal bound does not apply.",
+    "Preserving normal correction before the speed cap does not guarantee native normal acquisition.",
+    "Tangential motion can be necessary for useful moment arms; successful controls can regress.",
+    "Historical-state exposure is not a counterfactual rollout, success forecast or causal mediation.",
+    "No gain sweep, automatic adoption, material selection or main-study admission."
+  ],
+  "controls": "Variant immediate/delayed/hold and both donor sequences;16fresh original immediate baselines/process;retain archivedT81.",
+  "provisional_budget": {
+    "rollouts_per_process": 96,
+    "processes": 2,
+    "full_resets": 192,
+    "native_actions": 4608,
+    "native_phase_seconds": 900,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "budget_status": "Proposal only; implement/test/register source and final counts with a fresh ledger before new native outcomes.",
+  "stop_rule": "Retain every regression; no ad hoc second gain or gate. Reassess the value of continued hand-controller work after this one comparison."
+}

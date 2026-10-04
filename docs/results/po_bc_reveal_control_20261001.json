@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-01",
+  "unit_label": "T119",
+  "scope": "learned_reveal_control_on_the_index_symbol_cue_first_choice_task_the_x_rule_as_registered",
+  "registration_id": "po-cue-index-symbol-reveal-control-v1",
+  "purpose": "read the reveal rule (X) as the task freeze registered it, as a learned control: a policy trained with the required target visible at the decision must reach the required target first at or above 0.90 on the developer families; T117 / T118 showed that composing a panel into the memory policy's observations cannot read the rule on a panel-sensitive policy",
+  "treatment": {
+    "name": "reveal",
+    "contract": {
+      "cue_windows": [
+        [
+          0,
+          2
+        ],
+        [
+          18,
+          19
+        ]
+      ],
+      "cue_roi": [
+        0,
+        64,
+        0,
+        64
+      ],
+      "decision_tick": 18,
+      "history_observations": 19,
+      "reveal_at_decision": true
+    },
+    "semantics": "the first cue window shows one target index at ticks 0-1 and the authoritative window shows its complement at the decision observation (tick 18) by the pair plan (the two sides of a pair are complementary, as in the conflict treatment); the required target is the decision-tick cue; the panel is blank at every other tick, including tick 19 and the free control (composed blank by the collector and the evaluator); no hidden gap",
+    "code": "POAuditContract.reveal_at_decision (the last window must be exactly the decision observation); po_reachability.CONDITION_WINDOWS / condition_contract; scripts/validate_po_reachability.py --conditions reveal (in the report identity); the collector accepts the registered treatment sets and two descriptors per treatment"
+  },
+  "corpus": {
+    "generator": {
+      "centers_file": "centers_v1.json (byte copy of the T106 file)",
+      "centers_file_sha256": "c519be11d754fcd37be668b6dd0a7f3555e383cd4347d37e05a4e1afad2dfb40",
+      "count": 240,
+      "rule": "uniform block centers inside the extended envelope, one decimal; waypoint duration from {20, 24, 28}; distinct centers; no resampling on outcomes",
+      "center_root": 260928,
+      "final_reserved_root": 360928,
+      "final_reserved_count": 48,
+      "final_reserved_policy": "the 48 final-reserved centers are listed in the centers file and physically ungenerated; they are constructed only when the freeze artifact opens final access; no developer or training use"
+    },
+    "roots": {
+      "family_root": 260901,
+      "cue_root": 260902,
+      "split_seed": 260903,
+      "note": "identical to the T106 corpus by design (paired comparison across the cue code)"
+    },
+    "split": {
+      "method": "physical_connected_components_hash_rank_v1 (po_manifest)",
+      "developer_components": 48,
+      "train_components": "passed physical components minus 48",
+      "test_components": 0,
+      "rule": "fixed before construction: the developer count is 48 whatever the pass rate; a family that fails construction or validation is recorded and excluded, never resampled; if fewer than 200 families pass, the corpus is reported as short and the shortfall is a registered outcome, not a reason to extend"
+    },
+    "cue_code": "index_symbol_v1 (A3)",
+    "expected": "198 families (the same physical families and developer split as the T106 / T116 corpora), 396 episodes (300 train / 96 developer), the failed centers recorded and not resampled",
+    "pipeline": "t119_pipeline.sh: construct (new report identity: the conditions are part of it) -> validate A -> validate B (fresh process, compared) with --conditions reveal -> manifest (treatments {reveal}) -> collect",
+    "dry_run": "six centers end to end in a scratch directory (engineering): 12 episodes, the panel lit at ticks 0, 1 and 18 only, the decision-tick cue the complement of the first",
+    "name": "po_cue_index_symbol_reveal_20261001_v1",
+    "counts": {
+      "constructed": 198,
+      "skipped": 42,
+      "episodes": 396,
+      "train_episodes": 300,
+      "dev_episodes": 96
+    },
+    "seconds": {
+      "construct": 166.6791696548462,
+      "validate_a": 379.8669390678406,
+      "validate_b": 326.1874454021454,
+      "collect": 312.07007598876953
+    }
+  },
+  "training": {
+    "arm": "discretized-lr0.001 (the selected adapter and learning rate of T117) with vision_standardization=running and the standardized cue register (the T117 configuration), seed 1211, batch 8, 1,000 updates, the plain behavior-cloning term, cached uint8 loader, bf16, one G4 session",
+    "data": "the reveal corpus only (300 training episodes: half the T117 training set in episodes, the same families and routes); the exposure in updates is the T107 exposure",
+    "expected_parameters": {
+      "discretized-lr0.001": 13016110
+    },
+    "note": "the register takes the first observation (tick 0, the misleading cue); the authoritative cue enters through the ordinary visual path at the decision tick; no architectural change for the control",
+    "run_id": "public-po-bc-reveal-v1",
+    "pipeline_sha256": "19cdae060f317f33a8369ef69020610e751624f26e6a796adb2082b8a41fc6d4",
+    "source_archive_sha256": "25ec97718d95781a8abda096e6a96f5a21ad06d5823bbb5a51269297ddfac6cd",
+    "profile": {
+      "mean_step_seconds": 0.14613600404945923,
+      "transition_frames_per_second": 6683.147164213469
+    },
+    "hub_receipt_step_1000": {
+      "commit_oid": "06c082000685558432bad8f94cdaedd80c423719",
+      "snapshot": "runs/learning-20260911/public-po-bc-reveal-v1/discretized-lr0.001/step_00001000"
+    }
+  },
+  "readings_registered": [
+    "X3 (the primary reading): the control arm's required-target first-choice rate under the full intervention on the 96 reveal developer episodes (free horizon 200): at or above 0.90 reads reveal_restores; below reads endpoint_or_task_defect with the side located by the closed-loop records (wrong first choices: the decision-tick cue is not read; deadlines: execution).",
+    "D3 (descriptive): the control arm under reset_at_decision (history dropped at the decision: only the decision-tick observation with the cue): a rate near X3 reads no history needed for the decision; a lower rate reads that the route execution still uses the history.",
+    "T3 (training record): the developer BC term at updates 250 / 500 / 750 / 1,000; the divergence rule of T117.",
+    "Decision: reveal_restores amends the T117 key to adapter_selected_viable (V viable and R no_shortcut from T117; X satisfied by the learned control; recorded as t117_amendment_v1.json); endpoint_or_task_defect leaves the T117 key and locates the defect for the next registered change (endpoint region, free horizon or route teacher)."
+  ],
+  "outcome": {
+    "X3": {
+      "arm": "discretized-lr0.001",
+      "rate": 0.9896,
+      "episodes": 96,
+      "wrong_first_choices": 0,
+      "deadlines": 1,
+      "by_treatment": {
+        "full/reveal": 0.9896
+      },
+      "reading": "reveal_restores",
+      "threshold": 0.9,
+      "defect_side": null
+    },
+    "D3": {
+      "reset_at_decision_rate": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 96,
+      "reading": "the execution still uses the history"
+    },
+    "T3": {
+      "updates": 1000,
+      "dev_bc": [
+        0.9118,
+        0.00714,
+        0.33675,
+        0.00661
+      ],
+      "dev_bc_decision": [
+        0.04513,
+        0.0,
+        0.00296,
+        0.0
+      ],
+      "dev_steps": [
+        250,
+        500,
+        750,
+        1000
+      ],
+      "train_bc_last100_median": 0.00588,
+      "mean_step_seconds": 0.147,
+      "median100_max_after_min_over_min": 1.0,
+      "diverged": false
+    },
+    "T117_X_readings": {
+      "original_form": 0.0,
+      "amended_form_T118": 0.474
+    }
+  },
+  "decision_key": "reveal_restores",
+  "decision": "the T117 key adapter_selected_not_admitted is amended to adapter_selected_viable (t117_amendment_v1.json): V viable and R no_shortcut from T117, X satisfied by the learned reveal control; the line proceeds to the profiling unit with discretized lr 1e-3 + the register",
+  "developer_evaluation": {
+    "metrics": {
+      "full/reveal": {
+        "episodes": 96,
+        "pairs": 48,
+        "successes": 95,
+        "wrong_first_choices": 0,
+        "deadlines": 1,
+        "success_rate": 0.9895833333333334,
+        "free_actions": 9488
+      },
+      "reset_at_decision/reveal": {
+        "episodes": 96,
+        "pairs": 48,
+        "successes": 0,
+        "wrong_first_choices": 0,
+        "deadlines": 96,
+        "success_rate": 0.0,
+        "free_actions": 19200
+      }
+    },
+    "elapsed_seconds": 413.79611229896545,
+    "interventions": [
+      "full",
+      "reset_at_decision"
+    ],
+    "episodes": 192
+  },
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "corpus_verified": true,
+      "registration_preceded_training": true,
+      "pipeline_hash_matches_training_registration": true,
+      "run_id_matches": true,
+      "corpus_identity_in_preflight": true,
+      "exposure_as_registered": true,
+      "arm_completed": true,
+      "collection_complete_before_release": true,
+      "receipt_and_download_bound": true,
+      "eval_registration_preceded_result": true,
+      "no_divergence": true
+    },
+    "registration_sha256": "62492dc68545edd661f6e7a1c4ac78afbd4b771bb981d9e32a6dfe2bcf2064dd"
+  },
+  "code_change": {
+    "files": [
+      "src/sensorimotor_lab/environments/po_audit.py (reveal_at_decision)",
+      "src/sensorimotor_lab/environments/po_reachability.py (CONDITION_WINDOWS, condition_contract, reveal)",
+      "scripts/validate_po_reachability.py (--conditions)",
+      "scripts/collect_po_developer.py (treatment sets; descriptors per treatment)"
+    ],
+    "tests": "tests/test_po_audit.py +1, tests/test_po_pusht.py +1 (the reveal prefix renders the authoritative cue on the decision frame and audits as a pair)",
+    "suite": "PO test files 231 passed; full suite 1944 passed, 3 skipped before the collector generalization (suite_t119b.log); the suite after it in suite_t119c.log"
+  },
+  "reference_results": [
+    "po_bc_reveal_form_20261001.json",
+    "po_bc_adapter_selection_sym_20261001.json",
+    "po_cue_index_symbol_corpus_20260930.json"
+  ],
+  "boundaries": [
+    "One trained arm, one seed, the selection exposure, on the reveal treatment of the same families (300 training episodes, half the selection's in episodes); a developer reading of the X rule, not a campaign result.",
+    "The reveal control is a separate policy trained with the required target visible at the decision; its rate does not measure the memory policy; the memory policy's V and R readings stay those of the adapter selection.",
+    "Developer families only; the final-reserved centers stay ungenerated; no gate is declared; the main protocol stays draft-2026-09-11.8."
+  ]
+}

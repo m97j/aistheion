@@ -1,0 +1,45 @@
+{
+  "unit": "T81",
+  "status": "DRAFT_NOT_IMPLEMENTED_NOT_EXECUTED",
+  "question": "Does bounding the push-position correction improve contact realization without sacrificing complete-case competence?",
+  "treatment": "In push mode activate the correction cap only when current body-local agent-center distance to the selected exposed edge segment is <=15+1e-6. Otherwise retain the original acquisition correction. When active, c_star=c*min(1,0.5*norm(delta_v_impulse)/max(norm(c),1e-12)); zero delta implies zero correction.",
+  "preserved": [
+    "same surface velocity and projected contact impulse",
+    "same contact candidates, navigation, switches and approach/retreat",
+    "same post-sum140speed limit and0.4command limit",
+    "same8cases,materials0/1,deadline24,endpoint and relative-hold gates",
+    "same privileged information and delayed/common controls"
+  ],
+  "justification": "On gate-active controls, delta dot(delta+c_star)>=0.5*norm(delta)^2 by Cauchy-Schwarz. No such bound in acquisition mode, no stability or task-success guarantee.",
+  "rationale": {
+    "mu1_immediate_pushes": 77,
+    "correction_dominates": 63,
+    "correction_opposes": 49,
+    "negative_projected_actual_dot": 16,
+    "selected_live_edge_mismatches": 0,
+    "all_live_pushes_without_contact": 55,
+    "all_live_pushes": 206,
+    "gate_reason": "Preserve reaching the surface:55/206 original push controls had no contact."
+  },
+  "controls": "Retain all original T79 reference traces. Repeat baseline immediate16 cases/materials under the final harness; run bounded variant immediate/delayed/hold and both donor sequences.",
+  "provisional_budget": {
+    "rollouts_per_process": 96,
+    "processes": 2,
+    "full_resets": 192,
+    "native_actions": 4608,
+    "native_phase_seconds": 900,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "budget_status": "Proposal only: final source/config/counts must be registered before any new native outcomes.",
+  "failure_rules": [
+    "No gain sweep or outcome tuning.",
+    "Report losses of contact and competence regressions, including the successful mu1 A0-minus reference.",
+    "No dropping translations or loosening terminal gates; all8competence requirement remains.",
+    "Bounded correction is not adopted automatically, even with lower force residual.",
+    "No main-study admission without appropriate common/wait and admissible-information evaluation.",
+    "Report gate coverage/transitions; proximity does not guarantee next-control contact."
+  ],
+  "supersedes": "configs/evaluation/contact_correction_proposal_v1.json (ungated draft, never implemented)",
+  "contact_gate": "Geometry from the same current pose/proprio inputs; no extra contact sensor or native query."
+}

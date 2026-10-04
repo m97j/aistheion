@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "record_id": "lewm-pusht-official-reference-20260910",
+  "evidence_class": "single published-checkpoint developer external reference",
+  "protocol_revision": "draft-2026-09-10.4",
+  "checkpoint": {
+    "repo_id": "quentinll/lewm-pusht",
+    "revision": "22b330c28c27ead4bfd1888615af1340e3fe9052",
+    "weights_sha256": "48938400ae3464c9680731287f583a9cb516f55a8ec64ea13a91be47fb15b607"
+  },
+  "source_commit": "35d4eee6bf559d6c6930c4a55c1f1fba41030039",
+  "source_bundle_sha256": "eca3abe0355cb2ebf3cde9e35e76f78e539e42c2c33fd423972abbab6faa2508",
+  "report_sha256": "f2761830a26b4f01bdc6dd382b169c88cbe7c5229a921cb1e451e3cfdf73d439",
+  "cases": [
+    {
+      "source_episode": 1235,
+      "start_step": 36,
+      "success": true
+    },
+    {
+      "source_episode": 1316,
+      "start_step": 129,
+      "success": true
+    },
+    {
+      "source_episode": 1639,
+      "start_step": 40,
+      "success": true
+    },
+    {
+      "source_episode": 1694,
+      "start_step": 59,
+      "success": true
+    },
+    {
+      "source_episode": 1761,
+      "start_step": 19,
+      "success": true
+    },
+    {
+      "source_episode": 1820,
+      "start_step": 13,
+      "success": true
+    },
+    {
+      "source_episode": 2635,
+      "start_step": 114,
+      "success": true
+    },
+    {
+      "source_episode": 3184,
+      "start_step": 115,
+      "success": true
+    },
+    {
+      "source_episode": 3517,
+      "start_step": 2,
+      "success": true
+    },
+    {
+      "source_episode": 3838,
+      "start_step": 133,
+      "success": true
+    },
+    {
+      "source_episode": 4299,
+      "start_step": 20,
+      "success": true
+    },
+    {
+      "source_episode": 5123,
+      "start_step": 126,
+      "success": false
+    },
+    {
+      "source_episode": 6651,
+      "start_step": 49,
+      "success": true
+    },
+    {
+      "source_episode": 6983,
+      "start_step": 65,
+      "success": true
+    },
+    {
+      "source_episode": 7572,
+      "start_step": 116,
+      "success": true
+    },
+    {
+      "source_episode": 8235,
+      "start_step": 10,
+      "success": true
+    },
+    {
+      "source_episode": 8313,
+      "start_step": 130,
+      "success": true
+    },
+    {
+      "source_episode": 8373,
+      "start_step": 101,
+      "success": true
+    },
+    {
+      "source_episode": 8408,
+      "start_step": 89,
+      "success": true
+    },
+    {
+      "source_episode": 8486,
+      "start_step": 37,
+      "success": false
+    },
+    {
+      "source_episode": 8488,
+      "start_step": 20,
+      "success": true
+    },
+    {
+      "source_episode": 9591,
+      "start_step": 26,
+      "success": true
+    },
+    {
+      "source_episode": 9864,
+      "start_step": 50,
+      "success": true
+    },
+    {
+      "source_episode": 10117,
+      "start_step": 135,
+      "success": true
+    },
+    {
+      "source_episode": 10378,
+      "start_step": 28,
+      "success": true
+    },
+    {
+      "source_episode": 10489,
+      "start_step": 33,
+      "success": true
+    },
+    {
+      "source_episode": 11775,
+      "start_step": 25,
+      "success": true
+    },
+    {
+      "source_episode": 12047,
+      "start_step": 95,
+      "success": true
+    },
+    {
+      "source_episode": 12221,
+      "start_step": 46,
+      "success": true
+    },
+    {
+      "source_episode": 12591,
+      "start_step": 155,
+      "success": true
+    },
+    {
+      "source_episode": 12961,
+      "start_step": 25,
+      "success": true
+    },
+    {
+      "source_episode": 13029,
+      "start_step": 32,
+      "success": true
+    },
+    {
+      "source_episode": 13303,
+      "start_step": 72,
+      "success": true
+    },
+    {
+      "source_episode": 13586,
+      "start_step": 35,
+      "success": true
+    },
+    {
+      "source_episode": 14033,
+      "start_step": 87,
+      "success": true
+    },
+    {
+      "source_episode": 14108,
+      "start_step": 35,
+      "success": true
+    },
+    {
+      "source_episode": 14327,
+      "start_step": 27,
+      "success": true
+    },
+    {
+      "source_episode": 14432,
+      "start_step": 47,
+      "success": true
+    },
+    {
+      "source_episode": 14474,
+      "start_step": 98,
+      "success": true
+    },
+    {
+      "source_episode": 14526,
+      "start_step": 126,
+      "success": true
+    },
+    {
+      "source_episode": 15277,
+      "start_step": 42,
+      "success": true
+    },
+    {
+      "source_episode": 15435,
+      "start_step": 19,
+      "success": true
+    },
+    {
+      "source_episode": 15701,
+      "start_step": 33,
+      "success": true
+    },
+    {
+      "source_episode": 16015,
+      "start_step": 137,
+      "success": true
+    },
+    {
+      "source_episode": 16019,
+      "start_step": 72,
+      "success": true
+    },
+    {
+      "source_episode": 16399,
+      "start_step": 75,
+      "success": true
+    },
+    {
+      "source_episode": 16532,
+      "start_step": 35,
+      "success": true
+    },
+    {
+      "source_episode": 17264,
+      "start_step": 9,
+      "success": true
+    },
+    {
+      "source_episode": 17939,
+      "start_step": 40,
+      "success": true
+    },
+    {
+      "source_episode": 18054,
+      "start_step": 21,
+      "success": true
+    }
+  ],
+  "num_cases": 50,
+  "unique_source_episodes": 50,
+  "successes": 48,
+  "success_rate_percent": 96.0,
+  "metric": "any native joint agent/block XY and wrapped-angle success within original 50-action budget",
+  "pretrained_reference": true,
+  "retrained_here": false,
+  "scratch_causal_effect_estimated": false,
+  "paper_training_seed_statistic_reproduced": false,
+  "checkpoint_training_seed": null,
+  "uncertainty": "One checkpoint and one predeclared case set; training-seed variability and family-generalization uncertainty are not estimated.",
+  "runtime_versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "huggingface-hub": "0.36.0",
+    "einops": "0.8.2",
+    "cuda": "12.8",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "python": "3.13.15"
+  },
+  "current_compatibility": {
+    "transformers": "4.57.6",
+    "attention_backend": "sdpa",
+    "all_selected_dependencies_satisfied": true,
+    "details_measured_in_separate_process": true,
+    "historical_training_environment_identified": false
+  },
+  "evaluation_wall_seconds": 152.29617574300005,
+  "whole_runner_wall_seconds": 176.26812363199997,
+  "gpu_peak_allocated_bytes": 472732160,
+  "gpu_peak_reserved_bytes": 497025024,
+  "model_state_unchanged": true,
+  "boundaries": [
+    "Original full-column action scaling, dataset/goal privileged reset and unbounded CEM retained.",
+    "Native obs-space warnings retained; no clipping or score-driven episode replacement.",
+    "This is not the proposed PO first-choice task, a scratch-training reproduction, or a matched-model comparison.",
+    "Two valid task failures are included. No numeric paper-score tolerance was defined after seeing results."
+  ]
+}

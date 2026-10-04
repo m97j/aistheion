@@ -1,0 +1,42 @@
+{
+  "unit": "T87",
+  "date": "2026-09-16",
+  "status": "PROPOSED_NOT_EXECUTED",
+  "reason": "T86 stopped on an integrity/persistence error, not a completed control comparison.",
+  "task_contract": "configs/evaluation/early_interception_v1.json",
+  "execution_envelope": "configs/evaluation/early_interception_t86_plan_v1.json",
+  "changes_allowed": [
+    "Explicitly label the new execution unit and registration as T87.",
+    "Use the tested persistence-only retry and unresolved-temporary guard; pin their new source hashes.",
+    "Record attempted programs before native execution and preserve partial traces on errors before a new run if added; test this without physics."
+  ],
+  "unchanged": [
+    "Development families, seeds and paired signs",
+    "Geometry, materials, action semantics and access",
+    "Goal, blackout, event, horizon and success criteria",
+    "CEM population, generations, elites, segments, RNG seeds and ranking",
+    "Protected reserved families and all prior evidence"
+  ],
+  "preconditions": [
+    "Verify all T86 registered source archives and immutable lineage.",
+    "Leave T86 budget_v1.json, budget_v1.tmp, failed candidate and phase outputs unchanged; do not promote the temp or resume T86.",
+    "Pin a new source/runtime/registration manifest before any native reset.",
+    "Rerun focused static tests, then conformance/hold and their independent repeats before search."
+  ],
+  "hard_caps": {
+    "new_resets": 840,
+    "new_control_actions": 16800,
+    "new_space_steps_including_reset": 169680,
+    "new_native_wall_seconds": 2700,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "historical_usage_to_carry": {
+    "T86_resets": 63,
+    "T86_control_actions": 564,
+    "T86_space_steps": 5766
+  },
+  "accounting": "This is a new bounded run, not reclaimed T86 budget. Maximum T86+T87 resets would be 903; actual shared compute/time must be recorded. No unused conformance slot transfer to search.",
+  "stop": "Any integrity failure stops the new run. No automatic scientific restart, seed sweep, threshold change or favorable subset. All four privileged witnesses and compatible whole-pair counterexamples must be evaluated before any finite-screen claim.",
+  "disclosure": "Initial T86 outcomes are already observed; T87 is an engineering replication, not unseen confirmatory evidence. No main-protocol freeze or PraxWorld prerequisite."
+}

@@ -1,0 +1,481 @@
+{
+  "unit": "T81",
+  "schema": "aistheion.contact-correction.v1",
+  "status": "FROZEN_ENGINEERING_SCREEN",
+  "cases": [
+    {
+      "case_id": "contact-bank-75-engineering-a0-translation-minus",
+      "family_id": "contact-bank-75-engineering-a0-translation",
+      "role": "engineering",
+      "anchor": 0,
+      "kind": "translation",
+      "sign": -1,
+      "name": "translation-1",
+      "seed": 750100,
+      "state": [
+        260.09091229821803,
+        171.05009148610486,
+        254.375,
+        208.625,
+        0.35,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        225.80113155267293,
+        264.98736277084276,
+        0.35,
+        0.0,
+        0.0
+      ],
+      "damping": 1.0,
+      "block_velocity": [
+        -40.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "matched_origin": [
+        246.375,
+        208.625
+      ],
+      "matched_com": [
+        230.9445986645047,
+        250.89677207813205
+      ],
+      "matched_angle": 0.35
+    },
+    {
+      "case_id": "contact-bank-75-engineering-a0-translation-plus",
+      "family_id": "contact-bank-75-engineering-a0-translation",
+      "role": "engineering",
+      "anchor": 0,
+      "kind": "translation",
+      "sign": 1,
+      "name": "translation1",
+      "seed": 750100,
+      "state": [
+        260.09091229821803,
+        171.05009148610486,
+        238.375,
+        208.625,
+        0.35,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        225.80113155267293,
+        264.98736277084276,
+        0.35,
+        0.0,
+        0.0
+      ],
+      "damping": 1.0,
+      "block_velocity": [
+        40.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "matched_origin": [
+        246.375,
+        208.625
+      ],
+      "matched_com": [
+        230.9445986645047,
+        250.89677207813205
+      ],
+      "matched_angle": 0.35
+    },
+    {
+      "case_id": "contact-bank-75-engineering-a0-rotation-minus",
+      "family_id": "contact-bank-75-engineering-a0-rotation",
+      "role": "engineering",
+      "anchor": 0,
+      "kind": "rotation",
+      "sign": -1,
+      "name": "rotation-1",
+      "seed": 750100,
+      "state": [
+        260.09091229821803,
+        171.05009148610486,
+        249.70378477381917,
+        209.9933133427622,
+        0.43,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        225.80113155267293,
+        264.98736277084276,
+        0.35,
+        0.0,
+        0.0
+      ],
+      "damping": 1.0,
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": -0.4,
+      "matched_origin": [
+        246.375,
+        208.625
+      ],
+      "matched_com": [
+        230.9445986645047,
+        250.89677207813205
+      ],
+      "matched_angle": 0.35
+    },
+    {
+      "case_id": "contact-bank-75-engineering-a0-rotation-plus",
+      "family_id": "contact-bank-75-engineering-a0-rotation",
+      "role": "engineering",
+      "anchor": 0,
+      "kind": "rotation",
+      "sign": 1,
+      "name": "rotation1",
+      "seed": 750100,
+      "state": [
+        260.09091229821803,
+        171.05009148610486,
+        242.9475133155021,
+        207.52708174166696,
+        0.26999999999999996,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        225.80113155267293,
+        264.98736277084276,
+        0.35,
+        0.0,
+        0.0
+      ],
+      "damping": 1.0,
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.4,
+      "matched_origin": [
+        246.375,
+        208.625
+      ],
+      "matched_com": [
+        230.9445986645047,
+        250.89677207813205
+      ],
+      "matched_angle": 0.35
+    },
+    {
+      "case_id": "contact-bank-75-engineering-a1-translation-minus",
+      "family_id": "contact-bank-75-engineering-a1-translation",
+      "role": "engineering",
+      "anchor": 1,
+      "kind": "translation",
+      "sign": -1,
+      "name": "translation-1",
+      "seed": 750101,
+      "state": [
+        317.88555761042085,
+        215.28550236463371,
+        289.375,
+        231.625,
+        1.15,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        226.60916358436873,
+        256.13424645304946,
+        1.15,
+        0.0,
+        0.0
+      ],
+      "damping": 1.0,
+      "block_velocity": [
+        -40.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "matched_origin": [
+        281.375,
+        231.625
+      ],
+      "matched_com": [
+        240.30062268827655,
+        250.00693483978708
+      ],
+      "matched_angle": 1.15
+    },
+    {
+      "case_id": "contact-bank-75-engineering-a1-translation-plus",
+      "family_id": "contact-bank-75-engineering-a1-translation",
+      "role": "engineering",
+      "anchor": 1,
+      "kind": "translation",
+      "sign": 1,
+      "name": "translation1",
+      "seed": 750101,
+      "state": [
+        317.88555761042085,
+        215.28550236463371,
+        273.375,
+        231.625,
+        1.15,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        226.60916358436873,
+        256.13424645304946,
+        1.15,
+        0.0,
+        0.0
+      ],
+      "damping": 1.0,
+      "block_velocity": [
+        40.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.0,
+      "matched_origin": [
+        281.375,
+        231.625
+      ],
+      "matched_com": [
+        240.30062268827655,
+        250.00693483978708
+      ],
+      "matched_angle": 1.15
+    },
+    {
+      "case_id": "contact-bank-75-engineering-a1-rotation-minus",
+      "family_id": "contact-bank-75-engineering-a1-rotation",
+      "role": "engineering",
+      "anchor": 1,
+      "kind": "rotation",
+      "sign": -1,
+      "name": "rotation-1",
+      "seed": 750101,
+      "state": [
+        317.88555761042085,
+        215.28550236463371,
+        282.71261877520294,
+        234.96623711918446,
+        1.23,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        226.60916358436873,
+        256.13424645304946,
+        1.15,
+        0.0,
+        0.0
+      ],
+      "damping": 1.0,
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": -0.4,
+      "matched_origin": [
+        281.375,
+        231.625
+      ],
+      "matched_com": [
+        240.30062268827655,
+        250.00693483978708
+      ],
+      "matched_angle": 1.15
+    },
+    {
+      "case_id": "contact-bank-75-engineering-a1-rotation-plus",
+      "family_id": "contact-bank-75-engineering-a1-rotation",
+      "role": "engineering",
+      "anchor": 1,
+      "kind": "rotation",
+      "sign": 1,
+      "name": "rotation1",
+      "seed": 750101,
+      "state": [
+        317.88555761042085,
+        215.28550236463371,
+        279.7746453806372,
+        228.40134453350305,
+        1.0699999999999998,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        20.0,
+        20.0,
+        226.60916358436873,
+        256.13424645304946,
+        1.15,
+        0.0,
+        0.0
+      ],
+      "damping": 1.0,
+      "block_velocity": [
+        0.0,
+        0.0
+      ],
+      "block_angular_velocity": 0.4,
+      "matched_origin": [
+        281.375,
+        231.625
+      ],
+      "matched_com": [
+        240.30062268827655,
+        250.00693483978708
+      ],
+      "matched_angle": 1.15
+    }
+  ],
+  "materials": [
+    0.0,
+    1.0
+  ],
+  "horizon": 24,
+  "resolution": 96,
+  "fork_tick": 2,
+  "blackout": [
+    3,
+    7
+  ],
+  "arms": [
+    "immediate",
+    "delayed",
+    "hold"
+  ],
+  "delayed_start": 7,
+  "common_control": "Within each material/pair, execute both immediate command sequences on both signs. Own sequence is a full-reset replay; opposite sequence is the cross-donor arm.",
+  "access": "evaluator_only: current block pose, COM velocity, angular velocity and goal pose; includes blackout",
+  "geometry": {
+    "boundary": [
+      [
+        -60,
+        0
+      ],
+      [
+        60,
+        0
+      ],
+      [
+        60,
+        30
+      ],
+      [
+        15,
+        30
+      ],
+      [
+        15,
+        120
+      ],
+      [
+        -15,
+        120
+      ],
+      [
+        -15,
+        30
+      ],
+      [
+        -60,
+        30
+      ]
+    ],
+    "cog": [
+      0,
+      45
+    ],
+    "mass": 1,
+    "moment": 3000,
+    "agent_radius": 15,
+    "candidate_contacts": "3 fixed points on each of8 exposed edges; continuous Coulomb-cone least squares; reject two stages occluded by the inflated stem before scoring",
+    "navigation": "fixed visibility graph outside union of two axis-aligned body-local rectangles inflated by18; local near-contact capture12"
+  },
+  "controller": {
+    "remaining_floor": 0.3,
+    "acceleration_limit": 200,
+    "angular_acceleration_limit": 4,
+    "wrench_torque_length": 45,
+    "approach_time": 0.15,
+    "contact_impulse_time": 0.1,
+    "speed_limit": 140,
+    "route_score": 0.15,
+    "route_scale": 80,
+    "switch_penalty": 0.02,
+    "command_component_limit": 0.4,
+    "target_mode": "nominal ten-substep PD velocity inversion, measured native precision retained separately",
+    "replanning": "every control after fork; no environment query, optimizer fitting or future simulation",
+    "stopping": "native termination or24 controls; no new stopping/holding success criterion"
+  },
+  "criteria": {
+    "success_distance": 20.0,
+    "success_angle": 0.3490658503988659,
+    "relative_hold_improvement": 0.2,
+    "required_competent_cases": 8,
+    "material_regret": 5.0,
+    "match_tolerance": 1e-09,
+    "admission": "always false; competence and bounded common/wait diagnostics only"
+  },
+  "execution": {
+    "conditions": 2,
+    "cases_per_condition": 8,
+    "base_arms": 3,
+    "primary_base_trials_per_process": 48,
+    "common_rollouts_per_process": 32,
+    "total_rollouts_per_process": 96,
+    "processes": 2,
+    "baseline_immediate_rollouts_per_process": 16
+  },
+  "budget": {
+    "native_attempts": 4608,
+    "full_resets": 192,
+    "complete_runs": 2,
+    "phase_seconds": 900,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "nonpromotion": [
+    "Keep all8 predecessor cases, endpoint gates, prefix and deadline.",
+    "Mu1 is an explicit separate material task condition, not inherited admission.",
+    "A privileged controller is a competence reference, not a trained or PO actor.",
+    "Common controls are a finite donor-sequence set, not proof about every policy.",
+    "Delayed privileged feedback is not an image-only memoryless baseline.",
+    "Failures are retained; no outcome-driven tuning or additional search under this registration.",
+    "Material qualification does not automatically choose the scientific task."
+  ],
+  "treatment": "In push mode activate the correction cap only when current body-local agent-center distance to the selected exposed edge segment is <=15+1e-6. Otherwise retain the original acquisition correction. When active, c_star=c*min(1,0.5*norm(delta_v_impulse)/max(norm(c),1e-12)); zero delta implies zero correction.",
+  "parent_proposal": "configs/evaluation/contact_correction_proposal_v2.json",
+  "baseline_archive": "work/evidence/contact_feedback_t79/run_v1",
+  "correction": {
+    "ratio": 0.5,
+    "edge_distance": 15.0,
+    "tolerance": 1e-06,
+    "zero_norm_floor": 1e-12
+  },
+  "analysis": {
+    "primary": "All eight endpoint competence cases separately per material; retain every regression.",
+    "mechanism": "Push gate coverage, transitions, reductions, no-contact controls, projected versus realized wrench; descriptive, not causal mediation.",
+    "adoption": "No automatic adoption. No tuning after these outcomes. No scientific admission or memory claim."
+  }
+}

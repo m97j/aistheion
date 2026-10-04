@@ -1,0 +1,874 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-30",
+  "unit_label": "T116",
+  "scope": "task_amendment_A3_index_symbol_cue_corpus_regeneration_and_cpu_gates",
+  "status": "corpus_collected_cue_decodable_and_used_under_behavior_cloning_on_cpu",
+  "registration_id": "po-cue-index-symbol-corpus-v1",
+  "amendment": {
+    "label": "A3 (task amendment): cue code index_symbol_v1",
+    "what_changes": "the cue panel shows the required target's index as one fixed symbol (the upper half of the 64 x 64 map lit for index 0, the upward target; the lower half for index 1, the downward target) instead of the native render of the required target's pose; the assets are identical in every family, so the two sides of a pair differ by the same pixel pattern everywhere (family-invariant code); the native target render still runs on every family so that both targets' physical identity is checked as before, and the code requires the upward target at index 0 (checked, not assumed)",
+    "what_is_unchanged": "task id and family recipe, the extended envelope, both treatments (cue windows, the 64-row panel ROI, decision tick 18, history 19), the 18-tick zero prefix, the resolution, the exclusive first-choice endpoint, the scripted route teacher, the centers file (same 240 centers, hash-pinned), the roots (family 260901, cue 260902, split 260903: the same physical families, cue assignments and developer split as the T106 corpus, so the two corpora are a paired comparison differing only in the cue code), the split rule (48 developer components), the failure rules for the learned arms, the paired audit (blank goal channel outside the cue windows; identical non-cue pixels across the pair; a visibly different cue)",
+    "why": "T110-T115 read that the target-render cue is not decodable into a family-invariant decision by the developer model: its within-pair feature difference is about 7e-2 relative size with a family-dependent direction (pair-contrast probes at chance), and no model-side lever (standardization, retention terms, an architectural register, the decision-tick weight) produced a cue-conditioned first choice; the amendment changes the task's cue code, the only untested side",
+    "cost_to_the_question": "the memory question is unchanged (the cue is gone by the decision on both treatments; the conflict treatment still requires the last cue to win); the cue's semantic load is reduced from 'the goal pose' to 'which of two known directions', and the coverage statement of the task records this",
+    "prior_registration": "po-cue-first-choice-corpus-v2 (T106; registration_v2.json)",
+    "prior_registration_sha256": "b94c53f34ac4bb8dbb4c16eac1626c4d9e1f23ee34a0a8530b65f3b8887dc638"
+  },
+  "task": {
+    "task_id": "swm-pusht-cue-first-choice-v1-diagnostic",
+    "family_recipe": "swm-pusht-translated-vertical-push-witness-v1",
+    "envelope": "extended",
+    "treatments": {
+      "retained": {
+        "cue_windows": [
+          [
+            0,
+            2
+          ]
+        ],
+        "cue_roi": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "decision_tick": 18,
+        "history_observations": 19,
+        "gap_ticks_after_last_cue": 16
+      },
+      "conflict": {
+        "cue_windows": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "cue_roi": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "decision_tick": 18,
+        "history_observations": 19,
+        "gap_ticks_after_last_cue": 12
+      }
+    },
+    "prefix": "18 zero commands (the agent holds during the cue and the hidden interval); the first free decision at observation 18",
+    "resolution": "3 x 288 x 224 (native 224 plus the 64-row cue panel)",
+    "endpoint": "exclusive first-choice: the required target must be entered first (native region: position within 20 units and angle within 20 degrees); entering the other target first is terminal failure; the control score S of the four-arm matrix is the required-target first-choice rate on the developer families",
+    "coverage": "translated upright-T vertical pushes only (two recorded routes per family, waypoint duration 20 / 24 / 28 ticks); not broader manipulation coverage; the cue codes the required target's index (up / down), not its pose",
+    "cue_code": "index_symbol_v1"
+  },
+  "generator": {
+    "centers_file_sha256": "c519be11d754fcd37be668b6dd0a7f3555e383cd4347d37e05a4e1afad2dfb40",
+    "count": 240,
+    "rule": "uniform block centers inside the extended envelope, one decimal; waypoint duration from {20, 24, 28}; distinct centers; no resampling on outcomes",
+    "center_root": 260928,
+    "final_reserved_root": 360928,
+    "final_reserved_count": 48,
+    "final_reserved_policy": "the 48 final-reserved centers are listed in the centers file and physically ungenerated; they are constructed only when the freeze artifact opens final access; no developer or training use"
+  },
+  "roots": {
+    "family_root": 260901,
+    "cue_root": 260902,
+    "split_seed": 260903,
+    "note": "identical to the T106 corpus by design (paired comparison across the cue code)"
+  },
+  "split": {
+    "method": "physical_connected_components_hash_rank_v1 (po_manifest)",
+    "developer_components": 48,
+    "train_components": "passed physical components minus 48",
+    "test_components": 0,
+    "rule": "fixed before construction: the developer count is 48 whatever the pass rate; a family that fails construction or validation is recorded and excluded, never resampled; if fewer than 200 families pass, the corpus is reported as short and the shortfall is a registered outcome, not a reason to extend"
+  },
+  "failure_rules_for_the_learned_arms": {
+    "score": "required-target first-choice rate on the 48 developer families (chance 0.5; the scripted route pair gives 0.5 by construction)",
+    "reactive_no_shortcut": "a tuned reactive policy (history 1 observation, no cue in its history) must read at or below 0.60; above reads a cue or clock shortcut in the task and the corpus is not admitted",
+    "equal_history_viable": "an equal-history attention policy with the complete cue in its history must read at or above 0.75 on the retained treatment; below, the task is not learnable under the registered exposure and the corpus is not admitted",
+    "reveal_restores": "the reveal control (the required target visible at the decision) must read at or above 0.90; below, the endpoint or the task is defective",
+    "cue_free_control": "the cue-free control (history without any cue-containing observation) must read at or below 0.60",
+    "evaluation": "these rules are evaluated on the developer families after the behavior-cloning adapter selection and before the freeze artifact; none of them is evaluated in this unit"
+  },
+  "cpu_gates": {
+    "G1_cue_decodable_at_initialization": "the cue availability probe on the developer split of the new corpus, random-init developer models (vision_standardization=running, with and without the standardized cue register; seeds 1211 and 100): the pair-contrast ridge probe on the encoder feature at the cue ticks (ticks 0-1) reads accuracy at or above 0.90 with the Wilson lower bound above 0.75 on every variant, and the within-pair separation R2 reads at or above 0.01 (the T110 present band); below on any variant, the amendment did not make the cue decodable by the encoder and the unit closes negative",
+    "G2_choice_under_behavior_cloning": "the T115 pre-read repeated on the new corpus, one change (the corpus): 300 behavior-cloning updates on CPU (lr 1e-3, batch 4, seed 1211, deterministic head, running standardization, the standardized cue register, decision-tick weight 1), then the per-pair first-command distribution on the 64 developer episodes with the register: a cue-conditioned choice reads as a median pair command difference at or above 0.20 (the teacher's is 0.71) with a median alignment at or above 0.50; the hedge (difference below 0.05) fails; between, one registered extension to 1,000 updates on CPU decides; a failed G2 closes the unit negative with the reading that the developer model cannot map a decodable cue to the decision under behavior cloning at this exposure",
+    "after_the_gates": "a passing G1 and G2 is the entry condition for the adapter selection on the new corpus (a separate registration and decision; GPU); nothing in this unit trains on GPU"
+  },
+  "outcome": {
+    "centers": 240,
+    "constructed_families": 198,
+    "failed_families": [
+      {
+        "family_index": 0,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 5,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 13,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 16,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 21,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 22,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 30,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 33,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 34,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 37,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 47,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 48,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 61,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 65,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 76,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 79,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 86,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 93,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 96,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 98,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 104,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 107,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 111,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 118,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 126,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 127,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 128,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 130,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 143,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 147,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 149,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 152,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 155,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 167,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 185,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 189,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 192,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 196,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 201,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 219,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 228,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 235,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      }
+    ],
+    "episodes": 792,
+    "train_episodes": 600,
+    "dev_episodes": 192,
+    "transitions": 96840,
+    "components": 198,
+    "fresh_process_replay_exact": true,
+    "seconds": {
+      "construct": 414.18450450897217,
+      "validate_a": 1427.9192883968353,
+      "validate_b": 1139.2784399986267,
+      "collect": 1519.8121740818024
+    },
+    "paired_with_the_target_render_corpus": "the family hash includes the cue asset hashes, so the per-pair cue assignment is re-derived: 436 of 792 descriptors keep the T106 required target; the physical families and the developer split are identical (the pairing is at the family level)",
+    "short_by_registered_rule": true
+  },
+  "gate_readings": {
+    "G1": {
+      "variants": {
+        "running-init-s1211": {
+          "encoder_ticks_0_1": {
+            "R": 0.44024716,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "belief_tick_1": {
+            "R": 0.40848063,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "belief_tick_decision": {
+            "R": 0.01362303,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "panel_response": 1.12668157,
+          "by_the_letter_required_target_label": {
+            "encoder_ticks_0_1": {
+              "R": 0.44024716,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.43,
+                0.57
+              ],
+              "n": 192
+            },
+            "belief_tick_1": {
+              "R": 0.40848063,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.43,
+                0.57
+              ],
+              "n": 192
+            }
+          },
+          "passes": true
+        },
+        "running-init-s100": {
+          "encoder_ticks_0_1": {
+            "R": 0.55915291,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "belief_tick_1": {
+            "R": 0.53177947,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "belief_tick_decision": {
+            "R": 0.02509357,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "panel_response": 1.08842885,
+          "by_the_letter_required_target_label": {
+            "encoder_ticks_0_1": {
+              "R": 0.55915291,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.43,
+                0.57
+              ],
+              "n": 192
+            },
+            "belief_tick_1": {
+              "R": 0.53177947,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.43,
+                0.57
+              ],
+              "n": 192
+            }
+          },
+          "passes": true
+        },
+        "register-std-init-s1211": {
+          "encoder_ticks_0_1": {
+            "R": 0.44024716,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "belief_tick_1": {
+            "R": 0.3931075,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "belief_tick_decision": {
+            "R": 0.30917302,
+            "accuracy": 0.9896,
+            "wilson95": [
+              0.9628,
+              0.9971
+            ],
+            "n": 192
+          },
+          "panel_response": 1.12668157,
+          "by_the_letter_required_target_label": {
+            "encoder_ticks_0_1": {
+              "R": 0.44024716,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.43,
+                0.57
+              ],
+              "n": 192
+            },
+            "belief_tick_1": {
+              "R": 0.3931075,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.43,
+                0.57
+              ],
+              "n": 192
+            }
+          },
+          "passes": true
+        },
+        "register-std-init-s100": {
+          "encoder_ticks_0_1": {
+            "R": 0.55915291,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "belief_tick_1": {
+            "R": 0.58496895,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "belief_tick_decision": {
+            "R": 0.48219524,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "n": 192
+          },
+          "panel_response": 1.08842885,
+          "by_the_letter_required_target_label": {
+            "encoder_ticks_0_1": {
+              "R": 0.55915291,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.43,
+                0.57
+              ],
+              "n": 192
+            },
+            "belief_tick_1": {
+              "R": 0.58496895,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.43,
+                0.57
+              ],
+              "n": 192
+            }
+          },
+          "passes": true
+        }
+      },
+      "pixels_panel_tick0": {
+        "first_cue_label": {
+          "dims": 43008,
+          "separation": {
+            "feature_magnitude_median": 78.383672,
+            "within_pair_median": 110.85125168,
+            "within_pair_p90": 110.85125168,
+            "within_pair_relative_median": 1.41421356,
+            "across_family_median": 110.85125168,
+            "across_family_relative_median": 1.41421356,
+            "within_over_across": 1.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 1.0,
+            "n": 192,
+            "wilson95": [
+              0.9804,
+              1.0
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "selected_lambdas": [
+              0.001,
+              0.001,
+              0.001,
+              0.001,
+              0.001,
+              0.001,
+              0.001,
+              0.001
+            ],
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 1.0,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 1.0,
+                "n": 96
+              }
+            }
+          }
+        },
+        "required_target_label": {
+          "dims": 43008,
+          "separation": {
+            "feature_magnitude_median": 78.383672,
+            "within_pair_median": 110.85125168,
+            "within_pair_p90": 110.85125168,
+            "within_pair_relative_median": 1.41421356,
+            "across_family_median": 110.85125168,
+            "across_family_relative_median": 1.41421356,
+            "within_over_across": 1.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "selected_lambdas": [
+              0.001,
+              0.001,
+              0.001,
+              0.001,
+              0.001,
+              0.001,
+              0.001,
+              0.001
+            ],
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 1.0,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.0,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "passes": true
+    },
+    "G2": {
+      "updates": 300,
+      "final_train": {
+        "bc": 0.0056,
+        "bc_decision": 0.0368
+      },
+      "dev": {
+        "dev/total": 0.0058,
+        "dev/bc": 0.0058,
+        "dev/bc_mse": 0.0058,
+        "dev/bc_decision": 0.0345,
+        "dev/belief_std": 0.6622
+      },
+      "first_command_teacher_forced_32": {
+        "error": 0.2262,
+        "cosine": 0.913
+      },
+      "route_ticks_1_4_cosine": [
+        1.0,
+        1.0
+      ],
+      "distribution_64": {
+        "n": 64,
+        "cosine_median": 0.9131926000118256,
+        "frac_gt_0.9": 0.671875,
+        "frac_lt_-0.5": 0.0,
+        "frac_between": 0.328125,
+        "by_treatment": {
+          "retained": 0.8909747302532196,
+          "conflict": 0.9131926000118256
+        },
+        "by_required": {
+          "0": 0.9313039183616638,
+          "1": 0.8762122094631195
+        },
+        "command_norm_median": 0.358831450343132,
+        "pair_command_difference_median": 0.25508353114128113,
+        "pair_teacher_difference_median": 0.7071067690849304,
+        "pair_difference_alignment_median": 0.9811632037162781,
+        "pairs": 32
+      },
+      "trained_snapshot_probe": {
+        "register_std_s300": {
+          "R2": 0.76647543,
+          "R5": 0.77367884,
+          "R6": 1.17922933,
+          "encoder_probe_accuracy": 0.5,
+          "decision_probe_accuracy": 1.0
+        }
+      },
+      "key": "choice"
+    },
+    "decision_key": "gates_passed",
+    "entry_condition_for_the_adapter_selection": true
+  },
+  "identity": {
+    "family_manifest_sha256": "ee00794a059d16028eff2c0de35bdf5b207f5f95e42f06865e20f30b8e388964",
+    "episode_manifest_file_sha256": "aecb1197632b07f0e4fcf6d025e6925f1493140c6556c1ba72c9a21ebf8ca37c",
+    "dataset_id": "po-scripted-developer-ee00794a059d1602",
+    "image_shape": [
+      3,
+      288,
+      224
+    ],
+    "teacher": "evaluator_selected_recorded_correct_route",
+    "cue_assets_sha256": [
+      "85fc34fc448cdd0b7d3f3048a3a56737222017a01779a182c668d5a5b131e81e",
+      "9117218b2c416e805ce7975dbbe3621994f497f5337570973c50394f6234f3a5"
+    ]
+  },
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_construction": true,
+      "centers_file_pinned_and_used": true,
+      "roots_as_registered_and_as_t106": true,
+      "cue_code_registered_everywhere": true,
+      "assets_identical_across_families": true,
+      "panel_frames_as_registered": true,
+      "construction_validation_passed": true,
+      "validation_bound_to_construction": true,
+      "source_pins_unchanged_at_closeout": true,
+      "failed_families_recorded_not_resampled": true,
+      "same_physical_families_and_developer_split_as_t106": true,
+      "split_rule_applied": true,
+      "collection_passed_and_bound": true,
+      "four_episodes_per_family_all_bound": true,
+      "episode_audit_valid": true,
+      "final_reserved_ungenerated": true,
+      "no_test_partition": true,
+      "no_gpu": true
+    },
+    "registration_sha256": "40bdb90f9d38f7cd10bcd27473dfc9812673769741efdb387ee34fba6456978c"
+  },
+  "code_change": {
+    "files": [
+      "src/sensorimotor_lab/environments/po_audit.py (CUE_CODES)",
+      "src/sensorimotor_lab/environments/po_pusht.py (make_index_symbol_cues, cue_assets)",
+      "src/sensorimotor_lab/environments/po_reachability.py (validate_family cue_code)",
+      "src/sensorimotor_lab/po_manifest.py (cue_code field, omitted for the default)",
+      "scripts/validate_po_reachability.py (--cue-code in the config identity)",
+      "scripts/collect_po_developer.py (cue code from the manifest; index-symbol evidence checks)",
+      "scripts/evaluate_po_policy.py (cue assets by the manifest's code)"
+    ],
+    "tests": "tests/test_po_pusht.py +2, tests/test_po_manifest.py +1, tests/test_collect_po_developer.py +2 (6 cases); every earlier freeze validates unchanged (the default code is omitted from the manifest)",
+    "suite": "full suite 1939 passed, 3 skipped (2026-09-30 21:25 KST, suite_t116.log); PO files 242 passed; dry run of six centers passed end to end (24 episodes, the symbol in the panel halves as registered, blank at tick 2)"
+  },
+  "reference_results": [
+    "po_cue_first_choice_corpus_20260928.json",
+    "cue_availability_probe_20260930.json",
+    "../data/po_cue_first_choice_corpus.md"
+  ],
+  "boundaries": [
+    "The amendment changes the cue's code, not the memory question: the cue is gone by the decision on both treatments and the conflict treatment still requires the last cue to win; the cue now names which of two known directions is required rather than the goal pose, and the task's coverage statement records this.",
+    "The same physical families and developer split as the target-render corpus; the per-pair cue assignment is re-derived because the family hash includes the cue asset hashes, so the pairing with the earlier corpus is at the family level.",
+    "The gate readings are CPU pre-reads at random initialization and after 300 behavior-cloning updates; no learned control was trained on GPU, no failure rule was evaluated, memory_requirement_validated stays false, and the 48 final-reserved centers stay ungenerated.",
+    "The main protocol stays draft-2026-09-11.8; this record covers the task amendment and the developer / fit corpus, not the freeze artifact of section 9."
+  ]
+}

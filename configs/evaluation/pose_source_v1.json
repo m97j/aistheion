@@ -1,0 +1,52 @@
+{
+  "schema": "aistheion.pose-source.v1",
+  "unit": "T70",
+  "parent_config": "configs/evaluation/contact_control_v1.json",
+  "arms": [
+    "image_pose",
+    "evaluator_pose"
+  ],
+  "horizon": 24,
+  "resolution": 96,
+  "scripted_hold_ticks": 1,
+  "settings": {
+    "stop_distance": 6.0,
+    "stop_angle_degrees": 5.0,
+    "forward_floor": 1.0,
+    "max_slope": 0.5,
+    "angle_gain": 30.0,
+    "max_torque_offset": 15.0,
+    "standoff": 25.0,
+    "alignment_tolerance": 10.0,
+    "retreat_clearance": 20.0,
+    "push_step": 16.0,
+    "min_push_step": 2.0,
+    "lateral_gain": 0.5
+  },
+  "criteria": {
+    "success_distance": 20.0,
+    "success_angle_degrees": 20.0,
+    "minimum_successes": 6,
+    "retain_all_original_successes": true,
+    "reset_tolerance": 1.0
+  },
+  "budget": {
+    "native_attempts": 1000,
+    "phase_seconds": 300,
+    "complete_runs": 2,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "scientific_admission": false,
+  "deployable_baseline": false,
+  "intervention": "Joint substitution of current and goal image-estimated poses with exact evaluator poses in the unchanged T69 contact rule.",
+  "evaluator_arm_access": "evaluator_only",
+  "decision_rules": [
+    "Image arm must exactly reproduce T69 contact_live arrays.",
+    "Report paired successes, failures, distances, angles and controller statuses for all eight fixed cases.",
+    "Exact-pose success is privileged diagnostic evidence, never adoption of a fair actor baseline.",
+    "If the exact arm meets >=6/8 and retains all original T68 successes, pose substitution clears that bounded competence condition; do not infer pose errors are the only cause.",
+    "If exact pose still fails, better pose information alone is insufficient for this frozen controller; do not infer physical unreachability.",
+    "No case filtering, parameter search, masks, horizon changes, model training, study/final data access or extra native arms."
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-02",
+  "unit_label": "T126",
+  "scope": "stage2_learning_rate_pilot_3e-4_cycle_on_three_weak_matrix_parents_developer_result_recovered_from_hub_checkpoints",
+  "registration_id": "t126-stage2-learning-rate-v1",
+  "question": "T124 showed the 1e-3 warm-restart cycle is a fresh draw from a chaotic trajectory (single-batch dev loss 0.5-2.3 between 250-step points; 1 of 3 parents rescued) and T125 showed selection cannot rescue a run whose trajectory never visits a low loss. Does the same cycle at a peak learning rate of 3e-4 make the trajectory calmer and visit low dev losses more often, so that more parents end (or pass through) a low-loss point and arrive?",
+  "single_change": "peak learning rate 3e-4 instead of 1e-3 in the T124 cycle (optimizer reset, cosine warmup 50, floor ratio 0.1 -> 3e-5, 1,000 behavior-cloning updates, fp32, batch 8, eval_batches 8, the parent's seed); same three parent snapshots",
+  "comparison": "the T124 1e-3 cycle of the same parents (R1 / R2 / R3) and the parents themselves; no new control",
+  "design": {
+    "runs": [
+      {
+        "run": "L1",
+        "arm": "A01",
+        "temporal": "hybrid",
+        "seed": 1212,
+        "treatment": "lr3e-4",
+        "updates": 1000,
+        "T124_counterpart": "R1"
+      },
+      {
+        "run": "L2",
+        "arm": "A01",
+        "temporal": "hybrid",
+        "seed": 1213,
+        "treatment": "lr3e-4",
+        "updates": 1000,
+        "T124_counterpart": "R2"
+      },
+      {
+        "run": "L3",
+        "arm": "A00",
+        "temporal": "attention",
+        "seed": 1212,
+        "treatment": "lr3e-4",
+        "updates": 1000,
+        "T124_counterpart": "R3"
+      }
+    ],
+    "session": "one G4 session (sensorimotor-g4-lr-20261002)",
+    "stages_per_run": 1,
+    "developer_evaluation": {
+      "script": "scripts/evaluate_po_policy.py",
+      "script_sha256": "35957c5d5b0970b5cf8ba7e92f4eddf8a23e4d70bda5a985b90b7ff934a55c04",
+      "po_policy_sha256": "2552222d0157a11fc3f3762466405bf3fb32dd6be28f0f0e5aa5d921af020b7a",
+      "interventions": [
+        "full"
+      ],
+      "episodes": 192,
+      "free_horizon": 200,
+      "device": "cpu",
+      "threads": 3,
+      "snapshot": "the cycle-2 step-1,000 snapshot of every run, plus the logged-dev-loss argmin snapshot of the cycle when it is not the end (T125 rule)"
+    }
+  },
+  "readings_registered": {
+    "D": "per run: the logged single-batch dev BC loss at cycle steps 250 / 500 / 750 / 1,000; the end value against the T124 1e-3 end and the parent end",
+    "V": "per run: the number of logged points (of four) with dev loss <= 0.10 (the low-loss visit count) and the within-cycle range of the four points, against T124 (R1 1/4 range 1.93; R2 0/4 range 1.78; R3 0/4 range 1.33)",
+    "S": "per run: the full-history first-choice rate of the cycle end (and of the argmin snapshot when different), macro over the two treatments, against the T124 1e-3 cycle end and the parent",
+    "L": "the T123 bands on the new points (dev <= 0.06 -> S >= 0.7; dev >= 0.5 -> S = 0)"
+  },
+  "decision_rule": {
+    "lower_lr_reaches_low_dev_loss": "at least two of the three runs end (or pass through, by the argmin snapshot) a logged dev loss <= 0.10 with S >= 0.50",
+    "lower_lr_insufficient": "no run reaches S >= 0.50 at its end or argmin snapshot",
+    "partial": "otherwise",
+    "consequence": "lower_lr_reaches_low_dev_loss -> freeze version 3 = stage-2 cycles at 3e-4 with the logged dev-loss checkpoint rule (K <= 3 warm restarts), then the matrix rerun; lower_lr_insufficient -> freeze version 3 = K <= 3 restart cycles at 1e-3 as a sampler with the dev-loss rule; partial -> a separate decision between the two; the final-access evaluation is not run by this unit"
+  },
+  "decision_key": "partial",
+  "runs_meeting_both": [
+    "L1"
+  ],
+  "readings": {
+    "runs": {
+      "L1": {
+        "arm": "A01",
+        "seed": 1212,
+        "status": "completed",
+        "updates": 4,
+        "dev_bc_series": {
+          "250": 1.79727,
+          "500": 1.2703,
+          "750": 0.12887,
+          "1000": 0.03407
+        },
+        "dev_bc_end": 0.03407,
+        "argmin_step": 1000,
+        "dev_bc_argmin": 0.03407,
+        "V_low_visits": 1,
+        "V_range": 1.7632,
+        "T124": {
+          "dev_bc_series": {
+            "250": 1.96006,
+            "500": 1.64201,
+            "750": 1.04322,
+            "1000": 0.03122
+          },
+          "dev_bc_end": 0.03122,
+          "low_visits": 1,
+          "range": 1.9288,
+          "S": 0.9479
+        },
+        "parent": {
+          "dev_bc_end": 1.40176,
+          "S": 0.0
+        },
+        "nonfinite": false,
+        "S_end": 0.9583,
+        "detail_end": {
+          "by_treatment": {
+            "conflict": 0.9375,
+            "retained": 0.9792
+          },
+          "wrong_first_choices": 0,
+          "deadlines": 8
+        },
+        "S_argmin": null,
+        "best_S": 0.9583,
+        "excluded": false
+      },
+      "L2": {
+        "arm": "A01",
+        "seed": 1213,
+        "status": "completed",
+        "updates": 4,
+        "dev_bc_series": {
+          "250": 1.84064,
+          "500": 2.90552,
+          "750": 1.27445,
+          "1000": 0.44325
+        },
+        "dev_bc_end": 0.44325,
+        "argmin_step": 1000,
+        "dev_bc_argmin": 0.44325,
+        "V_low_visits": 0,
+        "V_range": 2.4623,
+        "T124": {
+          "dev_bc_series": {
+            "250": 1.33098,
+            "500": 2.24718,
+            "750": 0.46866,
+            "1000": 1.56007
+          },
+          "dev_bc_end": 1.56007,
+          "low_visits": 0,
+          "range": 1.7785,
+          "S": 0.0
+        },
+        "parent": {
+          "dev_bc_end": 2.09016,
+          "S": 0.0
+        },
+        "nonfinite": false,
+        "S_end": 0.0208,
+        "detail_end": {
+          "by_treatment": {
+            "conflict": 0.0417,
+            "retained": 0.0
+          },
+          "wrong_first_choices": 0,
+          "deadlines": 188
+        },
+        "S_argmin": null,
+        "best_S": 0.0208,
+        "excluded": false
+      },
+      "L3": {
+        "arm": "A00",
+        "seed": 1212,
+        "status": "completed",
+        "updates": 4,
+        "dev_bc_series": {
+          "250": 2.01868,
+          "500": 1.48078,
+          "750": 0.9051,
+          "1000": 0.13275
+        },
+        "dev_bc_end": 0.13275,
+        "argmin_step": 1000,
+        "dev_bc_argmin": 0.13275,
+        "V_low_visits": 0,
+        "V_range": 1.8859,
+        "T124": {
+          "dev_bc_series": {
+            "250": 1.47259,
+            "500": 1.2379,
+            "750": 1.60192,
+            "1000": 0.27639
+          },
+          "dev_bc_end": 0.27639,
+          "low_visits": 0,
+          "range": 1.3255,
+          "S": 0.1354
+        },
+        "parent": {
+          "dev_bc_end": 0.1561,
+          "S": 0.3125
+        },
+        "nonfinite": false,
+        "S_end": 0.6771,
+        "detail_end": {
+          "by_treatment": {
+            "conflict": 0.6875,
+            "retained": 0.6667
+          },
+          "wrong_first_choices": 6,
+          "deadlines": 56
+        },
+        "S_argmin": null,
+        "best_S": 0.6771,
+        "excluded": false
+      }
+    },
+    "D_dev_loss": {
+      "L1": {
+        "series": {
+          "250": 1.79727,
+          "500": 1.2703,
+          "750": 0.12887,
+          "1000": 0.03407
+        },
+        "end": 0.03407,
+        "T124_end": 0.03122,
+        "parent_end": 1.40176
+      },
+      "L2": {
+        "series": {
+          "250": 1.84064,
+          "500": 2.90552,
+          "750": 1.27445,
+          "1000": 0.44325
+        },
+        "end": 0.44325,
+        "T124_end": 1.56007,
+        "parent_end": 2.09016
+      },
+      "L3": {
+        "series": {
+          "250": 2.01868,
+          "500": 1.48078,
+          "750": 0.9051,
+          "1000": 0.13275
+        },
+        "end": 0.13275,
+        "T124_end": 0.27639,
+        "parent_end": 0.1561
+      }
+    },
+    "V_low_visits_and_range": {
+      "L1": {
+        "low_visits": 1,
+        "range": 1.7632,
+        "T124_low_visits": 1,
+        "T124_range": 1.9288
+      },
+      "L2": {
+        "low_visits": 0,
+        "range": 2.4623,
+        "T124_low_visits": 0,
+        "T124_range": 1.7785
+      },
+      "L3": {
+        "low_visits": 0,
+        "range": 1.8859,
+        "T124_low_visits": 0,
+        "T124_range": 1.3255
+      }
+    },
+    "S_first_choice": {
+      "L1": {
+        "end": 0.9583,
+        "argmin": null,
+        "argmin_step": 1000,
+        "T124": 0.9479,
+        "parent": 0.0
+      },
+      "L2": {
+        "end": 0.0208,
+        "argmin": null,
+        "argmin_step": 1000,
+        "T124": 0.0,
+        "parent": 0.0
+      },
+      "L3": {
+        "end": 0.6771,
+        "argmin": null,
+        "argmin_step": 1000,
+        "T124": 0.1354,
+        "parent": 0.3125
+      }
+    },
+    "L_bands": {
+      "points": [
+        {
+          "key": "L1_end",
+          "dev_bc": 0.03407,
+          "S": 0.9583
+        },
+        {
+          "key": "L2_end",
+          "dev_bc": 0.44325,
+          "S": 0.0208
+        },
+        {
+          "key": "L3_end",
+          "dev_bc": 0.13275,
+          "S": 0.6771
+        }
+      ],
+      "low_band_holds": true,
+      "high_band_holds": true
+    }
+  },
+  "note": "dev_bc = the single-batch dev BC loss of the trainer (8 batches of 8) reconstructed offline from the hub snapshots with scripts/evaluate_dev_loss.py (the host ledger was lost, E1; T125 calibration exact); S = macro over the two treatments of the full-history first-choice rate on the 192 developer episodes",
+  "session": {
+    "name": "sensorimotor-g4-lr-20261002",
+    "hours_to_last_heartbeat": 0.36,
+    "compute_units_at_8_9": 3.2,
+    "pipeline_seconds_per_poll_log": 1174,
+    "collection": null,
+    "hub_revision": "f8667f49e0d71fa0ce10051afbbb5ccc96ba3f4d"
+  },
+  "deviations": [
+    {
+      "kind": "host_session_vanished_before_collection",
+      "detail": "the runtime disappeared between the pipeline's finish (last heartbeat 21:37 KST) and the collection attempt (22:18 KST); the staged metadata could not be downloaded; the surviving artifacts are the 15 hub checkpoints (steps 0 to 1,000 of the three runs); the logged dev losses were reconstructed offline with scripts/evaluate_dev_loss.py in the trainer's own 8-batch mode (calibrated exact in the previous unit); the billing end of the session is unknown (hours are counted to the last heartbeat)"
+    },
+    {
+      "kind": "host_runtime_image",
+      "detail": "torch build unrecorded as in the T124 session, against 2.11.0+cu128 in the matrix sessions"
+    },
+    {
+      "kind": "source_bundle",
+      "detail": "the bundle equals the matrix source snapshot plus one added evaluation script (scripts/evaluate_dev_loss.py) that training does not import"
+    }
+  ],
+  "unverifiable_after_the_loss": [
+    "pipeline hash of the executed supervisor (status.json lost)",
+    "host preflight record of the start-snapshot hashes (environment_manifest lost; verified instead from the step-0 hub snapshots)",
+    "per-step training ledger and finite-value check (metrics.jsonl lost; the trainer refuses nonfinite developer metrics, and every checkpoint uploaded)",
+    "collection count before release (no collection was possible)"
+  ],
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_session": true,
+      "training_code_identical_to_matrix_snapshot": true,
+      "start_weights_verified_from_step0_snapshots": true,
+      "every_run_completed_per_poll_log_and_hub": true,
+      "dev_losses_reconstructed_with_calibrated_script": true,
+      "eval_registrations_preceded_results": true,
+      "evaluator_unchanged_since_registration": true,
+      "session_absent_at_release": true
+    },
+    "registration_sha256": "35418c6b324165cc9405bb57bcd60a41fdf3883ae661347d17e80ff0f72046d6"
+  },
+  "reference_results": [
+    "warm_restart_20261002.json",
+    "dense_dev_loss_selection_20261002.json",
+    "snapshot_stability_20261002.json",
+    "matrix_20261001.json"
+  ],
+  "boundaries": [
+    "A pilot on three existing parents, one seed each, against the registered 1e-3 cycle of the same parents; no relabel of T122-T125; no gate; no final-reserved family touched; the training ledger of this session is lost and the dev losses are offline reconstructions, disclosed above."
+  ]
+}

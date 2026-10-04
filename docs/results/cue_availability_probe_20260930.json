@@ -1,0 +1,4911 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-30",
+  "unit_label": "T110",
+  "scope": "cue_availability_probes_along_the_behavior_cloning_developer_model_path_on_the_frozen_cue_first_choice_corpus",
+  "kind": "cpu_diagnostic_no_training_no_environment",
+  "run_id": "po-cue-availability-probe-v1",
+  "overall_decision": "vision_path_blind:architectural",
+  "registered_next_step": "the pooled visual feature is near-constant by construction (attention pooling over the patch tokens of mostly white frames), so no training unit on this path could read the cue; the next registered change is the model's pooled-feature standardization (vision_standardization=initial, the existing option) if R7 reads restores_reading, registered as a single model change on the T107 arms and exposure, with this probe rerun on the trained snapshots as the first reading",
+  "public_report": "../data/po_cue_first_choice_corpus.md",
+  "hypothesis": "T107, T108 and T109 read the same first free command on every trained arm (the hedge between the two routes, unchanged by four times the updates and by the decision tick at parity), so the actor's output at the decision carries no cue information. This unit asks, without training and without an environment, where along the model's path the cue is available: in the raw cue panel (rendering), in the vision encoder's pooled features of the cue frames (reading), in the actor's belief right after the cue (entry) and at the decision tick (holding). The instrument is the developer pair: two episodes of one family that differ only in the cue, read as the within-pair separation of each feature set relative to the feature magnitude and next to the across-family spread (different scenes), plus the encoder's response to the panel itself. Randomly initialized models with the same configuration, and with the existing configuration options vision_standardization=initial (a one-time fold of the pooled feature's statistics) and fusion_normalization=rms, are read alongside so that a finding can be placed on the architecture or on training and a candidate change can be pre-tested on CPU.",
+  "statistics": "per feature set: within-pair separation = median over pairs of the distance between the two sides' feature vectors, relative to the median feature magnitude; across-family spread = median distance between two episodes of different families, relative; the ratio within / across; the encoder panel response = median relative distance between the encoder's feature of the cue frame (tick 0) and of the blank-panel frame (tick 2) of the same episode; the pair-contrast linear probe (symmetrized within-pair differences, grouped nested ridge, 8 folds, seed 1211) is reported as descriptive only, because the cue's rendering differs per family (the pixel probe itself reads chance)",
+  "predeclared_reading": [
+    "R1 (rendering, sanity): the pixel panel's within-pair relative separation at or above 0.01 reads rendered (the cue changes the panel); below, the corpus is defective and nothing else is read.",
+    "R2 (encoder reads the cue): the encoder feature (ticks 0 and 1) within-pair relative separation at or above 0.01 reads cue_read; at or below 0.001 reads cue_blind; between reads weak.",
+    "R3 (encoder sees the scene): the encoder feature across-family relative spread at or above 0.05 reads scene_sensitive; at or below 0.01 reads scene_blind; between reads weak. On the random-init models the same bands read whether the blindness is architectural (random scene_blind) or acquired (random scene_sensitive, trained scene_blind).",
+    "R4 (encoder panel response): the relative distance between the cue frame's and the blank frame's encoder feature at or above 0.01 reads responds_to_panel; below reads panel_blind.",
+    "R5 (belief entry): the belief at tick 1 within-pair relative separation at or above 0.01 reads cue_enters; at or below 0.001 reads cue_absent; between weak.",
+    "R6 (belief holding): the belief at the decision tick (18) within-pair relative separation at or above 0.01 reads cue_held; at or below 0.001 reads cue_absent; between weak.",
+    "R7 (candidate pre-test, random init): vision_standardization=initial reads restores_reading if its R2 reads cue_read and its R3 reads scene_sensitive on both seeds; fusion_normalization=rms likewise; a variant that reads cue_blind on either seed is not carried forward.",
+    "Decision (on the eighteen trained snapshots; a reading holds when every snapshot reads it): vision_path_blind iff R2 reads cue_blind and R3 reads scene_blind; cue_read_not_held iff R2 reads cue_read and R6 reads cue_absent; cue_held iff R6 reads cue_held (the failure is then downstream of the belief); mixed otherwise (the per-snapshot readings are listed and no branch is declared). The architectural qualifier (architectural / acquired) comes from the plain random-init models' R3.",
+    "Identity: the public script scripts/probe_cue_availability.py (its sha256 pinned), the developer split of the frozen corpus (192 episodes, 96 pairs, 48 families), the snapshot sha256s of the three download receipts, fold seed 1211, no environment, no training; the calibration of the initial-standardization variants uses eight developer episodes' prefix frames and no label."
+  ],
+  "models_registered": {
+    "trained": "the eighteen registered snapshots: T107 six arms at step 1,000, T108 six arms at step 4,000, T109 six arms at step 1,000 (receipts v32, v33, v34)",
+    "random_init": "the T107 deterministic lr 1e-3 configuration at seeds 1211 and 1212 unchanged; at seed 1211 and 1212 with vision_standardization=initial (calibrated on the prefix frames of the first 8 developer episodes; no parameter trained); at seed 1211 with fusion_normalization=rms; at seed 1211 with both"
+  },
+  "corpus": {
+    "split": "dev",
+    "episode_manifest_file_sha256": "6aad9fc9183c034b0f4bce05994fb0956cd6b9d3201c8214fa6db0e1457f40b9",
+    "family_manifest_file_sha256": "5802d73658333f81ccfa3681cdc998829a8bcab69b15f4fee43a0b3d9a570b30",
+    "episodes": 192,
+    "pairs": 96,
+    "families": 48
+  },
+  "script": {
+    "path": "scripts/probe_cue_availability.py",
+    "sha256": "c3f702dfc2aff21693c74bb98f3f5cf5fb474beb339cf464b8a431610660e468",
+    "tests": "tests/test_cue_probe.py (5 tests); the full suite passed (1906)"
+  },
+  "probe": {
+    "episodes": 192,
+    "pairs": 96,
+    "families": 48,
+    "folds": 8,
+    "fold_seed": 1211,
+    "lambdas": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "features": [
+      "pixels_panel_tick0",
+      "encoder_ticks_0_1",
+      "encoder_tick_blank",
+      "belief_tick_1",
+      "belief_tick_5",
+      "belief_tick_decision"
+    ],
+    "decision_tick": 18,
+    "panel_rows": 64,
+    "blank_tick": 2,
+    "elapsed_seconds": 1004.9
+  },
+  "pixels_panel_tick0": {
+    "separation": {
+      "feature_magnitude_median": 109.511598,
+      "within_pair_median": 10.45775029,
+      "within_pair_p90": 11.03805131,
+      "within_pair_relative_median": 0.09549445,
+      "across_family_median": 10.99349623,
+      "across_family_relative_median": 0.10038659,
+      "within_over_across": 0.951267,
+      "float32_floor": 1e-06
+    },
+    "pair_contrast_probe": {
+      "accuracy": 0.5,
+      "n": 192,
+      "wilson95": [
+        0.43,
+        0.57
+      ],
+      "by_stratum": {
+        "conflict": {
+          "accuracy": 0.4583,
+          "n": 96
+        },
+        "retained": {
+          "accuracy": 0.5417,
+          "n": 96
+        }
+      }
+    }
+  },
+  "readings": {
+    "R1": "rendered",
+    "summary": {
+      "trained_R2": [
+        "cue_blind"
+      ],
+      "trained_R3": [
+        "scene_blind"
+      ],
+      "trained_R6": [
+        "cue_absent"
+      ],
+      "plain_random_R3": [
+        "scene_blind"
+      ],
+      "trained_R2_range": [
+        6.913e-05,
+        0.00071263
+      ],
+      "trained_R3_range": [
+        0.00023366,
+        0.00215521
+      ],
+      "trained_R6_range": [
+        9.4e-07,
+        0.00014411
+      ]
+    },
+    "R7_candidate_pretest": {
+      "vision_standardization=initial": {
+        "reading": "restores_reading",
+        "R2_values": [
+          0.0718892,
+          0.11759093
+        ],
+        "R3_values": [
+          0.2577038,
+          0.35034872
+        ],
+        "R5_values": [
+          0.06940288,
+          0.10809133
+        ],
+        "R6_values": [
+          0.0030212,
+          0.00374668
+        ]
+      },
+      "fusion_normalization=rms": {
+        "reading": "not_carried_forward",
+        "R2_values": [
+          0.0011364
+        ],
+        "R3_values": [
+          0.0037295
+        ],
+        "R5_values": [
+          0.00075116
+        ],
+        "R6_values": [
+          1.698e-05
+        ]
+      },
+      "both": {
+        "reading": "restores_reading",
+        "R2_values": [
+          0.0718892
+        ],
+        "R3_values": [
+          0.2577038
+        ],
+        "R5_values": [
+          0.04826699
+        ],
+        "R6_values": [
+          0.00131539
+        ]
+      }
+    }
+  },
+  "models": {
+    "t107_deterministic-lr0.0001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "0fa6a7e9b7bd269c44d3ae759875a8aabec6d18ffcccb0e15102ff4f950149cd",
+        "unit": "T107",
+        "arm": "deterministic-lr0.0001"
+      },
+      "encoder_panel_response_relative_median": 0.03775663,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 5.098105,
+            "within_pair_median": 0.00363309,
+            "within_pair_p90": 0.00447842,
+            "within_pair_relative_median": 0.00071263,
+            "across_family_median": 0.01098749,
+            "across_family_relative_median": 0.00215521,
+            "within_over_across": 0.330656,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 3.530082,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00713508,
+            "across_family_relative_median": 0.00202122,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.032858,
+            "within_pair_median": 0.00314624,
+            "within_pair_p90": 0.00395662,
+            "within_pair_relative_median": 0.00039167,
+            "across_family_median": 2.25251467,
+            "across_family_relative_median": 0.2804126,
+            "within_over_across": 0.001397,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.032808,
+            "within_pair_median": 0.00171249,
+            "within_pair_p90": 0.00294393,
+            "within_pair_relative_median": 0.00021319,
+            "across_family_median": 2.27833067,
+            "across_family_relative_median": 0.28362818,
+            "within_over_across": 0.000752,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5312,
+            "n": 192,
+            "wilson95": [
+              0.4607,
+              0.6005
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6042,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4583,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.032794,
+            "within_pair_median": 0.00032728,
+            "within_pair_p90": 0.00048734,
+            "within_pair_relative_median": 4.074e-05,
+            "across_family_median": 2.28420169,
+            "across_family_relative_median": 0.28435954,
+            "within_over_across": 0.000143,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5625,
+            "n": 192,
+            "wilson95": [
+              0.4918,
+              0.6308
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6042,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5208,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00071263,
+        "R3": "scene_blind",
+        "R3_value": 0.00215521,
+        "R4": "responds_to_panel",
+        "R4_value": 0.03775663,
+        "R5": "cue_absent",
+        "R5_value": 0.00039167,
+        "R6": "cue_absent",
+        "R6_value": 4.074e-05,
+        "belief_scene_spread_decision": 0.28435954,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5312,
+          "belief_tick_decision": 0.5625
+        }
+      }
+    },
+    "t107_deterministic-lr0.0003": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "b49dd2681244541885dab3ce6ffd10369cc4587c1de3f0b7e62f59134876ba75",
+        "unit": "T107",
+        "arm": "deterministic-lr0.0003"
+      },
+      "encoder_panel_response_relative_median": 0.04699431,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.854714,
+            "within_pair_median": 0.0015706,
+            "within_pair_p90": 0.00189536,
+            "within_pair_relative_median": 0.00032352,
+            "across_family_median": 0.00509004,
+            "across_family_relative_median": 0.00104847,
+            "within_over_across": 0.308563,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 3.332391,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00327995,
+            "across_family_relative_median": 0.00098426,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.038298,
+            "within_pair_median": 0.00146303,
+            "within_pair_p90": 0.00188318,
+            "within_pair_relative_median": 0.00018201,
+            "across_family_median": 2.09151245,
+            "across_family_relative_median": 0.26019346,
+            "within_over_across": 0.0007,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.038284,
+            "within_pair_median": 0.00090244,
+            "within_pair_p90": 0.00140395,
+            "within_pair_relative_median": 0.00011227,
+            "across_family_median": 2.12209515,
+            "across_family_relative_median": 0.26399854,
+            "within_over_across": 0.000425,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5521,
+            "n": 192,
+            "wilson95": [
+              0.4814,
+              0.6207
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4792,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.038293,
+            "within_pair_median": 0.0004156,
+            "within_pair_p90": 0.00055573,
+            "within_pair_relative_median": 5.17e-05,
+            "across_family_median": 2.14706524,
+            "across_family_relative_median": 0.26710463,
+            "within_over_across": 0.000194,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5521,
+            "n": 192,
+            "wilson95": [
+              0.4814,
+              0.6207
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6042,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00032352,
+        "R3": "scene_blind",
+        "R3_value": 0.00104847,
+        "R4": "responds_to_panel",
+        "R4_value": 0.04699431,
+        "R5": "cue_absent",
+        "R5_value": 0.00018201,
+        "R6": "cue_absent",
+        "R6_value": 5.17e-05,
+        "belief_scene_spread_decision": 0.26710463,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5521,
+          "belief_tick_decision": 0.5521
+        }
+      }
+    },
+    "t107_deterministic-lr0.001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "3f598d73104cb6364e754157f24f9f216078665631f7dedc299f9df51294b5f2",
+        "unit": "T107",
+        "arm": "deterministic-lr0.001"
+      },
+      "encoder_panel_response_relative_median": 0.10828993,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.499144,
+            "within_pair_median": 0.00079424,
+            "within_pair_p90": 0.00098322,
+            "within_pair_relative_median": 0.00017653,
+            "across_family_median": 0.00269615,
+            "across_family_relative_median": 0.00059926,
+            "within_over_across": 0.294584,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.91599,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00170844,
+            "across_family_relative_median": 0.00058589,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.021379,
+            "within_pair_median": 0.0006451,
+            "within_pair_p90": 0.00081649,
+            "within_pair_relative_median": 8.042e-05,
+            "across_family_median": 1.32832744,
+            "across_family_relative_median": 0.16559839,
+            "within_over_across": 0.000486,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.021367,
+            "within_pair_median": 0.00044621,
+            "within_pair_p90": 0.00067111,
+            "within_pair_relative_median": 5.563e-05,
+            "across_family_median": 1.38483122,
+            "across_family_relative_median": 0.1726428,
+            "within_over_across": 0.000322,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5729,
+            "n": 192,
+            "wilson95": [
+              0.5022,
+              0.6408
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.6042,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.021374,
+            "within_pair_median": 0.00027669,
+            "within_pair_p90": 0.0003604,
+            "within_pair_relative_median": 3.449e-05,
+            "across_family_median": 1.41482661,
+            "across_family_relative_median": 0.17638208,
+            "within_over_across": 0.000196,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4896,
+            "n": 192,
+            "wilson95": [
+              0.4198,
+              0.5598
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.4583,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5208,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00017653,
+        "R3": "scene_blind",
+        "R3_value": 0.00059926,
+        "R4": "responds_to_panel",
+        "R4_value": 0.10828993,
+        "R5": "cue_absent",
+        "R5_value": 8.042e-05,
+        "R6": "cue_absent",
+        "R6_value": 3.449e-05,
+        "belief_scene_spread_decision": 0.17638208,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5729,
+          "belief_tick_decision": 0.4896
+        }
+      }
+    },
+    "t107_discretized-lr0.0001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "dbbbb4dda7c05097e5bfa6ac2b11739b31eb12477e737ce0ddb647da31a3ccde",
+        "unit": "T107",
+        "arm": "discretized-lr0.0001"
+      },
+      "encoder_panel_response_relative_median": 0.06262043,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 3.498347,
+            "within_pair_median": 0.0013287,
+            "within_pair_p90": 0.00169264,
+            "within_pair_relative_median": 0.00037981,
+            "across_family_median": 0.00448963,
+            "across_family_relative_median": 0.00128336,
+            "within_over_across": 0.295948,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.393896,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00288215,
+            "across_family_relative_median": 0.00120396,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.421345,
+            "within_pair_median": 0.00251008,
+            "within_pair_p90": 0.00346586,
+            "within_pair_relative_median": 0.00029806,
+            "across_family_median": 1.38360165,
+            "across_family_relative_median": 0.16429699,
+            "within_over_across": 0.001814,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.422461,
+            "within_pair_median": 0.00134972,
+            "within_pair_p90": 0.0023658,
+            "within_pair_relative_median": 0.00016025,
+            "across_family_median": 1.42944094,
+            "across_family_relative_median": 0.16971772,
+            "within_over_across": 0.000944,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5104,
+            "n": 192,
+            "wilson95": [
+              0.4402,
+              0.5802
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4792,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.423677,
+            "within_pair_median": 0.00033947,
+            "within_pair_p90": 0.00051228,
+            "within_pair_relative_median": 4.03e-05,
+            "across_family_median": 1.42068024,
+            "across_family_relative_median": 0.16865322,
+            "within_over_across": 0.000239,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5417,
+            "n": 192,
+            "wilson95": [
+              0.4711,
+              0.6106
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5417,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00037981,
+        "R3": "scene_blind",
+        "R3_value": 0.00128336,
+        "R4": "responds_to_panel",
+        "R4_value": 0.06262043,
+        "R5": "cue_absent",
+        "R5_value": 0.00029806,
+        "R6": "cue_absent",
+        "R6_value": 4.03e-05,
+        "belief_scene_spread_decision": 0.16865322,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5104,
+          "belief_tick_decision": 0.5417
+        }
+      }
+    },
+    "t107_discretized-lr0.0003": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "30328d4e55a28c82b955e4af6ab1e25d3a063360abf0ecf7c37b8faa35884012",
+        "unit": "T107",
+        "arm": "discretized-lr0.0003"
+      },
+      "encoder_panel_response_relative_median": 0.06314683,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 3.946299,
+            "within_pair_median": 0.00060267,
+            "within_pair_p90": 0.00080286,
+            "within_pair_relative_median": 0.00015272,
+            "across_family_median": 0.00215123,
+            "across_family_relative_median": 0.00054513,
+            "within_over_across": 0.28015,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.706852,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00134729,
+            "across_family_relative_median": 0.00049773,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.758507,
+            "within_pair_median": 0.00069682,
+            "within_pair_p90": 0.000993,
+            "within_pair_relative_median": 7.956e-05,
+            "across_family_median": 1.04404765,
+            "across_family_relative_median": 0.11920383,
+            "within_over_across": 0.000667,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.758616,
+            "within_pair_median": 0.00043968,
+            "within_pair_p90": 0.00077538,
+            "within_pair_relative_median": 5.02e-05,
+            "across_family_median": 1.0571632,
+            "across_family_relative_median": 0.1206998,
+            "within_over_across": 0.000416,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4792,
+            "n": 192,
+            "wilson95": [
+              0.4096,
+              0.5495
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4167,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.758923,
+            "within_pair_median": 0.00016844,
+            "within_pair_p90": 0.00025021,
+            "within_pair_relative_median": 1.923e-05,
+            "across_family_median": 1.06949347,
+            "across_family_relative_median": 0.12210331,
+            "within_over_across": 0.000157,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4792,
+            "n": 192,
+            "wilson95": [
+              0.4096,
+              0.5495
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5208,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4375,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00015272,
+        "R3": "scene_blind",
+        "R3_value": 0.00054513,
+        "R4": "responds_to_panel",
+        "R4_value": 0.06314683,
+        "R5": "cue_absent",
+        "R5_value": 7.956e-05,
+        "R6": "cue_absent",
+        "R6_value": 1.923e-05,
+        "belief_scene_spread_decision": 0.12210331,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.4792,
+          "belief_tick_decision": 0.4792
+        }
+      }
+    },
+    "t107_discretized-lr0.001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "96dba21782e39f86a84b9dbcfbd9c3be8ef379dd028cb15332ccef264a2d6131",
+        "unit": "T107",
+        "arm": "discretized-lr0.001"
+      },
+      "encoder_panel_response_relative_median": 0.06773803,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.169592,
+            "within_pair_median": 0.00038275,
+            "within_pair_p90": 0.00048407,
+            "within_pair_relative_median": 9.18e-05,
+            "across_family_median": 0.00136526,
+            "across_family_relative_median": 0.00032743,
+            "within_over_across": 0.280351,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.829667,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.000853,
+            "across_family_relative_median": 0.00030145,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.165348,
+            "within_pair_median": 0.00015487,
+            "within_pair_p90": 0.00018719,
+            "within_pair_relative_median": 1.69e-05,
+            "across_family_median": 0.52157552,
+            "across_family_relative_median": 0.05690734,
+            "within_over_across": 0.000297,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.16653,
+            "within_pair_median": 0.0001158,
+            "within_pair_p90": 0.00020046,
+            "within_pair_relative_median": 1.263e-05,
+            "across_family_median": 0.53312487,
+            "across_family_relative_median": 0.05815994,
+            "within_over_across": 0.000217,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5417,
+            "n": 192,
+            "wilson95": [
+              0.4711,
+              0.6106
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5417,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.166765,
+            "within_pair_median": 2.925e-05,
+            "within_pair_p90": 4.015e-05,
+            "within_pair_relative_median": 3.19e-06,
+            "across_family_median": 0.53330699,
+            "across_family_relative_median": 0.05817832,
+            "within_over_across": 5.5e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4688,
+            "n": 192,
+            "wilson95": [
+              0.3995,
+              0.5393
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4375,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 9.18e-05,
+        "R3": "scene_blind",
+        "R3_value": 0.00032743,
+        "R4": "responds_to_panel",
+        "R4_value": 0.06773803,
+        "R5": "cue_absent",
+        "R5_value": 1.69e-05,
+        "R6": "cue_absent",
+        "R6_value": 3.19e-06,
+        "belief_scene_spread_decision": 0.05817832,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5417,
+          "belief_tick_decision": 0.4688
+        }
+      }
+    },
+    "t108_deterministic-lr0.0001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "9cc0fac91ed383b9c4031c25a2d2c8ec95394cc505e7a61fbedfd5017d93733e",
+        "unit": "T108",
+        "arm": "deterministic-lr0.0001"
+      },
+      "encoder_panel_response_relative_median": 0.06066193,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.780762,
+            "within_pair_median": 0.00172863,
+            "within_pair_p90": 0.00211258,
+            "within_pair_relative_median": 0.00036158,
+            "across_family_median": 0.00531321,
+            "across_family_relative_median": 0.00111137,
+            "within_over_across": 0.325347,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 3.330151,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00339997,
+            "across_family_relative_median": 0.00102097,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.030693,
+            "within_pair_median": 0.00302684,
+            "within_pair_p90": 0.00411942,
+            "within_pair_relative_median": 0.00037691,
+            "across_family_median": 2.41492471,
+            "across_family_relative_median": 0.30071186,
+            "within_over_across": 0.001253,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.030113,
+            "within_pair_median": 0.00186879,
+            "within_pair_p90": 0.00281632,
+            "within_pair_relative_median": 0.00023272,
+            "across_family_median": 2.49994323,
+            "across_family_relative_median": 0.31132106,
+            "within_over_across": 0.000748,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4375,
+            "n": 192,
+            "wilson95": [
+              0.3692,
+              0.5082
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.4375,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4375,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.0298,
+            "within_pair_median": 0.00115713,
+            "within_pair_p90": 0.00179017,
+            "within_pair_relative_median": 0.00014411,
+            "across_family_median": 2.54929814,
+            "across_family_relative_median": 0.31747965,
+            "within_over_across": 0.000454,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5208,
+            "n": 192,
+            "wilson95": [
+              0.4505,
+              0.5904
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5417,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00036158,
+        "R3": "scene_blind",
+        "R3_value": 0.00111137,
+        "R4": "responds_to_panel",
+        "R4_value": 0.06066193,
+        "R5": "cue_absent",
+        "R5_value": 0.00037691,
+        "R6": "cue_absent",
+        "R6_value": 0.00014411,
+        "belief_scene_spread_decision": 0.31747965,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.4375,
+          "belief_tick_decision": 0.5208
+        }
+      }
+    },
+    "t108_deterministic-lr0.0003": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "379c372165b2e6999f4b64f11e565bf5ff0b2359b852a820dce04c6e38c1e014",
+        "unit": "T108",
+        "arm": "deterministic-lr0.0003"
+      },
+      "encoder_panel_response_relative_median": 0.06522246,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.791738,
+            "within_pair_median": 0.00076122,
+            "within_pair_p90": 0.00096437,
+            "within_pair_relative_median": 0.00015886,
+            "across_family_median": 0.00255036,
+            "across_family_relative_median": 0.00053224,
+            "within_over_across": 0.298473,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 3.286926,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00160511,
+            "across_family_relative_median": 0.00048833,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.009434,
+            "within_pair_median": 0.00106622,
+            "within_pair_p90": 0.00133445,
+            "within_pair_relative_median": 0.00013312,
+            "across_family_median": 1.43482025,
+            "across_family_relative_median": 0.17914127,
+            "within_over_across": 0.000743,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.009259,
+            "within_pair_median": 0.00066487,
+            "within_pair_p90": 0.00108091,
+            "within_pair_relative_median": 8.301e-05,
+            "across_family_median": 1.48421227,
+            "across_family_relative_median": 0.18531205,
+            "within_over_across": 0.000448,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5521,
+            "n": 192,
+            "wilson95": [
+              0.4814,
+              0.6207
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5417,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.009244,
+            "within_pair_median": 0.00038173,
+            "within_pair_p90": 0.00057695,
+            "within_pair_relative_median": 4.766e-05,
+            "across_family_median": 1.53195185,
+            "across_family_relative_median": 0.19127296,
+            "within_over_across": 0.000249,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5312,
+            "n": 192,
+            "wilson95": [
+              0.4607,
+              0.6005
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.4583,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.6042,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00015886,
+        "R3": "scene_blind",
+        "R3_value": 0.00053224,
+        "R4": "responds_to_panel",
+        "R4_value": 0.06522246,
+        "R5": "cue_absent",
+        "R5_value": 0.00013312,
+        "R6": "cue_absent",
+        "R6_value": 4.766e-05,
+        "belief_scene_spread_decision": 0.19127296,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5521,
+          "belief_tick_decision": 0.5312
+        }
+      }
+    },
+    "t108_deterministic-lr0.001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "4cbc6531a5f63022195a2bc63c6812672994991cef1b4b1ba29ab74651e7da33",
+        "unit": "T108",
+        "arm": "deterministic-lr0.001"
+      },
+      "encoder_panel_response_relative_median": 0.15923578,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.205494,
+            "within_pair_median": 0.00050741,
+            "within_pair_p90": 0.00063356,
+            "within_pair_relative_median": 0.00012065,
+            "across_family_median": 0.00170938,
+            "across_family_relative_median": 0.00040646,
+            "within_over_across": 0.296839,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.564313,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00106441,
+            "across_family_relative_median": 0.00041508,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.965649,
+            "within_pair_median": 0.00029448,
+            "within_pair_p90": 0.00037518,
+            "within_pair_relative_median": 3.697e-05,
+            "across_family_median": 0.80100574,
+            "across_family_relative_median": 0.1005575,
+            "within_over_across": 0.000368,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.965123,
+            "within_pair_median": 0.00021187,
+            "within_pair_p90": 0.00034058,
+            "within_pair_relative_median": 2.66e-05,
+            "across_family_median": 0.86885435,
+            "across_family_relative_median": 0.10908235,
+            "within_over_across": 0.000244,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5833,
+            "n": 192,
+            "wilson95": [
+              0.5126,
+              0.6508
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6875,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4792,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.965048,
+            "within_pair_median": 0.00012466,
+            "within_pair_p90": 0.00016485,
+            "within_pair_relative_median": 1.565e-05,
+            "across_family_median": 0.87083198,
+            "across_family_relative_median": 0.10933167,
+            "within_over_across": 0.000143,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4375,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00012065,
+        "R3": "scene_blind",
+        "R3_value": 0.00040646,
+        "R4": "responds_to_panel",
+        "R4_value": 0.15923578,
+        "R5": "cue_absent",
+        "R5_value": 3.697e-05,
+        "R6": "cue_absent",
+        "R6_value": 1.565e-05,
+        "belief_scene_spread_decision": 0.10933167,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5833,
+          "belief_tick_decision": 0.5
+        }
+      }
+    },
+    "t108_discretized-lr0.0001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "457057357b0d8d3044ab0a92f3990f5580266725817c19b49ec6d6fdb5b8b0eb",
+        "unit": "T108",
+        "arm": "discretized-lr0.0001"
+      },
+      "encoder_panel_response_relative_median": 0.05401589,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.292506,
+            "within_pair_median": 0.00072499,
+            "within_pair_p90": 0.00089897,
+            "within_pair_relative_median": 0.0001689,
+            "across_family_median": 0.00246878,
+            "across_family_relative_median": 0.00057514,
+            "within_over_across": 0.293665,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.972292,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00156088,
+            "across_family_relative_median": 0.00052514,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.755253,
+            "within_pair_median": 0.00097969,
+            "within_pair_p90": 0.00134921,
+            "within_pair_relative_median": 0.0001119,
+            "across_family_median": 0.93721259,
+            "across_family_relative_median": 0.10704574,
+            "within_over_across": 0.001045,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.756717,
+            "within_pair_median": 0.0004973,
+            "within_pair_p90": 0.00100397,
+            "within_pair_relative_median": 5.679e-05,
+            "across_family_median": 0.96740404,
+            "across_family_relative_median": 0.11047565,
+            "within_over_across": 0.000514,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5208,
+            "n": 192,
+            "wilson95": [
+              0.4505,
+              0.5904
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4792,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.759188,
+            "within_pair_median": 0.00016161,
+            "within_pair_p90": 0.00024437,
+            "within_pair_relative_median": 1.845e-05,
+            "across_family_median": 0.96439887,
+            "across_family_relative_median": 0.1101014,
+            "within_over_across": 0.000168,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5312,
+            "n": 192,
+            "wilson95": [
+              0.4607,
+              0.6005
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5833,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4792,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.0001689,
+        "R3": "scene_blind",
+        "R3_value": 0.00057514,
+        "R4": "responds_to_panel",
+        "R4_value": 0.05401589,
+        "R5": "cue_absent",
+        "R5_value": 0.0001119,
+        "R6": "cue_absent",
+        "R6_value": 1.845e-05,
+        "belief_scene_spread_decision": 0.1101014,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5208,
+          "belief_tick_decision": 0.5312
+        }
+      }
+    },
+    "t108_discretized-lr0.0003": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "2b06a0b67e465bcb53cebc5a6ee687f4a459c8baaaed1db8a79c30c8b6225c34",
+        "unit": "T108",
+        "arm": "discretized-lr0.0003"
+      },
+      "encoder_panel_response_relative_median": 0.06268355,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.08533,
+            "within_pair_median": 0.00043901,
+            "within_pair_p90": 0.00057655,
+            "within_pair_relative_median": 0.00010746,
+            "across_family_median": 0.00157078,
+            "across_family_relative_median": 0.00038449,
+            "within_over_across": 0.279485,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.780088,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00098736,
+            "across_family_relative_median": 0.00035516,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.017055,
+            "within_pair_median": 0.00024765,
+            "within_pair_p90": 0.0002994,
+            "within_pair_relative_median": 2.746e-05,
+            "across_family_median": 0.57731429,
+            "across_family_relative_median": 0.0640247,
+            "within_over_across": 0.000429,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.016571,
+            "within_pair_median": 0.00015327,
+            "within_pair_p90": 0.00029363,
+            "within_pair_relative_median": 1.7e-05,
+            "across_family_median": 0.59643392,
+            "across_family_relative_median": 0.06614864,
+            "within_over_across": 0.000257,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4896,
+            "n": 192,
+            "wilson95": [
+              0.4198,
+              0.5598
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6458,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.3333,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.015968,
+            "within_pair_median": 5.51e-05,
+            "within_pair_p90": 7.148e-05,
+            "within_pair_relative_median": 6.11e-06,
+            "across_family_median": 0.59295286,
+            "across_family_relative_median": 0.06576697,
+            "within_over_across": 9.3e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5521,
+            "n": 192,
+            "wilson95": [
+              0.4814,
+              0.6207
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5833,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5208,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00010746,
+        "R3": "scene_blind",
+        "R3_value": 0.00038449,
+        "R4": "responds_to_panel",
+        "R4_value": 0.06268355,
+        "R5": "cue_absent",
+        "R5_value": 2.746e-05,
+        "R6": "cue_absent",
+        "R6_value": 6.11e-06,
+        "belief_scene_spread_decision": 0.06576697,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.4896,
+          "belief_tick_decision": 0.5521
+        }
+      }
+    },
+    "t108_discretized-lr0.001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "5bc05732f2a974275a12ea518ebf6802cba50d3a46ef30a19e57dd461e35ea18",
+        "unit": "T108",
+        "arm": "discretized-lr0.001"
+      },
+      "encoder_panel_response_relative_median": 0.16513631,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 3.481847,
+            "within_pair_median": 0.00024072,
+            "within_pair_p90": 0.00030701,
+            "within_pair_relative_median": 6.913e-05,
+            "across_family_median": 0.00081356,
+            "across_family_relative_median": 0.00023366,
+            "within_over_across": 0.295882,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.120666,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00049558,
+            "across_family_relative_median": 0.00023369,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.448194,
+            "within_pair_median": 6.901e-05,
+            "within_pair_p90": 8.921e-05,
+            "within_pair_relative_median": 7.3e-06,
+            "across_family_median": 0.72017646,
+            "across_family_relative_median": 0.07622371,
+            "within_over_across": 9.6e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.451738,
+            "within_pair_median": 5.554e-05,
+            "within_pair_p90": 0.00010032,
+            "within_pair_relative_median": 5.88e-06,
+            "across_family_median": 0.74873252,
+            "across_family_relative_median": 0.07921639,
+            "within_over_across": 7.4e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5417,
+            "n": 192,
+            "wilson95": [
+              0.4711,
+              0.6106
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6042,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4792,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 9.453172,
+            "within_pair_median": 1.794e-05,
+            "within_pair_p90": 2.487e-05,
+            "within_pair_relative_median": 1.9e-06,
+            "across_family_median": 0.75494807,
+            "across_family_relative_median": 0.07986188,
+            "within_over_across": 2.4e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4583,
+            "n": 192,
+            "wilson95": [
+              0.3894,
+              0.5289
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.3542,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 6.913e-05,
+        "R3": "scene_blind",
+        "R3_value": 0.00023366,
+        "R4": "responds_to_panel",
+        "R4_value": 0.16513631,
+        "R5": "cue_absent",
+        "R5_value": 7.3e-06,
+        "R6": "cue_absent",
+        "R6_value": 1.9e-06,
+        "belief_scene_spread_decision": 0.07986188,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5417,
+          "belief_tick_decision": 0.4583
+        }
+      }
+    },
+    "t109_deterministic-lr0.0001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "69d8dc9712b39cfbe11d2441842c9944289f793adcbcde4aff3c5960cc29b8f2",
+        "unit": "T109",
+        "arm": "deterministic-lr0.0001"
+      },
+      "encoder_panel_response_relative_median": 0.05495145,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.852682,
+            "within_pair_median": 0.00188945,
+            "within_pair_p90": 0.0023113,
+            "within_pair_relative_median": 0.00038936,
+            "across_family_median": 0.00588642,
+            "across_family_relative_median": 0.00121302,
+            "within_over_across": 0.320985,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 3.367183,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00383661,
+            "across_family_relative_median": 0.00113941,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.015167,
+            "within_pair_median": 0.00176887,
+            "within_pair_p90": 0.00217228,
+            "within_pair_relative_median": 0.00022069,
+            "across_family_median": 2.38381275,
+            "across_family_relative_median": 0.29741275,
+            "within_over_across": 0.000742,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.015176,
+            "within_pair_median": 0.00092505,
+            "within_pair_p90": 0.0015817,
+            "within_pair_relative_median": 0.00011541,
+            "across_family_median": 2.40279723,
+            "across_family_relative_median": 0.29978097,
+            "within_over_across": 0.000385,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4896,
+            "n": 192,
+            "wilson95": [
+              0.4198,
+              0.5598
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4167,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.015157,
+            "within_pair_median": 0.00016303,
+            "within_pair_p90": 0.00025879,
+            "within_pair_relative_median": 2.034e-05,
+            "across_family_median": 2.41468566,
+            "across_family_relative_median": 0.30126491,
+            "within_over_across": 6.8e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4688,
+            "n": 192,
+            "wilson95": [
+              0.3995,
+              0.5393
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.4792,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4583,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00038936,
+        "R3": "scene_blind",
+        "R3_value": 0.00121302,
+        "R4": "responds_to_panel",
+        "R4_value": 0.05495145,
+        "R5": "cue_absent",
+        "R5_value": 0.00022069,
+        "R6": "cue_absent",
+        "R6_value": 2.034e-05,
+        "belief_scene_spread_decision": 0.30126491,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.4896,
+          "belief_tick_decision": 0.4688
+        }
+      }
+    },
+    "t109_deterministic-lr0.0003": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "2d6712db6e7f1aee77f35879c9ae15545999b872e05dcfc85c9833aad2e5e214",
+        "unit": "T109",
+        "arm": "deterministic-lr0.0003"
+      },
+      "encoder_panel_response_relative_median": 0.05344123,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.908336,
+            "within_pair_median": 0.00118039,
+            "within_pair_p90": 0.00146802,
+            "within_pair_relative_median": 0.00024049,
+            "across_family_median": 0.0037314,
+            "across_family_relative_median": 0.00076022,
+            "within_over_across": 0.316341,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 3.390069,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00237907,
+            "across_family_relative_median": 0.00070178,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.007952,
+            "within_pair_median": 0.00087462,
+            "within_pair_p90": 0.0010119,
+            "within_pair_relative_median": 0.00010922,
+            "across_family_median": 1.72102336,
+            "across_family_relative_median": 0.21491428,
+            "within_over_across": 0.000508,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.00798,
+            "within_pair_median": 0.00044532,
+            "within_pair_p90": 0.00083233,
+            "within_pair_relative_median": 5.561e-05,
+            "across_family_median": 1.73568077,
+            "across_family_relative_median": 0.21674388,
+            "within_over_across": 0.000257,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5417,
+            "n": 192,
+            "wilson95": [
+              0.4711,
+              0.6106
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5208,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.007948,
+            "within_pair_median": 0.00011162,
+            "within_pair_p90": 0.00016805,
+            "within_pair_relative_median": 1.394e-05,
+            "across_family_median": 1.74089584,
+            "across_family_relative_median": 0.21739601,
+            "within_over_across": 6.4e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5312,
+            "n": 192,
+            "wilson95": [
+              0.4607,
+              0.6005
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5625,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00024049,
+        "R3": "scene_blind",
+        "R3_value": 0.00076022,
+        "R4": "responds_to_panel",
+        "R4_value": 0.05344123,
+        "R5": "cue_absent",
+        "R5_value": 0.00010922,
+        "R6": "cue_absent",
+        "R6_value": 1.394e-05,
+        "belief_scene_spread_decision": 0.21739601,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5417,
+          "belief_tick_decision": 0.5312
+        }
+      }
+    },
+    "t109_deterministic-lr0.001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "f09ba57d465cc28148740595845e9c95963bdbf3ff586d0d791e47a77e3c4511",
+        "unit": "T109",
+        "arm": "deterministic-lr0.001"
+      },
+      "encoder_panel_response_relative_median": 0.06924871,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.055072,
+            "within_pair_median": 0.00074832,
+            "within_pair_p90": 0.00095677,
+            "within_pair_relative_median": 0.00018454,
+            "across_family_median": 0.00242075,
+            "across_family_relative_median": 0.00059697,
+            "within_over_across": 0.309127,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.766212,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.0015304,
+            "across_family_relative_median": 0.00055325,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.967599,
+            "within_pair_median": 0.00046237,
+            "within_pair_p90": 0.00057834,
+            "within_pair_relative_median": 5.803e-05,
+            "across_family_median": 1.22449106,
+            "across_family_relative_median": 0.15368383,
+            "within_over_across": 0.000378,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.967687,
+            "within_pair_median": 0.00024306,
+            "within_pair_p90": 0.00044377,
+            "within_pair_relative_median": 3.051e-05,
+            "across_family_median": 1.2387348,
+            "across_family_relative_median": 0.1554698,
+            "within_over_across": 0.000196,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5104,
+            "n": 192,
+            "wilson95": [
+              0.4402,
+              0.5802
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.4583,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5625,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.967909,
+            "within_pair_median": 0.00012846,
+            "within_pair_p90": 0.00018714,
+            "within_pair_relative_median": 1.612e-05,
+            "across_family_median": 1.24438536,
+            "across_family_relative_median": 0.15617465,
+            "within_over_across": 0.000103,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4896,
+            "n": 192,
+            "wilson95": [
+              0.4198,
+              0.5598
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4792,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00018454,
+        "R3": "scene_blind",
+        "R3_value": 0.00059697,
+        "R4": "responds_to_panel",
+        "R4_value": 0.06924871,
+        "R5": "cue_absent",
+        "R5_value": 5.803e-05,
+        "R6": "cue_absent",
+        "R6_value": 1.612e-05,
+        "belief_scene_spread_decision": 0.15617465,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5104,
+          "belief_tick_decision": 0.4896
+        }
+      }
+    },
+    "t109_discretized-lr0.0001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "df60ecc74dce33ec2a89b725a97ac82022f8c6fb20ff569e440da05cd7f04604",
+        "unit": "T109",
+        "arm": "discretized-lr0.0001"
+      },
+      "encoder_panel_response_relative_median": 0.0598959,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 3.322055,
+            "within_pair_median": 0.00105993,
+            "within_pair_p90": 0.00132147,
+            "within_pair_relative_median": 0.00031906,
+            "across_family_median": 0.00352412,
+            "across_family_relative_median": 0.00106083,
+            "within_over_across": 0.300763,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.254893,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00223214,
+            "across_family_relative_median": 0.00098991,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.373394,
+            "within_pair_median": 0.0008937,
+            "within_pair_p90": 0.00116413,
+            "within_pair_relative_median": 0.00010673,
+            "across_family_median": 0.77254977,
+            "across_family_relative_median": 0.09226244,
+            "within_over_across": 0.001157,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.373512,
+            "within_pair_median": 0.00052441,
+            "within_pair_p90": 0.00085301,
+            "within_pair_relative_median": 6.263e-05,
+            "across_family_median": 0.79797873,
+            "across_family_relative_median": 0.09529798,
+            "within_over_across": 0.000657,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5521,
+            "n": 192,
+            "wilson95": [
+              0.4814,
+              0.6207
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.6042,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.373722,
+            "within_pair_median": 7.803e-05,
+            "within_pair_p90": 0.00011782,
+            "within_pair_relative_median": 9.32e-06,
+            "across_family_median": 0.80696842,
+            "across_family_relative_median": 0.09636914,
+            "within_over_across": 9.7e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4688,
+            "n": 192,
+            "wilson95": [
+              0.3995,
+              0.5393
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4375,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00031906,
+        "R3": "scene_blind",
+        "R3_value": 0.00106083,
+        "R4": "responds_to_panel",
+        "R4_value": 0.0598959,
+        "R5": "cue_absent",
+        "R5_value": 0.00010673,
+        "R6": "cue_absent",
+        "R6_value": 9.32e-06,
+        "belief_scene_spread_decision": 0.09636914,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5521,
+          "belief_tick_decision": 0.4688
+        }
+      }
+    },
+    "t109_discretized-lr0.0003": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "83ed03bb423409d6635f2c80c4be8c4f66570ac43a9707ed3d877c4a2099c2f2",
+        "unit": "T109",
+        "arm": "discretized-lr0.0003"
+      },
+      "encoder_panel_response_relative_median": 0.05720979,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.190669,
+            "within_pair_median": 0.00065577,
+            "within_pair_p90": 0.00087519,
+            "within_pair_relative_median": 0.00015648,
+            "across_family_median": 0.00224145,
+            "across_family_relative_median": 0.00053487,
+            "within_over_across": 0.292563,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.863327,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00140489,
+            "across_family_relative_median": 0.00049065,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.618299,
+            "within_pair_median": 0.00030342,
+            "within_pair_p90": 0.00037746,
+            "within_pair_relative_median": 3.521e-05,
+            "across_family_median": 0.4544635,
+            "across_family_relative_median": 0.05273239,
+            "within_over_across": 0.000668,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.618533,
+            "within_pair_median": 0.00021135,
+            "within_pair_p90": 0.00035082,
+            "within_pair_relative_median": 2.452e-05,
+            "across_family_median": 0.46508276,
+            "across_family_relative_median": 0.0539631,
+            "within_over_across": 0.000454,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5833,
+            "n": 192,
+            "wilson95": [
+              0.5126,
+              0.6508
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.6042,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.619144,
+            "within_pair_median": 2.631e-05,
+            "within_pair_p90": 3.873e-05,
+            "within_pair_relative_median": 3.05e-06,
+            "across_family_median": 0.47229109,
+            "across_family_relative_median": 0.05479559,
+            "within_over_across": 5.6e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4375,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 0.00015648,
+        "R3": "scene_blind",
+        "R3_value": 0.00053487,
+        "R4": "responds_to_panel",
+        "R4_value": 0.05720979,
+        "R5": "cue_absent",
+        "R5_value": 3.521e-05,
+        "R6": "cue_absent",
+        "R6_value": 3.05e-06,
+        "belief_scene_spread_decision": 0.05479559,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5833,
+          "belief_tick_decision": 0.5
+        }
+      }
+    },
+    "t109_discretized-lr0.001": {
+      "meta": {
+        "kind": "trained",
+        "model_sha256": "f20b599e6b65d6f75547a3734e65fcafe24e4ff29dd5533521c1972ee2e8e36c",
+        "unit": "T109",
+        "arm": "discretized-lr0.001"
+      },
+      "encoder_panel_response_relative_median": 0.05754404,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 4.29107,
+            "within_pair_median": 0.00039646,
+            "within_pair_p90": 0.00052117,
+            "within_pair_relative_median": 9.239e-05,
+            "across_family_median": 0.00139988,
+            "across_family_relative_median": 0.00032623,
+            "within_over_across": 0.283207,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.942166,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00087289,
+            "across_family_relative_median": 0.00029668,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.746489,
+            "within_pair_median": 0.00010102,
+            "within_pair_p90": 0.00012884,
+            "within_pair_relative_median": 1.155e-05,
+            "across_family_median": 0.33678332,
+            "across_family_relative_median": 0.03850497,
+            "within_over_across": 0.0003,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.746696,
+            "within_pair_median": 5.934e-05,
+            "within_pair_p90": 0.0001238,
+            "within_pair_relative_median": 6.78e-06,
+            "across_family_median": 0.3417112,
+            "across_family_relative_median": 0.03906746,
+            "within_over_across": 0.000174,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5625,
+            "n": 192,
+            "wilson95": [
+              0.4918,
+              0.6308
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6042,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5208,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 8.746905,
+            "within_pair_median": 8.26e-06,
+            "within_pair_p90": 1.217e-05,
+            "within_pair_relative_median": 9.4e-07,
+            "across_family_median": 0.34327573,
+            "across_family_relative_median": 0.03924539,
+            "within_over_across": 2.4e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4896,
+            "n": 192,
+            "wilson95": [
+              0.4198,
+              0.5598
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.4375,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_blind",
+        "R2_value": 9.239e-05,
+        "R3": "scene_blind",
+        "R3_value": 0.00032623,
+        "R4": "responds_to_panel",
+        "R4_value": 0.05754404,
+        "R5": "cue_absent",
+        "R5_value": 1.155e-05,
+        "R6": "cue_absent",
+        "R6_value": 9.4e-07,
+        "belief_scene_spread_decision": 0.03924539,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5625,
+          "belief_tick_decision": 0.4896
+        }
+      }
+    },
+    "rand1211": {
+      "meta": {
+        "kind": "random_init",
+        "seed": 1211,
+        "overrides": {},
+        "calibrated": false
+      },
+      "encoder_panel_response_relative_median": 0.07179536,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 3.50249,
+            "within_pair_median": 0.00398024,
+            "within_pair_p90": 0.00535815,
+            "within_pair_relative_median": 0.0011364,
+            "across_family_median": 0.01306252,
+            "across_family_relative_median": 0.0037295,
+            "within_over_across": 0.304707,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.418274,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00885454,
+            "across_family_relative_median": 0.00366151,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999992,
+            "within_pair_median": 0.00505269,
+            "within_pair_p90": 0.00714535,
+            "within_pair_relative_median": 0.00063159,
+            "across_family_median": 3.51439717,
+            "across_family_relative_median": 0.43930006,
+            "within_over_across": 0.001438,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999992,
+            "within_pair_median": 0.00267925,
+            "within_pair_p90": 0.0047211,
+            "within_pair_relative_median": 0.00033491,
+            "across_family_median": 3.53153294,
+            "across_family_relative_median": 0.44144203,
+            "within_over_across": 0.000759,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5625,
+            "n": 192,
+            "wilson95": [
+              0.4918,
+              0.6308
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5833,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999993,
+            "within_pair_median": 0.00032375,
+            "within_pair_p90": 0.00064934,
+            "within_pair_relative_median": 4.047e-05,
+            "across_family_median": 3.51954341,
+            "across_family_relative_median": 0.43994334,
+            "within_over_across": 9.2e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.4792,
+            "n": 192,
+            "wilson95": [
+              0.4096,
+              0.5495
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.4583,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "weak",
+        "R2_value": 0.0011364,
+        "R3": "scene_blind",
+        "R3_value": 0.0037295,
+        "R4": "responds_to_panel",
+        "R4_value": 0.07179536,
+        "R5": "cue_absent",
+        "R5_value": 0.00063159,
+        "R6": "cue_absent",
+        "R6_value": 4.047e-05,
+        "belief_scene_spread_decision": 0.43994334,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5625,
+          "belief_tick_decision": 0.4792
+        }
+      }
+    },
+    "rand1212": {
+      "meta": {
+        "kind": "random_init",
+        "seed": 1212,
+        "overrides": {},
+        "calibrated": false
+      },
+      "encoder_panel_response_relative_median": 0.07892458,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 3.424038,
+            "within_pair_median": 0.00494346,
+            "within_pair_p90": 0.00648675,
+            "within_pair_relative_median": 0.00144375,
+            "across_family_median": 0.01659624,
+            "across_family_relative_median": 0.00484698,
+            "within_over_across": 0.297866,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.350606,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.0111136,
+            "across_family_relative_median": 0.00472797,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999993,
+            "within_pair_median": 0.00648704,
+            "within_pair_p90": 0.00865071,
+            "within_pair_relative_median": 0.00081088,
+            "across_family_median": 4.00185003,
+            "across_family_relative_median": 0.50023169,
+            "within_over_across": 0.001621,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999993,
+            "within_pair_median": 0.00359308,
+            "within_pair_p90": 0.00558719,
+            "within_pair_relative_median": 0.00044914,
+            "across_family_median": 4.01446926,
+            "across_family_relative_median": 0.50180909,
+            "within_over_across": 0.000895,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.7292,
+            "n": 192,
+            "wilson95": [
+              0.6623,
+              0.7871
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.7083,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.75,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999993,
+            "within_pair_median": 0.00044571,
+            "within_pair_p90": 0.00090813,
+            "within_pair_relative_median": 5.571e-05,
+            "across_family_median": 4.02760025,
+            "across_family_relative_median": 0.50345048,
+            "within_over_across": 0.000111,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.6042,
+            "n": 192,
+            "wilson95": [
+              0.5336,
+              0.6706
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6458,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5625,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "weak",
+        "R2_value": 0.00144375,
+        "R3": "scene_blind",
+        "R3_value": 0.00484698,
+        "R4": "responds_to_panel",
+        "R4_value": 0.07892458,
+        "R5": "cue_absent",
+        "R5_value": 0.00081088,
+        "R6": "cue_absent",
+        "R6_value": 5.571e-05,
+        "belief_scene_spread_decision": 0.50345048,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.7292,
+          "belief_tick_decision": 0.6042
+        }
+      }
+    },
+    "rand1211_initial": {
+      "meta": {
+        "kind": "random_init",
+        "seed": 1211,
+        "overrides": {
+          "vision_standardization": "initial"
+        },
+        "calibrated": true
+      },
+      "encoder_panel_response_relative_median": 1.14482975,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 26.162039,
+            "within_pair_median": 1.88076804,
+            "within_pair_p90": 2.9844428,
+            "within_pair_relative_median": 0.0718892,
+            "across_family_median": 6.7420569,
+            "across_family_relative_median": 0.2577038,
+            "within_over_across": 0.278961,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 5.123971,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 4.70022293,
+            "across_family_relative_median": 0.91730078,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999999,
+            "within_pair_median": 0.55522297,
+            "within_pair_p90": 0.87002167,
+            "within_pair_relative_median": 0.06940288,
+            "across_family_median": 2.30139783,
+            "across_family_relative_median": 0.28767475,
+            "within_over_across": 0.241255,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999998,
+            "within_pair_median": 0.32066597,
+            "within_pair_p90": 0.70641097,
+            "within_pair_relative_median": 0.04008325,
+            "across_family_median": 10.33924674,
+            "across_family_relative_median": 1.2924061,
+            "within_over_across": 0.031014,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5729,
+            "n": 192,
+            "wilson95": [
+              0.5022,
+              0.6408
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6042,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5417,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999994,
+            "within_pair_median": 0.02416957,
+            "within_pair_p90": 0.05905496,
+            "within_pair_relative_median": 0.0030212,
+            "across_family_median": 7.30587394,
+            "across_family_relative_median": 0.91323487,
+            "within_over_across": 0.003308,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5625,
+            "n": 192,
+            "wilson95": [
+              0.4918,
+              0.6308
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5833,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_read",
+        "R2_value": 0.0718892,
+        "R3": "scene_sensitive",
+        "R3_value": 0.2577038,
+        "R4": "responds_to_panel",
+        "R4_value": 1.14482975,
+        "R5": "cue_enters",
+        "R5_value": 0.06940288,
+        "R6": "weak",
+        "R6_value": 0.0030212,
+        "belief_scene_spread_decision": 0.91323487,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5729,
+          "belief_tick_decision": 0.5625
+        }
+      }
+    },
+    "rand1212_initial": {
+      "meta": {
+        "kind": "random_init",
+        "seed": 1212,
+        "overrides": {
+          "vision_standardization": "initial"
+        },
+        "calibrated": true
+      },
+      "encoder_panel_response_relative_median": 1.14682865,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 26.71524,
+            "within_pair_median": 3.14146998,
+            "within_pair_p90": 3.9274965,
+            "within_pair_relative_median": 0.11759093,
+            "across_family_median": 9.3596501,
+            "across_family_relative_median": 0.35034872,
+            "within_over_across": 0.33564,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 6.792162,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 6.44395776,
+            "across_family_relative_median": 0.94873441,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999999,
+            "within_pair_median": 0.86473055,
+            "within_pair_p90": 1.14056597,
+            "within_pair_relative_median": 0.10809133,
+            "across_family_median": 2.86422959,
+            "across_family_relative_median": 0.35802873,
+            "within_over_across": 0.301907,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999999,
+            "within_pair_median": 0.40442464,
+            "within_pair_p90": 1.04463376,
+            "within_pair_relative_median": 0.05055309,
+            "across_family_median": 10.33098072,
+            "across_family_relative_median": 1.29137281,
+            "within_over_across": 0.039147,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5417,
+            "n": 192,
+            "wilson95": [
+              0.4711,
+              0.6106
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5208,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999996,
+            "within_pair_median": 0.02997343,
+            "within_pair_p90": 0.07515195,
+            "within_pair_relative_median": 0.00374668,
+            "across_family_median": 7.69064466,
+            "across_family_relative_median": 0.96133104,
+            "within_over_across": 0.003897,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.4792,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5208,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_read",
+        "R2_value": 0.11759093,
+        "R3": "scene_sensitive",
+        "R3_value": 0.35034872,
+        "R4": "responds_to_panel",
+        "R4_value": 1.14682865,
+        "R5": "cue_enters",
+        "R5_value": 0.10809133,
+        "R6": "weak",
+        "R6_value": 0.00374668,
+        "belief_scene_spread_decision": 0.96133104,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5417,
+          "belief_tick_decision": 0.5
+        }
+      }
+    },
+    "rand1211_rms": {
+      "meta": {
+        "kind": "random_init",
+        "seed": 1211,
+        "overrides": {
+          "fusion_normalization": "rms"
+        },
+        "calibrated": false
+      },
+      "encoder_panel_response_relative_median": 0.07179536,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 3.50249,
+            "within_pair_median": 0.00398024,
+            "within_pair_p90": 0.00535815,
+            "within_pair_relative_median": 0.0011364,
+            "across_family_median": 0.01306252,
+            "across_family_relative_median": 0.0037295,
+            "within_over_across": 0.304707,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 2.418274,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 0.00885454,
+            "across_family_relative_median": 0.00366151,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999998,
+            "within_pair_median": 0.00600929,
+            "within_pair_p90": 0.008068,
+            "within_pair_relative_median": 0.00075116,
+            "across_family_median": 3.00391784,
+            "across_family_relative_median": 0.3754898,
+            "within_over_across": 0.002,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999998,
+            "within_pair_median": 0.00235604,
+            "within_pair_p90": 0.0068585,
+            "within_pair_relative_median": 0.0002945,
+            "across_family_median": 3.01122597,
+            "across_family_relative_median": 0.37640332,
+            "within_over_across": 0.000782,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5625,
+            "n": 192,
+            "wilson95": [
+              0.4918,
+              0.6308
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5625,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5625,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999998,
+            "within_pair_median": 0.00013583,
+            "within_pair_p90": 0.00026422,
+            "within_pair_relative_median": 1.698e-05,
+            "across_family_median": 3.01502461,
+            "across_family_relative_median": 0.37687815,
+            "within_over_across": 4.5e-05,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5729,
+            "n": 192,
+            "wilson95": [
+              0.5022,
+              0.6408
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5417,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.6042,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "weak",
+        "R2_value": 0.0011364,
+        "R3": "scene_blind",
+        "R3_value": 0.0037295,
+        "R4": "responds_to_panel",
+        "R4_value": 0.07179536,
+        "R5": "cue_absent",
+        "R5_value": 0.00075116,
+        "R6": "cue_absent",
+        "R6_value": 1.698e-05,
+        "belief_scene_spread_decision": 0.37687815,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.5625,
+          "belief_tick_decision": 0.5729
+        }
+      }
+    },
+    "rand1211_both": {
+      "meta": {
+        "kind": "random_init",
+        "seed": 1211,
+        "overrides": {
+          "vision_standardization": "initial",
+          "fusion_normalization": "rms"
+        },
+        "calibrated": true
+      },
+      "encoder_panel_response_relative_median": 1.14482975,
+      "features": {
+        "encoder_ticks_0_1": {
+          "dims": 128,
+          "separation": {
+            "feature_magnitude_median": 26.162039,
+            "within_pair_median": 1.88076804,
+            "within_pair_p90": 2.9844428,
+            "within_pair_relative_median": 0.0718892,
+            "across_family_median": 6.7420569,
+            "across_family_relative_median": 0.2577038,
+            "within_over_across": 0.278961,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "encoder_tick_blank": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 5.123971,
+            "within_pair_median": 0.0,
+            "within_pair_p90": 0.0,
+            "within_pair_relative_median": 0.0,
+            "across_family_median": 4.70022293,
+            "across_family_relative_median": 0.91730078,
+            "within_over_across": 0.0,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_1": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999998,
+            "within_pair_median": 0.38613588,
+            "within_pair_p90": 0.62681541,
+            "within_pair_relative_median": 0.04826699,
+            "across_family_median": 3.42733871,
+            "across_family_relative_median": 0.42841742,
+            "within_over_across": 0.112663,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5,
+            "n": 192,
+            "wilson95": [
+              0.43,
+              0.57
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_5": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999998,
+            "within_pair_median": 0.1613223,
+            "within_pair_p90": 0.47879077,
+            "within_pair_relative_median": 0.02016529,
+            "across_family_median": 8.80111591,
+            "across_family_relative_median": 1.10013974,
+            "within_over_across": 0.01833,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.6146,
+            "n": 192,
+            "wilson95": [
+              0.5441,
+              0.6805
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.6875,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5417,
+                "n": 96
+              }
+            }
+          }
+        },
+        "belief_tick_decision": {
+          "dims": 64,
+          "separation": {
+            "feature_magnitude_median": 7.999998,
+            "within_pair_median": 0.01052309,
+            "within_pair_p90": 0.02169388,
+            "within_pair_relative_median": 0.00131539,
+            "across_family_median": 6.67247664,
+            "across_family_relative_median": 0.83405979,
+            "within_over_across": 0.001577,
+            "float32_floor": 1e-06
+          },
+          "pair_contrast_probe": {
+            "accuracy": 0.5312,
+            "n": 192,
+            "wilson95": [
+              0.4607,
+              0.6005
+            ],
+            "chance": 0.5,
+            "folds": 8,
+            "by_stratum": {
+              "conflict": {
+                "accuracy": 0.5,
+                "n": 96
+              },
+              "retained": {
+                "accuracy": 0.5625,
+                "n": 96
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "R2": "cue_read",
+        "R2_value": 0.0718892,
+        "R3": "scene_sensitive",
+        "R3_value": 0.2577038,
+        "R4": "responds_to_panel",
+        "R4_value": 1.14482975,
+        "R5": "cue_enters",
+        "R5_value": 0.04826699,
+        "R6": "weak",
+        "R6_value": 0.00131539,
+        "belief_scene_spread_decision": 0.83405979,
+        "probes_descriptive": {
+          "encoder_ticks_0_1": 0.5,
+          "encoder_tick_blank": 0.5,
+          "belief_tick_1": 0.5,
+          "belief_tick_5": 0.6146,
+          "belief_tick_decision": 0.5312
+        }
+      }
+    }
+  },
+  "reference_results": [
+    "po_bc_decision_tick_weight_20260929.json",
+    "po_bc_exposure_step_20260929.json",
+    "po_bc_adapter_selection_20260928.json"
+  ],
+  "provenance": {
+    "registration_sha256": "a5c2d1545db3741b11324aaa82feaf4dd0b4454bd667d42ee91f342b5cbf2300",
+    "registration_preceded_outcomes": true,
+    "interpretation_sha256": "ebbcfb4160bd1e56007de98cd172ae3ca329ccbb73a027fd060da7af15e2b1a6",
+    "result_sha256": "a635c6ee7d3fbe8c7da37e13e045c70c5c3c00492c3abcb3dc4d994c29308f22",
+    "script_sha256_matches_registration": true
+  },
+  "boundaries": [
+    "A diagnostic on recorded developer episodes: no training, no environment, no gate; the pair-contrast linear probes are descriptive because the cue's rendering differs per family (the pixel probe itself reads chance).",
+    "The random-init variants pre-test existing configuration options on an untrained network; a restored reading at initialization is not a trained result.",
+    "Every earlier registered run keeps its result."
+  ]
+}

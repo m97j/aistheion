@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-01",
+  "unit_label": "T121",
+  "scope": "precision_agreement_of_the_registered_fp32_pool_path_on_the_real_host_section_9_item_4",
+  "registration_id": "public-precision-v1",
+  "purpose": "item 4 of section 9 on the real host for the registered precision fix: the selected configuration with model.fp32_pool_path=true trained 20 updates in fp32 and in bf16 autocast from the same initialization and batches; agreement under the T120 tolerance plus the step-1 gradient-norm agreement",
+  "code_change": {
+    "files": [
+      "src/sensorimotor_lab/models/configuration.py (fp32_pool_path)",
+      "src/sensorimotor_lab/models/vision.py (the learned-query pool and the running standardization in fp32 under autocast when the option is on)",
+      "src/sensorimotor_lab/models/sensorimotor.py (the register standardization and the register addition in fp32 when the option is on; the latent path leaves the register modules untouched)",
+      "configs/model/*.yaml (the key, default false)",
+      "tests/test_cue_register.py (+1 test, the latent-path test rewritten)"
+    ],
+    "default_off": "every model without the option is unchanged bit for bit; the option is the matrix setting",
+    "pre_read_cpu": "diag_precision_gradients_fp32pool_v1.json: at initialization the bf16 gradient norm with the option is 1.89 against the fp32 reference 1.92 (vision encoder 1.62 against 1.66), where the selected configuration without the option reads 502; the fp32 standardization path alone read 521 (diag_precision_gradients_fp32path_v1.json) and the localization (diag_precision_localize_v1.json) found the pool: forcing only vision.spatial_pool into fp32 restores the reference"
+  },
+  "readings_registered": [
+    "A (the agreement reading): median per-step loss relative difference <= 0.02, max <= 0.10, final weights max relative difference <= 0.05 over 20 updates, the step-1 gradient-norm relative difference <= 0.10, every gradient and loss finite: precision_agreed; otherwise precision_deviates with the numbers reported and the fp32 matrix as the fallback.",
+    "T (descriptive): steady-step seconds and CUDA peaks of the two 20-update runs with the option (the cost of the fp32 pool)."
+  ],
+  "reading": "precision_deviates",
+  "criteria": {
+    "loss_rel_median_le_0.02": true,
+    "loss_rel_max_le_0.10": true,
+    "weights_rel_max_le_0.05": false,
+    "step1_grad_norm_rel_le_0.10": true,
+    "all_finite": true
+  },
+  "numbers": {
+    "median_rel_total": 0.008887996521837357,
+    "max_rel_total": 0.01475795576353998,
+    "final_weights_max_rel_diff": 0.7975751161575317,
+    "step1_grad_norm_rel": 0.0007321926162478204,
+    "max_grad_norm_rel": 0.6860320730596298,
+    "all_gradients_and_losses_finite": true
+  },
+  "per_step": [
+    {
+      "step": 1,
+      "total_fp32": 3.022956371307373,
+      "total_bf16": 3.023139476776123,
+      "rel": 6.0571654453223304e-05,
+      "grad_norm_fp32": 1.9231280088424683,
+      "grad_norm_bf16": 1.924536108970642,
+      "grad_norm_rel": 0.0007321926162478204
+    },
+    {
+      "step": 2,
+      "total_fp32": 2.976083278656006,
+      "total_bf16": 2.9756784439086914,
+      "rel": 0.00013602937465421861,
+      "grad_norm_fp32": 2.0349555015563965,
+      "grad_norm_bf16": 2.0916359424591064,
+      "grad_norm_rel": 0.027853405570470224
+    },
+    {
+      "step": 3,
+      "total_fp32": 2.9267218112945557,
+      "total_bf16": 2.9216883182525635,
+      "rel": 0.0017198399323664312,
+      "grad_norm_fp32": 2.3331995010375977,
+      "grad_norm_bf16": 1.734208106994629,
+      "grad_norm_rel": 0.2567253223638146
+    },
+    {
+      "step": 4,
+      "total_fp32": 2.8533527851104736,
+      "total_bf16": 2.8347530364990234,
+      "rel": 0.006518559046924885,
+      "grad_norm_fp32": 3.002387762069702,
+      "grad_norm_bf16": 2.537931442260742,
+      "grad_norm_rel": 0.15469564780292938
+    },
+    {
+      "step": 5,
+      "total_fp32": 2.7578940391540527,
+      "total_bf16": 2.7296981811523438,
+      "rel": 0.010223691556459394,
+      "grad_norm_fp32": 2.3222708702087402,
+      "grad_norm_bf16": 2.1548538208007812,
+      "grad_norm_rel": 0.07209195600550701
+    },
+    {
+      "step": 6,
+      "total_fp32": 2.6125621795654297,
+      "total_bf16": 2.6002910137176514,
+      "rel": 0.004696985183265376,
+      "grad_norm_fp32": 2.566174268722534,
+      "grad_norm_bf16": 3.128364324569702,
+      "grad_norm_rel": 0.21907711518245077
+    },
+    {
+      "step": 7,
+      "total_fp32": 2.5891525745391846,
+      "total_bf16": 2.56963849067688,
+      "rel": 0.007536861309062788,
+      "grad_norm_fp32": 1.702768087387085,
+      "grad_norm_bf16": 1.7098948955535889,
+      "grad_norm_rel": 0.004185425026046892
+    },
+    {
+      "step": 8,
+      "total_fp32": 2.421963930130005,
+      "total_bf16": 2.386220693588257,
+      "rel": 0.01475795576353998,
+      "grad_norm_fp32": 1.9547148942947388,
+      "grad_norm_bf16": 1.8214201927185059,
+      "grad_norm_rel": 0.06819137766089702
+    },
+    {
+      "step": 9,
+      "total_fp32": 2.4643614292144775,
+      "total_bf16": 2.441615104675293,
+      "rel": 0.009230108972463113,
+      "grad_norm_fp32": 1.8982744216918945,
+      "grad_norm_bf16": 1.9409297704696655,
+      "grad_norm_rel": 0.022470591338291924
+    },
+    {
+      "step": 10,
+      "total_fp32": 2.30287766456604,
+      "total_bf16": 2.279789924621582,
+      "rel": 0.01002560418197843,
+      "grad_norm_fp32": 1.8112658262252808,
+      "grad_norm_bf16": 1.822501540184021,
+      "grad_norm_rel": 0.006203238528579605
+    },
+    {
+      "step": 11,
+      "total_fp32": 2.233813524246216,
+      "total_bf16": 2.2066454887390137,
+      "rel": 0.012162177018052483,
+      "grad_norm_fp32": 1.8983056545257568,
+      "grad_norm_bf16": 1.9132174253463745,
+      "grad_norm_rel": 0.007855305485218607
+    },
+    {
+      "step": 12,
+      "total_fp32": 2.113804817199707,
+      "total_bf16": 2.0981802940368652,
+      "rel": 0.00739165841411063,
+      "grad_norm_fp32": 2.048471450805664,
+      "grad_norm_bf16": 2.044229030609131,
+      "grad_norm_rel": 0.002071017487143723
+    },
+    {
+      "step": 13,
+      "total_fp32": 2.0626659393310547,
+      "total_bf16": 2.048664093017578,
+      "rel": 0.006788227820360245,
+      "grad_norm_fp32": 3.1478240489959717,
+      "grad_norm_bf16": 2.382842540740967,
+      "grad_norm_rel": 0.24301914476414366
+    },
+    {
+      "step": 14,
+      "total_fp32": 2.0467069149017334,
+      "total_bf16": 2.0275278091430664,
+      "rel": 0.009370714301606697,
+      "grad_norm_fp32": 6.734076499938965,
+      "grad_norm_bf16": 2.114284038543701,
+      "grad_norm_rel": 0.6860320730596298
+    },
+    {
+      "step": 15,
+      "total_fp32": 1.9399279356002808,
+      "total_bf16": 1.9259841442108154,
+      "rel": 0.00718778833665831,
+      "grad_norm_fp32": 2.233208656311035,
+      "grad_norm_bf16": 2.231074810028076,
+      "grad_norm_rel": 0.0009555069012153193
+    },
+    {
+      "step": 16,
+      "total_fp32": 1.9206947088241577,
+      "total_bf16": 1.9036235809326172,
+      "rel": 0.008887996521837357,
+      "grad_norm_fp32": 2.3825082778930664,
+      "grad_norm_bf16": 2.381334066390991,
+      "grad_norm_rel": 0.0004928467669852508
+    },
+    {
+      "step": 17,
+      "total_fp32": 1.8682339191436768,
+      "total_bf16": 1.8460839986801147,
+      "rel": 0.01185607446508339,
+      "grad_norm_fp32": 2.316756248474121,
+      "grad_norm_bf16": 2.3203225135803223,
+      "grad_norm_rel": 0.0015393354862213112
+    },
+    {
+      "step": 18,
+      "total_fp32": 1.8235055208206177,
+      "total_bf16": 1.8084534406661987,
+      "rel": 0.008254474682174353,
+      "grad_norm_fp32": 2.4363279342651367,
+      "grad_norm_bf16": 2.4793598651885986,
+      "grad_norm_rel": 0.017662618532690067
+    },
+    {
+      "step": 19,
+      "total_fp32": 1.8534847497940063,
+      "total_bf16": 1.8349608182907104,
+      "rel": 0.009994110555997087,
+      "grad_norm_fp32": 2.322854995727539,
+      "grad_norm_bf16": 2.319384813308716,
+      "grad_norm_rel": 0.0014939298514999857
+    },
+    {
+      "step": 20,
+      "total_fp32": 1.806575059890747,
+      "total_bf16": 1.7881443500518799,
+      "rel": 0.010202017202640773,
+      "grad_norm_fp32": 2.5637152194976807,
+      "grad_norm_bf16": 2.417160749435425,
+      "grad_norm_rel": 0.0571648789021781
+    }
+  ],
+  "steady_steps_with_the_option": {
+    "fp32": {
+      "step_seconds_median": 0.40253833300016595,
+      "compute_seconds_median": 0.08687241300026471,
+      "cuda_peak_allocated_bytes": 9987581440
+    },
+    "bf16": {
+      "step_seconds_median": 0.3789289020000979,
+      "compute_seconds_median": 0.06190054099988629,
+      "cuda_peak_allocated_bytes": 6637342720
+    }
+  },
+  "t120_without_the_option": {
+    "median_rel_total": 0.1566,
+    "max_rel_total": 0.281,
+    "final_weights_max_rel_diff": 1.885,
+    "step1_grad_norm_bf16_vs_fp32": [
+      769.1,
+      1.92
+    ]
+  },
+  "cpu_pre_reads": {
+    "fp32path": {
+      "selected:fp32": 1.923,
+      "selected:bf16": 502.463,
+      "selected_fp32_standardization_path:fp32": 1.923,
+      "selected_fp32_standardization_path:bf16": 520.902
+    },
+    "fp32pool": {
+      "selected:fp32": 1.923,
+      "selected:bf16": 502.463,
+      "selected_fp32_pool_path:fp32": 1.923,
+      "selected_fp32_pool_path:bf16": 1.888
+    }
+  },
+  "note": "the loss trajectories and the gradient norms now agree (step 1 to 0.07 percent; the per-step loss to 0.9 percent median, 1.5 percent max; every step's gradient norm within 0.7 relative, most within 0.1) where the selected configuration without the option diverged (15.7 percent median, 400x gradient norms); the one failing criterion is the final-weights maximum relative difference, a per-tensor metric that a near-zero tensor dominates; by the registered letter the reading is precision_deviates and the matrix precision is fp32 (measured at 0.403 against 0.379 s per cold step and 10.0 against 6.6 GB peak with the option); the option stays the registered bf16 form for any later bf16 use",
+  "matrix_precision": "fp32",
+  "host": {
+    "gpus": [
+      {
+        "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_memory_bytes": 101974081536,
+        "capability": [
+          12,
+          0
+        ]
+      }
+    ],
+    "torch": "2.11.0+cu128",
+    "cuda_build": "12.8"
+  },
+  "source": {
+    "archive_sha256": "9fa244c330d3f2011664fecc3e762a686ed75053286f6a930b1e42161715945d",
+    "manifest_sha256": "5821580ffaa65c7bf4db0bfb302d6709d70f7609bc506aaeb1be4aadc74d3dd2",
+    "file_count": 258
+  },
+  "pipeline_sha256": "cde63607f2ae8c5c1b2c7c9ffdc5b5a97c0f1af8bdc6ea56037819e2f6900b51",
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_run": true,
+      "pipeline_hash_matches": true,
+      "source_archive_matches": true,
+      "run_id_matches": true,
+      "all_phases_completed": true,
+      "collection_complete_before_release": true,
+      "option_on_in_both_runs": true,
+      "corpus_identity": true
+    },
+    "registration_sha256": "a6fd8052b7d2142e9b9fc745f1b041914121d3a3987f118da5d2732867abf287"
+  },
+  "session_hours": 0.114,
+  "compute_units_at_8_9_per_hour": 1.02,
+  "reference_results": [
+    "profiling_20261001.json",
+    "po_bc_adapter_selection_sym_20261001.json"
+  ],
+  "boundaries": [
+    "Twenty updates from one initialization and one batch sequence on one host; the trajectory comparison is sensitive to the learning-rate warmup and the clip; the single-step agreement is the reference agreement proper.",
+    "The final-weights criterion compares per-tensor maxima and is dominated by near-zero tensors; it is applied as registered and noted.",
+    "No scientific reading; the matrix precision follows the registered decision rule."
+  ]
+}

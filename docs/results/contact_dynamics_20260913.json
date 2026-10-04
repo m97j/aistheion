@@ -1,0 +1,1776 @@
+{
+  "schema": "aistheion.contact-results.v1",
+  "study_id": "sensorimotor-v1",
+  "evidence_date": "2026-09-13",
+  "status": "measured-adaptive-developer-diagnostic",
+  "cases": [
+    {
+      "id": "contact-00",
+      "family": "diagonal-0",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.66425338061963,
+      "original_controls": {
+        "hold": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 35.21484812255227,
+          "within20": false,
+          "angle_error": 0.015024799500407582,
+          "within20_and_angle20deg": false,
+          "contacts": 4
+        },
+        "visual": {
+          "final_distance": 10.358174061898882,
+          "within20": true,
+          "angle_error": 0.036298002601778734,
+          "within20_and_angle20deg": true,
+          "contacts": 34
+        },
+        "T35": {
+          "final_distance": 13.049574112458506,
+          "within20": true,
+          "angle_error": 0.03229246391075424,
+          "within20_and_angle20deg": true,
+          "contacts": 33
+        },
+        "T36": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.0076258036788577,
+        "within20": true,
+        "angle_error": 0.00038120380664796727,
+        "within20_and_angle20deg": true,
+        "contacts": 30
+      }
+    },
+    {
+      "id": "contact-01",
+      "family": "diagonal-0",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 25.157093898198625,
+      "original_controls": {
+        "hold": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 38.26543540672525,
+          "within20": false,
+          "angle_error": 0.0059702497051747905,
+          "within20_and_angle20deg": false,
+          "contacts": 3
+        },
+        "visual": {
+          "final_distance": 241.6861877221829,
+          "within20": false,
+          "angle_error": 0.0419955160330705,
+          "within20_and_angle20deg": false,
+          "contacts": 139
+        },
+        "T35": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "T36": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.4462432878116032,
+        "within20": true,
+        "angle_error": 0.0038666566114602396,
+        "within20_and_angle20deg": true,
+        "contacts": 31
+      }
+    },
+    {
+      "id": "contact-02",
+      "family": "diagonal-0",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.68807661309708,
+      "original_controls": {
+        "hold": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 39.086458890368135,
+          "within20": false,
+          "angle_error": 0.001739508017031266,
+          "within20_and_angle20deg": false,
+          "contacts": 1
+        },
+        "visual": {
+          "final_distance": 6.179154324982629,
+          "within20": true,
+          "angle_error": 0.035569244917789344,
+          "within20_and_angle20deg": true,
+          "contacts": 41
+        },
+        "T35": {
+          "final_distance": 15.953875614878791,
+          "within20": true,
+          "angle_error": 0.22233653567088352,
+          "within20_and_angle20deg": true,
+          "contacts": 33
+        },
+        "T36": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.1434497360141702,
+        "within20": true,
+        "angle_error": 0.006324437174729081,
+        "within20_and_angle20deg": true,
+        "contacts": 30
+      }
+    },
+    {
+      "id": "contact-03",
+      "family": "diagonal-0",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 25.05102825210807,
+      "original_controls": {
+        "hold": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 11.88188562422041,
+          "within20": true,
+          "angle_error": 0.31359256425580107,
+          "within20_and_angle20deg": true,
+          "contacts": 49
+        },
+        "visual": {
+          "final_distance": 8.32384166943725,
+          "within20": true,
+          "angle_error": 0.027261969635580918,
+          "within20_and_angle20deg": true,
+          "contacts": 40
+        },
+        "T35": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "T36": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.8324083598457477,
+        "within20": true,
+        "angle_error": 0.01109963474387543,
+        "within20_and_angle20deg": true,
+        "contacts": 30
+      }
+    },
+    {
+      "id": "contact-04",
+      "family": "diagonal-0",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.664253252442734,
+      "original_controls": {
+        "hold": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 20.116666626722616,
+          "within20": false,
+          "angle_error": 0.27918370070347764,
+          "within20_and_angle20deg": false,
+          "contacts": 62
+        },
+        "visual": {
+          "final_distance": 5.008939271560714,
+          "within20": true,
+          "angle_error": 0.030048580408803982,
+          "within20_and_angle20deg": true,
+          "contacts": 33
+        },
+        "T35": {
+          "final_distance": 13.847910177102355,
+          "within20": true,
+          "angle_error": 0.28938151634821097,
+          "within20_and_angle20deg": true,
+          "contacts": 33
+        },
+        "T36": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.5590490062594273,
+        "within20": true,
+        "angle_error": 0.03131267204796018,
+        "within20_and_angle20deg": true,
+        "contacts": 30
+      }
+    },
+    {
+      "id": "contact-05",
+      "family": "diagonal-0",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 27.33486333676845,
+      "original_controls": {
+        "hold": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 25.068059011648483,
+          "within20": false,
+          "angle_error": 0.09915857039088527,
+          "within20_and_angle20deg": false,
+          "contacts": 15
+        },
+        "visual": {
+          "final_distance": 6.253187135887847,
+          "within20": true,
+          "angle_error": 0.025904308323073444,
+          "within20_and_angle20deg": true,
+          "contacts": 33
+        },
+        "T35": {
+          "final_distance": 12.211605063713913,
+          "within20": true,
+          "angle_error": 0.3136070931226733,
+          "within20_and_angle20deg": true,
+          "contacts": 29
+        },
+        "T36": {
+          "final_distance": 39.999999999999986,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 2.6937784096231914,
+        "within20": true,
+        "angle_error": 0.01868282431971169,
+        "within20_and_angle20deg": true,
+        "contacts": 32
+      }
+    },
+    {
+      "id": "contact-06",
+      "family": "diagonal-1",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.66425338825983,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 9.366871724014324,
+          "within20": true,
+          "angle_error": 0.1146864078608858,
+          "within20_and_angle20deg": true,
+          "contacts": 34
+        },
+        "visual": {
+          "final_distance": 38.51144905630239,
+          "within20": false,
+          "angle_error": 0.40133411509241856,
+          "within20_and_angle20deg": false,
+          "contacts": 73
+        },
+        "T35": {
+          "final_distance": 12.42062178498108,
+          "within20": true,
+          "angle_error": 0.17476348441150025,
+          "within20_and_angle20deg": true,
+          "contacts": 25
+        },
+        "T36": {
+          "final_distance": 24.323931850991148,
+          "within20": false,
+          "angle_error": 0.10473148643051466,
+          "within20_and_angle20deg": false,
+          "contacts": 12
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.3245023848519129,
+        "within20": true,
+        "angle_error": 0.019378601678516016,
+        "within20_and_angle20deg": true,
+        "contacts": 29
+      }
+    },
+    {
+      "id": "contact-07",
+      "family": "diagonal-1",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 22.18156239899128,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 8.686356101184503,
+          "within20": true,
+          "angle_error": 0.2504875750047777,
+          "within20_and_angle20deg": true,
+          "contacts": 63
+        },
+        "visual": {
+          "final_distance": 87.85011750692136,
+          "within20": false,
+          "angle_error": 1.006709830457872,
+          "within20_and_angle20deg": false,
+          "contacts": 114
+        },
+        "T35": {
+          "final_distance": 6.7463471256361425,
+          "within20": true,
+          "angle_error": 0.0776874766886424,
+          "within20_and_angle20deg": true,
+          "contacts": 26
+        },
+        "T36": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 3.4200120954372375,
+        "within20": true,
+        "angle_error": 0.004690765728857738,
+        "within20_and_angle20deg": true,
+        "contacts": 23
+      }
+    },
+    {
+      "id": "contact-08",
+      "family": "diagonal-1",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.68807461329433,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "visual": {
+          "final_distance": 10.88680008253309,
+          "within20": true,
+          "angle_error": 0.02405348064037227,
+          "within20_and_angle20deg": true,
+          "contacts": 37
+        },
+        "T35": {
+          "final_distance": 16.8867361159757,
+          "within20": true,
+          "angle_error": 0.0005169318975082327,
+          "within20_and_angle20deg": true,
+          "contacts": 29
+        },
+        "T36": {
+          "final_distance": 24.439126052588055,
+          "within20": false,
+          "angle_error": 0.05258847402787392,
+          "within20_and_angle20deg": false,
+          "contacts": 16
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.9168581060462064,
+        "within20": true,
+        "angle_error": 0.001881177737566908,
+        "within20_and_angle20deg": true,
+        "contacts": 31
+      }
+    },
+    {
+      "id": "contact-09",
+      "family": "diagonal-1",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 25.15515608794361,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "visual": {
+          "final_distance": 30.076611005765756,
+          "within20": false,
+          "angle_error": 0.43403318634524224,
+          "within20_and_angle20deg": false,
+          "contacts": 64
+        },
+        "T35": {
+          "final_distance": 21.262191090863382,
+          "within20": false,
+          "angle_error": 0.01727630831087046,
+          "within20_and_angle20deg": false,
+          "contacts": 27
+        },
+        "T36": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 2.050207816852768,
+        "within20": true,
+        "angle_error": 0.001352850637974523,
+        "within20_and_angle20deg": true,
+        "contacts": 31
+      }
+    },
+    {
+      "id": "contact-10",
+      "family": "diagonal-1",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 37.10529733368246,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 16.815070976953308,
+          "within20": true,
+          "angle_error": 0.3882300353895545,
+          "within20_and_angle20deg": false,
+          "contacts": 58
+        },
+        "visual": {
+          "final_distance": 23.030944460302663,
+          "within20": false,
+          "angle_error": 0.3517931731425388,
+          "within20_and_angle20deg": false,
+          "contacts": 71
+        },
+        "T35": {
+          "final_distance": 16.002500107462314,
+          "within20": true,
+          "angle_error": 0.1698849445726176,
+          "within20_and_angle20deg": true,
+          "contacts": 27
+        },
+        "T36": {
+          "final_distance": 19.56228345089082,
+          "within20": true,
+          "angle_error": 0.015685881908944932,
+          "within20_and_angle20deg": true,
+          "contacts": 20
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.0987908171016882,
+        "within20": true,
+        "angle_error": 0.02453546627331704,
+        "within20_and_angle20deg": true,
+        "contacts": 29
+      }
+    },
+    {
+      "id": "contact-11",
+      "family": "diagonal-1",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 24.480164192076643,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 48.69186470919952,
+          "within20": false,
+          "angle_error": 0.1385785415135894,
+          "within20_and_angle20deg": false,
+          "contacts": 75
+        },
+        "visual": {
+          "final_distance": 7.09306087865552,
+          "within20": true,
+          "angle_error": 0.1373097157934331,
+          "within20_and_angle20deg": true,
+          "contacts": 39
+        },
+        "T35": {
+          "final_distance": 21.53522186502227,
+          "within20": false,
+          "angle_error": 0.03535895286367241,
+          "within20_and_angle20deg": false,
+          "contacts": 27
+        },
+        "T36": {
+          "final_distance": 30.797841150067633,
+          "within20": false,
+          "angle_error": 0.031802876122510426,
+          "within20_and_angle20deg": false,
+          "contacts": 11
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 2.0697058527636627,
+        "within20": true,
+        "angle_error": 0.0038181438235684872,
+        "within20_and_angle20deg": true,
+        "contacts": 30
+      }
+    },
+    {
+      "id": "contact-12",
+      "family": "diagonal-2",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.6642539853945,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 19.06819469951009,
+          "within20": true,
+          "angle_error": 0.07100620994732543,
+          "within20_and_angle20deg": true,
+          "contacts": 56
+        },
+        "visual": {
+          "final_distance": 15.70148555612109,
+          "within20": true,
+          "angle_error": 0.12493486794657027,
+          "within20_and_angle20deg": true,
+          "contacts": 49
+        },
+        "T35": {
+          "final_distance": 15.757559437159522,
+          "within20": true,
+          "angle_error": 0.16641926849653466,
+          "within20_and_angle20deg": true,
+          "contacts": 25
+        },
+        "T36": {
+          "final_distance": 3.4177251856434445,
+          "within20": true,
+          "angle_error": 0.0005110123901213015,
+          "within20_and_angle20deg": true,
+          "contacts": 25
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 6.308849561171793,
+        "within20": true,
+        "angle_error": 0.026836262969230695,
+        "within20_and_angle20deg": true,
+        "contacts": 40
+      }
+    },
+    {
+      "id": "contact-13",
+      "family": "diagonal-2",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 27.35808431099886,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "visual": {
+          "final_distance": 15.908440584544417,
+          "within20": true,
+          "angle_error": 0.005347926221838328,
+          "within20_and_angle20deg": true,
+          "contacts": 52
+        },
+        "T35": {
+          "final_distance": 18.577308904045918,
+          "within20": true,
+          "angle_error": 0.05176053216310761,
+          "within20_and_angle20deg": true,
+          "contacts": 29
+        },
+        "T36": {
+          "final_distance": 3.803230755288533,
+          "within20": true,
+          "angle_error": 0.04284435029178546,
+          "within20_and_angle20deg": true,
+          "contacts": 44
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 3.380292892540403,
+        "within20": true,
+        "angle_error": 0.010597306718187038,
+        "within20_and_angle20deg": true,
+        "contacts": 32
+      }
+    },
+    {
+      "id": "contact-14",
+      "family": "diagonal-2",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.688075901639664,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 33.331610261369356,
+          "within20": false,
+          "angle_error": 0.10842980690468673,
+          "within20_and_angle20deg": false,
+          "contacts": 14
+        },
+        "visual": {
+          "final_distance": 244.50143673055828,
+          "within20": false,
+          "angle_error": 0.01203287973291145,
+          "within20_and_angle20deg": false,
+          "contacts": 149
+        },
+        "T35": {
+          "final_distance": 15.621852590162282,
+          "within20": true,
+          "angle_error": 0.004203297060881628,
+          "within20_and_angle20deg": true,
+          "contacts": 25
+        },
+        "T36": {
+          "final_distance": 4.78492635587914,
+          "within20": true,
+          "angle_error": 0.04893884476385946,
+          "within20_and_angle20deg": true,
+          "contacts": 29
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.88787819989625,
+        "within20": true,
+        "angle_error": 7.217140218784834e-09,
+        "within20_and_angle20deg": true,
+        "contacts": 31
+      }
+    },
+    {
+      "id": "contact-15",
+      "family": "diagonal-2",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 25.053488098766216,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 31.866545264156546,
+          "within20": false,
+          "angle_error": 0.030089348260840865,
+          "within20_and_angle20deg": false,
+          "contacts": 7
+        },
+        "visual": {
+          "final_distance": 244.56589087622274,
+          "within20": false,
+          "angle_error": 0.046135783483852055,
+          "within20_and_angle20deg": false,
+          "contacts": 143
+        },
+        "T35": {
+          "final_distance": 17.762172314292513,
+          "within20": true,
+          "angle_error": 0.0469787057727582,
+          "within20_and_angle20deg": true,
+          "contacts": 40
+        },
+        "T36": {
+          "final_distance": 11.883150723941517,
+          "within20": true,
+          "angle_error": 0.037168595427460094,
+          "within20_and_angle20deg": true,
+          "contacts": 38
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.584008841006462,
+        "within20": true,
+        "angle_error": 7.242888511171941e-09,
+        "within20_and_angle20deg": true,
+        "contacts": 30
+      }
+    },
+    {
+      "id": "contact-16",
+      "family": "diagonal-2",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.66425340718024,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 1
+        },
+        "visual": {
+          "final_distance": 12.354798343109186,
+          "within20": true,
+          "angle_error": 0.1604671036885943,
+          "within20_and_angle20deg": true,
+          "contacts": 48
+        },
+        "T35": {
+          "final_distance": 14.037288944591415,
+          "within20": true,
+          "angle_error": 0.12561303014814218,
+          "within20_and_angle20deg": true,
+          "contacts": 25
+        },
+        "T36": {
+          "final_distance": 7.620205251940705,
+          "within20": true,
+          "angle_error": 0.0977811646940614,
+          "within20_and_angle20deg": true,
+          "contacts": 15
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 2.1079945783277365,
+        "within20": true,
+        "angle_error": 0.023114321472718746,
+        "within20_and_angle20deg": true,
+        "contacts": 31
+      }
+    },
+    {
+      "id": "contact-17",
+      "family": "diagonal-2",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 27.347139328211078,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 40.00000000000002,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "visual": {
+          "final_distance": 6.27871367549751,
+          "within20": true,
+          "angle_error": 0.039824272719044984,
+          "within20_and_angle20deg": true,
+          "contacts": 30
+        },
+        "T35": {
+          "final_distance": 22.013587198061934,
+          "within20": false,
+          "angle_error": 0.09433371492838116,
+          "within20_and_angle20deg": false,
+          "contacts": 28
+        },
+        "T36": {
+          "final_distance": 9.856290902028096,
+          "within20": true,
+          "angle_error": 0.08443126062327,
+          "within20_and_angle20deg": true,
+          "contacts": 30
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 2.5429184739605835,
+        "within20": true,
+        "angle_error": 0.0060318604751601335,
+        "within20_and_angle20deg": true,
+        "contacts": 32
+      }
+    },
+    {
+      "id": "contact-18",
+      "family": "diagonal-3",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.664253710325326,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 39.487935710761704,
+          "within20": false,
+          "angle_error": 0.0065076017153336,
+          "within20_and_angle20deg": false,
+          "contacts": 3
+        },
+        "visual": {
+          "final_distance": 8.27055429659059,
+          "within20": true,
+          "angle_error": 0.0993941962101701,
+          "within20_and_angle20deg": true,
+          "contacts": 56
+        },
+        "T35": {
+          "final_distance": 11.146642879641231,
+          "within20": true,
+          "angle_error": 0.14409671198093932,
+          "within20_and_angle20deg": true,
+          "contacts": 25
+        },
+        "T36": {
+          "final_distance": 18.200821921111068,
+          "within20": true,
+          "angle_error": 0.0528616904643604,
+          "within20_and_angle20deg": true,
+          "contacts": 14
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 0.08340835626576028,
+        "within20": true,
+        "angle_error": 0.003782433855233691,
+        "within20_and_angle20deg": true,
+        "contacts": 28
+      }
+    },
+    {
+      "id": "contact-19",
+      "family": "diagonal-3",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 32.593113490043635,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 31.29951122374775,
+          "within20": false,
+          "angle_error": 0.13258561803843794,
+          "within20_and_angle20deg": false,
+          "contacts": 15
+        },
+        "visual": {
+          "final_distance": 0.546415453048569,
+          "within20": true,
+          "angle_error": 0.012736299102058979,
+          "within20_and_angle20deg": true,
+          "contacts": 38
+        },
+        "T35": {
+          "final_distance": 15.052955209156925,
+          "within20": true,
+          "angle_error": 0.0706097407777877,
+          "within20_and_angle20deg": true,
+          "contacts": 30
+        },
+        "T36": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 3.1320088395590733,
+        "within20": true,
+        "angle_error": 0.005903493643884872,
+        "within20_and_angle20deg": true,
+        "contacts": 38
+      }
+    },
+    {
+      "id": "contact-20",
+      "family": "diagonal-3",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.68807776799918,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 34.19869341910449,
+          "within20": false,
+          "angle_error": 0.0015717249583024895,
+          "within20_and_angle20deg": false,
+          "contacts": 10
+        },
+        "visual": {
+          "final_distance": 231.85044820732458,
+          "within20": false,
+          "angle_error": 0.07611752517454207,
+          "within20_and_angle20deg": false,
+          "contacts": 145
+        },
+        "T35": {
+          "final_distance": 11.617867779016052,
+          "within20": true,
+          "angle_error": 0.023285326015231256,
+          "within20_and_angle20deg": true,
+          "contacts": 25
+        },
+        "T36": {
+          "final_distance": 32.91110625719292,
+          "within20": false,
+          "angle_error": 0.01002594150260716,
+          "within20_and_angle20deg": false,
+          "contacts": 8
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.0224842550181679,
+        "within20": true,
+        "angle_error": 0.0031165510579160838,
+        "within20_and_angle20deg": true,
+        "contacts": 30
+      }
+    },
+    {
+      "id": "contact-21",
+      "family": "diagonal-3",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 10.450568724179249,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "visual": {
+          "final_distance": 154.99857754474948,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 104
+        },
+        "T35": {
+          "final_distance": 9.766079038221157,
+          "within20": true,
+          "angle_error": 0.030411110156843613,
+          "within20_and_angle20deg": true,
+          "contacts": 30
+        },
+        "T36": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.3783273398396505,
+        "within20": true,
+        "angle_error": 0.009135119644394507,
+        "within20_and_angle20deg": true,
+        "contacts": 31
+      }
+    },
+    {
+      "id": "contact-22",
+      "family": "diagonal-3",
+      "mode": "near_reset",
+      "contact_coverage": true,
+      "distance_range": 35.664253710325326,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 5.910095423737298,
+          "within20": true,
+          "angle_error": 0.017455711361369808,
+          "within20_and_angle20deg": true,
+          "contacts": 32
+        },
+        "visual": {
+          "final_distance": 5.595780075277202,
+          "within20": true,
+          "angle_error": 0.07308891482759705,
+          "within20_and_angle20deg": true,
+          "contacts": 46
+        },
+        "T35": {
+          "final_distance": 6.156935707086305,
+          "within20": true,
+          "angle_error": 0.20698688347088634,
+          "within20_and_angle20deg": true,
+          "contacts": 24
+        },
+        "T36": {
+          "final_distance": 16.50902579069303,
+          "within20": true,
+          "angle_error": 0.07702541588307366,
+          "within20_and_angle20deg": true,
+          "contacts": 35
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 1.9486679541874372,
+        "within20": true,
+        "angle_error": 0.03282821401332381,
+        "within20_and_angle20deg": true,
+        "contacts": 25
+      }
+    },
+    {
+      "id": "contact-23",
+      "family": "diagonal-3",
+      "mode": "approach_prefix",
+      "contact_coverage": true,
+      "distance_range": 32.593113490043635,
+      "original_controls": {
+        "hold": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        },
+        "random": {
+          "final_distance": 38.15158177825114,
+          "within20": false,
+          "angle_error": 0.008274815790874968,
+          "within20_and_angle20deg": false,
+          "contacts": 3
+        },
+        "visual": {
+          "final_distance": 0.5464154530485131,
+          "within20": true,
+          "angle_error": 0.012736299102057203,
+          "within20_and_angle20deg": true,
+          "contacts": 38
+        },
+        "T35": {
+          "final_distance": 12.08159747194908,
+          "within20": true,
+          "angle_error": 0.1603855946272894,
+          "within20_and_angle20deg": true,
+          "contacts": 32
+        },
+        "T36": {
+          "final_distance": 40.0,
+          "within20": false,
+          "angle_error": 0.0,
+          "within20_and_angle20deg": false,
+          "contacts": 0
+        }
+      },
+      "corrected_reference": {
+        "final_distance": 4.305692129605304,
+        "within20": true,
+        "angle_error": 0.026610882760986776,
+        "within20_and_angle20deg": true,
+        "contacts": 35
+      }
+    }
+  ],
+  "native_candidate_sequences": 1032,
+  "original_control_rollouts": 120,
+  "corrected_reference_rollouts": 24,
+  "training_updates": 0,
+  "gpu_sessions": 0,
+  "new_checkpoint_downloads": 0,
+  "elapsed_seconds": {
+    "main": 120.19997978210449,
+    "reference_correction": 2.0060982704162598
+  },
+  "native_source": {
+    "package": "stable-worldmodel",
+    "version": "0.0.6",
+    "verified_source_sha256": {
+      "stable_worldmodel/envs/pusht/env.py": "d8d0de35aaab5b846db4e79b0fbfd6b17375178cce40a25df5301c8030ca6d68",
+      "stable_worldmodel/spaces.py": "1c4346e3498c70ef0f4ea3f8320687e52fd601d973907703bdcc5f90bf09b220",
+      "stable_worldmodel/envs/utils.py": "38314dcabc556c954d64b1c2a1b558e32b48a0db092657dd745dcb960c9cf6f0",
+      "stable_worldmodel/policy.py": "37a55735dd169f5200c79b61b760664deb996e3704d416831a3dea12102b9e7a",
+      "stable_worldmodel/solver/cem.py": "d88c86dcd1bd1e6d89221ac22079a3efe296cc7566532de0d36605e2f1536050"
+    },
+    "complete_environment_lock": false
+  },
+  "torch": "2.11.0+cpu",
+  "recipe": {
+    "horizon": 4,
+    "candidate_seed": 39381,
+    "policy_seed": 39391,
+    "control_ticks": 16,
+    "cem": {
+      "radius": 40.0,
+      "horizon": 4,
+      "candidates": 128,
+      "elites": 16,
+      "iterations": 5,
+      "action_penalty": 0.001,
+      "min_std": 0.05
+    }
+  },
+  "case_manifest": "configs/evaluation/contact_developer_v1.json",
+  "case_manifest_sha256": "943573261cfe12a25e58b7b78057bde01fc78496f83e584c626554edb1a9b861",
+  "criteria": {
+    "coverage": "At least 18/24 cases have common-bank contact and distance range >=5",
+    "reference_competency": "At least75% block distance<20 and wrapped angle<20deg; mean improvement>=10 over both hold and random",
+    "primary_ranks": "41 common H4 candidates; original CEM-selected candidates are retained separately"
+  },
+  "original_summary": {
+    "all": {
+      "cases": 24,
+      "covered_cases": 24,
+      "candidates": 1032,
+      "early_terminated_candidates": 0,
+      "models": {
+        "T35": {
+          "prediction_to_realized_cost_spearman": {
+            "n": 24,
+            "mean": 0.11532375145180025,
+            "median": 0.2582752613240419
+          },
+          "realized_cost_to_physical_distance_spearman": {
+            "n": 24,
+            "mean": 0.5127837678414946,
+            "median": 0.532307109629233
+          },
+          "prediction_to_physical_distance_spearman": {
+            "n": 24,
+            "mean": 0.4740068008491765,
+            "median": 0.5969829736306298
+          },
+          "physical_regret": {
+            "predicted_choice": {
+              "n": 24,
+              "mean": 5.438060249936865,
+              "median": 0.0
+            },
+            "realized_metric_choice": {
+              "n": 24,
+              "mean": 1.1505014351497727,
+              "median": 0.0
+            }
+          }
+        },
+        "T36": {
+          "prediction_to_realized_cost_spearman": {
+            "n": 24,
+            "mean": 0.1613022648083624,
+            "median": 0.1079268292682927
+          },
+          "realized_cost_to_physical_distance_spearman": {
+            "n": 24,
+            "mean": 0.47240125940981814,
+            "median": 0.4875336838146651
+          },
+          "prediction_to_physical_distance_spearman": {
+            "n": 24,
+            "mean": 0.05957138778771845,
+            "median": 0.043224661960903986
+          },
+          "physical_regret": {
+            "predicted_choice": {
+              "n": 24,
+              "mean": 19.879320591222413,
+              "median": 24.765596222092356
+            },
+            "realized_metric_choice": {
+              "n": 24,
+              "mean": 14.51843590278468,
+              "median": 15.677134707520796
+            }
+          }
+        }
+      },
+      "controls": {
+        "hold": {
+          "distance": {
+            "n": 24,
+            "mean": 40.0,
+            "median": 40.0
+          },
+          "within20": 0,
+          "within20_and_angle20deg": 0,
+          "contacts_cases": 0
+        },
+        "random": {
+          "distance": {
+            "n": 24,
+            "mean": 30.271153540592802,
+            "median": 34.70677077082838
+          },
+          "within20": 6,
+          "within20_and_angle20deg": 5,
+          "contacts_cases": 19
+        },
+        "visual": {
+          "distance": {
+            "n": 24,
+            "mean": 59.015725998855125,
+            "median": 11.620799212821138
+          },
+          "within20": 15,
+          "within20_and_angle20deg": 15,
+          "contacts_cases": 24
+        },
+        "T35": {
+          "distance": {
+            "n": 24,
+            "mean": 16.646184605478282,
+            "median": 15.337403899659604
+          },
+          "within20": 19,
+          "within20_and_angle20deg": 19,
+          "contacts_cases": 22
+        },
+        "T36": {
+          "distance": {
+            "n": 24,
+            "mean": 27.00456940201067,
+            "median": 31.854473703630276
+          },
+          "within20": 9,
+          "within20_and_angle20deg": 9,
+          "contacts_cases": 13
+        }
+      },
+      "visual_competency": false
+    },
+    "near_reset": {
+      "cases": 12,
+      "covered_cases": 12,
+      "candidates": 516,
+      "early_terminated_candidates": 0,
+      "models": {
+        "T35": {
+          "prediction_to_realized_cost_spearman": {
+            "n": 12,
+            "mean": 0.3852351916376307,
+            "median": 0.3682055749128921
+          },
+          "realized_cost_to_physical_distance_spearman": {
+            "n": 12,
+            "mean": 0.7800144276875787,
+            "median": 0.7774876377783974
+          },
+          "prediction_to_physical_distance_spearman": {
+            "n": 12,
+            "mean": 0.6729274959381705,
+            "median": 0.7163293074111421
+          },
+          "physical_regret": {
+            "predicted_choice": {
+              "n": 12,
+              "mean": 4.414205042617468,
+              "median": 0.0
+            },
+            "realized_metric_choice": {
+              "n": 12,
+              "mean": 1.430122143284608,
+              "median": 0.0
+            }
+          }
+        },
+        "T36": {
+          "prediction_to_realized_cost_spearman": {
+            "n": 12,
+            "mean": 0.1626596980255517,
+            "median": 0.11454703832752615
+          },
+          "realized_cost_to_physical_distance_spearman": {
+            "n": 12,
+            "mean": 0.7653708723943998,
+            "median": 0.7997327790250993
+          },
+          "prediction_to_physical_distance_spearman": {
+            "n": 12,
+            "mean": 0.19495242912208074,
+            "median": 0.2616835203208163
+          },
+          "physical_regret": {
+            "predicted_choice": {
+              "n": 12,
+              "mean": 21.008919193248733,
+              "median": 27.39655078033526
+            },
+            "realized_metric_choice": {
+              "n": 12,
+              "mean": 17.23343921194139,
+              "median": 16.156413734119262
+            }
+          }
+        }
+      },
+      "controls": {
+        "hold": {
+          "distance": {
+            "n": 12,
+            "mean": 40.0,
+            "median": 40.0
+          },
+          "within20": 0,
+          "within20_and_angle20deg": 0,
+          "contacts_cases": 0
+        },
+        "random": {
+          "distance": {
+            "n": 12,
+            "mean": 27.716370487924465,
+            "median": 33.765151840236925
+          },
+          "within20": 4,
+          "within20_and_angle20deg": 3,
+          "contacts_cases": 11
+        },
+        "visual": {
+          "distance": {
+            "n": 12,
+            "mean": 51.020830372213446,
+            "median": 11.620799212821138
+          },
+          "within20": 8,
+          "within20_and_angle20deg": 8,
+          "contacts_cases": 12
+        },
+        "T35": {
+          "distance": {
+            "n": 12,
+            "mean": 13.541613770876296,
+            "median": 13.942599560846885
+          },
+          "within20": 12,
+          "within20_and_angle20deg": 12,
+          "contacts_cases": 12
+        },
+        "T36": {
+          "distance": {
+            "n": 12,
+            "mean": 22.647429343077523,
+            "median": 21.943107650940984
+          },
+          "within20": 6,
+          "within20_and_angle20deg": 6,
+          "contacts_cases": 9
+        }
+      },
+      "visual_competency": false
+    },
+    "approach_prefix": {
+      "cases": 12,
+      "covered_cases": 12,
+      "candidates": 516,
+      "early_terminated_candidates": 0,
+      "models": {
+        "T35": {
+          "prediction_to_realized_cost_spearman": {
+            "n": 12,
+            "mean": -0.15458768873403025,
+            "median": -0.40853658536585374
+          },
+          "realized_cost_to_physical_distance_spearman": {
+            "n": 12,
+            "mean": 0.2455531079954104,
+            "median": 0.2515685916483653
+          },
+          "prediction_to_physical_distance_spearman": {
+            "n": 12,
+            "mean": 0.2750861057601826,
+            "median": 0.3639935290614467
+          },
+          "physical_regret": {
+            "predicted_choice": {
+              "n": 12,
+              "mean": 6.461915457256262,
+              "median": 0.0
+            },
+            "realized_metric_choice": {
+              "n": 12,
+              "mean": 0.8708807270149374,
+              "median": 0.0
+            }
+          }
+        },
+        "T36": {
+          "prediction_to_realized_cost_spearman": {
+            "n": 12,
+            "mean": 0.15994483159117312,
+            "median": 0.10200348432055752
+          },
+          "realized_cost_to_physical_distance_spearman": {
+            "n": 12,
+            "mean": 0.17943164642523637,
+            "median": 0.1673334876982926
+          },
+          "prediction_to_physical_distance_spearman": {
+            "n": 12,
+            "mean": -0.0758096535466438,
+            "median": -0.2502126409948202
+          },
+          "physical_regret": {
+            "predicted_choice": {
+              "n": 12,
+              "mean": 18.7497219891961,
+              "median": 24.765596222092356
+            },
+            "realized_metric_choice": {
+              "n": 12,
+              "mean": 11.803432593627967,
+              "median": 5.225284362089624
+            }
+          }
+        }
+      },
+      "controls": {
+        "hold": {
+          "distance": {
+            "n": 12,
+            "mean": 40.0,
+            "median": 40.0
+          },
+          "within20": 0,
+          "within20_and_angle20deg": 0,
+          "contacts_cases": 0
+        },
+        "random": {
+          "distance": {
+            "n": 12,
+            "mean": 32.82593659326113,
+            "median": 38.2085085924882
+          },
+          "within20": 2,
+          "within20_and_angle20deg": 2,
+          "contacts_cases": 8
+        },
+        "visual": {
+          "distance": {
+            "n": 12,
+            "mean": 67.01062162549684,
+            "median": 12.116141126990833
+          },
+          "within20": 7,
+          "within20_and_angle20deg": 7,
+          "contacts_cases": 12
+        },
+        "T35": {
+          "distance": {
+            "n": 12,
+            "mean": 19.750755440080265,
+            "median": 18.169740609169217
+          },
+          "within20": 7,
+          "within20_and_angle20deg": 7,
+          "contacts_cases": 10
+        },
+        "T36": {
+          "distance": {
+            "n": 12,
+            "mean": 31.36170946094381,
+            "median": 39.999999999999986
+          },
+          "within20": 3,
+          "within20_and_angle20deg": 3,
+          "contacts_cases": 4
+        }
+      },
+      "visual_competency": false
+    }
+  },
+  "corrected_reference_summary": {
+    "all": {
+      "cases": 24,
+      "mean_distance": 2.1352151290693793,
+      "median_distance": 1.9023681529712282,
+      "within20": 24,
+      "within20_and_angle20deg": 24,
+      "competency": true
+    },
+    "near_reset": {
+      "cases": 12,
+      "mean_distance": 1.784129896568284,
+      "median_distance": 1.4417756955556702,
+      "within20": 12,
+      "within20_and_angle20deg": 12,
+      "competency": true
+    },
+    "approach_prefix": {
+      "cases": 12,
+      "mean_distance": 2.486300361570474,
+      "median_distance": 2.306312163362123,
+      "within20": 12,
+      "within20_and_angle20deg": 12,
+      "competency": true
+    }
+  },
+  "correction": {
+    "treatment": "Include nominal border and1.2x fill colors in the visual reference detector; original controller rule unchanged",
+    "reason": "Initial threshold mainly detected polygon edges and produced unstable centroids under rotation and resampling",
+    "adaptive": true,
+    "same_cases_and_actual_prefixes": true,
+    "original_results_preserved": true,
+    "independent_confirmation": false
+  },
+  "verification": {
+    "scoped_tests": 60,
+    "all_checks_passed": true,
+    "rank_correlations_recomputed": 144,
+    "fresh_process_exact_trajectories": 12,
+    "fresh_process_cases": 4,
+    "fresh_process_max_state_error": 0.0,
+    "max_prefix_streaming_error": 9.5367431640625e-07
+  },
+  "identities": {
+    "original_registration_sha256": "7e38a03fa174fd808bd86be3f8df169421500af7af4cbfb0efb1c85a25bd6737",
+    "original_raw_sha256": "b21bb0203394bdb510832f7aa33417f38e5b4bf13bc16a823fac61c9f8ce5053",
+    "followup_registration_sha256": "3a7d351795394a7e3000f62f292810af6a9bef4b5d1024da6df736dc6ac78be3",
+    "followup_raw_sha256": "8cb73079799ce9d8c025f046ab9dec6d65a013cd07739fcdd8b41fe9511c25ca",
+    "source_sha256": {
+      "src/sensorimotor_lab/campaign.py": "612707196b9d206622f6354e3566d658e4d121c4735774c4afe0ad3efe0efeb7",
+      "src/sensorimotor_lab/contracts.py": "f0f1fdf23055d7c9823fc75308847888e8ed6e5eb813e42e9cb2cd372c962ca5",
+      "src/sensorimotor_lab/data.py": "7e41f7567b6f5868d2c716d8e1b4cbf7987fc868134bbe34dfa7f555907b2d9f",
+      "src/sensorimotor_lab/engine.py": "90853637e2a643925b9e63730cf4963d2384a3a8cc58ece6e210ef665b4d9223",
+      "src/sensorimotor_lab/evaluate.py": "de1278ac15d69d697ccaa7d6ed24bedfd6543e5ffdc0e3979f7c8494c44ffe5c",
+      "src/sensorimotor_lab/fixtures.py": "ef4f0d5ba8b83ce03cacde03be33c7ad0e8b3c384dec6e1c7bd7df5acec8e1a3",
+      "src/sensorimotor_lab/model.py": "89f16444e307128f411bd123af0f43fee41bf19fd5e6c98d5bf9d6e5df6a4df0",
+      "src/sensorimotor_lab/planning.py": "5583bcc498bfeb2073ee05b2e6df40f291686be01086e66457a1a27b4fe4d53a",
+      "src/sensorimotor_lab/po_manifest.py": "babfe50ad1fd4919ba73d2812f8838c076b0e43b494beb09bc86824f719ec1ee",
+      "src/sensorimotor_lab/__init__.py": "de1396af993363d3b8865c4cfa61ba4a45ac7c33ea4caf0a0b4f39695196b864",
+      "src/sensorimotor_lab/baselines/lewm_training.py": "c97d086d841097fd26f8550c64e68f56b99c754df54a206e14a8ac51243b54c9",
+      "src/sensorimotor_lab/baselines/__init__.py": "d2d26667d7671270c3dff843d6d38b67b83bab90937cb8849eaa7ef95bf6c0da",
+      "src/sensorimotor_lab/control/cost_diagnostics.py": "bbab5deed0a3bbef0030d45d845ede4c25095cd1a72d9078d395be67e3410e14",
+      "src/sensorimotor_lab/control/latent_mpc.py": "2022a0790a14ed0934fe350e6923660c50bb112fb7746b6b1b590d80d367a486",
+      "src/sensorimotor_lab/control/visual_push.py": "1a9d207f64e1bf5bd4e550cffa6c2a7193fa3716eb64a934b53f05e3b8952bbf",
+      "src/sensorimotor_lab/control/__init__.py": "30755a24b39f324fe55cb4dff306eb1ea29b3be80c4f8b30cc04aa2b331a593c",
+      "src/sensorimotor_lab/environments/lewm_cem.py": "7e4762f643f9fbf767017b11b2c203198b2c2fffb5bd2e2bbb9824afd9c0c948",
+      "src/sensorimotor_lab/environments/po_audit.py": "6b18f5ec4cbb1d4b524c838f309569dc29823c134f2fefcae8fae6dcff289f32",
+      "src/sensorimotor_lab/environments/po_clock.py": "519b8699be9e13428bc516b6b61e2f9e03c349c338495308c71dd36a07dbee89",
+      "src/sensorimotor_lab/environments/po_policy.py": "fbde38a94347695a1ee482bd51f10c05cf394173fafe004efe383cf3a7cca269",
+      "src/sensorimotor_lab/environments/po_pusht.py": "c9c586fe9bf24eec9dbd98366a1a3b5b020e3bb5aa9268958f6593cec0ecdec9",
+      "src/sensorimotor_lab/environments/po_reachability.py": "98f3d161be35ec64c921442820e9b9c19580c60c85e55263c57b3fdc57c6ab54",
+      "src/sensorimotor_lab/environments/po_visibility.py": "882545dcf9fde94f58b224d2afda0ced80737d3c05e3789aa64664f2383ca0c2",
+      "src/sensorimotor_lab/environments/pusht.py": "34fa7803ebdbbec11c696e8ffe7bc956423b12d6602e8bb53688d1692f333308",
+      "src/sensorimotor_lab/environments/__init__.py": "4dda0762053d8ecfb09e3c363dfd5a151f04036561b2721bade7a5c7b55e33ff",
+      "src/sensorimotor_lab/layers/attention.py": "f134112b8d1c55ae0435d66752d1a7c86d17466cd4c40748bbc9b55bcc3080c1",
+      "src/sensorimotor_lab/layers/block.py": "42a519ff176f4f3f0d3bc28cec748ceb04ed4b6c8a090867ba82ede96518dad0",
+      "src/sensorimotor_lab/layers/feedforward.py": "9c7123d8fe6355b991e3640bd417d3f4a7a4ce615d524a84a9662f79d371303c",
+      "src/sensorimotor_lab/layers/gated_delta.py": "3580379816c69310bed3bfd0fda44d4f9f1177be3f5eff491a05571f14685c22",
+      "src/sensorimotor_lab/layers/normalization.py": "c83354d4dd7ded8dbfbc7fefa3c877b4fe709b7c2ab56d571aaf442e04e7ce17",
+      "src/sensorimotor_lab/layers/__init__.py": "c37044bc51b6b3be97e742e99ca8abc1fc2d72c108d0d41d4195c31327307180",
+      "src/sensorimotor_lab/models/configuration.py": "13075f91eb19bb83b3ab9f6d105263b43429ae9097d8e54da678640c8db25547",
+      "src/sensorimotor_lab/models/fusion.py": "cee7506f3a1be081d29a2ddfb57839c558e3c00936653a877d5443b123c49373",
+      "src/sensorimotor_lab/models/objectives.py": "ca757e8a440474b87cd0acea45bf8b0a7f44e816d69ed343e340d80246d291be",
+      "src/sensorimotor_lab/models/predictive.py": "1ec40cc91be6d3caead01ff5cf418e8910e83be0a04d426479b7704134d24f6d",
+      "src/sensorimotor_lab/models/sensorimotor.py": "8a015aec3e6a075bc0a9f17768619de2c844c26cb06cec620dc773079df0770b",
+      "src/sensorimotor_lab/models/temporal.py": "9e005b5eca43e2e0c06df66c03e71117ad34c555a5c765869275adc36735190b",
+      "src/sensorimotor_lab/models/vision.py": "d8604d13074370765218ebf9a185bac93ac5d848eaec106f1dad1a2e31760878",
+      "src/sensorimotor_lab/models/__init__.py": "66355c321c2cb4f203a3d64b09e1c67573ac44a641d8afb6f2fc60ecc67e9aa2",
+      "src/sensorimotor_lab/remote/bundle.py": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
+      "src/sensorimotor_lab/remote/colab.py": "e1eedb4e800d8e1e84fa84166477a64fa944134d97698fe708be5d286f9a39e4",
+      "src/sensorimotor_lab/remote/metadata.py": "13701a0d0c866a430940b20cac42f26631bfa3a0e54b3d33194b1697ecd5b6a4",
+      "src/sensorimotor_lab/remote/__init__.py": "e739543d7c595e8ef1833e86adad6f6e4bc7c1034c59adfa1cc50c18282aba59",
+      "src/sensorimotor_lab/training/checkpoints.py": "b1d4e4ab9050c09ebd255c9d0739ffe42c789c1681f8b2d1654844b8c97a66f1",
+      "src/sensorimotor_lab/training/engine.py": "d8947cca2dd68f0a7057b6478147c9dbe20719870a1373834117316c94dff03b",
+      "src/sensorimotor_lab/training/run.py": "64d6ac3b09eaf92eee1f07d852f097f36606419a43c9edb17f4d4dc5a952d019",
+      "src/sensorimotor_lab/training/tracking.py": "99d0bc99e29f17d6fc7c6c22bdca71c84c1b79d30a2c6ed2b50d6f7b9fbfeadf",
+      "src/sensorimotor_lab/training/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "configs/mechanism_confirmation_candidate.json": "9e39f8cac4ce3a1c03ad661ac0f8828bbfab1c8995ba13ff3a07ea1f5db2c2fd",
+      "configs/mechanism_developer.json": "d9b4371b3dd9fa938128d8cc22ee77217c787422b15afe535eba93f26ed34fc6",
+      "configs/mechanism_large_capacity_candidate.json": "934de28dd738a1840e86c8cd0b4afb377d4832182dee409534ff649f2aef929e",
+      "configs/mechanism_medium.json": "06afaf62f2672225452ea2b600e41a9dddc62d19d508f5dbf27fa9d1687c3ce0",
+      "configs/train.yaml": "b56e869021cc0a48e9b22935839704f48cffe4b5ed3c801e7b5592f101cfa17a",
+      "configs/checkpoint/hub.yaml": "580de5020ea06cf6df1854024ba6efa78fc41af59ea216cfe456793de527ed1f",
+      "configs/checkpoint/local.yaml": "90fb5b9065ec8d937360be1f047c6059623e5c0c2bf6d983c20349465522adf0",
+      "configs/data/po_developer.yaml": "06e9be9eb335b4c793ab1da173834dccefaee36a52b6e1783b657e51c38a922f",
+      "configs/data/pusht206_learning.yaml": "57be8cae37c0628bc960d9a45f01fdb4625afdabfb7bb76452422896b3a62f37",
+      "configs/data/pusht_local.yaml": "1e6f3050406a41662df8dc9a2aae126c7693ad85b8aa2d86b452280a228a1012",
+      "configs/evaluation/contact_developer_v1.json": "943573261cfe12a25e58b7b78057bde01fc78496f83e584c626554edb1a9b861",
+      "configs/model/hybrid.yaml": "a1594bee9454c29f08c1072b01812afacfeea869b07343bede210d05cd9816f5",
+      "configs/model/po_developer.yaml": "735244f1e342cfd1d98ea3a796bc5668c8cee4eee1b748401bab1ffdbc67a735",
+      "configs/model/predictive_small.yaml": "6f9d7028a2ec93c7cf6a38dc366f892800eeb813c4350ab3ea005df5fdbce0b3",
+      "configs/model/reference.yaml": "cfbc9aa052e69a91c28da9e42a57bb95cad4558ff6ac1eef3e5edc2ac0b272bc",
+      "configs/objective/latent_sigreg.yaml": "9d989c7857056d1e46c342e36829456fec886ec05a3eaf850e2ffc59be5dc038",
+      "configs/objective/latent_sigreg_variance.yaml": "74fbfd950191b28d657974975c875038b2caf101e8f6a4618f60afe1adc0dd6a",
+      "configs/objective/pixel.yaml": "e8ea6cf4269c400fda78683cf37ca89e9d71685cc7583f4ffb2261d96f8663b0",
+      "configs/stage/behavior_cloning.yaml": "05e1c1dd9dc9697e89f4bc5f0b0df0173c852209125678c7aa18383337e2daae",
+      "configs/stage/joint_debug.yaml": "ad2d639034a79aee755fb36aecd32bb475242678aad559fbc7cc32e5bcf636eb",
+      "configs/stage/latent_joint.yaml": "b3360d2581d9c8e8c35754ad6494ed6abd5e561b4f8b2a214bfa924f31ef3fdf",
+      "configs/stage/latent_pretrain.yaml": "12f62b8f39ac0f8323a9285f00ed27be2d580cf0fe1d1ff2993f9128025bcd39",
+      "configs/stage/predictive_debug.yaml": "a2e066be72c355b10175ba043b8f7fdb70bae8454a4fd98b61e97225e6b24da4",
+      "configs/tracking/disabled.yaml": "2ffde74c12c13c5d7a888067ac2024c50778af392c1e045b31de809b8e5d06a7",
+      "configs/tracking/offline.yaml": "37b75a515214433baaaefc5e800748ab45337bccc25d80ee810217c936729e2c",
+      "configs/tracking/online.yaml": "d40bc5258f1833b340c936668da0da4af4198738346e4968379d60ba717b835e",
+      "scripts/evaluate_contact_dynamics.py": "85bc660950742ed12ede64b8d3c55700622f8b2225b9ca3cf43ba738c0488474",
+      "scripts/diagnose_control_costs.py": "9084767312a80d1ba21f72da4ba00660f2c4448d07228f5d2fff2bf46fa1ab84",
+      "tests/test_visual_push.py": "8644ae00d3723ed8cfb3a326a25a95f97a0006f2a3a52ce1fc43ede5df544c14",
+      "tests/test_contact_history.py": "f8bc2a59608048a9c1706ae3a98135929892458aa92194a0d04f569c033a7fda",
+      "src/sensorimotor_lab/control/visual_push_filled.py": "589ef32600a17dab0bef5adf61e2dba80652f6bb8b1fa5efc64000011649fd89",
+      "scripts/evaluate_contact_reference.py": "ffe027976e70fbcf8d03cf08e8e95573a6f170bb5716a9b25b57a7cdd3999409",
+      "tests/test_visual_push_filled.py": "77b5380460cd5d4841a8aa7ba7f79fa36fdd636ebca6433ac9a909ffeb621017"
+    }
+  },
+  "limits": [
+    "Four related geometry families, one training seed per treatment; developer data, not scientific held-out tests.",
+    "Native goal includes agent position; scored task is block translation and angle, not full native-state success.",
+    "No own-untrained arm in this diagnostic; T37 gates remain unchanged.",
+    "Reference correction evaluated on previously observed cases; future independent qualification required.",
+    "Complete causal approach prefix is supplied;16 free-control ticks after prefix may exceed the16-tick training context.",
+    "No completed PO task repair, matched strong-baseline campaign, data/compute freeze, post-training or foundation-model claim."
+  ]
+}

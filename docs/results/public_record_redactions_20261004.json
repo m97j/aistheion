@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-04",
+  "scope": "public_scope_trace_removal_after_protocol_v1_close",
+  "rule": "result records keep every reading; only an account identifier and private workspace paths were replaced by neutral descriptions; the hashes before and after each edit are listed so any earlier citation of a record hash can be reconciled",
+  "records": [
+    {
+      "path": "docs/results/action_information_20260912.json",
+      "sha256_before": "10ea024a4c1e8e5b8b57248ac4078c1ca01c564d432db44cb643ae209685c939",
+      "sha256_after": "9ecf22c6cce2b8e85f9c3b4f20566ca58c7f343685114297a2e382db9d403146",
+      "fields": [
+        {
+          "pattern": "private workspace script path",
+          "count": 1,
+          "basenames": [
+            "action_information_check.py"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/results/action_latency_20260912.json",
+      "sha256_before": "467a39d43fad9e0ef793dceb6dfac8b8974662c8f5e0ed399f6f86d574355653",
+      "sha256_after": "457e8b590e567e3f93e2c90d6abfee43fd1225ea3aec996d8aa99c517306a15a",
+      "fields": [
+        {
+          "pattern": "private workspace script path",
+          "count": 1,
+          "basenames": [
+            "action_latency_check.py"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/results/latent_control_block_eval_20260912.json",
+      "sha256_before": "0ddf38248b2d9b8d0f1ab20b530d0908128971cec09e6d43d3eedc146deca453",
+      "sha256_after": "850ee81744a7d1219bee818920a6e97bdd78e36106b02802597c49e80406b3bb",
+      "fields": [
+        {
+          "pattern": "store account id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/results/latent_control_eval_20260912.json",
+      "sha256_before": "9dbb6e7ef522ae8764b5350a60e50a5feb7d4ffab8d9642129cf4be8c3b0599a",
+      "sha256_after": "2c83307046ff17c248362eff2644bf3b150fae1d891685d9e6163d4e51d0cdfe",
+      "fields": [
+        {
+          "pattern": "store account id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/results/latent_control_recon_eval_20260913.json",
+      "sha256_before": "2659c921df391f85fe8da4cc160a4d37aa39415074ca9a9d041405fcd9c07e5d",
+      "sha256_after": "4212286eb4337c51e6c8b52a8f5487e50f1a362f446f7a7087467ecb5b0a80d1",
+      "fields": [
+        {
+          "pattern": "store account id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/results/latent_information_20260911.json",
+      "sha256_before": "5e2bb544fbb6a97a99130062c96be4eed5a1dff8050c855b3483fb2133e68fd6",
+      "sha256_after": "5c4780c896a81dce9a3e1031cae74302202e15e701c1236d1e856553147df7e0",
+      "fields": [
+        {
+          "pattern": "store account id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/results/nonlinear_readout_20260913.json",
+      "sha256_before": "972e8157ccecdc3d16bbc76387a362f722e27865c56b5569bd7ab001e75f6ed6",
+      "sha256_after": "e0bb1eecce638ae0d7cd47057e3d95fdbb9d7e5d96838f106ec11b737081f023",
+      "fields": [
+        {
+          "pattern": "store account id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/results/render_locate_20260913.json",
+      "sha256_before": "9e5c95436c81976a665fe9e5516e54ffdf9eb5aedd04d3af6b0a82836016ee9f",
+      "sha256_after": "2293b1fb4b214fc8a85b2a3a53bd222a0dbaa8065cf6ebe48656f907626253b6",
+      "fields": [
+        {
+          "pattern": "store account id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/results/stage_block_readout_20260912.json",
+      "sha256_before": "fe299a4be91eaae5b0519ea445dfee14a441bb3398bedd3981dbca1c3b5e9332",
+      "sha256_after": "39094a434a5980757159af6b97fde0ea904e78ad2bfe9e4bcd9b1d4af4fdce0c",
+      "fields": [
+        {
+          "pattern": "store account id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/results/target_content_probe_20260912.json",
+      "sha256_before": "9e5258ce9435869083458a876b801369d8eea6900363a546ee4f868214bfb283",
+      "sha256_after": "f311a81fc3c218de63a053ec29826621b16f1d33b49e417d2b35dd2c092e343f",
+      "fields": [
+        {
+          "pattern": "private workspace script path",
+          "count": 1,
+          "basenames": [
+            "target_content_probe.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "configs": [
+    {
+      "path": "configs/evaluation/contact_correction_v1.json",
+      "sha256_before": "6c93f30bb93d97c1ba36088c9b554fad9a98d30783a08852af915042ff49e3b7",
+      "sha256_after": "32164da4867fa5a9b25cb16d2ea99ae4b4099a09e92a2893ac32f993b353aad6"
+    },
+    {
+      "path": "configs/evaluation/tangential_correction_v1.json",
+      "sha256_before": "35799a8f0230ab2ca9cb43602aeb1a032b8ce9e553fd951826e2483be8e1148c",
+      "sha256_after": "cbd723f9a5ead7a84e46f8ec067ce3096d3551c375d9cad5495014bb6938e98b"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/test_image_centroid_targets.py",
+      "sha256_before": "225276c190d5afa12ead77d487822a0bc096f6f5bc94354515c0d3220f336bc1",
+      "sha256_after": "636699c052beaac4282ddf9629707c4babf5d99198f94b71a5c4dcc821108bbb"
+    }
+  ],
+  "withdrawn": [
+    {
+      "from": "docs/protocols/v1/ (the 2026-09-11 working note)",
+      "to": "private workspace",
+      "reason": "working note; its state summary lives in the protocol revision record"
+    }
+  ]
+}

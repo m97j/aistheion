@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-02",
+  "unit_label": "T123",
+  "scope": "snapshot_stability_of_the_matrix_A00_A01_runs_developer_set_cpu",
+  "registration_id": "t123-snapshot-stability-v1",
+  "question": "Is the between-seed swing of the matrix's step-1,000 readings (A00 0.94 / 0.31 / 0.70, A01 0.89 / 0.00 / 0.00) a within-run swing over training time (the step-1,000 snapshot is one draw of an unstable trajectory) or a between-seed property of the run (every snapshot of a seed reads alike)?",
+  "design": {
+    "runs": [
+      "A00 seed 1211",
+      "A01 seed 1211",
+      "A00 seed 1212",
+      "A01 seed 1212",
+      "A00 seed 1213",
+      "A01 seed 1213"
+    ],
+    "snapshots_per_run": [
+      "stage1 step 4000",
+      "stage2 step 250",
+      "stage2 step 500",
+      "stage2 step 750",
+      "stage2 step 1000 (T122 reading reused, not re-evaluated)"
+    ],
+    "evaluation": {
+      "script": "scripts/evaluate_po_policy.py",
+      "script_sha256": "35957c5d5b0970b5cf8ba7e92f4eddf8a23e4d70bda5a985b90b7ff934a55c04",
+      "po_policy_sha256": "2552222d0157a11fc3f3762466405bf3fb32dd6be28f0f0e5aa5d921af020b7a",
+      "episode_manifest": "po_cue_index_symbol_20260930_v1/manifest.json",
+      "episode_manifest_file_sha256": "aecb1197632b07f0e4fcf6d025e6925f1493140c6556c1ba72c9a21ebf8ca37c",
+      "family_manifest": "po_cue_index_symbol_20260930_v1/family_manifest.json",
+      "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a",
+      "split": "dev",
+      "episodes": 192,
+      "interventions": [
+        "full"
+      ],
+      "free_horizon": 200,
+      "device": "cpu",
+      "threads": 3,
+      "identical_to_T122_selection_pass": true
+    },
+    "count": 24,
+    "single_change": "none: the diagnostic evaluates existing snapshots; no training, no new corpus, no model change",
+    "gpu": "none"
+  },
+  "readings_registered": {
+    "R1_within_run_range": "per run (arm x seed): max - min of S over the five snapshots (four here + step 1,000 from T122); summary = median over the six runs; compared with the T122 between-seed population sd of A00 at step 1,000 (0.2594) and of A01 (0.4198)",
+    "R2_viability_fraction": "per arm: the fraction of the 15 snapshots (3 seeds x 5 points) with the retained-treatment rate >= 0.75 (the V rule) and with S >= 0.75",
+    "R3_dev_loss_as_predictor": "Spearman rank correlation, over the 30 (snapshot, S) points, between S and the single-batch dev BC loss logged at that step (metrics.jsonl dev/bc; stage-1 step 4,000 uses the stage-1 dev point), and between S and the 100-step median training loss ending at the step; |rho| >= 0.5 reads as predictive",
+    "R4_failure_composition": "per snapshot: wrong first choices and deadlines among the failures (T122 found 0 wrong first choices in 15 runs); reading = whether any snapshot shows wrong first choices > 2",
+    "R5_stage_boundary": "per run: S at stage-1 step 4,000 versus S at stage-2 step 250 (the optimizer reset + 250 updates); descriptive"
+  },
+  "decision_rule": {
+    "swing_within_run": "median R1 >= the arm's between-seed sd at step 1,000 for both arms (the snapshot choice matters at least as much as the seed)",
+    "swing_between_seed": "median R1 <= half the arm's between-seed sd for both arms (every snapshot of a seed reads alike)",
+    "mixed": "otherwise",
+    "consequence": "swing_within_run -> propose freeze version 3 with a snapshot rule that does not read the developer set (e.g. the snapshot with the lowest 100-step median training loss over the last 1,000 updates, or a dev batch of 64 instead of 8) before any final access; swing_between_seed -> propose a training-stability change (learning-rate schedule in stage 2) as a registered single-change pilot; mixed -> both proposals, a separate decision follows; in every case the final-access evaluation is not run by this unit"
+  },
+  "decision_key": "mixed",
+  "readings": {
+    "runs": {
+      "A00_s1211": {
+        "S_series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9427
+        ],
+        "range": 0.9427,
+        "mean": 0.1885,
+        "sd": 0.3771
+      },
+      "A00_s1212": {
+        "S_series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3125
+        ],
+        "range": 0.3125,
+        "mean": 0.0625,
+        "sd": 0.125
+      },
+      "A00_s1213": {
+        "S_series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6979
+        ],
+        "range": 0.6979,
+        "mean": 0.1396,
+        "sd": 0.2792
+      },
+      "A01_s1211": {
+        "S_series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8906
+        ],
+        "range": 0.8906,
+        "mean": 0.1781,
+        "sd": 0.3562
+      },
+      "A01_s1212": {
+        "S_series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": 0.0,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "A01_s1213": {
+        "S_series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": 0.0,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    "R1_within_run_range": {
+      "A00": {
+        "median_range": 0.6979,
+        "ranges": {
+          "1211": 0.9427,
+          "1212": 0.3125,
+          "1213": 0.6979
+        },
+        "between_seed_sd_at_1000": 0.2594,
+        "between_seed_sd_of_run_means": 0.0519,
+        "mean_within_run_sd": 0.2604
+      },
+      "A01": {
+        "median_range": 0.0,
+        "ranges": {
+          "1211": 0.8906,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "between_seed_sd_at_1000": 0.4198,
+        "between_seed_sd_of_run_means": 0.084,
+        "mean_within_run_sd": 0.1187
+      }
+    },
+    "R2_viability_fraction": {
+      "A00": {
+        "retained_ge_075": 1,
+        "S_ge_075": 1,
+        "of": 15
+      },
+      "A01": {
+        "retained_ge_075": 1,
+        "S_ge_075": 1,
+        "of": 15
+      }
+    },
+    "R3_dev_loss_as_predictor": {
+      "n": 30,
+      "rho_S_vs_dev_bc": -0.591,
+      "rho_S_vs_train_median100": -0.5044,
+      "dev_bc_predictive": true,
+      "train_median_predictive": true
+    },
+    "R4_failure_composition": {
+      "max_wrong_first_choices": 0,
+      "snapshots_with_wrong_gt_2": [],
+      "all_failures_deadlines": true
+    },
+    "R5_stage_boundary": {
+      "A00_s1211": {
+        "stage1_4000": 0.0,
+        "stage2_250": 0.0
+      },
+      "A00_s1212": {
+        "stage1_4000": 0.0,
+        "stage2_250": 0.0
+      },
+      "A00_s1213": {
+        "stage1_4000": 0.0,
+        "stage2_250": 0.0
+      },
+      "A01_s1211": {
+        "stage1_4000": 0.0,
+        "stage2_250": 0.0
+      },
+      "A01_s1212": {
+        "stage1_4000": 0.0,
+        "stage2_250": 0.0
+      },
+      "A01_s1213": {
+        "stage1_4000": 0.0,
+        "stage2_250": 0.0
+      }
+    }
+  },
+  "points": {
+    "s1211_A00_stage1_4000": {
+      "seed": 1211,
+      "arm": "A00",
+      "stage": "stage1",
+      "step": 4000,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 1.09956,
+      "train_median100": 0.00043
+    },
+    "s1211_A00_stage2_250": {
+      "seed": 1211,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 250,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.52998,
+      "train_median100": 0.00311
+    },
+    "s1211_A00_stage2_500": {
+      "seed": 1211,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 500,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 0.8703,
+      "train_median100": 0.00156
+    },
+    "s1211_A00_stage2_750": {
+      "seed": 1211,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 750,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 0.82311,
+      "train_median100": 0.00068
+    },
+    "s1211_A01_stage1_4000": {
+      "seed": 1211,
+      "arm": "A01",
+      "stage": "stage1",
+      "step": 4000,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 0.96492,
+      "train_median100": 0.00035
+    },
+    "s1211_A01_stage2_250": {
+      "seed": 1211,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 250,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 1.21205,
+      "train_median100": 0.00431
+    },
+    "s1211_A01_stage2_500": {
+      "seed": 1211,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 500,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.38488,
+      "train_median100": 0.00228
+    },
+    "s1211_A01_stage2_750": {
+      "seed": 1211,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 750,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 0.49174,
+      "train_median100": 0.00069
+    },
+    "s1212_A00_stage1_4000": {
+      "seed": 1212,
+      "arm": "A00",
+      "stage": "stage1",
+      "step": 4000,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 1.01455,
+      "train_median100": 0.0004
+    },
+    "s1212_A00_stage2_250": {
+      "seed": 1212,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 250,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.05466,
+      "train_median100": 0.00335
+    },
+    "s1212_A00_stage2_500": {
+      "seed": 1212,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 500,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.03792,
+      "train_median100": 0.00164
+    },
+    "s1212_A00_stage2_750": {
+      "seed": 1212,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 750,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.32067,
+      "train_median100": 0.0014
+    },
+    "s1212_A01_stage1_4000": {
+      "seed": 1212,
+      "arm": "A01",
+      "stage": "stage1",
+      "step": 4000,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 1.78214,
+      "train_median100": 0.00025
+    },
+    "s1212_A01_stage2_250": {
+      "seed": 1212,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 250,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.23228,
+      "train_median100": 0.00329
+    },
+    "s1212_A01_stage2_500": {
+      "seed": 1212,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 500,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 1.73862,
+      "train_median100": 0.00122
+    },
+    "s1212_A01_stage2_750": {
+      "seed": 1212,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 750,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 1.01327,
+      "train_median100": 0.00046
+    },
+    "s1213_A00_stage1_4000": {
+      "seed": 1213,
+      "arm": "A00",
+      "stage": "stage1",
+      "step": 4000,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 0.71858,
+      "train_median100": 0.00011
+    },
+    "s1213_A00_stage2_250": {
+      "seed": 1213,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 250,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.13411,
+      "train_median100": 0.00274
+    },
+    "s1213_A00_stage2_500": {
+      "seed": 1213,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 500,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.25374,
+      "train_median100": 0.00118
+    },
+    "s1213_A00_stage2_750": {
+      "seed": 1213,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 750,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 3.89228,
+      "train_median100": 0.0002
+    },
+    "s1213_A01_stage1_4000": {
+      "seed": 1213,
+      "arm": "A01",
+      "stage": "stage1",
+      "step": 4000,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 0.9125,
+      "train_median100": 0.0009
+    },
+    "s1213_A01_stage2_250": {
+      "seed": 1213,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 250,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.17301,
+      "train_median100": 0.00774
+    },
+    "s1213_A01_stage2_500": {
+      "seed": 1213,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 500,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 3.06917,
+      "train_median100": 0.00329
+    },
+    "s1213_A01_stage2_750": {
+      "seed": 1213,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 750,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.92155,
+      "train_median100": 0.00146
+    },
+    "s1211_A00_stage2_1000": {
+      "seed": 1211,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 1000,
+      "S": 0.9427,
+      "retained": 0.9583,
+      "conflict": 0.9271,
+      "wrong_first_choices": 0,
+      "deadlines": 11,
+      "dev_bc": 0.02036,
+      "train_median100": 0.00017
+    },
+    "s1211_A01_stage2_1000": {
+      "seed": 1211,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 1000,
+      "S": 0.8906,
+      "retained": 0.8646,
+      "conflict": 0.9167,
+      "wrong_first_choices": 0,
+      "deadlines": 21,
+      "dev_bc": 0.04016,
+      "train_median100": 0.0002
+    },
+    "s1212_A00_stage2_1000": {
+      "seed": 1212,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 1000,
+      "S": 0.3125,
+      "retained": 0.4479,
+      "conflict": 0.1771,
+      "wrong_first_choices": 0,
+      "deadlines": 132,
+      "dev_bc": 0.1561,
+      "train_median100": 0.00023
+    },
+    "s1212_A01_stage2_1000": {
+      "seed": 1212,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 1000,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 1.40176,
+      "train_median100": 0.00011
+    },
+    "s1213_A00_stage2_1000": {
+      "seed": 1213,
+      "arm": "A00",
+      "stage": "stage2",
+      "step": 1000,
+      "S": 0.6979,
+      "retained": 0.6979,
+      "conflict": 0.6979,
+      "wrong_first_choices": 0,
+      "deadlines": 58,
+      "dev_bc": 0.05767,
+      "train_median100": 5e-05
+    },
+    "s1213_A01_stage2_1000": {
+      "seed": 1213,
+      "arm": "A01",
+      "stage": "stage2",
+      "step": 1000,
+      "S": 0.0,
+      "retained": 0.0,
+      "conflict": 0.0,
+      "wrong_first_choices": 0,
+      "deadlines": 192,
+      "dev_bc": 2.09016,
+      "train_median100": 0.0005
+    }
+  },
+  "note": "S = macro over the two treatments of the full-history first-choice rate on the 192 developer episodes; the step-1,000 points are the T122 readings; dev_bc is the single-batch dev loss logged at the step; train_median100 is the median training loss over the 100 updates ending at the step",
+  "addendum": {
+    "registration_id": "t123-snapshot-stability-addendum-v1",
+    "kind": "exploratory; outside the decision rule",
+    "stage1_step1000_points": {
+      "s1211_A00_stage1_1000": {
+        "seed": 1211,
+        "arm": "A00",
+        "stage": "stage1",
+        "step": 1000,
+        "S": 0.2552,
+        "retained": 0.2396,
+        "conflict": 0.2708,
+        "wrong_first_choices": 0,
+        "deadlines": 143
+      },
+      "s1211_A01_stage1_1000": {
+        "seed": 1211,
+        "arm": "A01",
+        "stage": "stage1",
+        "step": 1000,
+        "S": 0.1354,
+        "retained": 0.0833,
+        "conflict": 0.1875,
+        "wrong_first_choices": 0,
+        "deadlines": 166
+      },
+      "s1212_A00_stage1_1000": {
+        "seed": 1212,
+        "arm": "A00",
+        "stage": "stage1",
+        "step": 1000,
+        "S": 0.0,
+        "retained": 0.0,
+        "conflict": 0.0,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "s1212_A01_stage1_1000": {
+        "seed": 1212,
+        "arm": "A01",
+        "stage": "stage1",
+        "step": 1000,
+        "S": 0.1719,
+        "retained": 0.1354,
+        "conflict": 0.2083,
+        "wrong_first_choices": 1,
+        "deadlines": 158
+      },
+      "s1213_A00_stage1_1000": {
+        "seed": 1213,
+        "arm": "A00",
+        "stage": "stage1",
+        "step": 1000,
+        "S": 0.0052,
+        "retained": 0.0,
+        "conflict": 0.0104,
+        "wrong_first_choices": 0,
+        "deadlines": 191
+      },
+      "s1213_A01_stage1_1000": {
+        "seed": 1213,
+        "arm": "A01",
+        "stage": "stage1",
+        "step": 1000,
+        "S": 0.0,
+        "retained": 0.0,
+        "conflict": 0.0,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      }
+    },
+    "stage2_end_points_S_vs_dev_bc": {
+      "n": 6,
+      "spearman": -1.0,
+      "ordered": [
+        {
+          "S": 0.9427,
+          "dev_bc": 0.02036
+        },
+        {
+          "S": 0.8906,
+          "dev_bc": 0.04016
+        },
+        {
+          "S": 0.6979,
+          "dev_bc": 0.05767
+        },
+        {
+          "S": 0.3125,
+          "dev_bc": 0.1561
+        },
+        {
+          "S": 0.0,
+          "dev_bc": 2.09016
+        },
+        {
+          "S": 0.0,
+          "dev_bc": 1.40176
+        }
+      ]
+    },
+    "note": "the six stage-2 end points are the only nonzero readings; the train-loss correlation in R3 is an artifact of the end points having the lowest training loss everywhere (it does not separate the six)"
+  },
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_outcomes": true,
+      "every_evaluation_passed": true,
+      "every_snapshot_hash_matches_training_receipt": true,
+      "evaluator_unchanged_since_registration": true,
+      "no_gpu_session": true,
+      "addendum_registered_before_its_outcomes": true
+    },
+    "registration_sha256": "110125152039968f727b8eeea6829c2589f85025c2c8d2296502f72a19bd0e74"
+  },
+  "reference_results": [
+    "matrix_20261001.json",
+    "freeze_20261001_v2.json"
+  ],
+  "boundaries": [
+    "Descriptive; no relabel of the matrix record; no gate; no final-reserved family touched; the proposals are for a freeze version 3 and are not implemented here."
+  ]
+}

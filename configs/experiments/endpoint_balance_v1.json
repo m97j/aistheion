@@ -1,0 +1,202 @@
+{
+  "schema": "aistheion.endpoint-balance-proposal.v1",
+  "unit": "T66",
+  "status": "proposal_not_executed",
+  "training_launch_permitted": false,
+  "training_entrypoint": null,
+  "question": "Under the fixed diverse sampler, can ordinary native endpoint supervision improve candidate-sensitive H4 prediction without losing displacement, latent/proprioception or finite-bank decision quality against the matched base?",
+  "contrast": {
+    "base": {
+      "base_weight": 1.0,
+      "centered_weight": 0.0,
+      "mean_weight": 0.0
+    },
+    "endpoint": {
+      "base_weight": 1.0,
+      "centered_weight": 100.0,
+      "mean_weight": 100.0
+    }
+  },
+  "objective": {
+    "base": "0.5 * source(latent_MSE + proprio_MSE) + 0.5 * native(latent_MSE + proprio_MSE)",
+    "auxiliary": "100 * (C_hat + M_hat) = 100 * mean(((readout(predicted_endpoint) - RGB_centroid_endpoint) / 256)^2)",
+    "scope": "native sampled rows only; equal draw-slot weight; labels detached; no clipping of the mean estimator",
+    "weight_selection": "fixed algebraic equal-coefficient control, not gradient calibration or a searched best weight",
+    "novelty_claim": false
+  },
+  "shared": {
+    "parent": "T36 step 1000, owned scratch lineage; not a T57/T64 endpoint",
+    "readout": "frozen T41 RGB-centroid readout recovered in T43",
+    "trainable": [
+      "transition",
+      "latent_predictor"
+    ],
+    "trainable_parameters": 446208,
+    "owned_model_parameters": 13121209,
+    "external_readout_parameters": 115714,
+    "horizon": 4,
+    "prefix_observations": 3,
+    "decision_index": 2,
+    "target_index": 6,
+    "horizon_seconds": 0.4,
+    "seeds": [
+      5114,
+      5115
+    ],
+    "updates_per_arm": 200,
+    "checkpoint_selection": false,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 3e-05,
+      "weight_decay": 0.01,
+      "gradient_clip_norm": 1.0,
+      "fresh_state_each_arm": true,
+      "defaults_source": "T56 DiverseH4Trainer / CandidateCenteredH4Trainer"
+    },
+    "sampler": {
+      "source_rows": 32,
+      "native_group_draws": 7,
+      "candidates_per_draw": 7,
+      "batch_rows": 81,
+      "groups_with_replacement": true,
+      "candidates_without_replacement": true,
+      "matched_indices": true,
+      "reuse_T56_stream": true
+    },
+    "frozen": "perception, projector, fusion, belief, all other heads and normalization buffers; separate readout",
+    "precision": "CPU FP32 research runs; CPU BF16 compared only in qualification; no CUDA inference from CPU evidence"
+  },
+  "data": {
+    "fit_source_episodes": 100,
+    "fit_source_windows": 3005,
+    "fit_native_groups": 48,
+    "fit_native_valid_endpoints": 2351,
+    "native_bank_sizes": {
+      "48": 1,
+      "49": 47
+    },
+    "excluded_native_endpoints": 1,
+    "evaluation_source_calibration_episodes": 22,
+    "evaluation_native_calibration_groups": 12,
+    "evaluation_native_calibration_endpoints": 588,
+    "fit_roles": [
+      "fit"
+    ],
+    "evaluation_roles": [
+      "calibration"
+    ],
+    "selection_roles": [],
+    "candidate_descendants_share_group": true,
+    "original_dev_test_access": false,
+    "audit_prediction_access": false,
+    "calibration_status": "disjoint from model fitting but repeatedly inspected developer data; not fresh confirmation",
+    "legacy_evaluation": "the pinned existing 12-case fixed candidate-bank evaluator only, after endpoints are locked; explicitly reused developer cases",
+    "legacy_case_count": 12,
+    "new_simulation_or_rollouts": false,
+    "new_fresh_holdout_claim": false
+  },
+  "evaluation": {
+    "primary": "native calibration equal-group displacement MSE gain against the newly replayed paired base",
+    "position_unit": "RGB centroid canvas units; RMS=sqrt(equal-group mean sum-of-two-coordinate squared error)",
+    "absolute_and_displacement": "endpoint=readout(z_hat); displacement=endpoint-readout(observed_anchor); labels from RGB only",
+    "modes": [
+      "actual",
+      "zero"
+    ],
+    "zero_action_semantics": "normalized absolute target zero is canvas center, not a physical hold action",
+    "prediction_checks": {
+      "displacement_mse_gain_min": 0.1,
+      "centered_mse_gain_min": 0.1,
+      "actual_vs_zero_centered_gain_min": 0.1,
+      "paired_bootstrap_lower_min_exclusive": 0.0,
+      "displacement_rms_max_persistence_ratio": 0.8
+    },
+    "endpoint_safeguards": {
+      "native_endpoint_rms_max_base_ratio": 1.1,
+      "source_endpoint_rms_max_base_ratio": 1.1,
+      "source_latent_mse_max_base_ratio": 1.05,
+      "native_latent_mse_max_base_ratio": 1.05,
+      "source_proprio_mse_max_base_ratio": 1.05,
+      "native_proprio_mse_max_base_ratio": 1.05,
+      "legacy_mean_regret_max_base_plus": 1e-08
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 5114,
+      "unit": "paired initial-state group within each seed",
+      "confirmatory_significance_claim": false
+    },
+    "legacy_action_penalty": 0.001,
+    "all_conditions_both_seeds": true,
+    "between_seed_aggregation_can_rescue_failure": false,
+    "per_step_local_guards_required": false,
+    "scientific_adoption_allowed": false
+  },
+  "budget": {
+    "research_arms": 2,
+    "paired_seeds": 2,
+    "primary_total_updates": 800,
+    "primary_new_treatment_updates": 400,
+    "primary_base_replay_updates": 400,
+    "primary_row_presentations": 64800,
+    "fresh_exact_repeats": 1,
+    "total_pair_updates_with_repeat": 1600,
+    "total_pair_row_presentations_with_repeat": 129600,
+    "qualification_optimizer_step_cap": 24,
+    "qualification_row_presentation_cap": 1944,
+    "total_optimizer_step_cap": 1624,
+    "total_row_presentation_cap": 131544,
+    "cpu_wall_cap_seconds": 900,
+    "gpu_hours": 0,
+    "additional_paid_budget_krw": 0,
+    "new_checkpoint_files": 0,
+    "weight_storage": "RAM only; logs/arrays/receipts retained; exact replay instead of new disk weights"
+  },
+  "qualification_required": [
+    "hash-bound source/data/parent/readout identities",
+    "beta=100 actual-model direct-endpoint value and gradient parity, not just fixture algebra",
+    "cached versus full H4 causal path and frozen-state identity",
+    "finite gradients and CPU BF16 reference comparison at the selected objective",
+    "exact base trajectory/hash and all paired sample indices against T56",
+    "both arms exact complete model/optimizer/sampler/RNG RAM recovery",
+    "role-filtered calibration metrics and independent group aggregation",
+    "fresh-process complete trace/array/hash repeat; no new research seed"
+  ],
+  "stop_rules": {
+    "on_hard_correctness_failure": "invalidate affected run; preserve evidence; corrected immutable source/registration before a capped retry",
+    "on_budget_exhaustion": "stop and report incomplete; no extra seed, update extension or retry outside cap",
+    "on_scientific_or_endpoint_failure": "report valid negative result; stop this fixed-coordinate objective branch without a weight/step sweep",
+    "on_all_developer_checks_pass": "eligible only to propose fresh-data prediction/control validation; no main-v1 or PO gate completion",
+    "no_neighbor_alpha_search": true,
+    "no_outcome_driven_weight_changes": true,
+    "no_winning_seed_selection": true
+  },
+  "execution_readiness": {
+    "proposal_review_complete": true,
+    "actual_model_qualification_complete": false,
+    "training_runner_implemented": false,
+    "training_or_evaluation_executed": false,
+    "next": "Implement a dedicated T66 runner and immutable execution registration; this proposal is not directly accepted by a historical training runner."
+  },
+  "protocol": {
+    "id": "sensorimotor-v1",
+    "revision": "draft-2026-09-11.8",
+    "modified": false,
+    "main_campaign_frozen": false,
+    "PO_utility_established": false
+  },
+  "historical_outcomes_unchanged": [
+    "T51",
+    "T52",
+    "T54",
+    "T56",
+    "T57",
+    "T58",
+    "T59",
+    "T60",
+    "T61",
+    "T62",
+    "T63",
+    "T64"
+  ]
+}

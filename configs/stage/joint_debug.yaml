@@ -1,0 +1,5 @@
+name: joint_debug
+description: Engineering reconstruction and behavior cloning; not published predictive pretraining.
+prediction_weight: 1.0
+policy_weight: 1.0
+

@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-02",
+  "unit_label": "T125",
+  "scope": "dense_developer_loss_as_checkpoint_selector_on_existing_restart_and_matrix_snapshots_cpu",
+  "registration_id": "t125-dense-dev-loss-selection-v1",
+  "question": "T123 / T124 showed that closed-loop arrival tracks the teacher-forced dev BC loss and that a restart cycle is a fresh draw from a chaotic trajectory (single-batch dev loss swinging 0.5-2.3 between 250-step points). Would a checkpoint rule based on the dense developer loss (every developer item, not one batch of 8) pick the arriving snapshot of each run, and does the dense loss order S more tightly than the single-batch value?",
+  "design": {
+    "snapshots": "the four T124 runs (R1 / R2 / R3 restart, C1 floor control) at cycle-2 steps 250 / 500 / 750 / 1,000 (16) plus the three parent matrix end snapshots (19 dense-loss points); new closed-loop evaluations on the 12 intermediate snapshots (the step-1,000 and parent rates are the T124 / T122 readings)",
+    "dense_loss": {
+      "script": "scripts/evaluate_dev_loss.py",
+      "script_sha256": "d6119a22413ae596a8b5dccebd2c1d689a5429454e4559e0676f9d50b8ad4cf1",
+      "items": "every developer item (192 episodes) with the trainer's own evaluate_developer aggregation, batch 8, cpu, fp32",
+      "calibration": "with 8 batches of 8 the script must reproduce the trainer's logged dev/bc of the same snapshot within 2 % (checked on R1 step 1,000 before the dense pass; a failure stops the unit)"
+    },
+    "selection_pass": {
+      "script": "scripts/evaluate_po_policy.py",
+      "script_sha256": "35957c5d5b0970b5cf8ba7e92f4eddf8a23e4d70bda5a985b90b7ff934a55c04",
+      "po_policy_sha256": "2552222d0157a11fc3f3762466405bf3fb32dd6be28f0f0e5aa5d921af020b7a",
+      "episode_manifest_file_sha256": "aecb1197632b07f0e4fcf6d025e6925f1493140c6556c1ba72c9a21ebf8ca37c",
+      "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a",
+      "interventions": [
+        "full"
+      ],
+      "episodes": 192,
+      "free_horizon": 200,
+      "device": "cpu",
+      "threads": 3
+    },
+    "gpu": "none",
+    "single_change": "none (existing snapshots)"
+  },
+  "readings_registered": {
+    "P": "per run (R1, R2, R3, C1): the step chosen by the dense-loss rule (argmin of the dense dev/bc over 250 / 500 / 750 / 1,000) and whether its S is within 0.05 of the run's best S over the four steps",
+    "Q": "the same with the single-batch logged dev/bc as the selector",
+    "O": "Spearman rank correlation between S and the dense dev/bc over the 19 points, and between S and the single-batch dev/bc over the same points; also the rank correlation between the two losses",
+    "B": "the T123 bands on the dense loss: every point with dense dev/bc <= 0.06 reads S >= 0.7; every point >= 0.5 reads S = 0"
+  },
+  "decision_rule": {
+    "dense_selection_works": "P succeeds on at least three of the four runs and |Spearman(S, dense)| >= 0.7",
+    "dense_selection_fails": "P succeeds on at most one run",
+    "partial": "otherwise",
+    "consequence": "dense_selection_works -> freeze version 3 = restart cycles as a sampler plus the dense dev-loss checkpoint rule (registered as a main-stage amendment, then the matrix rerun); dense_selection_fails -> a learning-rate / batch-size single-change pilot; partial -> a separate decision"
+  },
+  "decision_key": "dense_selection_works",
+  "P_successes": 4,
+  "Q_successes": 4,
+  "readings": {
+    "points": {
+      "R1_cycle2_250": {
+        "run": "R1",
+        "step": 250,
+        "S": 0.0,
+        "dense_dev_bc": 1.9426,
+        "single_batch_dev_bc": 1.96006,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R1_cycle2_500": {
+        "run": "R1",
+        "step": 500,
+        "S": 0.0,
+        "dense_dev_bc": 1.62056,
+        "single_batch_dev_bc": 1.64201,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R1_cycle2_750": {
+        "run": "R1",
+        "step": 750,
+        "S": 0.0,
+        "dense_dev_bc": 1.01817,
+        "single_batch_dev_bc": 1.04322,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R1_cycle2_1000": {
+        "run": "R1",
+        "step": 1000,
+        "S": 0.9479,
+        "dense_dev_bc": 0.04145,
+        "single_batch_dev_bc": 0.03122,
+        "wrong_first_choices": null,
+        "deadlines": null
+      },
+      "R2_cycle2_250": {
+        "run": "R2",
+        "step": 250,
+        "S": 0.0,
+        "dense_dev_bc": 1.31344,
+        "single_batch_dev_bc": 1.33098,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R2_cycle2_500": {
+        "run": "R2",
+        "step": 500,
+        "S": 0.0,
+        "dense_dev_bc": 2.24088,
+        "single_batch_dev_bc": 2.24718,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R2_cycle2_750": {
+        "run": "R2",
+        "step": 750,
+        "S": 0.0104,
+        "dense_dev_bc": 0.46695,
+        "single_batch_dev_bc": 0.46866,
+        "wrong_first_choices": 0,
+        "deadlines": 190
+      },
+      "R2_cycle2_1000": {
+        "run": "R2",
+        "step": 1000,
+        "S": 0.0,
+        "dense_dev_bc": 1.57121,
+        "single_batch_dev_bc": 1.56007,
+        "wrong_first_choices": null,
+        "deadlines": null
+      },
+      "R3_cycle2_250": {
+        "run": "R3",
+        "step": 250,
+        "S": 0.0,
+        "dense_dev_bc": 1.44782,
+        "single_batch_dev_bc": 1.47259,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R3_cycle2_500": {
+        "run": "R3",
+        "step": 500,
+        "S": 0.0,
+        "dense_dev_bc": 1.22222,
+        "single_batch_dev_bc": 1.2379,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R3_cycle2_750": {
+        "run": "R3",
+        "step": 750,
+        "S": 0.0,
+        "dense_dev_bc": 1.60265,
+        "single_batch_dev_bc": 1.60192,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R3_cycle2_1000": {
+        "run": "R3",
+        "step": 1000,
+        "S": 0.1354,
+        "dense_dev_bc": 0.33189,
+        "single_batch_dev_bc": 0.27639,
+        "wrong_first_choices": null,
+        "deadlines": null
+      },
+      "C1_cycle2_250": {
+        "run": "C1",
+        "step": 250,
+        "S": 0.0,
+        "dense_dev_bc": 0.70191,
+        "single_batch_dev_bc": 0.72893,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "C1_cycle2_500": {
+        "run": "C1",
+        "step": 500,
+        "S": 0.0,
+        "dense_dev_bc": 1.10592,
+        "single_batch_dev_bc": 1.14142,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "C1_cycle2_750": {
+        "run": "C1",
+        "step": 750,
+        "S": 0.0,
+        "dense_dev_bc": 1.12261,
+        "single_batch_dev_bc": 1.13732,
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "C1_cycle2_1000": {
+        "run": "C1",
+        "step": 1000,
+        "S": 0.0,
+        "dense_dev_bc": 2.12445,
+        "single_batch_dev_bc": 2.13168,
+        "wrong_first_choices": null,
+        "deadlines": null
+      },
+      "parent_A01_s1212": {
+        "run": "parent of R1",
+        "step": "matrix stage-2 1000",
+        "S": 0.0,
+        "dense_dev_bc": 1.38981,
+        "single_batch_dev_bc": 1.40176,
+        "wrong_first_choices": null,
+        "deadlines": null
+      },
+      "parent_A01_s1213": {
+        "run": "parent of R2",
+        "step": "matrix stage-2 1000",
+        "S": 0.0,
+        "dense_dev_bc": 2.11165,
+        "single_batch_dev_bc": 2.09016,
+        "wrong_first_choices": null,
+        "deadlines": null
+      },
+      "parent_A00_s1212": {
+        "run": "parent of R3 and C1",
+        "step": "matrix stage-2 1000",
+        "S": 0.3125,
+        "dense_dev_bc": 0.15266,
+        "single_batch_dev_bc": 0.1561,
+        "wrong_first_choices": null,
+        "deadlines": null
+      }
+    },
+    "P_dense_selector": {
+      "R1": {
+        "chosen_step": 1000,
+        "chosen_S": 0.9479,
+        "best_S": 0.9479,
+        "best_steps": [
+          1000
+        ],
+        "success": true,
+        "losses": {
+          "250": 1.9426,
+          "500": 1.62056,
+          "750": 1.01817,
+          "1000": 0.04145
+        },
+        "S_series": {
+          "250": 0.0,
+          "500": 0.0,
+          "750": 0.0,
+          "1000": 0.9479
+        }
+      },
+      "R2": {
+        "chosen_step": 750,
+        "chosen_S": 0.0104,
+        "best_S": 0.0104,
+        "best_steps": [
+          750
+        ],
+        "success": true,
+        "losses": {
+          "250": 1.31344,
+          "500": 2.24088,
+          "750": 0.46695,
+          "1000": 1.57121
+        },
+        "S_series": {
+          "250": 0.0,
+          "500": 0.0,
+          "750": 0.0104,
+          "1000": 0.0
+        }
+      },
+      "R3": {
+        "chosen_step": 1000,
+        "chosen_S": 0.1354,
+        "best_S": 0.1354,
+        "best_steps": [
+          1000
+        ],
+        "success": true,
+        "losses": {
+          "250": 1.44782,
+          "500": 1.22222,
+          "750": 1.60265,
+          "1000": 0.33189
+        },
+        "S_series": {
+          "250": 0.0,
+          "500": 0.0,
+          "750": 0.0,
+          "1000": 0.1354
+        }
+      },
+      "C1": {
+        "chosen_step": 250,
+        "chosen_S": 0.0,
+        "best_S": 0.0,
+        "best_steps": [
+          250,
+          500,
+          750,
+          1000
+        ],
+        "success": true,
+        "losses": {
+          "250": 0.70191,
+          "500": 1.10592,
+          "750": 1.12261,
+          "1000": 2.12445
+        },
+        "S_series": {
+          "250": 0.0,
+          "500": 0.0,
+          "750": 0.0,
+          "1000": 0.0
+        }
+      }
+    },
+    "Q_single_batch_selector": {
+      "R1": {
+        "chosen_step": 1000,
+        "chosen_S": 0.9479,
+        "best_S": 0.9479,
+        "best_steps": [
+          1000
+        ],
+        "success": true,
+        "losses": {
+          "250": 1.96006,
+          "500": 1.64201,
+          "750": 1.04322,
+          "1000": 0.03122
+        },
+        "S_series": {
+          "250": 0.0,
+          "500": 0.0,
+          "750": 0.0,
+          "1000": 0.9479
+        }
+      },
+      "R2": {
+        "chosen_step": 750,
+        "chosen_S": 0.0104,
+        "best_S": 0.0104,
+        "best_steps": [
+          750
+        ],
+        "success": true,
+        "losses": {
+          "250": 1.33098,
+          "500": 2.24718,
+          "750": 0.46866,
+          "1000": 1.56007
+        },
+        "S_series": {
+          "250": 0.0,
+          "500": 0.0,
+          "750": 0.0104,
+          "1000": 0.0
+        }
+      },
+      "R3": {
+        "chosen_step": 1000,
+        "chosen_S": 0.1354,
+        "best_S": 0.1354,
+        "best_steps": [
+          1000
+        ],
+        "success": true,
+        "losses": {
+          "250": 1.47259,
+          "500": 1.2379,
+          "750": 1.60192,
+          "1000": 0.27639
+        },
+        "S_series": {
+          "250": 0.0,
+          "500": 0.0,
+          "750": 0.0,
+          "1000": 0.1354
+        }
+      },
+      "C1": {
+        "chosen_step": 250,
+        "chosen_S": 0.0,
+        "best_S": 0.0,
+        "best_steps": [
+          250,
+          500,
+          750,
+          1000
+        ],
+        "success": true,
+        "losses": {
+          "250": 0.72893,
+          "500": 1.14142,
+          "750": 1.13732,
+          "1000": 2.13168
+        },
+        "S_series": {
+          "250": 0.0,
+          "500": 0.0,
+          "750": 0.0,
+          "1000": 0.0
+        }
+      }
+    },
+    "O_rank_relations": {
+      "n": 19,
+      "spearman_S_vs_dense": -0.7133,
+      "spearman_S_vs_single_batch": -0.7133,
+      "spearman_dense_vs_single_batch": 0.9982
+    },
+    "B_bands_on_dense": {
+      "low_points": [
+        "R1_cycle2_1000"
+      ],
+      "low_band_holds": true,
+      "high_points": [
+        "R1_cycle2_250",
+        "R1_cycle2_500",
+        "R1_cycle2_750",
+        "R2_cycle2_250",
+        "R2_cycle2_500",
+        "R2_cycle2_1000",
+        "R3_cycle2_250",
+        "R3_cycle2_500",
+        "R3_cycle2_750",
+        "C1_cycle2_250",
+        "C1_cycle2_500",
+        "C1_cycle2_750",
+        "C1_cycle2_1000",
+        "parent_A01_s1212",
+        "parent_A01_s1213"
+      ],
+      "high_band_holds": true
+    }
+  },
+  "note": "dense dev/bc = the trainer's evaluate_developer aggregation over all 192 developer items (batch 8, cpu, fp32); single-batch = the value the trainer logged at that step (8 batches of 8 on the host); S = macro over the two treatments of the full-history first-choice rate",
+  "calibration": {
+    "dense_script_8x8_dev_bc": 0.031221235478298304,
+    "trainer_logged_dev_bc": 0.03122
+  },
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_outcomes": true,
+      "every_pass_passed": true,
+      "dense_pass_scored_every_developer_item": true,
+      "snapshot_hashes_match_receipt": true,
+      "calibration_within_2_percent": true,
+      "scripts_unchanged_since_registration": true,
+      "no_gpu_session": true
+    },
+    "registration_sha256": "7dfd0fd6ca0b9a2df83f90e12419c0133be2a3564e80700152c84d32dd94b589"
+  },
+  "reference_results": [
+    "warm_restart_20261002.json",
+    "snapshot_stability_20261002.json",
+    "matrix_20261001.json"
+  ],
+  "boundaries": [
+    "Descriptive; existing snapshots only; no relabel of T122-T124; no gate; no final-reserved family touched; the selector reads developer losses, the final evaluation stays on the reserved centers."
+  ]
+}

@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-13",
+  "scope": "registered_cpu_linear_and_mlp_readout_of_block_and_agent_positions",
+  "run_id": "nonlinear-readout-v1",
+  "status": "measured",
+  "overall_decision": "block_absent_nonlinearly_agent_content_reduced_in_reconstruction_code",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../training/latent_information_diagnostics.md",
+  "hypothesis": "The reconstruction pilot's pooled feature and embedding read out the block only to 44 to 52 canvas units and the agent to 70 on corpus frames and to the untrained level on native renders with a linear probe. An autoencoding code may hold both positions nonlinearly, in which case a small MLP probe recovers them; and the agent loss on native renders may be a domain effect of reconstruction features keyed to video-compression texture, in which case the corpus-frame MLP readout recovers the agent while the native one does not.",
+  "task": {
+    "frames": 900,
+    "readout_seed_base": 8000,
+    "rng_seed": 20260913,
+    "torch_seed": 4217,
+    "threads": 6,
+    "lambdas": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "stages": [
+      "pooled (192)",
+      "embedding (192)",
+      "fused (192; true proprioception, zero previous action)",
+      "belief (192; single frame)"
+    ],
+    "mlp": {
+      "hidden": 256,
+      "epochs": 600,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "inner_validation_fraction": 0.2,
+      "seed": 4217,
+      "description": "two hidden layers of 256 with SiLU on standardized features, full-batch AdamW on 80 percent of the training two thirds, the epoch with the lowest inner-validation loss selected, scored on the held-out third; targets scaled to [-1,1]"
+    },
+    "manifest": "lerobot-pusht-7628202a2180-first206-rgb96-v1 (developer split)",
+    "corpus_stride": 4,
+    "linear_probe": "the standardized ridge of stage-block-readout-v1 with the strength selected on the sweep (optimistic, identical for every stage and checkpoint)",
+    "environment": "stable-worldmodel 0.0.6 PushT via make_pusht, resolution 96, native reset renders with the fixed goal T"
+  },
+  "predeclared_reading": [
+    "Block (native renders): block content is read as present nonlinearly at a stage if the MLP residual is below 30 canvas units and clearly below the untrained checkpoint's MLP residual at that stage; if the reconstruction checkpoint's MLP residual is not below 30 at any stage, the block is not in the new code and the block-goal control evaluation is not run on it.",
+    "Agent: if the reconstruction checkpoint's MLP residual on corpus frames is near the position-target checkpoint's linear residual (about 15 canvas units) while its linear residual stays near 70, the agent code is nonlinear (a decodability effect); if the corpus MLP residual is low and the native MLP residual stays high, the native loss is a domain effect of the compression texture; if both stay high, the agent content is reduced.",
+    "Secondary: the same probes on the position-target and belief-path-decoder checkpoints as controls that the MLP probe does not exceed the linear one where the code is linear, and the untrained checkpoint as the random-feature baseline.",
+    "Either outcome is reported as measured; no gate is declared; nothing is relabelled."
+  ],
+  "snapshots": {
+    "untrained_seed1211_step0": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-v1/step_00000000",
+      "commit_oid": "5f8879c8bebc85a3e7d0479c1ba7a18f7523177b",
+      "model_safetensors_sha256": "499a8d52cc501943b91fb16f236ee34c87ce6aac3a19955e62db9997b6fc3d3c",
+      "step": 0,
+      "objective": {
+        "sigreg_weight": 0.09,
+        "proprio_weight": 1.0,
+        "pixel_weight": null,
+        "reconstruction_weight": null
+      }
+    },
+    "proprio_seed1211_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-v1/step_00001000",
+      "commit_oid": "22638780c1e549115255abf653ee918e63ae1074",
+      "model_safetensors_sha256": "a6983dc66e812508db994b240aeacea22ab5e7db444bd93b9a0f6d90602889b8",
+      "step": 1000,
+      "objective": {
+        "sigreg_weight": 0.09,
+        "proprio_weight": 1.0,
+        "pixel_weight": null,
+        "reconstruction_weight": null
+      }
+    },
+    "pixconv_seed1211_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-pixconv-v1/step_00001000",
+      "commit_oid": "d02e476cb7081877e424f94e3089dc389af19b37",
+      "model_safetensors_sha256": "29260afe8cbf9d5a8bff1182392180c02c47aa697db36f45dac6fc7110d19f91",
+      "step": 1000,
+      "objective": {
+        "sigreg_weight": 0.09,
+        "proprio_weight": 1.0,
+        "pixel_weight": 8.2,
+        "reconstruction_weight": null
+      }
+    },
+    "recon_seed1211_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-recon-v1/step_00001000",
+      "commit_oid": "e927026d1468162822e6ffb953154d501034772f",
+      "model_safetensors_sha256": "dbd762085db601323fd045bc47f17d7e29984dbdc0435b7255d636080e079491",
+      "step": 1000,
+      "objective": {
+        "sigreg_weight": 0.09,
+        "proprio_weight": 1.0,
+        "pixel_weight": 0.0,
+        "reconstruction_weight": 2800.0
+      }
+    }
+  },
+  "hf_repo": "private-checkpoint-store",
+  "native_source": {
+    "package": "stable-worldmodel",
+    "version": "0.0.6",
+    "verified_source_sha256": {
+      "stable_worldmodel/envs/pusht/env.py": "d8d0de35aaab5b846db4e79b0fbfd6b17375178cce40a25df5301c8030ca6d68",
+      "stable_worldmodel/spaces.py": "1c4346e3498c70ef0f4ea3f8320687e52fd601d973907703bdcc5f90bf09b220",
+      "stable_worldmodel/envs/utils.py": "38314dcabc556c954d64b1c2a1b558e32b48a0db092657dd745dcb960c9cf6f0",
+      "stable_worldmodel/policy.py": "37a55735dd169f5200c79b61b760664deb996e3704d416831a3dea12102b9e7a",
+      "stable_worldmodel/solver/cem.py": "d88c86dcd1bd1e6d89221ac22079a3efe296cc7566532de0d36605e2f1536050"
+    },
+    "complete_environment_lock": false
+  },
+  "torch": "2.11.0+cpu",
+  "native_mean_predictor_rms": {
+    "agent": 161.25793061721018,
+    "block": 122.08430417336308
+  },
+  "corpus_mean_predictor_rms": 137.2366485595703,
+  "corpus_frames": 917,
+  "native": {
+    "untrained_seed1211_step0": {
+      "pooled": {
+        "dimension": 192,
+        "agent_linear_rms": 160.13912263448503,
+        "agent_mlp_rms": 161.8656592557478,
+        "agent_mlp_best_epoch": 1,
+        "block_linear_rms": 59.459925112815164,
+        "block_mlp_rms": 63.13975411694952,
+        "block_mlp_best_epoch": 64
+      },
+      "embedding": {
+        "dimension": 192,
+        "agent_linear_rms": 159.6210955469415,
+        "agent_mlp_rms": 160.92733212686747,
+        "agent_mlp_best_epoch": 1,
+        "block_linear_rms": 60.63245714882296,
+        "block_mlp_rms": 60.418442314275936,
+        "block_mlp_best_epoch": 41
+      },
+      "fused": {
+        "dimension": 192,
+        "agent_linear_rms": 13.573152828891562,
+        "agent_mlp_rms": 2.1307813579714905,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 59.68187736346295,
+        "block_mlp_rms": 64.06737723924071,
+        "block_mlp_best_epoch": 222
+      },
+      "belief": {
+        "dimension": 192,
+        "agent_linear_rms": 6.187549648965416,
+        "agent_mlp_rms": 2.307576933657757,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 61.096390113540515,
+        "block_mlp_rms": 64.1318013934393,
+        "block_mlp_best_epoch": 296
+      }
+    },
+    "proprio_seed1211_step1000": {
+      "pooled": {
+        "dimension": 192,
+        "agent_linear_rms": 14.57664156670433,
+        "agent_mlp_rms": 9.684340988078327,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 69.3812621442417,
+        "block_mlp_rms": 78.97407566443219,
+        "block_mlp_best_epoch": 519
+      },
+      "embedding": {
+        "dimension": 192,
+        "agent_linear_rms": 14.078037046369193,
+        "agent_mlp_rms": 10.574743212816314,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 72.52767197047395,
+        "block_mlp_rms": 103.68167521690941,
+        "block_mlp_best_epoch": 579
+      },
+      "fused": {
+        "dimension": 192,
+        "agent_linear_rms": 2.155816236375833,
+        "agent_mlp_rms": 1.4144129976813002,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 70.26008778059568,
+        "block_mlp_rms": 100.43817260476364,
+        "block_mlp_best_epoch": 594
+      },
+      "belief": {
+        "dimension": 192,
+        "agent_linear_rms": 0.7419860843261789,
+        "agent_mlp_rms": 1.3991472312038502,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 74.71205302398765,
+        "block_mlp_rms": 111.14040588466294,
+        "block_mlp_best_epoch": 499
+      }
+    },
+    "pixconv_seed1211_step1000": {
+      "pooled": {
+        "dimension": 192,
+        "agent_linear_rms": 13.93544368703926,
+        "agent_mlp_rms": 9.825583138742557,
+        "agent_mlp_best_epoch": 590,
+        "block_linear_rms": 71.322169777804,
+        "block_mlp_rms": 70.3765081444894,
+        "block_mlp_best_epoch": 574
+      },
+      "embedding": {
+        "dimension": 192,
+        "agent_linear_rms": 13.777377244568896,
+        "agent_mlp_rms": 10.274914905540722,
+        "agent_mlp_best_epoch": 598,
+        "block_linear_rms": 72.69918351535595,
+        "block_mlp_rms": 100.93441980058067,
+        "block_mlp_best_epoch": 559
+      },
+      "fused": {
+        "dimension": 192,
+        "agent_linear_rms": 2.2551130652737843,
+        "agent_mlp_rms": 1.7726969696752317,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 72.30289035754645,
+        "block_mlp_rms": 102.71988837265238,
+        "block_mlp_best_epoch": 598
+      },
+      "belief": {
+        "dimension": 192,
+        "agent_linear_rms": 0.8596847405791427,
+        "agent_mlp_rms": 1.7829920581619276,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 74.46289948980538,
+        "block_mlp_rms": 103.67777545954561,
+        "block_mlp_best_epoch": 580
+      }
+    },
+    "recon_seed1211_step1000": {
+      "pooled": {
+        "dimension": 192,
+        "agent_linear_rms": 156.87701597505497,
+        "agent_mlp_rms": 159.2154159318691,
+        "agent_mlp_best_epoch": 2,
+        "block_linear_rms": 51.46400181373747,
+        "block_mlp_rms": 52.2401299284203,
+        "block_mlp_best_epoch": 27
+      },
+      "embedding": {
+        "dimension": 192,
+        "agent_linear_rms": 154.36495426368313,
+        "agent_mlp_rms": 135.3437854938048,
+        "agent_mlp_best_epoch": 88,
+        "block_linear_rms": 47.72677800072861,
+        "block_mlp_rms": 44.09701767263084,
+        "block_mlp_best_epoch": 148
+      },
+      "fused": {
+        "dimension": 192,
+        "agent_linear_rms": 13.834206422842179,
+        "agent_mlp_rms": 10.12104196070045,
+        "agent_mlp_best_epoch": 599,
+        "block_linear_rms": 45.9148856676871,
+        "block_mlp_rms": 48.400156312499924,
+        "block_mlp_best_epoch": 31
+      },
+      "belief": {
+        "dimension": 192,
+        "agent_linear_rms": 15.462108726160634,
+        "agent_mlp_rms": 12.504005793120111,
+        "agent_mlp_best_epoch": 417,
+        "block_linear_rms": 44.15810982528305,
+        "block_mlp_rms": 44.50825575367943,
+        "block_mlp_best_epoch": 43
+      }
+    }
+  },
+  "corpus": {
+    "untrained_seed1211_step0": {
+      "pooled": {
+        "dimension": 192,
+        "agent_linear_rms": 82.23772316734262,
+        "agent_mlp_rms": 83.46640912387174,
+        "agent_mlp_best_epoch": 17
+      },
+      "embedding": {
+        "dimension": 192,
+        "agent_linear_rms": 85.63761945524672,
+        "agent_mlp_rms": 84.36131978991138,
+        "agent_mlp_best_epoch": 35
+      },
+      "fused": {
+        "dimension": 192,
+        "agent_linear_rms": 9.955726491018018,
+        "agent_mlp_rms": 1.711213054004295,
+        "agent_mlp_best_epoch": 599
+      },
+      "belief": {
+        "dimension": 192,
+        "agent_linear_rms": 4.729812959427704,
+        "agent_mlp_rms": 1.7999043157973138,
+        "agent_mlp_best_epoch": 599
+      }
+    },
+    "proprio_seed1211_step1000": {
+      "pooled": {
+        "dimension": 192,
+        "agent_linear_rms": 14.55939684606867,
+        "agent_mlp_rms": 10.729574440163974,
+        "agent_mlp_best_epoch": 594
+      },
+      "embedding": {
+        "dimension": 192,
+        "agent_linear_rms": 13.955631843770025,
+        "agent_mlp_rms": 11.096239290234648,
+        "agent_mlp_best_epoch": 597
+      },
+      "fused": {
+        "dimension": 192,
+        "agent_linear_rms": 2.6376773947241015,
+        "agent_mlp_rms": 1.3331114804479878,
+        "agent_mlp_best_epoch": 599
+      },
+      "belief": {
+        "dimension": 192,
+        "agent_linear_rms": 0.7330075570494669,
+        "agent_mlp_rms": 1.3257143260252504,
+        "agent_mlp_best_epoch": 599
+      }
+    },
+    "pixconv_seed1211_step1000": {
+      "pooled": {
+        "dimension": 192,
+        "agent_linear_rms": 14.736762079916645,
+        "agent_mlp_rms": 10.891043221528497,
+        "agent_mlp_best_epoch": 599
+      },
+      "embedding": {
+        "dimension": 192,
+        "agent_linear_rms": 14.257227754648644,
+        "agent_mlp_rms": 11.26121489989138,
+        "agent_mlp_best_epoch": 599
+      },
+      "fused": {
+        "dimension": 192,
+        "agent_linear_rms": 2.64292529713275,
+        "agent_mlp_rms": 1.546778677906104,
+        "agent_mlp_best_epoch": 599
+      },
+      "belief": {
+        "dimension": 192,
+        "agent_linear_rms": 0.6277625441587442,
+        "agent_mlp_rms": 1.462879150206901,
+        "agent_mlp_best_epoch": 599
+      }
+    },
+    "recon_seed1211_step1000": {
+      "pooled": {
+        "dimension": 192,
+        "agent_linear_rms": 69.69340658186147,
+        "agent_mlp_rms": 68.86000364502681,
+        "agent_mlp_best_epoch": 52
+      },
+      "embedding": {
+        "dimension": 192,
+        "agent_linear_rms": 68.95539527906298,
+        "agent_mlp_rms": 64.0524605778887,
+        "agent_mlp_best_epoch": 478
+      },
+      "fused": {
+        "dimension": 192,
+        "agent_linear_rms": 9.660991984030378,
+        "agent_mlp_rms": 5.9628616248407535,
+        "agent_mlp_best_epoch": 599
+      },
+      "belief": {
+        "dimension": 192,
+        "agent_linear_rms": 8.608752205336877,
+        "agent_mlp_rms": 6.916357363183956,
+        "agent_mlp_best_epoch": 545
+      }
+    }
+  },
+  "interpretation": {
+    "schema_version": 1,
+    "date": "2026-09-13",
+    "run_id": "nonlinear-readout-v1",
+    "decision_key": "block_absent_nonlinearly_agent_content_reduced_in_reconstruction_code",
+    "native_mean_predictor_rms": {
+      "agent": 161.3,
+      "block": 122.1
+    },
+    "corpus_mean_predictor_rms": 137.2,
+    "corpus_frames": 917,
+    "table": {
+      "untrained_seed1211_step0": {
+        "pooled": {
+          "native_block_linear": 59.5,
+          "native_block_mlp": 63.1,
+          "native_agent_linear": 160.1,
+          "native_agent_mlp": 161.9,
+          "corpus_agent_linear": 82.2,
+          "corpus_agent_mlp": 83.5
+        },
+        "embedding": {
+          "native_block_linear": 60.6,
+          "native_block_mlp": 60.4,
+          "native_agent_linear": 159.6,
+          "native_agent_mlp": 160.9,
+          "corpus_agent_linear": 85.6,
+          "corpus_agent_mlp": 84.4
+        },
+        "fused": {
+          "native_block_linear": 59.7,
+          "native_block_mlp": 64.1,
+          "native_agent_linear": 13.6,
+          "native_agent_mlp": 2.1,
+          "corpus_agent_linear": 10.0,
+          "corpus_agent_mlp": 1.7
+        },
+        "belief": {
+          "native_block_linear": 61.1,
+          "native_block_mlp": 64.1,
+          "native_agent_linear": 6.2,
+          "native_agent_mlp": 2.3,
+          "corpus_agent_linear": 4.7,
+          "corpus_agent_mlp": 1.8
+        }
+      },
+      "proprio_seed1211_step1000": {
+        "pooled": {
+          "native_block_linear": 69.4,
+          "native_block_mlp": 79.0,
+          "native_agent_linear": 14.6,
+          "native_agent_mlp": 9.7,
+          "corpus_agent_linear": 14.6,
+          "corpus_agent_mlp": 10.7
+        },
+        "embedding": {
+          "native_block_linear": 72.5,
+          "native_block_mlp": 103.7,
+          "native_agent_linear": 14.1,
+          "native_agent_mlp": 10.6,
+          "corpus_agent_linear": 14.0,
+          "corpus_agent_mlp": 11.1
+        },
+        "fused": {
+          "native_block_linear": 70.3,
+          "native_block_mlp": 100.4,
+          "native_agent_linear": 2.2,
+          "native_agent_mlp": 1.4,
+          "corpus_agent_linear": 2.6,
+          "corpus_agent_mlp": 1.3
+        },
+        "belief": {
+          "native_block_linear": 74.7,
+          "native_block_mlp": 111.1,
+          "native_agent_linear": 0.7,
+          "native_agent_mlp": 1.4,
+          "corpus_agent_linear": 0.7,
+          "corpus_agent_mlp": 1.3
+        }
+      },
+      "pixconv_seed1211_step1000": {
+        "pooled": {
+          "native_block_linear": 71.3,
+          "native_block_mlp": 70.4,
+          "native_agent_linear": 13.9,
+          "native_agent_mlp": 9.8,
+          "corpus_agent_linear": 14.7,
+          "corpus_agent_mlp": 10.9
+        },
+        "embedding": {
+          "native_block_linear": 72.7,
+          "native_block_mlp": 100.9,
+          "native_agent_linear": 13.8,
+          "native_agent_mlp": 10.3,
+          "corpus_agent_linear": 14.3,
+          "corpus_agent_mlp": 11.3
+        },
+        "fused": {
+          "native_block_linear": 72.3,
+          "native_block_mlp": 102.7,
+          "native_agent_linear": 2.3,
+          "native_agent_mlp": 1.8,
+          "corpus_agent_linear": 2.6,
+          "corpus_agent_mlp": 1.5
+        },
+        "belief": {
+          "native_block_linear": 74.5,
+          "native_block_mlp": 103.7,
+          "native_agent_linear": 0.9,
+          "native_agent_mlp": 1.8,
+          "corpus_agent_linear": 0.6,
+          "corpus_agent_mlp": 1.5
+        }
+      },
+      "recon_seed1211_step1000": {
+        "pooled": {
+          "native_block_linear": 51.5,
+          "native_block_mlp": 52.2,
+          "native_agent_linear": 156.9,
+          "native_agent_mlp": 159.2,
+          "corpus_agent_linear": 69.7,
+          "corpus_agent_mlp": 68.9
+        },
+        "embedding": {
+          "native_block_linear": 47.7,
+          "native_block_mlp": 44.1,
+          "native_agent_linear": 154.4,
+          "native_agent_mlp": 135.3,
+          "corpus_agent_linear": 69.0,
+          "corpus_agent_mlp": 64.1
+        },
+        "fused": {
+          "native_block_linear": 45.9,
+          "native_block_mlp": 48.4,
+          "native_agent_linear": 13.8,
+          "native_agent_mlp": 10.1,
+          "corpus_agent_linear": 9.7,
+          "corpus_agent_mlp": 6.0
+        },
+        "belief": {
+          "native_block_linear": 44.2,
+          "native_block_mlp": 44.5,
+          "native_agent_linear": 15.5,
+          "native_agent_mlp": 12.5,
+          "corpus_agent_linear": 8.6,
+          "corpus_agent_mlp": 6.9
+        }
+      }
+    },
+    "reconstruction_block_present_below_30_by_mlp": {
+      "pooled": false,
+      "embedding": false,
+      "fused": false,
+      "belief": false
+    },
+    "reading": [
+      "The block is not in the reconstruction code nonlinearly either: the MLP probe reads it out at 52, 44, 48 and 45 canvas units from the pooled feature, embedding, fused input and belief, the same as the linear probe (52, 48, 46, 44) and above the predeclared threshold of 30; the untrained checkpoint gives 60 to 64 with either probe. The block-goal control evaluation is therefore not run on this checkpoint.",
+      "The agent content of the reconstruction code is reduced, not merely hidden: the MLP reads the agent from the pooled feature and embedding at 159 and 135 canvas units on native renders (untrained 162 and 161) and at 69 and 64 on corpus frames (linear 70 and 69), while the position-target checkpoint gives 10 and 11 on both. The corpus-to-native gap (64 against 135 at the embedding) is a domain effect on top: the reconstruction features respond to the corpus's compression texture.",
+      "The controls behave: where the code is linear the MLP matches or slightly improves the linear probe (position-target agent 14 to 10 at the pooled feature; fused and belief at 1 to 2 through proprioception for every checkpoint) and does not exceed it for the block (it overfits to 100 at the embedding and belief of the position-target and belief-path-decoder checkpoints, above the linear 73 to 75), so the absence of block content is not a probe limitation at this budget.",
+      "Read together with the reconstruction pilot: the decoder that reached the encoder learned a code that is input-dependent and reconstructs the frame to half the mean-frame error, but that code locates neither object; whatever it renders is not a linearly or nonlinearly decodable object position. The autoencoding branch at this weight and budget trades the position code for something that is not the block."
+    ],
+    "limits": [
+      "An MLP with two hidden layers of 256 on 480 fitting frames bounds nonlinearly decodable content from below; the reconstruction was still improving at update 1,000, so a longer schedule could change the code, which this line does not extend to rescue a result.",
+      "The corpus carries no block labels; the compression-domain effect is measured for the agent only."
+    ],
+    "next_step_candidates": [
+      {
+        "id": "T28",
+        "recommended": true,
+        "summary": "single change on the reconstruction pipeline: a foreground-weighted reconstruction loss (each pixel weighted by its deviation from the batch mean frame, normalized), so that the objects rather than the background and compression texture carry the loss, at the same parity rule; predeclared readings as in the reconstruction pilot plus these probes"
+      },
+      {
+        "id": "T28-alt",
+        "recommended": false,
+        "summary": "the reconstruction weight lowered tenfold (280) to look for coexistence with the position code; the block content at 2,800 was already below threshold, so a lower weight is expected to hold less"
+      }
+    ]
+  },
+  "provenance": {
+    "registration_sha256": "2c840ebddbef5a7888a8504bdb27a1f3168b0b51ed1433a0139d15e76e1703d8",
+    "registration_preceded_outcomes": true,
+    "result_sha256": "7e9d2cfd736628cae1194ebf939c5eda574a3bf249c3b776c63ac58f7f3dbfd9",
+    "script_sha256": "aaba31adce06ec7c60bc0dba068471fe0215891df6765191d1ef8369ed727038",
+    "tensor_files_copied_to_workstation": true,
+    "gpu_sessions": 0
+  },
+  "boundaries": [
+    "An MLP probe on 480 fitting frames per stage bounds nonlinearly decodable content from below at this budget; a larger probe or more frames could decode more.",
+    "The corpus carries no block labels, so block content is probed on native renders only.",
+    "The linear probe's strength and the MLP's epoch are selected optimistically on held-out or inner-validation data, identically for every stage and checkpoint; comparisons across checkpoints and probes are the reading.",
+    "Every earlier result keeps its status; this diagnostic relabels nothing and declares no gate."
+  ]
+}

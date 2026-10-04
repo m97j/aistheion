@@ -1,0 +1,4126 @@
+{
+  "schema": "aistheion.goal-contact-audit.public.v1",
+  "unit": "T40",
+  "date": "2026-09-13",
+  "status": "measured_developer_diagnosis",
+  "protocol": {
+    "id": "sensorimotor-v1",
+    "version": "draft-2026-09-11.8",
+    "gate_change": false
+  },
+  "registration_sha256": "27d3f8c86c953d741100a125a029a9aac2a280e9c5cee9cd4815d3e625c3b074",
+  "amendment_sha256": "51aa732f6b371fd4753eb873ff9bd1248464682087d73799ad41b989e7b118a6",
+  "prior_failed_registration_sha256": "2273ea9c4e4e2ce030dc70798d95028b753f8822f029bac7cc7c06ae7e935e2d",
+  "raw_sha256": {
+    "goal_cost_v2.json": "2d01a42036e5ce96ddd609595ab835a28fd5f55567868408ccc816a700610ed2",
+    "corpus_contact_v2.json": "39bc21b3f0d9d5b9940075e2e5fd3b78ff5c06220d218961b2c23083e07fbd12"
+  },
+  "prior_contact_raw_sha256": "b21bb0203394bdb510832f7aa33417f38e5b4bf13bc16a823fac61c9f8ce5053",
+  "source_sha256": {
+    "src/sensorimotor_lab/campaign.py": "612707196b9d206622f6354e3566d658e4d121c4735774c4afe0ad3efe0efeb7",
+    "src/sensorimotor_lab/contracts.py": "f0f1fdf23055d7c9823fc75308847888e8ed6e5eb813e42e9cb2cd372c962ca5",
+    "src/sensorimotor_lab/data.py": "7e41f7567b6f5868d2c716d8e1b4cbf7987fc868134bbe34dfa7f555907b2d9f",
+    "src/sensorimotor_lab/engine.py": "90853637e2a643925b9e63730cf4963d2384a3a8cc58ece6e210ef665b4d9223",
+    "src/sensorimotor_lab/evaluate.py": "de1278ac15d69d697ccaa7d6ed24bedfd6543e5ffdc0e3979f7c8494c44ffe5c",
+    "src/sensorimotor_lab/fixtures.py": "ef4f0d5ba8b83ce03cacde03be33c7ad0e8b3c384dec6e1c7bd7df5acec8e1a3",
+    "src/sensorimotor_lab/model.py": "89f16444e307128f411bd123af0f43fee41bf19fd5e6c98d5bf9d6e5df6a4df0",
+    "src/sensorimotor_lab/planning.py": "5583bcc498bfeb2073ee05b2e6df40f291686be01086e66457a1a27b4fe4d53a",
+    "src/sensorimotor_lab/po_manifest.py": "babfe50ad1fd4919ba73d2812f8838c076b0e43b494beb09bc86824f719ec1ee",
+    "src/sensorimotor_lab/__init__.py": "de1396af993363d3b8865c4cfa61ba4a45ac7c33ea4caf0a0b4f39695196b864",
+    "src/sensorimotor_lab/baselines/lewm_training.py": "c97d086d841097fd26f8550c64e68f56b99c754df54a206e14a8ac51243b54c9",
+    "src/sensorimotor_lab/baselines/__init__.py": "d2d26667d7671270c3dff843d6d38b67b83bab90937cb8849eaa7ef95bf6c0da",
+    "src/sensorimotor_lab/control/cost_diagnostics.py": "bbab5deed0a3bbef0030d45d845ede4c25095cd1a72d9078d395be67e3410e14",
+    "src/sensorimotor_lab/control/latent_mpc.py": "2022a0790a14ed0934fe350e6923660c50bb112fb7746b6b1b590d80d367a486",
+    "src/sensorimotor_lab/control/visual_push.py": "1a9d207f64e1bf5bd4e550cffa6c2a7193fa3716eb64a934b53f05e3b8952bbf",
+    "src/sensorimotor_lab/control/visual_push_filled.py": "589ef32600a17dab0bef5adf61e2dba80652f6bb8b1fa5efc64000011649fd89",
+    "src/sensorimotor_lab/control/__init__.py": "30755a24b39f324fe55cb4dff306eb1ea29b3be80c4f8b30cc04aa2b331a593c",
+    "src/sensorimotor_lab/diagnostics/goal_cost.py": "312231607148f80d30511c082c0915b92227b942e03b0b8877a7375a674bc6e5",
+    "src/sensorimotor_lab/diagnostics/visual_contact.py": "ba56790d5b088c8ac516003d39b2dcf9a748048cc3d940c88a2cc7433fb83664",
+    "src/sensorimotor_lab/diagnostics/__init__.py": "3388d0ffd418a7020f23ef2415cb65a177bc29eae1a7ba9469c71cc6a1fa0b96",
+    "src/sensorimotor_lab/environments/lewm_cem.py": "7e4762f643f9fbf767017b11b2c203198b2c2fffb5bd2e2bbb9824afd9c0c948",
+    "src/sensorimotor_lab/environments/po_audit.py": "6b18f5ec4cbb1d4b524c838f309569dc29823c134f2fefcae8fae6dcff289f32",
+    "src/sensorimotor_lab/environments/po_clock.py": "519b8699be9e13428bc516b6b61e2f9e03c349c338495308c71dd36a07dbee89",
+    "src/sensorimotor_lab/environments/po_policy.py": "fbde38a94347695a1ee482bd51f10c05cf394173fafe004efe383cf3a7cca269",
+    "src/sensorimotor_lab/environments/po_pusht.py": "c9c586fe9bf24eec9dbd98366a1a3b5b020e3bb5aa9268958f6593cec0ecdec9",
+    "src/sensorimotor_lab/environments/po_reachability.py": "98f3d161be35ec64c921442820e9b9c19580c60c85e55263c57b3fdc57c6ab54",
+    "src/sensorimotor_lab/environments/po_visibility.py": "882545dcf9fde94f58b224d2afda0ced80737d3c05e3789aa64664f2383ca0c2",
+    "src/sensorimotor_lab/environments/pusht.py": "34fa7803ebdbbec11c696e8ffe7bc956423b12d6602e8bb53688d1692f333308",
+    "src/sensorimotor_lab/environments/__init__.py": "4dda0762053d8ecfb09e3c363dfd5a151f04036561b2721bade7a5c7b55e33ff",
+    "src/sensorimotor_lab/layers/attention.py": "f134112b8d1c55ae0435d66752d1a7c86d17466cd4c40748bbc9b55bcc3080c1",
+    "src/sensorimotor_lab/layers/block.py": "42a519ff176f4f3f0d3bc28cec748ceb04ed4b6c8a090867ba82ede96518dad0",
+    "src/sensorimotor_lab/layers/feedforward.py": "9c7123d8fe6355b991e3640bd417d3f4a7a4ce615d524a84a9662f79d371303c",
+    "src/sensorimotor_lab/layers/gated_delta.py": "3580379816c69310bed3bfd0fda44d4f9f1177be3f5eff491a05571f14685c22",
+    "src/sensorimotor_lab/layers/normalization.py": "c83354d4dd7ded8dbfbc7fefa3c877b4fe709b7c2ab56d571aaf442e04e7ce17",
+    "src/sensorimotor_lab/layers/__init__.py": "c37044bc51b6b3be97e742e99ca8abc1fc2d72c108d0d41d4195c31327307180",
+    "src/sensorimotor_lab/models/configuration.py": "13075f91eb19bb83b3ab9f6d105263b43429ae9097d8e54da678640c8db25547",
+    "src/sensorimotor_lab/models/fusion.py": "cee7506f3a1be081d29a2ddfb57839c558e3c00936653a877d5443b123c49373",
+    "src/sensorimotor_lab/models/objectives.py": "ca757e8a440474b87cd0acea45bf8b0a7f44e816d69ed343e340d80246d291be",
+    "src/sensorimotor_lab/models/predictive.py": "1ec40cc91be6d3caead01ff5cf418e8910e83be0a04d426479b7704134d24f6d",
+    "src/sensorimotor_lab/models/sensorimotor.py": "8a015aec3e6a075bc0a9f17768619de2c844c26cb06cec620dc773079df0770b",
+    "src/sensorimotor_lab/models/temporal.py": "9e005b5eca43e2e0c06df66c03e71117ad34c555a5c765869275adc36735190b",
+    "src/sensorimotor_lab/models/vision.py": "d8604d13074370765218ebf9a185bac93ac5d848eaec106f1dad1a2e31760878",
+    "src/sensorimotor_lab/models/__init__.py": "66355c321c2cb4f203a3d64b09e1c67573ac44a641d8afb6f2fc60ecc67e9aa2",
+    "src/sensorimotor_lab/remote/bundle.py": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
+    "src/sensorimotor_lab/remote/colab.py": "e1eedb4e800d8e1e84fa84166477a64fa944134d97698fe708be5d286f9a39e4",
+    "src/sensorimotor_lab/remote/metadata.py": "13701a0d0c866a430940b20cac42f26631bfa3a0e54b3d33194b1697ecd5b6a4",
+    "src/sensorimotor_lab/remote/__init__.py": "e739543d7c595e8ef1833e86adad6f6e4bc7c1034c59adfa1cc50c18282aba59",
+    "src/sensorimotor_lab/training/checkpoints.py": "b1d4e4ab9050c09ebd255c9d0739ffe42c789c1681f8b2d1654844b8c97a66f1",
+    "src/sensorimotor_lab/training/engine.py": "d8947cca2dd68f0a7057b6478147c9dbe20719870a1373834117316c94dff03b",
+    "src/sensorimotor_lab/training/run.py": "64d6ac3b09eaf92eee1f07d852f097f36606419a43c9edb17f4d4dc5a952d019",
+    "src/sensorimotor_lab/training/tracking.py": "99d0bc99e29f17d6fc7c6c22bdca71c84c1b79d30a2c6ed2b50d6f7b9fbfeadf",
+    "src/sensorimotor_lab/training/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "configs/mechanism_confirmation_candidate.json": "9e39f8cac4ce3a1c03ad661ac0f8828bbfab1c8995ba13ff3a07ea1f5db2c2fd",
+    "configs/mechanism_developer.json": "d9b4371b3dd9fa938128d8cc22ee77217c787422b15afe535eba93f26ed34fc6",
+    "configs/mechanism_large_capacity_candidate.json": "934de28dd738a1840e86c8cd0b4afb377d4832182dee409534ff649f2aef929e",
+    "configs/mechanism_medium.json": "06afaf62f2672225452ea2b600e41a9dddc62d19d508f5dbf27fa9d1687c3ce0",
+    "configs/train.yaml": "b56e869021cc0a48e9b22935839704f48cffe4b5ed3c801e7b5592f101cfa17a",
+    "configs/checkpoint/hub.yaml": "580de5020ea06cf6df1854024ba6efa78fc41af59ea216cfe456793de527ed1f",
+    "configs/checkpoint/local.yaml": "90fb5b9065ec8d937360be1f047c6059623e5c0c2bf6d983c20349465522adf0",
+    "configs/data/po_developer.yaml": "06e9be9eb335b4c793ab1da173834dccefaee36a52b6e1783b657e51c38a922f",
+    "configs/data/pusht206_learning.yaml": "57be8cae37c0628bc960d9a45f01fdb4625afdabfb7bb76452422896b3a62f37",
+    "configs/data/pusht_local.yaml": "1e6f3050406a41662df8dc9a2aae126c7693ad85b8aa2d86b452280a228a1012",
+    "configs/evaluation/contact_developer_v1.json": "943573261cfe12a25e58b7b78057bde01fc78496f83e584c626554edb1a9b861",
+    "configs/model/hybrid.yaml": "a1594bee9454c29f08c1072b01812afacfeea869b07343bede210d05cd9816f5",
+    "configs/model/po_developer.yaml": "735244f1e342cfd1d98ea3a796bc5668c8cee4eee1b748401bab1ffdbc67a735",
+    "configs/model/predictive_small.yaml": "6f9d7028a2ec93c7cf6a38dc366f892800eeb813c4350ab3ea005df5fdbce0b3",
+    "configs/model/reference.yaml": "cfbc9aa052e69a91c28da9e42a57bb95cad4558ff6ac1eef3e5edc2ac0b272bc",
+    "configs/objective/latent_sigreg.yaml": "9d989c7857056d1e46c342e36829456fec886ec05a3eaf850e2ffc59be5dc038",
+    "configs/objective/latent_sigreg_variance.yaml": "74fbfd950191b28d657974975c875038b2caf101e8f6a4618f60afe1adc0dd6a",
+    "configs/objective/pixel.yaml": "e8ea6cf4269c400fda78683cf37ca89e9d71685cc7583f4ffb2261d96f8663b0",
+    "configs/stage/behavior_cloning.yaml": "05e1c1dd9dc9697e89f4bc5f0b0df0173c852209125678c7aa18383337e2daae",
+    "configs/stage/joint_debug.yaml": "ad2d639034a79aee755fb36aecd32bb475242678aad559fbc7cc32e5bcf636eb",
+    "configs/stage/latent_joint.yaml": "b3360d2581d9c8e8c35754ad6494ed6abd5e561b4f8b2a214bfa924f31ef3fdf",
+    "configs/stage/latent_pretrain.yaml": "12f62b8f39ac0f8323a9285f00ed27be2d580cf0fe1d1ff2993f9128025bcd39",
+    "configs/stage/predictive_debug.yaml": "a2e066be72c355b10175ba043b8f7fdb70bae8454a4fd98b61e97225e6b24da4",
+    "configs/tracking/disabled.yaml": "2ffde74c12c13c5d7a888067ac2024c50778af392c1e045b31de809b8e5d06a7",
+    "configs/tracking/offline.yaml": "37b75a515214433baaaefc5e800748ab45337bccc25d80ee810217c936729e2c",
+    "configs/tracking/online.yaml": "d40bc5258f1833b340c936668da0da4af4198738346e4968379d60ba717b835e",
+    "scripts/diagnose_task_goal_cost.py": "150a42954f48d47bba8bfa2af779526269fe1fcc384c9cdc30aecd1e9ac18cc1",
+    "scripts/audit_contact_coverage.py": "2fa80d0f108a5579f33582650c9b7f640b18c143e26b2b6212633ae40e5ae073",
+    "scripts/diagnose_control_costs.py": "9084767312a80d1ba21f72da4ba00660f2c4448d07228f5d2fff2bf46fa1ab84",
+    "tests/test_goal_contact_diagnostics.py": "ac66109212e4c4551d8984cd6c6a5d042d880946b39a551f648ef6156817b805",
+    "work/native_cpu_20260911/run.py": "353a952b00827560864e9f11ccb51d57a4901d6288e9d24428a807fac9edbc89"
+  },
+  "data_identity": {
+    "source_dataset": "lerobot/pusht",
+    "source_revision": "7628202a2180972f291ba1bc6723834921e72c19",
+    "gym_pusht_source_revision": "2bdbcc8bda9845f1f822b24bf2a67d61b69605b0",
+    "manifest_file_sha256": "d34472d51b2b8fe9909caab571224f127d37b4f74b7fb44786f27981b8a16fa8",
+    "canonical_manifest_sha256": "c226893e1430b10189b38b5bc7da9d36ee3e77515532b24ed1297f5f1b7d9675",
+    "train_window_index_sha256": "ebf21a507956d882ac5db01ddbc40a0a9dddb4fd25163d917c5aaf63bc10f88b",
+    "arrays_opened_split": "train",
+    "dev_test_arrays_opened": false,
+    "contact_labels_available": false
+  },
+  "checkpoints": {
+    "T35": {
+      "run_name": "public-latent-embpos-v1",
+      "step": 1000,
+      "training_seed": 1211,
+      "parameters": 13121209,
+      "embedding_proprio_weight": 1,
+      "files_sha256": {
+        "model.safetensors": "76637dd8f92171732e1055da26f31091ab983200239684dc1141df26ee6d2526",
+        "manifest.json": "2581280f12c91309d404fa6d641a903845cf19cefa510c333bebfe0ed1747be8",
+        "config.json": "73c6bdd8caa0ef8a4184436b671323995a996d10a0ba6a08a0c162346440dc0a",
+        "trainer_state.pt": "dc100dca28336436f3b4915e97f3ee3eb9f11f4fe1c7d9944024a5024024409b"
+      }
+    },
+    "T36": {
+      "run_name": "public-latent-embpos10-v1",
+      "step": 1000,
+      "training_seed": 1211,
+      "parameters": 13121209,
+      "embedding_proprio_weight": 10,
+      "files_sha256": {
+        "model.safetensors": "179ff9217745d902c51756642ec05564fea381b5760d607f1feac2f180d63e7b",
+        "manifest.json": "92fe11968c3549f3ef843b17c205f34e8c61d5181e58ac7e171d6b3af8ffb78f",
+        "config.json": "e49abb1d73513bc9fa4db7209c663295cd8f3c78718e55f8c5d369a5bf0216e8",
+        "trainer_state.pt": "25b509f5bd15627306f180a8723808584e84f714f39b56e6d3040022ed4f0da5"
+      }
+    }
+  },
+  "goal_summary": {
+    "goal_cost": {
+      "all": {
+        "cases": 24,
+        "models": {
+          "T35": {
+            "original_goal": {
+              "cases": 24,
+              "median_physical_spearman": 0.532307109629233,
+              "mean_regret": 1.1505014351497727,
+              "mean_selected_distance": 10.556220073791874
+            },
+            "render_only": {
+              "cases": 24,
+              "median_physical_spearman": 0.528923839085623,
+              "mean_regret": 1.1505014351497727,
+              "mean_selected_distance": 10.556220073791874
+            },
+            "agent_matched_goal": {
+              "cases": 24,
+              "median_physical_spearman": 0.8576868910404576,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 9.4057186386421
+            },
+            "agent_fixed_scene": {
+              "cases": 24,
+              "median_physical_spearman": 0.8711632599109038,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 9.4057186386421
+            }
+          },
+          "T36": {
+            "original_goal": {
+              "cases": 24,
+              "median_physical_spearman": 0.4875336838146651,
+              "mean_regret": 14.51843590278468,
+              "mean_selected_distance": 23.924154541426777
+            },
+            "render_only": {
+              "cases": 24,
+              "median_physical_spearman": 0.48772090968556797,
+              "mean_regret": 14.51843590278468,
+              "mean_selected_distance": 23.924154541426777
+            },
+            "agent_matched_goal": {
+              "cases": 24,
+              "median_physical_spearman": 0.8279564913504507,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 9.4057186386421
+            },
+            "agent_fixed_scene": {
+              "cases": 24,
+              "median_physical_spearman": 0.8708642028534026,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 9.4057186386421
+            }
+          }
+        },
+        "render_overlap_candidates": 20
+      },
+      "near_reset": {
+        "cases": 12,
+        "models": {
+          "T35": {
+            "original_goal": {
+              "cases": 12,
+              "median_physical_spearman": 0.7774876377783974,
+              "mean_regret": 1.430122143284608,
+              "mean_selected_distance": 5.6378407212629185
+            },
+            "render_only": {
+              "cases": 12,
+              "median_physical_spearman": 0.7774876377783974,
+              "mean_regret": 1.430122143284608,
+              "mean_selected_distance": 5.6378407212629185
+            },
+            "agent_matched_goal": {
+              "cases": 12,
+              "median_physical_spearman": 0.9167195821848757,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 4.2077185779783095
+            },
+            "agent_fixed_scene": {
+              "cases": 12,
+              "median_physical_spearman": 0.9427631114070492,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 4.2077185779783095
+            }
+          },
+          "T36": {
+            "original_goal": {
+              "cases": 12,
+              "median_physical_spearman": 0.7997327790250993,
+              "mean_regret": 17.23343921194139,
+              "mean_selected_distance": 21.4411577899197
+            },
+            "render_only": {
+              "cases": 12,
+              "median_physical_spearman": 0.7999345919815806,
+              "mean_regret": 17.23343921194139,
+              "mean_selected_distance": 21.4411577899197
+            },
+            "agent_matched_goal": {
+              "cases": 12,
+              "median_physical_spearman": 0.9082026657927775,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 4.2077185779783095
+            },
+            "agent_fixed_scene": {
+              "cases": 12,
+              "median_physical_spearman": 0.9421179149677734,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 4.2077185779783095
+            }
+          }
+        },
+        "render_overlap_candidates": 20
+      },
+      "approach_prefix": {
+        "cases": 12,
+        "models": {
+          "T35": {
+            "original_goal": {
+              "cases": 12,
+              "median_physical_spearman": 0.2515685916483653,
+              "mean_regret": 0.8708807270149374,
+              "mean_selected_distance": 15.474599426320827
+            },
+            "render_only": {
+              "cases": 12,
+              "median_physical_spearman": 0.24690200794244932,
+              "mean_regret": 0.8708807270149374,
+              "mean_selected_distance": 15.474599426320827
+            },
+            "agent_matched_goal": {
+              "cases": 12,
+              "median_physical_spearman": 0.4676295614753424,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 14.603718699305889
+            },
+            "agent_fixed_scene": {
+              "cases": 12,
+              "median_physical_spearman": 0.48354925899217754,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 14.603718699305889
+            }
+          },
+          "T36": {
+            "original_goal": {
+              "cases": 12,
+              "median_physical_spearman": 0.1673334876982926,
+              "mean_regret": 11.803432593627967,
+              "mean_selected_distance": 26.407151292933857
+            },
+            "render_only": {
+              "cases": 12,
+              "median_physical_spearman": 0.1720000714042086,
+              "mean_regret": 11.803432593627967,
+              "mean_selected_distance": 26.407151292933857
+            },
+            "agent_matched_goal": {
+              "cases": 12,
+              "median_physical_spearman": 0.47682610790291147,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 14.603718699305889
+            },
+            "agent_fixed_scene": {
+              "cases": 12,
+              "median_physical_spearman": 0.48354925899217754,
+              "mean_regret": 0.0,
+              "mean_selected_distance": 14.603718699305889
+            }
+          }
+        },
+        "render_overlap_candidates": 0
+      }
+    },
+    "native_proxy_confusion": {
+      "20": {
+        "contact": {
+          "tp": 354,
+          "fp": 314,
+          "tn": 364,
+          "fn": 0
+        },
+        "contact_and_body_translation5": {
+          "tp": 247,
+          "fp": 13,
+          "tn": 761,
+          "fn": 11
+        }
+      },
+      "25": {
+        "contact": {
+          "tp": 354,
+          "fp": 314,
+          "tn": 364,
+          "fn": 0
+        },
+        "contact_and_body_translation5": {
+          "tp": 247,
+          "fp": 15,
+          "tn": 759,
+          "fn": 11
+        }
+      },
+      "35": {
+        "contact": {
+          "tp": 354,
+          "fp": 341,
+          "tn": 337,
+          "fn": 0
+        },
+        "contact_and_body_translation5": {
+          "tp": 253,
+          "fp": 15,
+          "tn": 759,
+          "fn": 5
+        }
+      }
+    }
+  },
+  "nonoverlap_summary": {
+    "T35": {
+      "original_goal": {
+        "median_physical_spearman": 0.5170037458872947,
+        "mean_regret": 1.2423333715566232,
+        "mean_selected_distance": 16.89047990908912
+      },
+      "render_only": {
+        "median_physical_spearman": 0.5136204753436847,
+        "mean_regret": 1.2423333715566232,
+        "mean_selected_distance": 16.89047990908912
+      },
+      "agent_matched_goal": {
+        "median_physical_spearman": 0.8457682038423523,
+        "mean_regret": 0.10512468153312415,
+        "mean_selected_distance": 15.753271219065622
+      },
+      "agent_fixed_scene": {
+        "median_physical_spearman": 0.8604443160336047,
+        "mean_regret": 1.924386576016938e-15,
+        "mean_selected_distance": 15.648146537532499
+      }
+    },
+    "T36": {
+      "original_goal": {
+        "median_physical_spearman": 0.4595254258289496,
+        "mean_regret": 8.276008003894281,
+        "mean_selected_distance": 23.924154541426777
+      },
+      "render_only": {
+        "median_physical_spearman": 0.4597282660028248,
+        "mean_regret": 8.276008003894281,
+        "mean_selected_distance": 23.924154541426777
+      },
+      "agent_matched_goal": {
+        "median_physical_spearman": 0.8133367966730004,
+        "mean_regret": 0.4163511662768579,
+        "mean_selected_distance": 16.064497703809355
+      },
+      "agent_fixed_scene": {
+        "median_physical_spearman": 0.8601183468012625,
+        "mean_regret": 0.0,
+        "mean_selected_distance": 15.648146537532497
+      }
+    }
+  },
+  "goal_effects": {
+    "T35": {
+      "original_cost_max_error": 5.9371814131736755e-08,
+      "render_feature_discrepancy_max": 8.519520633853972e-05,
+      "render_cost_delta_max": 0.012205123901367188,
+      "signed_agent_effect_median": 0.0518612265586853,
+      "signed_agent_effect_negative_count": 280,
+      "interaction_mean": 0.00727853136488492,
+      "agent_only_mean": 0.05073283173906773,
+      "decomposition_error_max": 2.384185791015625e-07
+    },
+    "T36": {
+      "original_cost_max_error": 2.9802322387695312e-08,
+      "render_feature_discrepancy_max": 0.001013187225908041,
+      "render_cost_delta_max": 0.008945196866989136,
+      "signed_agent_effect_median": 0.053025754168629646,
+      "signed_agent_effect_negative_count": 195,
+      "interaction_mean": 0.004274200379803401,
+      "agent_only_mean": 0.05284371736514757,
+      "decomposition_error_max": 2.384185791015625e-07
+    }
+  },
+  "render_fidelity": {
+    "candidates": 1032,
+    "nonexact_static_frames": 66,
+    "max_changed_pixels": 1,
+    "max_rgb_rmse_byte_scale": 0.9854629129387761
+  },
+  "corpus_summary": {
+    "episodes": 144,
+    "frames": 18451,
+    "transitions": 18307,
+    "window_count": 2085,
+    "thresholds": {
+      "20": {
+        "found_frames": 18451,
+        "all_H4": {
+          "intervals": 17875,
+          "valid": 17875,
+          "near": 17193,
+          "motion": 7393,
+          "near_and_motion": 7392
+        },
+        "unique_exposed_H4": {
+          "intervals": 17400,
+          "valid": 17400,
+          "near": 16721,
+          "motion": 7148,
+          "near_and_motion": 7147
+        },
+        "window_weighted_H4": {
+          "intervals": 27105,
+          "valid": 27105,
+          "near": 26090,
+          "motion": 11389,
+          "near_and_motion": 11388
+        },
+        "motion10_all_H4": {
+          "intervals": 17875,
+          "valid": 17875,
+          "near": 17193,
+          "motion": 5298,
+          "near_and_motion": 5298
+        }
+      },
+      "25": {
+        "found_frames": 18451,
+        "all_H4": {
+          "intervals": 17875,
+          "valid": 17875,
+          "near": 17658,
+          "motion": 7304,
+          "near_and_motion": 7304
+        },
+        "unique_exposed_H4": {
+          "intervals": 17400,
+          "valid": 17400,
+          "near": 17183,
+          "motion": 7065,
+          "near_and_motion": 7065
+        },
+        "window_weighted_H4": {
+          "intervals": 27105,
+          "valid": 27105,
+          "near": 26783,
+          "motion": 11259,
+          "near_and_motion": 11259
+        },
+        "motion10_all_H4": {
+          "intervals": 17875,
+          "valid": 17875,
+          "near": 17658,
+          "motion": 5301,
+          "near_and_motion": 5301
+        }
+      },
+      "35": {
+        "found_frames": 18451,
+        "all_H4": {
+          "intervals": 17875,
+          "valid": 17875,
+          "near": 17865,
+          "motion": 7301,
+          "near_and_motion": 7301
+        },
+        "unique_exposed_H4": {
+          "intervals": 17400,
+          "valid": 17400,
+          "near": 17390,
+          "motion": 7062,
+          "near_and_motion": 7062
+        },
+        "window_weighted_H4": {
+          "intervals": 27105,
+          "valid": 27105,
+          "near": 27095,
+          "motion": 11241,
+          "near_and_motion": 11241
+        },
+        "motion10_all_H4": {
+          "intervals": 17875,
+          "valid": 17875,
+          "near": 17865,
+          "motion": 5263,
+          "near_and_motion": 5263
+        }
+      }
+    }
+  },
+  "verification": {
+    "status": "pass",
+    "scoped_tests_passed": 68,
+    "independent_file_pins": 242,
+    "independent_goal_scores": 384,
+    "independent_episode_threshold_exposure_groups": 1728,
+    "fresh_process_trajectories": 8,
+    "fresh_process_native_steps": 32,
+    "fresh_process_static_counterfactual_frames": 24
+  },
+  "elapsed_seconds": {
+    "goal": 133.36708760261536,
+    "corpus": 11.430161952972412
+  },
+  "resource_use": {
+    "gpu_allocations": 0,
+    "new_training_runs": 0,
+    "new_tensor_transfers": 0
+  },
+  "limitations": [
+    "Oracle scene edits are evaluator-only and cannot be provided to a planner.",
+    "Realized-image cost rankings are not closed-loop control or predicted-feature performance.",
+    "Native visual-proxy calibration does not establish compressed-corpus contact accuracy.",
+    "Full-bank zero regret is relative to a finite set of candidates, not goal success.",
+    "Cases are developer-selected; correlated candidates and overlapping training windows are not independent observations.",
+    "No scientific gate, final data or compute freeze, strong baseline or PO memory benefit is established."
+  ],
+  "next_unit": {
+    "id": "T41",
+    "status": "planned_not_run",
+    "candidate": "Train-only block-selective goal-readout objective and allowed-input metric qualification before closed-loop A/B or new full-model training."
+  },
+  "cases": [
+    {
+      "id": "contact-00",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 1,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8671788381552179,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746619380357
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8564717839068403,
+                "chosen_index": 30,
+                "regret": 1.9830132791874142,
+                "selected_distance": 20.928153020017508
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8671788381552179,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746619380357
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8564717839068403,
+                "chosen_index": 30,
+                "regret": 1.9830132791874142,
+                "selected_distance": 20.928153020017508
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.924085154799612,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746619380357
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9180170442246706,
+                "chosen_index": 25,
+                "regret": 0.0,
+                "selected_distance": 18.945139740830093
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9479719876501033,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746619380357
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9438491928031045,
+                "chosen_index": 25,
+                "regret": 0.0,
+                "selected_distance": 18.945139740830093
+              }
+            }
+          },
+          "original_cost_max_error": 1.437729224562645e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6918706691378104,
+                "chosen_index": 30,
+                "regret": 16.592406400637152,
+                "selected_distance": 20.928153020017508
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.6690565395841566,
+                "chosen_index": 30,
+                "regret": 1.9830132791874142,
+                "selected_distance": 20.928153020017508
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6918706691378104,
+                "chosen_index": 30,
+                "regret": 16.592406400637152,
+                "selected_distance": 20.928153020017508
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.6690565395841566,
+                "chosen_index": 30,
+                "regret": 1.9830132791874142,
+                "selected_distance": 20.928153020017508
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9180273856084344,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746619380357
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9114654519972887,
+                "chosen_index": 25,
+                "regret": 0.0,
+                "selected_distance": 18.945139740830093
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9487064226589352,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746619380357
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9446435115010243,
+                "chosen_index": 25,
+                "regret": 0.0,
+                "selected_distance": 18.945139740830093
+              }
+            }
+          },
+          "original_cost_max_error": 2.3632310330867767e-08
+        }
+      }
+    },
+    {
+      "id": "contact-01",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.20697985153134837,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.20697985153134837,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.20697985153134837,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.20697985153134837,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.4203253462132414,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.4203253462132414,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.45185046976404697,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.45185046976404697,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              }
+            }
+          },
+          "original_cost_max_error": 2.6979250833392143e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.1610700615365106,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.1610700615365106,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.1610700615365106,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.1610700615365106,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.4515748671340975,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.4515748671340975,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.45185046976404697,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.45185046976404697,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.842906101801363
+              }
+            }
+          },
+          "original_cost_max_error": 2.6979250833392143e-08
+        }
+      }
+    },
+    {
+      "id": "contact-02",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 1,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8419547414500467,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.3119233869029046
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.829007790627905,
+                "chosen_index": 23,
+                "regret": 4.055077142171182,
+                "selected_distance": 20.96692782505607
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.83952080512831,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.3119233869029046
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8263708683675276,
+                "chosen_index": 23,
+                "regret": 4.055077142171182,
+                "selected_distance": 20.96692782505607
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9072965703951359,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.3119233869029046
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8997990113103466,
+                "chosen_index": 32,
+                "regret": 0.0,
+                "selected_distance": 16.91185068288489
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.929217149109101,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.3119233869029046
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9235450881330496,
+                "chosen_index": 32,
+                "regret": 0.0,
+                "selected_distance": 16.91185068288489
+              }
+            }
+          },
+          "original_cost_max_error": 2.7532223612070084e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6702686178321474,
+                "chosen_index": 23,
+                "regret": 16.655004438153167,
+                "selected_distance": 20.96692782505607
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.6444232324014814,
+                "chosen_index": 23,
+                "regret": 4.055077142171182,
+                "selected_distance": 20.96692782505607
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6702686178321474,
+                "chosen_index": 23,
+                "regret": 16.655004438153167,
+                "selected_distance": 20.96692782505607
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.6444232324014814,
+                "chosen_index": 23,
+                "regret": 4.055077142171182,
+                "selected_distance": 20.96692782505607
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9258319316145165,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.3119233869029046
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9198801885239906,
+                "chosen_index": 32,
+                "regret": 0.0,
+                "selected_distance": 16.91185068288489
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9297789490783327,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.3119233869029046
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9241537514160898,
+                "chosen_index": 32,
+                "regret": 0.0,
+                "selected_distance": 16.91185068288489
+              }
+            }
+          },
+          "original_cost_max_error": 2.6513589546084404e-08
+        }
+      }
+    },
+    {
+      "id": "contact-03",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.08719002133473389,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.08719002133473389,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.08719002133473389,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.08719002133473389,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3612984733627358,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3612984733627358,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.45185046976404697,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.45185046976404697,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              }
+            }
+          },
+          "original_cost_max_error": 2.9802322387695312e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.08526103856184156,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.08526103856184156,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.08526103856184156,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.08526103856184156,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.27584453652360497,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.27584453652360497,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.45185046976404697,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.45185046976404697,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 14.948971747891918
+              }
+            }
+          },
+          "original_cost_max_error": 2.9802322387695312e-08
+        }
+      }
+    },
+    {
+      "id": "contact-04",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 1,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7845371756970466,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746747557255
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7672207351861208,
+                "chosen_index": 24,
+                "regret": 6.8924611012091965,
+                "selected_distance": 25.76124783542194
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7845371756970466,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746747557255
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7672207351861208,
+                "chosen_index": 24,
+                "regret": 6.8924611012091965,
+                "selected_distance": 25.76124783542194
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9189044153499639,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746747557255
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9124397407176308,
+                "chosen_index": 22,
+                "regret": 0.0,
+                "selected_distance": 18.868786734212744
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9523394999951339,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746747557255
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9485734316882444,
+                "chosen_index": 22,
+                "regret": 0.0,
+                "selected_distance": 18.868786734212744
+              }
+            }
+          },
+          "original_cost_max_error": 2.8783688321709633e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7583191777159896,
+                "chosen_index": 24,
+                "regret": 21.425501087864685,
+                "selected_distance": 25.76124783542194
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7398691880738174,
+                "chosen_index": 24,
+                "regret": 6.8924611012091965,
+                "selected_distance": 25.76124783542194
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7583191777159896,
+                "chosen_index": 24,
+                "regret": 21.425501087864685,
+                "selected_distance": 25.76124783542194
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7398691880738174,
+                "chosen_index": 24,
+                "regret": 6.8924611012091965,
+                "selected_distance": 25.76124783542194
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9181761376282678,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746747557255
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9116526458367012,
+                "chosen_index": 5,
+                "regret": 2.9709326146597625,
+                "selected_distance": 21.839719348872507
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9552532454774787,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 4.335746747557255
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9517225498347353,
+                "chosen_index": 22,
+                "regret": 0.0,
+                "selected_distance": 18.868786734212744
+              }
+            }
+          },
+          "original_cost_max_error": 2.860906533896923e-08
+        }
+      }
+    },
+    {
+      "id": "contact-05",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.11173300351318764,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.11173300351318764,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.11173300351318764,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.11173300351318764,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6548537150017858,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6548537150017858,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6555279141532872,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6555279141532872,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              }
+            }
+          },
+          "original_cost_max_error": 2.9132934287190437e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": -0.1426887583509673,
+                "chosen_index": 8,
+                "regret": 27.33486333676845,
+                "selected_distance": 39.999999999999986
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": -0.1426887583509673,
+                "chosen_index": 8,
+                "regret": 27.33486333676845,
+                "selected_distance": 39.999999999999986
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": -0.1426887583509673,
+                "chosen_index": 8,
+                "regret": 27.33486333676845,
+                "selected_distance": 39.999999999999986
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": -0.1426887583509673,
+                "chosen_index": 8,
+                "regret": 27.33486333676845,
+                "selected_distance": 39.999999999999986
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.631603684544226,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.631603684544226,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6557936866706816,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6557936866706816,
+                "chosen_index": 4,
+                "regret": 0.0,
+                "selected_distance": 12.665136663231538
+              }
+            }
+          },
+          "original_cost_max_error": 2.9132934287190437e-08
+        }
+      }
+    },
+    {
+      "id": "contact-06",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 1,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9401148053328866,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.335746611740173
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9353915058064688,
+                "chosen_index": 9,
+                "regret": 2.710953822856112,
+                "selected_distance": 20.026080440509272
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9401148053328866,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.335746611740173
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9353915058064688,
+                "chosen_index": 9,
+                "regret": 2.710953822856112,
+                "selected_distance": 20.026080440509272
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9587051535086516,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.335746611740173
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9554605399795552,
+                "chosen_index": 27,
+                "regret": 0.0,
+                "selected_distance": 17.31512661765316
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9665493797744232,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.335746611740173
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9639275360510826,
+                "chosen_index": 27,
+                "regret": 0.0,
+                "selected_distance": 17.31512661765316
+              }
+            }
+          },
+          "original_cost_max_error": 2.922024577856064e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.930056259460009,
+                "chosen_index": 27,
+                "regret": 12.979380005912986,
+                "selected_distance": 17.31512661765316
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9402390986019002,
+                "chosen_index": 27,
+                "regret": 0.0,
+                "selected_distance": 17.31512661765316
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.930056259460009,
+                "chosen_index": 27,
+                "regret": 12.979380005912986,
+                "selected_distance": 17.31512661765316
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9402390986019002,
+                "chosen_index": 27,
+                "regret": 0.0,
+                "selected_distance": 17.31512661765316
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9308645354676509,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.335746611740173
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9254054646478796,
+                "chosen_index": 27,
+                "regret": 0.0,
+                "selected_distance": 17.31512661765316
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9674476598671503,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.335746611740173
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9648972820632065,
+                "chosen_index": 27,
+                "regret": 0.0,
+                "selected_distance": 17.31512661765316
+              }
+            }
+          },
+          "original_cost_max_error": 1.4086253941059113e-08
+        }
+      }
+    },
+    {
+      "id": "contact-07",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.28932818976679103,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.28932818976679103,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.27999502235495904,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.27999502235495904,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3733266964732787,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3733266964732787,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              }
+            }
+          },
+          "original_cost_max_error": 2.9103830456733704e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.17359691386007461,
+                "chosen_index": 2,
+                "regret": 22.18156239899128,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.17359691386007461,
+                "chosen_index": 2,
+                "regret": 22.18156239899128,
+                "selected_distance": 40.0
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.18293008127190657,
+                "chosen_index": 2,
+                "regret": 22.18156239899128,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.18293008127190657,
+                "chosen_index": 2,
+                "regret": 22.18156239899128,
+                "selected_distance": 40.0
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3733266964732787,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3733266964732787,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 17.81843760100872
+              }
+            }
+          },
+          "original_cost_max_error": 1.4901161193847656e-08
+        }
+      }
+    },
+    {
+      "id": "contact-08",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 2,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7234444964372805,
+                "chosen_index": 36,
+                "regret": 15.720421067601375,
+                "selected_distance": 20.03234645430704
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.701218901427668,
+                "chosen_index": 36,
+                "regret": 0.0,
+                "selected_distance": 20.03234645430704
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7205073962233762,
+                "chosen_index": 36,
+                "regret": 15.720421067601375,
+                "selected_distance": 20.03234645430704
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.6980423718628767,
+                "chosen_index": 36,
+                "regret": 0.0,
+                "selected_distance": 20.03234645430704
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9306936302808964,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.3119253867056635
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.925164235745451,
+                "chosen_index": 36,
+                "regret": 0.0,
+                "selected_distance": 20.03234645430704
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9454014651191905,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.3119253867056635
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9410690773603856,
+                "chosen_index": 36,
+                "regret": 0.0,
+                "selected_distance": 20.03234645430704
+              }
+            }
+          },
+          "original_cost_max_error": 2.9744114726781845e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.5040798242113099,
+                "chosen_index": 36,
+                "regret": 15.720421067601375,
+                "selected_distance": 20.03234645430704
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.47767063330548387,
+                "chosen_index": 36,
+                "regret": 0.0,
+                "selected_distance": 20.03234645430704
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.5005920177072987,
+                "chosen_index": 36,
+                "regret": 15.720421067601375,
+                "selected_distance": 20.03234645430704
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.47767063330548387,
+                "chosen_index": 36,
+                "regret": 0.0,
+                "selected_distance": 20.03234645430704
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8820479079881078,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.3119253867056635
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8725529648285959,
+                "chosen_index": 11,
+                "regret": 4.498503019189847,
+                "selected_distance": 24.530849473496886
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9446670301103584,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 4.3119253867056635
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9402747586624659,
+                "chosen_index": 36,
+                "regret": 0.0,
+                "selected_distance": 20.03234645430704
+              }
+            }
+          },
+          "original_cost_max_error": 1.4260876923799515e-08
+        }
+      }
+    },
+    {
+      "id": "contact-09",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3173276920022869,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3173276920022869,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3173276920022869,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3173276920022869,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.33599402682595086,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.33599402682595086,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              }
+            }
+          },
+          "original_cost_max_error": 2.898741513490677e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.12926436865387275,
+                "chosen_index": 2,
+                "regret": 25.15515608794361,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.12926436865387275,
+                "chosen_index": 2,
+                "regret": 25.15515608794361,
+                "selected_distance": 40.0
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.12926436865387275,
+                "chosen_index": 2,
+                "regret": 25.15515608794361,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.12926436865387275,
+                "chosen_index": 2,
+                "regret": 25.15515608794361,
+                "selected_distance": 40.0
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.27999502235495904,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.27999502235495904,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 14.844843912056392
+              }
+            }
+          },
+          "original_cost_max_error": 1.461012288928032e-08
+        }
+      }
+    },
+    {
+      "id": "contact-10",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 2,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7683734469812208,
+                "chosen_index": 6,
+                "regret": 1.441044651813923,
+                "selected_distance": 4.335747318131462
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7487095060317902,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7683734469812208,
+                "chosen_index": 6,
+                "regret": 1.441044651813923,
+                "selected_distance": 4.335747318131462
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7487095060317902,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8545406162095868,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8423521358928268,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8796909736665067,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8697427032056355,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              }
+            }
+          },
+          "original_cost_max_error": 2.9744114726781845e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7723351559112607,
+                "chosen_index": 37,
+                "regret": 25.261548025367837,
+                "selected_distance": 28.156250691685376
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7597135938726032,
+                "chosen_index": 37,
+                "regret": 25.261548025367837,
+                "selected_distance": 28.156250691685376
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7723351559112607,
+                "chosen_index": 37,
+                "regret": 25.261548025367837,
+                "selected_distance": 28.156250691685376
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7597135938726032,
+                "chosen_index": 37,
+                "regret": 25.261548025367837,
+                "selected_distance": 28.156250691685376
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8398822931684394,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8263854202022353,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8792947164711615,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.869311069109752,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 2.894702666317539
+              }
+            }
+          },
+          "original_cost_max_error": 1.4028046280145645e-08
+        }
+      }
+    },
+    {
+      "id": "contact-11",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.43441193779952514,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.43441193779952514,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.42764539671230517,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.42764539671230517,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.5149337767374434,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.5149337767374434,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.5152480482203081,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.5152480482203081,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              }
+            }
+          },
+          "original_cost_max_error": 5.48316165804863e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3961809806567321,
+                "chosen_index": 3,
+                "regret": 24.480164192076643,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3961809806567321,
+                "chosen_index": 3,
+                "regret": 24.480164192076643,
+                "selected_distance": 40.0
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3961809806567321,
+                "chosen_index": 3,
+                "regret": 24.480164192076643,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3961809806567321,
+                "chosen_index": 3,
+                "regret": 24.480164192076643,
+                "selected_distance": 40.0
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.5020773486717254,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.5020773486717254,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.5152480482203081,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.5152480482203081,
+                "chosen_index": 6,
+                "regret": 0.0,
+                "selected_distance": 15.519835807923359
+              }
+            }
+          },
+          "original_cost_max_error": 2.334127202630043e-08
+        }
+      }
+    },
+    {
+      "id": "contact-12",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 1,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6543125360786224,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746014605522
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.6259993910044408,
+                "chosen_index": 34,
+                "regret": 0.0,
+                "selected_distance": 13.801321626307102
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6543125360786224,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746014605522
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.6259993910044408,
+                "chosen_index": 34,
+                "regret": 0.0,
+                "selected_distance": 13.801321626307102
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9007335110140798,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746014605522
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8927234627763153,
+                "chosen_index": 34,
+                "regret": 0.0,
+                "selected_distance": 13.801321626307102
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9401247576949077,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746014605522
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.935357993879876,
+                "chosen_index": 34,
+                "regret": 0.0,
+                "selected_distance": 13.801321626307102
+              }
+            }
+          },
+          "original_cost_max_error": 2.922024577856064e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9045317290487992,
+                "chosen_index": 34,
+                "regret": 9.465575611701581,
+                "selected_distance": 13.801321626307102
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9028509557270518,
+                "chosen_index": 34,
+                "regret": 0.0,
+                "selected_distance": 13.801321626307102
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9045317290487992,
+                "chosen_index": 34,
+                "regret": 9.465575611701581,
+                "selected_distance": 13.801321626307102
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9028509557270518,
+                "chosen_index": 34,
+                "regret": 0.0,
+                "selected_distance": 13.801321626307102
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.892766517087595,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746014605522
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8841000529370743,
+                "chosen_index": 34,
+                "regret": 0.0,
+                "selected_distance": 13.801321626307102
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9384568840857506,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746014605522
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9335526707091879,
+                "chosen_index": 34,
+                "regret": 0.0,
+                "selected_distance": 13.801321626307102
+              }
+            }
+          },
+          "original_cost_max_error": 1.4842953532934189e-08
+        }
+      }
+    },
+    {
+      "id": "contact-13",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.1490659095621837,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.1490659095621837,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.1490659095621837,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.1490659095621837,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.5758036114460824,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.5758036114460824,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6555279141532872,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6555279141532872,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              }
+            }
+          },
+          "original_cost_max_error": 5.6228600442409515e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.49595636398897675,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.49595636398897675,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.49595636398897675,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.49595636398897675,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.5367435602773817,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.5367435602773817,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6555279141532872,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6555279141532872,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.641915689001163
+              }
+            }
+          },
+          "original_cost_max_error": 2.695014700293541e-08
+        }
+      }
+    },
+    {
+      "id": "contact-14",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 3,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8062034379175035,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.311924098360358
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7906368078937762,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 19.945772445800575
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8062034379175035,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.311924098360358
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7906368078937762,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 19.945772445800575
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9145347490197876,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.311924098360358
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9077171714320531,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 19.945772445800575
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9516110636245477,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.311924098360358
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9477861521516218,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 19.945772445800575
+              }
+            }
+          },
+          "original_cost_max_error": 2.962769940495491e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8946891811035709,
+                "chosen_index": 19,
+                "regret": 15.633848347440217,
+                "selected_distance": 19.945772445800575
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9153913465211168,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 19.945772445800575
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8954174588252669,
+                "chosen_index": 19,
+                "regret": 15.633848347440217,
+                "selected_distance": 19.945772445800575
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9161784414020463,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 19.945772445800575
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9077981800940994,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.311924098360358
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9004365437834545,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 19.945772445800575
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9496078636054356,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.311924098360358
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9456211334259096,
+                "chosen_index": 19,
+                "regret": 0.0,
+                "selected_distance": 19.945772445800575
+              }
+            }
+          },
+          "original_cost_max_error": 1.461012288928032e-08
+        }
+      }
+    },
+    {
+      "id": "contact-15",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.28932818976679103,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.28932818976679103,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.28932818976679103,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.28932818976679103,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3733266964732787,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3733266964732787,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              }
+            }
+          },
+          "original_cost_max_error": 5.564652383327484e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.29866135717862297,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.29866135717862297,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.29866135717862297,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.29866135717862297,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3639935290614467,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3639935290614467,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3735545431203505,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 14.946511901233807
+              }
+            }
+          },
+          "original_cost_max_error": 2.922024577856064e-08
+        }
+      }
+    },
+    {
+      "id": "contact-16",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 3,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8042031892536488,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746592819781
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7882398226310924,
+                "chosen_index": 10,
+                "regret": 0.0,
+                "selected_distance": 14.604941109158009
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8042031892536488,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746592819781
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7882398226310924,
+                "chosen_index": 10,
+                "regret": 0.0,
+                "selected_distance": 14.604941109158009
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.913147199225114,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746592819781
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.906159938572342,
+                "chosen_index": 10,
+                "regret": 0.0,
+                "selected_distance": 14.604941109158009
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9393834805352823,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746592819781
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9345556280262369,
+                "chosen_index": 10,
+                "regret": 0.0,
+                "selected_distance": 14.604941109158009
+              }
+            }
+          },
+          "original_cost_max_error": 2.9744114726781845e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9034200554776618,
+                "chosen_index": 10,
+                "regret": 10.269194516338228,
+                "selected_distance": 14.604941109158009
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.900444422748659,
+                "chosen_index": 10,
+                "regret": 0.0,
+                "selected_distance": 14.604941109158009
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9034200554776618,
+                "chosen_index": 10,
+                "regret": 10.269194516338228,
+                "selected_distance": 14.604941109158009
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.900444422748659,
+                "chosen_index": 10,
+                "regret": 0.0,
+                "selected_distance": 14.604941109158009
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8895241358384443,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746592819781
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8805905256769181,
+                "chosen_index": 10,
+                "regret": 0.0,
+                "selected_distance": 14.604941109158009
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9395687998251886,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 4.335746592819781
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9347562194896467,
+                "chosen_index": 10,
+                "regret": 0.0,
+                "selected_distance": 14.604941109158009
+              }
+            }
+          },
+          "original_cost_max_error": 1.9150320440530777e-08
+        }
+      }
+    },
+    {
+      "id": "contact-17",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.08144153525990966,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.08144153525990966,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.08144153525990966,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.08144153525990966,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6296108247907207,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6296108247907207,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6549963691184983,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6549963691184983,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              }
+            }
+          },
+          "original_cost_max_error": 5.9371814131736755e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3798390690180778,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3798390690180778,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.3798390690180778,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.3798390690180778,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6447565589173597,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6447565589173597,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6549963691184983,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6549963691184983,
+                "chosen_index": 8,
+                "regret": 0.0,
+                "selected_distance": 12.652860671788941
+              }
+            }
+          },
+          "original_cost_max_error": 2.334127202630043e-08
+        }
+      }
+    },
+    {
+      "id": "contact-18",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 1,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7704380998597481,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674675
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7518448413665285,
+                "chosen_index": 14,
+                "regret": 0.0,
+                "selected_distance": 15.43434102012968
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7704380998597481,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674675
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7518448413665285,
+                "chosen_index": 14,
+                "regret": 0.0,
+                "selected_distance": 15.43434102012968
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.939504930922609,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674675
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9346938244398247,
+                "chosen_index": 31,
+                "regret": 2.5229923567949335,
+                "selected_distance": 17.957333376924613
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9477883788978951,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674675
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9436506131286246,
+                "chosen_index": 14,
+                "regret": 0.0,
+                "selected_distance": 15.43434102012968
+              }
+            }
+          },
+          "original_cost_max_error": 1.4202669262886047e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8486383930549475,
+                "chosen_index": 14,
+                "regret": 11.098594730455005,
+                "selected_distance": 15.43434102012968
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8390008713004883,
+                "chosen_index": 14,
+                "regret": 0.0,
+                "selected_distance": 15.43434102012968
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8486383930549475,
+                "chosen_index": 14,
+                "regret": 11.098594730455005,
+                "selected_distance": 15.43434102012968
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8390008713004883,
+                "chosen_index": 14,
+                "regret": 0.0,
+                "selected_distance": 15.43434102012968
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9215151921124457,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674675
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9152375808554782,
+                "chosen_index": 31,
+                "regret": 2.5229923567949335,
+                "selected_distance": 17.957333376924613
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9454014651191905,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674675
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9410690773603856,
+                "chosen_index": 14,
+                "regret": 0.0,
+                "selected_distance": 15.43434102012968
+              }
+            }
+          },
+          "original_cost_max_error": 1.4202669262886047e-08
+        }
+      }
+    },
+    {
+      "id": "contact-19",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.38967393558201185,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.38967393558201185,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.38967393558201185,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.38967393558201185,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8962500518386274,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.8962500518386274,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9056612641825854,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.9056612641825854,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              }
+            }
+          },
+          "original_cost_max_error": 2.759043127298355e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.22612605719980788,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.22612605719980788,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.22612605719980788,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.22612605719980788,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8653448776372953,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.8653448776372953,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9023972740424318,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.9023972740424318,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956365
+              }
+            }
+          },
+          "original_cost_max_error": 1.3737007975578308e-08
+        }
+      }
+    },
+    {
+      "id": "contact-20",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 2,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6302022814589409,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.31192223200082
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.5995955539750643,
+                "chosen_index": 3,
+                "regret": 0.0,
+                "selected_distance": 23.44077054022856
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6302022814589409,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.31192223200082
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.5995955539750643,
+                "chosen_index": 3,
+                "regret": 0.0,
+                "selected_distance": 23.44077054022856
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9235852211636825,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.31192223200082
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9174461064374881,
+                "chosen_index": 1,
+                "regret": 4.618527782440651e-14,
+                "selected_distance": 23.440770540228606
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.929217149109101,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.31192223200082
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9235450881330496,
+                "chosen_index": 1,
+                "regret": 4.618527782440651e-14,
+                "selected_distance": 23.440770540228606
+              }
+            }
+          },
+          "original_cost_max_error": 1.798616722226143e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.4791110036403534,
+                "chosen_index": 16,
+                "regret": 25.22088855762799,
+                "selected_distance": 29.53281078962881
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.44138021835241537,
+                "chosen_index": 16,
+                "regret": 6.092040249400252,
+                "selected_distance": 29.53281078962881
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.4794854553821592,
+                "chosen_index": 16,
+                "regret": 25.22088855762799,
+                "selected_distance": 29.53281078962881
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.44178589870016577,
+                "chosen_index": 16,
+                "regret": 6.092040249400252,
+                "selected_distance": 29.53281078962881
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9086071514914557,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.31192223200082
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9012188925274731,
+                "chosen_index": 1,
+                "regret": 4.618527782440651e-14,
+                "selected_distance": 23.440770540228606
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.9297789490783327,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.31192223200082
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.9241537514160898,
+                "chosen_index": 3,
+                "regret": 0.0,
+                "selected_distance": 23.44077054022856
+              }
+            }
+          },
+          "original_cost_max_error": 1.2922100722789764e-08
+        }
+      }
+    },
+    {
+      "id": "contact-21",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.21380899352993957,
+                "chosen_index": 4,
+                "regret": 10.450568724179249,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.21380899352993957,
+                "chosen_index": 4,
+                "regret": 10.450568724179249,
+                "selected_distance": 40.0
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.21380899352993957,
+                "chosen_index": 4,
+                "regret": 10.450568724179249,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.21380899352993957,
+                "chosen_index": 4,
+                "regret": 10.450568724179249,
+                "selected_distance": 40.0
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.2672612419124244,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 29.54943127582075
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.2672612419124244,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 29.54943127582075
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.26742435528855646,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 29.54943127582075
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.26742435528855646,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 29.54943127582075
+              }
+            }
+          },
+          "original_cost_max_error": 2.9569491744041443e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": -0.16035674514745465,
+                "chosen_index": 38,
+                "regret": 10.450568724179249,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": -0.16035674514745465,
+                "chosen_index": 38,
+                "regret": 10.450568724179249,
+                "selected_distance": 40.0
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": -0.10690449676496978,
+                "chosen_index": 38,
+                "regret": 10.450568724179249,
+                "selected_distance": 40.0
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": -0.10690449676496978,
+                "chosen_index": 38,
+                "regret": 10.450568724179249,
+                "selected_distance": 40.0
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.2672612419124244,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 29.54943127582075
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.2672612419124244,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 29.54943127582075
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.26742435528855646,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 29.54943127582075
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.26742435528855646,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 29.54943127582075
+              }
+            }
+          },
+          "original_cost_max_error": 1.437729224562645e-08
+        }
+      }
+    },
+    {
+      "id": "contact-22",
+      "mode": "near_reset",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 40,
+      "overlap_candidates": 2,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7692100836287817,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674671
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7491895475295222,
+                "chosen_index": 3,
+                "regret": 3.723926847755802,
+                "selected_distance": 21.83971971903567
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7692100836287817,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674671
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.7491895475295222,
+                "chosen_index": 3,
+                "regret": 3.723926847755802,
+                "selected_distance": 21.83971971903567
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8608331658713285,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674671
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8491842717918778,
+                "chosen_index": 23,
+                "regret": 0.0,
+                "selected_distance": 18.11579287127987
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.862635546155301,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674671
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8511459288615739,
+                "chosen_index": 23,
+                "regret": 0.0,
+                "selected_distance": 18.11579287127987
+              }
+            }
+          },
+          "original_cost_max_error": 1.4348188415169716e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.827130402138938,
+                "chosen_index": 32,
+                "regret": 26.478907754196477,
+                "selected_distance": 30.814654043871148
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8161463672999102,
+                "chosen_index": 32,
+                "regret": 12.698861172591279,
+                "selected_distance": 30.814654043871148
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8275340280519006,
+                "chosen_index": 32,
+                "regret": 26.478907754196477,
+                "selected_distance": 30.814654043871148
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8165868726931365,
+                "chosen_index": 32,
+                "regret": 12.698861172591279,
+                "selected_distance": 30.814654043871148
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.816030689532462,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674671
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8002881731437655,
+                "chosen_index": 23,
+                "regret": 0.0,
+                "selected_distance": 18.11579287127987
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.8624336892356436,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 4.335746289674671
+              },
+              "nonoverlap": {
+                "n": 40,
+                "physical_spearman": 0.8509256244927732,
+                "chosen_index": 23,
+                "regret": 0.0,
+                "selected_distance": 18.11579287127987
+              }
+            }
+          },
+          "original_cost_max_error": 1.2922100722789764e-08
+        }
+      }
+    },
+    {
+      "id": "contact-23",
+      "mode": "approach_prefix",
+      "common_candidates": 41,
+      "recorded_candidates": 43,
+      "nonoverlap_common_candidates": 41,
+      "overlap_candidates": 0,
+      "models": {
+        "T35": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.37634803629621655,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.37634803629621655,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.37634803629621655,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.37634803629621655,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6250891217106693,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6250891217106693,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7537849302903962,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.7537849302903962,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              }
+            }
+          },
+          "original_cost_max_error": 2.8638169169425964e-08
+        },
+        "T36": {
+          "scores": {
+            "original_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.11026904994674158,
+                "chosen_index": 36,
+                "regret": 32.03887638357638,
+                "selected_distance": 39.445762893532745
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.11026904994674158,
+                "chosen_index": 36,
+                "regret": 32.03887638357638,
+                "selected_distance": 39.445762893532745
+              }
+            },
+            "render_only": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.11026904994674158,
+                "chosen_index": 36,
+                "regret": 32.03887638357638,
+                "selected_distance": 39.445762893532745
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.11026904994674158,
+                "chosen_index": 36,
+                "regret": 32.03887638357638,
+                "selected_distance": 39.445762893532745
+              }
+            },
+            "agent_matched_goal": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.6773339965282029,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.6773339965282029,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              }
+            },
+            "agent_fixed_scene": {
+              "all": {
+                "n": 41,
+                "physical_spearman": 0.7535537079191416,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              },
+              "nonoverlap": {
+                "n": 41,
+                "physical_spearman": 0.7535537079191416,
+                "chosen_index": 2,
+                "regret": 0.0,
+                "selected_distance": 7.406886509956366
+              }
+            }
+          },
+          "original_cost_max_error": 1.4493707567453384e-08
+        }
+      }
+    }
+  ]
+}

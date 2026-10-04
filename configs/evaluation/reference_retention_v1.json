@@ -1,0 +1,46 @@
+{
+  "schema": "aistheion.retained-references.v1",
+  "unit": "T84",
+  "status": "IMPLEMENTED_OFFLINE_ENGINEERING_VALIDATOR",
+  "implementation": "src/aistheion/diagnostics/reference_retention.py",
+  "required_registry_fields": [
+    "schema",
+    "target",
+    "required_units",
+    "sources"
+  ],
+  "required_source_fields": [
+    "unit",
+    "root",
+    "config",
+    "files"
+  ],
+  "current_required_units": [
+    "T79",
+    "T81",
+    "T83"
+  ],
+  "current_target": "T83",
+  "compatibility": [
+    "case identity and ordering",
+    "actual reset and motion",
+    "actual shape material and geometry",
+    "goal pixels and poses",
+    "horizon and blackout",
+    "initial hold actions and observations through reveal",
+    "action convention and caps",
+    "privileged access",
+    "backend evidence and adapter hashes",
+    "score thresholds"
+  ],
+  "trusted_boundary": "A pinned registry and archival audit receipts bind inputs; direct calls to the pure pair function alone do not authenticate evidence.",
+  "decision_order": [
+    "Retain known compatible blockers even when some other evidence is incomplete.",
+    "No required missing, unverified or incompatible source may yield a retained pass.",
+    "Preserve raw failure and raw success separately from retained status.",
+    "A complete same-source delayed policy or same donor sequence must qualify on both signs.",
+    "Scientific admission is always false; surviving this finite screen is insufficient."
+  ],
+  "complete_runtime_lock": false,
+  "limitation": "Archived compatibility and exact replay do not establish a fully locked or newly reproducible runtime."
+}

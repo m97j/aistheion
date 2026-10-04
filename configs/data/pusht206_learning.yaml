@@ -1,0 +1,6 @@
+# Internal episode split, distinct from an official benchmark or PO task.
+mode: window
+manifest: work/data/pusht206_rgb96_learning_20260911/manifest.json
+context_length: 16
+stride: 8
+normalize: false

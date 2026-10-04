@@ -1,0 +1,1084 @@
+{
+  "schema": "aistheion.anchored-h4-dynamics.public.v1",
+  "unit": "T51",
+  "date": "2026-09-14",
+  "status": "CPU execution qualified; endpoint auxiliary failed diagnostic utility in both seeds",
+  "scope": "exploratory actual recursive dynamics pilot; main v1, PO and control gates remain unpassed",
+  "readout_qualification": {
+    "source": {
+      "fit": {
+        "rows": 3005,
+        "groups": 100,
+        "endpoint_rms": 6.161415619481064,
+        "displacement_rms": 5.571275343494766,
+        "persistence_rms": 11.240750961070413
+      },
+      "calibration": {
+        "rows": 576,
+        "groups": 22,
+        "endpoint_rms": 7.679463053405503,
+        "displacement_rms": 5.775847925140305,
+        "persistence_rms": 10.97636117456072
+      }
+    },
+    "native": {
+      "fit": {
+        "rows": 2351,
+        "groups": 48,
+        "endpoint_rms": 8.556436602194067,
+        "displacement_rms": 5.657216971906088,
+        "persistence_rms": 13.306909005591796
+      },
+      "calibration": {
+        "rows": 588,
+        "groups": 12,
+        "endpoint_rms": 7.248199414438196,
+        "displacement_rms": 4.965514411192946,
+        "persistence_rms": 13.079205074457635
+      }
+    }
+  },
+  "readout_gate": {
+    "checks": {
+      "native_endpoint_rms_le15": true,
+      "source_endpoint_rms_le15": true,
+      "native_displacement_beats_persistence": true
+    },
+    "passed": true
+  },
+  "architecture": {
+    "total_parameters": 13121209,
+    "trainable_parameters": 446208,
+    "frozen_readout_parameters": 115714,
+    "trainable_modules": [
+      "transition",
+      "latent_predictor"
+    ]
+  },
+  "recipe": {
+    "seeds": [
+      5114,
+      5115
+    ],
+    "updates_per_arm": 200,
+    "batch_size": 64,
+    "source_fraction": 0.5,
+    "alpha": 0.8800123929977417,
+    "optimizer": "fresh AdamW",
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "precision": "CPU FP32",
+    "history_observations": 3,
+    "future_actions": 4,
+    "selected_decision_index": 2,
+    "checkpoint_selection": false
+  },
+  "correctness": {
+    "gradient_equivalence_max_gap": {
+      "base": 9.313225746154785e-09,
+      "auxiliary": 3.725290298461914e-09
+    },
+    "gradient_calibration": [
+      {
+        "base_norm": 0.4224325716495514,
+        "block_norm": 0.07539375126361847,
+        "ratio": 5.603018283843994
+      },
+      {
+        "base_norm": 0.29411596059799194,
+        "block_norm": 0.09040047228336334,
+        "ratio": 3.2534780502319336
+      },
+      {
+        "base_norm": 0.381093829870224,
+        "block_norm": 0.10150827467441559,
+        "ratio": 3.7543129920959473
+      },
+      {
+        "base_norm": 0.3295160233974457,
+        "block_norm": 0.10028529167175293,
+        "ratio": 3.2857861518859863
+      }
+    ],
+    "weight": 0.8800123929977417,
+    "cpu_bf16": {
+      "cosine": 0.9998506307601929,
+      "loss_relative_gap": 0.0013260093723992982
+    },
+    "recovery": [
+      {
+        "weight": 0.0,
+        "next_update_exact": true,
+        "state_exact": true
+      },
+      {
+        "weight": 0.8800123929977417,
+        "next_update_exact": true,
+        "state_exact": true
+      }
+    ]
+  },
+  "results": {
+    "parent": {
+      "source_calibration": {
+        "actual": {
+          "displacement_rms": 12.222388199192206,
+          "moving5_displacement_rms": 12.167453296962346,
+          "centered_error_rms": 10.164499255418956,
+          "endpoint_rms": 12.790854689606546,
+          "latent_mse": 0.03738754242658615
+        },
+        "zero": {
+          "displacement_rms": 13.51416043791586,
+          "moving5_displacement_rms": 13.102371651171122,
+          "centered_error_rms": 10.623698788946582,
+          "endpoint_rms": 13.899401591132136,
+          "latent_mse": 0.05600593984127045
+        }
+      },
+      "source_audit": {
+        "actual": {
+          "displacement_rms": 12.876143455579763,
+          "moving5_displacement_rms": 12.570465982996014,
+          "centered_error_rms": 11.290012142246367,
+          "endpoint_rms": 14.631200678900557,
+          "latent_mse": 0.03677889704704285
+        },
+        "zero": {
+          "displacement_rms": 13.906843954577928,
+          "moving5_displacement_rms": 13.376884440042135,
+          "centered_error_rms": 11.25709132849224,
+          "endpoint_rms": 15.225826562628022,
+          "latent_mse": 0.06455313414335251
+        }
+      },
+      "native_calibration": {
+        "actual": {
+          "displacement_rms": 13.966195618569962,
+          "moving5_displacement_rms": 14.79725436924492,
+          "centered_error_rms": 9.043070887463083,
+          "endpoint_rms": 15.485123588758931,
+          "latent_mse": 0.07325917482376099
+        },
+        "zero": {
+          "displacement_rms": 15.089167765457084,
+          "moving5_displacement_rms": 15.120938867588242,
+          "centered_error_rms": 9.393713765298536,
+          "endpoint_rms": 16.202399121322347,
+          "latent_mse": 0.0988822802901268
+        }
+      },
+      "native_audit": {
+        "actual": {
+          "displacement_rms": 17.01837391802565,
+          "moving5_displacement_rms": 18.739054780354266,
+          "centered_error_rms": 9.504409137586526,
+          "endpoint_rms": 17.821997661593066,
+          "latent_mse": 0.06931842863559723
+        },
+        "zero": {
+          "displacement_rms": 18.555294788096674,
+          "moving5_displacement_rms": 19.58925844695475,
+          "centered_error_rms": 9.855227705573913,
+          "endpoint_rms": 19.57011368745282,
+          "latent_mse": 0.09865987300872803
+        }
+      }
+    },
+    "5114_base": {
+      "source_calibration": {
+        "actual": {
+          "displacement_rms": 10.430145982820033,
+          "moving5_displacement_rms": 10.986025288352502,
+          "centered_error_rms": 9.639436287375755,
+          "endpoint_rms": 11.524967615716582,
+          "latent_mse": 0.036351315677165985
+        },
+        "zero": {
+          "displacement_rms": 11.369853686443811,
+          "moving5_displacement_rms": 10.868992859226658,
+          "centered_error_rms": 9.93414017610398,
+          "endpoint_rms": 12.180042364579176,
+          "latent_mse": 0.05700013041496277
+        }
+      },
+      "source_audit": {
+        "actual": {
+          "displacement_rms": 11.68068608451668,
+          "moving5_displacement_rms": 11.85215596899954,
+          "centered_error_rms": 11.18057042411526,
+          "endpoint_rms": 13.109299634469885,
+          "latent_mse": 0.0352991558611393
+        },
+        "zero": {
+          "displacement_rms": 12.236405961657534,
+          "moving5_displacement_rms": 11.607504209000732,
+          "centered_error_rms": 11.07676219132109,
+          "endpoint_rms": 13.133157705718967,
+          "latent_mse": 0.06457243114709854
+        }
+      },
+      "native_calibration": {
+        "actual": {
+          "displacement_rms": 11.647679150080402,
+          "moving5_displacement_rms": 12.547714789383814,
+          "centered_error_rms": 8.89056501265543,
+          "endpoint_rms": 12.229576773291111,
+          "latent_mse": 0.056001607328653336
+        },
+        "zero": {
+          "displacement_rms": 12.337644116170535,
+          "moving5_displacement_rms": 11.832176994608963,
+          "centered_error_rms": 9.393713765296006,
+          "endpoint_rms": 12.320719825719676,
+          "latent_mse": 0.08152344822883606
+        }
+      },
+      "native_audit": {
+        "actual": {
+          "displacement_rms": 12.341725659243835,
+          "moving5_displacement_rms": 14.598153268742331,
+          "centered_error_rms": 9.353007274495411,
+          "endpoint_rms": 12.694676374410395,
+          "latent_mse": 0.053773362189531326
+        },
+        "zero": {
+          "displacement_rms": 12.98560166947697,
+          "moving5_displacement_rms": 14.02992362132176,
+          "centered_error_rms": 9.855227705572128,
+          "endpoint_rms": 13.795304490330683,
+          "latent_mse": 0.0844804048538208
+        }
+      }
+    },
+    "5114_block": {
+      "source_calibration": {
+        "actual": {
+          "displacement_rms": 10.61845735185207,
+          "moving5_displacement_rms": 11.021211280790189,
+          "centered_error_rms": 9.800268150616061,
+          "endpoint_rms": 10.593221844259801,
+          "latent_mse": 0.03637014329433441
+        },
+        "zero": {
+          "displacement_rms": 11.646684658945547,
+          "moving5_displacement_rms": 10.910313702117067,
+          "centered_error_rms": 10.17140758462196,
+          "endpoint_rms": 11.442478152868377,
+          "latent_mse": 0.05693790689110756
+        }
+      },
+      "source_audit": {
+        "actual": {
+          "displacement_rms": 11.770772370167728,
+          "moving5_displacement_rms": 11.777173057220466,
+          "centered_error_rms": 11.249663105903785,
+          "endpoint_rms": 12.621978064062827,
+          "latent_mse": 0.03533734381198883
+        },
+        "zero": {
+          "displacement_rms": 12.432581513139915,
+          "moving5_displacement_rms": 11.647904827895461,
+          "centered_error_rms": 11.3857084723796,
+          "endpoint_rms": 12.715539919582794,
+          "latent_mse": 0.06449906527996063
+        }
+      },
+      "native_calibration": {
+        "actual": {
+          "displacement_rms": 11.807109323199443,
+          "moving5_displacement_rms": 12.169001976520171,
+          "centered_error_rms": 8.892720760759996,
+          "endpoint_rms": 11.073866230774632,
+          "latent_mse": 0.056177329272031784
+        },
+        "zero": {
+          "displacement_rms": 12.640698384287871,
+          "moving5_displacement_rms": 11.549788011124495,
+          "centered_error_rms": 9.393713765297338,
+          "endpoint_rms": 11.380245425421053,
+          "latent_mse": 0.08165355026721954
+        }
+      },
+      "native_audit": {
+        "actual": {
+          "displacement_rms": 13.081910747036199,
+          "moving5_displacement_rms": 14.999012082072442,
+          "centered_error_rms": 9.333288705893874,
+          "endpoint_rms": 11.159155582226512,
+          "latent_mse": 0.05385001003742218
+        },
+        "zero": {
+          "displacement_rms": 13.558830323028026,
+          "moving5_displacement_rms": 14.316070115565937,
+          "centered_error_rms": 9.855227705572194,
+          "endpoint_rms": 12.114257282930733,
+          "latent_mse": 0.08461294323205948
+        }
+      }
+    },
+    "5115_base": {
+      "source_calibration": {
+        "actual": {
+          "displacement_rms": 10.364575622769355,
+          "moving5_displacement_rms": 10.75849531153007,
+          "centered_error_rms": 9.555137775961175,
+          "endpoint_rms": 11.797638324131976,
+          "latent_mse": 0.035275235772132874
+        },
+        "zero": {
+          "displacement_rms": 11.519295811512022,
+          "moving5_displacement_rms": 10.814909036986778,
+          "centered_error_rms": 9.995435884433652,
+          "endpoint_rms": 12.6254655254792,
+          "latent_mse": 0.0600011833012104
+        }
+      },
+      "source_audit": {
+        "actual": {
+          "displacement_rms": 11.416417823798731,
+          "moving5_displacement_rms": 11.861626136929521,
+          "centered_error_rms": 10.935532406797874,
+          "endpoint_rms": 12.973489199231357,
+          "latent_mse": 0.034470170736312866
+        },
+        "zero": {
+          "displacement_rms": 12.162895550481498,
+          "moving5_displacement_rms": 11.67589283258544,
+          "centered_error_rms": 10.954336747361623,
+          "endpoint_rms": 13.160838769801433,
+          "latent_mse": 0.06834892928600311
+        }
+      },
+      "native_calibration": {
+        "actual": {
+          "displacement_rms": 11.595004688770935,
+          "moving5_displacement_rms": 12.513876486595233,
+          "centered_error_rms": 8.890555601633835,
+          "endpoint_rms": 12.293358414273508,
+          "latent_mse": 0.05543620139360428
+        },
+        "zero": {
+          "displacement_rms": 12.374479505107793,
+          "moving5_displacement_rms": 11.871881806503175,
+          "centered_error_rms": 9.393713765296097,
+          "endpoint_rms": 12.470121040926497,
+          "latent_mse": 0.08426571637392044
+        }
+      },
+      "native_audit": {
+        "actual": {
+          "displacement_rms": 12.142109569009813,
+          "moving5_displacement_rms": 14.51541158510575,
+          "centered_error_rms": 9.346218788177259,
+          "endpoint_rms": 12.829150167719071,
+          "latent_mse": 0.05311565846204758
+        },
+        "zero": {
+          "displacement_rms": 12.896550179748086,
+          "moving5_displacement_rms": 14.016553407169248,
+          "centered_error_rms": 9.855227705571986,
+          "endpoint_rms": 14.016521722819983,
+          "latent_mse": 0.08916410058736801
+        }
+      }
+    },
+    "5115_block": {
+      "source_calibration": {
+        "actual": {
+          "displacement_rms": 10.686659675250146,
+          "moving5_displacement_rms": 10.913260130164895,
+          "centered_error_rms": 9.650928997460484,
+          "endpoint_rms": 10.916877129267798,
+          "latent_mse": 0.03533800691366196
+        },
+        "zero": {
+          "displacement_rms": 12.248347293209113,
+          "moving5_displacement_rms": 11.33703421699171,
+          "centered_error_rms": 10.357450237451339,
+          "endpoint_rms": 12.288292361547056,
+          "latent_mse": 0.059980206191539764
+        }
+      },
+      "source_audit": {
+        "actual": {
+          "displacement_rms": 11.36462771750529,
+          "moving5_displacement_rms": 11.68456367849789,
+          "centered_error_rms": 10.870275027529186,
+          "endpoint_rms": 12.263174385142783,
+          "latent_mse": 0.034513138234615326
+        },
+        "zero": {
+          "displacement_rms": 12.529117627841009,
+          "moving5_displacement_rms": 11.864013520950076,
+          "centered_error_rms": 11.303739354360472,
+          "endpoint_rms": 12.821216555369647,
+          "latent_mse": 0.0682460218667984
+        }
+      },
+      "native_calibration": {
+        "actual": {
+          "displacement_rms": 11.761444653737284,
+          "moving5_displacement_rms": 11.941604809158664,
+          "centered_error_rms": 8.889444588435206,
+          "endpoint_rms": 11.153128195994842,
+          "latent_mse": 0.055605847388505936
+        },
+        "zero": {
+          "displacement_rms": 12.894200229397462,
+          "moving5_displacement_rms": 11.612571838376594,
+          "centered_error_rms": 9.393713765296866,
+          "endpoint_rms": 11.77516564778146,
+          "latent_mse": 0.08437781035900116
+        }
+      },
+      "native_audit": {
+        "actual": {
+          "displacement_rms": 12.89062321142849,
+          "moving5_displacement_rms": 14.845780091334335,
+          "centered_error_rms": 9.325175501030758,
+          "endpoint_rms": 11.109149220591334,
+          "latent_mse": 0.05320211499929428
+        },
+        "zero": {
+          "displacement_rms": 13.440239512005522,
+          "moving5_displacement_rms": 14.169577499330005,
+          "centered_error_rms": 9.855227705571814,
+          "endpoint_rms": 12.186105429468881,
+          "latent_mse": 0.08925332874059677
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "5114": {
+      "gain": {
+        "episode_count": 12,
+        "gain": -0.12354529861239194,
+        "bootstrap_95_interval": [
+          -0.5460538565336532,
+          0.103922537335545
+        ],
+        "repeats": 2000
+      },
+      "centered_action_gain": {
+        "episode_count": 12,
+        "gain": 0.10311641852375941,
+        "bootstrap_95_interval": [
+          0.0716460621749981,
+          0.13598968195589128
+        ],
+        "repeats": 2000
+      },
+      "persistence_rms": 13.647993140236009,
+      "checks": {
+        "mse_gain_ge10pct": false,
+        "gain_interval_positive": false,
+        "centered_action_gain_ge10pct": true,
+        "action_interval_positive": true,
+        "prediction_over_persistence_le08": false
+      },
+      "diagnostic_passed": false
+    },
+    "5115": {
+      "gain": {
+        "episode_count": 12,
+        "gain": -0.12709243145317406,
+        "bootstrap_95_interval": [
+          -0.6651797254609203,
+          0.15798976404640386
+        ],
+        "repeats": 2000
+      },
+      "centered_action_gain": {
+        "episode_count": 12,
+        "gain": 0.1046750197363433,
+        "bootstrap_95_interval": [
+          0.07334146476376709,
+          0.1368864137557486
+        ],
+        "repeats": 2000
+      },
+      "persistence_rms": 13.647993140236009,
+      "checks": {
+        "mse_gain_ge10pct": false,
+        "gain_interval_positive": false,
+        "centered_action_gain_ge10pct": true,
+        "action_interval_positive": true,
+        "prediction_over_persistence_le08": false
+      },
+      "diagnostic_passed": false
+    }
+  },
+  "legacy": {
+    "parent": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 3,
+          "regret": 25.157093898198625,
+          "distance": 39.999999999999986,
+          "endpoint_rms": 7.137032508850098
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 3,
+          "regret": 25.05102825210807,
+          "distance": 39.999999999999986,
+          "endpoint_rms": 6.161684513092041
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 3,
+          "regret": 25.68094972197767,
+          "distance": 38.346086385209205,
+          "endpoint_rms": 7.413811206817627
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 11.742863655090332
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 8.013118743896484
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 15.519835807923359,
+          "endpoint_rms": 8.75771713256836
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 6.632014274597168
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 4.895726680755615
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 5.82700777053833
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 16.50518798828125
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 12.762503623962402
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 12.20695686340332
+        }
+      ],
+      "mean_regret": 6.324089322690363,
+      "macro_endpoint_rms": 9.612877698065963
+    },
+    "5114_base": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.842906101801363,
+          "endpoint_rms": 7.966304779052734
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.948971747891918,
+          "endpoint_rms": 7.292629241943359
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 12.665136663231538,
+          "endpoint_rms": 8.733180046081543
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 11.59073543548584
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 7.134963512420654
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 15.519835807923359,
+          "endpoint_rms": 7.100845813751221
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 6.422706604003906
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 5.6430888175964355
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 7.379937648773193
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 8.135992050170898
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 4.167017459869385
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 6.832881927490234
+        }
+      ],
+      "mean_regret": 0.0,
+      "macro_endpoint_rms": 7.563032450405571
+    },
+    "5114_block": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.842906101801363,
+          "endpoint_rms": 7.990591049194336
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.948971747891918,
+          "endpoint_rms": 7.369785785675049
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 12.665136663231538,
+          "endpoint_rms": 8.653112411499023
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 11.088716506958008
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 7.935783386230469
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 7,
+          "regret": 24.480164192076643,
+          "distance": 40.0,
+          "endpoint_rms": 7.669609546661377
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 6.825567722320557
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 6.971952438354492
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 9.163887023925781
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 7.12657356262207
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 1.9951889514923096
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 6.087122917175293
+        }
+      ],
+      "mean_regret": 2.0400136826730537,
+      "macro_endpoint_rms": 7.685451952648876
+    },
+    "5115_base": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.842906101801363,
+          "endpoint_rms": 7.5875139236450195
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.948971747891918,
+          "endpoint_rms": 6.986185550689697
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 12.665136663231538,
+          "endpoint_rms": 8.373190879821777
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 12.212401390075684
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 7.449527263641357
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 15.519835807923359,
+          "endpoint_rms": 7.477330684661865
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 6.926233768463135
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 5.693410396575928
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 7.252475738525391
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 7.963421821594238
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 5.239641189575195
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 8.433895111083984
+        }
+      ],
+      "mean_regret": 0.0,
+      "macro_endpoint_rms": 7.810370851619805
+    },
+    "5115_block": {
+      "cases": [
+        {
+          "id": "contact-01",
+          "index": 1,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.842906101801363,
+          "endpoint_rms": 7.543463706970215
+        },
+        {
+          "id": "contact-03",
+          "index": 3,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 14.948971747891918,
+          "endpoint_rms": 7.067464828491211
+        },
+        {
+          "id": "contact-05",
+          "index": 5,
+          "selected": 4,
+          "regret": 0.0,
+          "distance": 12.665136663231538,
+          "endpoint_rms": 8.274516105651855
+        },
+        {
+          "id": "contact-07",
+          "index": 7,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 17.81843760100872,
+          "endpoint_rms": 11.651372909545898
+        },
+        {
+          "id": "contact-09",
+          "index": 9,
+          "selected": 6,
+          "regret": 0.0,
+          "distance": 14.844843912056392,
+          "endpoint_rms": 8.22950267791748
+        },
+        {
+          "id": "contact-11",
+          "index": 11,
+          "selected": 7,
+          "regret": 24.480164192076643,
+          "distance": 40.0,
+          "endpoint_rms": 7.942538738250732
+        },
+        {
+          "id": "contact-13",
+          "index": 13,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.641915689001163,
+          "endpoint_rms": 6.429830074310303
+        },
+        {
+          "id": "contact-15",
+          "index": 15,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 14.946511901233807,
+          "endpoint_rms": 5.877460479736328
+        },
+        {
+          "id": "contact-17",
+          "index": 17,
+          "selected": 8,
+          "regret": 0.0,
+          "distance": 12.652860671788941,
+          "endpoint_rms": 7.917453289031982
+        },
+        {
+          "id": "contact-19",
+          "index": 19,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956365,
+          "endpoint_rms": 7.898918151855469
+        },
+        {
+          "id": "contact-21",
+          "index": 21,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 29.54943127582075,
+          "endpoint_rms": 4.842456340789795
+        },
+        {
+          "id": "contact-23",
+          "index": 23,
+          "selected": 2,
+          "regret": 0.0,
+          "distance": 7.406886509956366,
+          "endpoint_rms": 8.593152046203613
+        }
+      ],
+      "mean_regret": 2.0400136826730537,
+      "macro_endpoint_rms": 7.853563542141793
+    }
+  },
+  "verification": {
+    "status": "PASS",
+    "pins": 265,
+    "qualification_and_pair_score_blocks": 172,
+    "legacy_selections_and_errors": 60,
+    "bootstrap_comparisons": 4,
+    "matched_fit_sample_presentations": 51200,
+    "fresh_process_results_and_traces_exact": true,
+    "prediction_arrays_exact": 208,
+    "calibration_error_decomposition_post_hoc": {
+      "parent": {
+        "endpoint_mse": 239.7890525591383,
+        "anchor_mse": 36.25385877391201,
+        "twice_error_inner_product": 80.98829127688747,
+        "displacement_mse": 195.0546200561628
+      },
+      "5114_base": {
+        "endpoint_mse": 149.56254805382142,
+        "anchor_mse": 36.25385877391201,
+        "twice_error_inner_product": 50.147977244515744,
+        "displacement_mse": 135.66842958321772
+      },
+      "5114_block": {
+        "endpoint_mse": 122.63051329709077,
+        "anchor_mse": 36.25385877391201,
+        "twice_error_inner_product": 19.47654150101956,
+        "displacement_mse": 139.40783056998322
+      },
+      "5115_base": {
+        "endpoint_mse": 151.12666110178927,
+        "anchor_mse": 36.25385877391201,
+        "twice_error_inner_product": 52.936386143081336,
+        "displacement_mse": 134.44413373261997
+      },
+      "5115_block": {
+        "endpoint_mse": 124.39226855629515,
+        "anchor_mse": 36.25385877391201,
+        "twice_error_inner_product": 22.314546987281805,
+        "displacement_mse": 138.33158034292535
+      }
+    },
+    "repeat_elapsed_seconds": 47.75543832778931,
+    "scoped_tests": 21,
+    "t49_original_qualification_retained": false
+  },
+  "elapsed_seconds": {
+    "qualification": 120.44100308418274,
+    "complete_pair": 48.2948272228241,
+    "full_repeat": 47.75543832778931
+  },
+  "t49_original_qualification": false,
+  "storage": "ephemeral trained weights; no GPU/HF/network/new local weight artifacts",
+  "limitations": [
+    "exploratory reused audit groups",
+    "fixed cached frozen-perception branch, not full scratch pretraining profile",
+    "T50 direct heads use different capacity/objective/budget",
+    "finite-bank physical regret, not closed-loop success"
+  ],
+  "next": "T52: register calibration-only anchor-bias and displacement-objective qualification before a bounded aligned-objective comparison"
+}

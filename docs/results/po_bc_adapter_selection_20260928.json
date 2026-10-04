@@ -1,0 +1,2089 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-28",
+  "unit_label": "T107",
+  "scope": "registered_behavior_cloning_adapter_selection_on_the_frozen_cue_first_choice_corpus_with_developer_failure_rule_readings",
+  "run_id": "public-po-bc-adapter-v1",
+  "status": "completed-arms-awaiting-developer-evaluation",
+  "overall_decision": "not_learnable",
+  "readings": {
+    "S": {
+      "best_per_adapter": {
+        "deterministic": [
+          "deterministic-lr0.001",
+          0.0
+        ],
+        "discretized": [
+          "discretized-lr0.0003",
+          0.1354
+        ]
+      },
+      "selected_adapter": "discretized",
+      "selected_arm": "discretized-lr0.0003",
+      "chance": 0.5,
+      "not_learnable_under_this_exposure": true
+    },
+    "rules": null,
+    "T": {
+      "deterministic-lr0.0001": {
+        "status": "completed",
+        "updates": 1000,
+        "dev_bc": [
+          0.00747,
+          0.00655,
+          0.006,
+          0.0058
+        ],
+        "dev_bc_mse": [
+          0.00747,
+          0.00655,
+          0.006,
+          0.0058
+        ],
+        "train_bc_last100_median": 0.00566,
+        "mean_step_seconds": 0.715,
+        "diverged": false
+      },
+      "deterministic-lr0.0003": {
+        "status": "completed",
+        "updates": 1000,
+        "dev_bc": [
+          0.00636,
+          0.00483,
+          0.00424,
+          0.00394
+        ],
+        "dev_bc_mse": [
+          0.00636,
+          0.00483,
+          0.00424,
+          0.00394
+        ],
+        "train_bc_last100_median": 0.0039,
+        "mean_step_seconds": 0.713,
+        "diverged": false
+      },
+      "deterministic-lr0.001": {
+        "status": "completed",
+        "updates": 1000,
+        "dev_bc": [
+          0.0047,
+          0.00288,
+          0.00164,
+          0.00149
+        ],
+        "dev_bc_mse": [
+          0.0047,
+          0.00288,
+          0.00164,
+          0.00149
+        ],
+        "train_bc_last100_median": 0.00144,
+        "mean_step_seconds": 0.709,
+        "diverged": false
+      },
+      "discretized-lr0.0001": {
+        "status": "completed",
+        "updates": 1000,
+        "dev_bc": [
+          0.54782,
+          0.26363,
+          0.17958,
+          0.15622
+        ],
+        "dev_bc_mse": [
+          0.01941,
+          0.0073,
+          0.00513,
+          0.00454
+        ],
+        "train_bc_last100_median": 0.15319,
+        "mean_step_seconds": 0.714,
+        "diverged": false
+      },
+      "discretized-lr0.0003": {
+        "status": "completed",
+        "updates": 1000,
+        "dev_bc": [
+          0.16075,
+          0.04209,
+          0.02736,
+          0.0231
+        ],
+        "dev_bc_mse": [
+          0.00449,
+          0.00195,
+          0.00159,
+          0.00146
+        ],
+        "train_bc_last100_median": 0.0222,
+        "mean_step_seconds": 0.714,
+        "diverged": false
+      },
+      "discretized-lr0.001": {
+        "status": "completed",
+        "updates": 1000,
+        "dev_bc": [
+          0.02403,
+          0.01506,
+          0.01381,
+          0.01304
+        ],
+        "dev_bc_mse": [
+          0.00155,
+          0.00132,
+          0.00129,
+          0.00123
+        ],
+        "train_bc_last100_median": 0.01293,
+        "mean_step_seconds": 0.719,
+        "diverged": false
+      }
+    }
+  },
+  "registered_next_step": "neither adapter learns the task under the registered exposure: one registered exposure step (more updates or a larger model) is the next unit, with the same search cap; not a change of task",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../data/po_cue_first_choice_corpus.md",
+  "hypothesis": "The protocol's adaptation stage requires a common policy adapter chosen against a strong action-distribution baseline on developer data before the four-arm comparison. On the frozen cue first-choice corpus (600 train / 192 developer episodes; the scripted teacher follows the recorded correct route), two adapters on the same attention-history developer model are trained from scratch under one exposure and one search cap: the deterministic tanh regression head (masked MSE) and a per-dimension discretized head (21 uniform bins on [-1, 1], cross-entropy, expectation decode). The selection reads which adapter, at its best registered learning rate, reaches the higher required-target first-choice rate on the developer families under the normal full-history intervention; the same checkpoints give the first readings of the registered failure rules through the evaluator's information interventions (memory cleared at every observation as the reactive / cue-free reading; the required target visible at the decision as the reveal reading), which are evaluation interventions on the trained model, not separately tuned control policies.",
+  "arms": {
+    "adapters": [
+      "deterministic",
+      "discretized"
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "seed": 1211,
+    "exposure": "1000 optimizer updates x 8 reset-origin episode windows (about 13 passes over the 600 train episodes), cosine schedule with 50 warmup updates to a tenth, AdamW weight decay 0.01, clip 1.0, bf16",
+    "model": "po_developer (224 x 288, patch 16, width 64, 2 spatial / 2 temporal attention layers; policy head as named; pixel head retained untrained)",
+    "history": "reset-origin, context 224 (the longest episode has 197 transitions), prefix 18 excluded from the policy targets, proprioception normalized on train, raw bounded actions"
+  },
+  "predeclared_reading": [
+    "S (selection, the primary reading): for every arm, the developer first-choice success rate under the full intervention over the 192 developer episodes (both treatments, free horizon 200 ticks = the longest scripted route plus a margin); per adapter the best registered learning rate is the one with the highest rate (tie-break: the lower developer BC term at update 1,000); the selected adapter is the one whose best rate is higher (tie: the deterministic head, the simpler adapter). Chance is 0.50 (the paired-route expectation); a rate at or below 0.60 on both adapters reads not_learnable_under_this_exposure.",
+    "V (equal-history viability, the registered failure rule): the selected adapter's full-intervention rate on the retained treatment at or above 0.75 reads viable; below reads not viable (the corpus is not admitted until a registered change of exposure or adapter).",
+    "R (reactive / cue-free reading): the selected adapter under current_only (memory cleared at every observation) at or below 0.60 reads no_shortcut; above reads shortcut (a cue or clock route the reactive use of the model can exploit; admission withheld).",
+    "X (reveal reading): the selected adapter under visible_latest_cue at or above 0.90 reads reveal_restores; below reads endpoint_or_task_defect.",
+    "D (reset at decision, descriptive): the rate under reset_at_decision (history dropped at the first free decision) reported; a rate near chance with a high full rate is the expected memory-dependence signature.",
+    "T (training record): the developer BC term and decoded MSE at updates 0 / 250 / 500 / 750 / 1,000 per arm; a divergence (nonfinite or a total rising by more than 3x from its minimum) is a failed arm recorded and excluded from selection.",
+    "Decision: adapter_selected_viable iff S selects an adapter and V reads viable and R reads no_shortcut and X reads reveal_restores; adapter_selected_not_admitted iff S selects an adapter but V, R or X fails (the failing rule named); not_learnable iff S reads not_learnable_under_this_exposure.",
+    "Identity: the source bundle is the current checkout (the discretized head and the model-config keys added for this unit); one G4 session for the six trainings; the developer evaluations run locally on CPU from the downloaded step-1,000 snapshots with the registered evaluator; no test partition is read."
+  ],
+  "exposure": {
+    "steps": 1000,
+    "batch_size": 8,
+    "context_length": 224,
+    "prefix_steps": 18,
+    "seed": 1211,
+    "precision": "bf16",
+    "lr_schedule": "cosine, warmup 50, to a tenth",
+    "weight_decay": 0.01,
+    "clip_norm": 1.0,
+    "checkpoints": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ]
+  },
+  "selection_rule": {
+    "metric": "developer first-choice success rate under the full intervention over the 192 developer episodes, free horizon 200",
+    "tie_break": "lower developer BC term at update 1,000; deterministic head on an adapter tie",
+    "evaluation": "local CPU, scripts/evaluate_po_policy.py, from the downloaded step-1,000 snapshots (receipt v32)",
+    "failure_rule_readings": {
+      "reactive_cue_free": "current_only intervention (memory cleared at every observation) on the selected checkpoints",
+      "reveal": "visible_latest_cue intervention",
+      "equal_history_viability": "full intervention on the retained treatment",
+      "reset_at_decision": "descriptive"
+    }
+  },
+  "errata": {
+    "schema_version": 1,
+    "unit_label": "T107",
+    "date": "2026-09-29",
+    "note": "The registration and the evaluation registrations are never edited after outcomes; corrections are recorded here.",
+    "entries": [
+      {
+        "id": "E1",
+        "kind": "evaluator_robustness_defect_found_by_a_learned_policy",
+        "found": "2026-09-29 01:24-01:29 KST: the selection evaluations of the discretized arms at lr 1e-4 and 3e-4 aborted after 68 and 48 developer episodes with 'native region angles must use [0,2*pi)' (sensorimotor_lab.environments.po_pusht.native_region_contains); the deterministic lr 1e-4 evaluation completed (0 of 192 successes, every episode at the deadline)",
+        "cause": "the first-choice scorer required the native block angle to lie in [0, 2*pi); the native environment reports an unwrapped angle, and a learned policy that rotates the block across the wrap point produced an angle outside that interval, which the scripted routes of every earlier unit never did; the scorer raised instead of wrapping",
+        "code_change": "src/sensorimotor_lab/environments/po_pusht.py: native_region_contains wraps the state and target angles into [0, 2*pi) before the wrapped angular difference (the region test is unchanged for every in-range angle); tests/test_po_pusht.py extended; the evaluator script and the policy runner (whose hashes the evaluation registrations pin) are unchanged",
+        "consequence": "every in-range result is identical; the failed discretized evaluations are preserved under failed_attempts and rerun under their unchanged registrations; the deterministic lr 1e-4 result stands",
+        "affects": [
+          "eval_selection_discretized-*_v1.json (rerun)",
+          "closeout (records the po_pusht.py change)"
+        ],
+        "does_not_affect": [
+          "registration_v1.json",
+          "the evaluation registrations",
+          "any training arm",
+          "earlier units (their routes kept the angle in range; the T106 validation replay signatures do not depend on this function)"
+        ]
+      }
+    ]
+  },
+  "corpus": {
+    "manifest_sha256": "c9be17fa781e3234e0c6d5f255c9214d445ec41e4aab4719b07d04b8744a310a",
+    "manifest_file_sha256": "6aad9fc9183c034b0f4bce05994fb0956cd6b9d3201c8214fa6db0e1457f40b9",
+    "archive_sha256": "4d82d400b00285ca4ea50995867302a2a3189515f5b3b0ccf2e079452c6accf6",
+    "archive_bytes": 164178106,
+    "files": 795,
+    "evaluator_metadata_uploaded": false,
+    "splits": {
+      "train": 600,
+      "dev": 192,
+      "test": 0
+    }
+  },
+  "source": {
+    "archive_sha256": "136f55db75cc1917ad35962419e3a5ee7182169fde6deee37dd7b000b3c53e21",
+    "manifest_sha256": "ddf620fa0896b8ec335aeb841124c13e962837b2ae8d8c14ee97dc7c8fd9b966",
+    "file_count": 257,
+    "code_change": {
+      "files": [
+        "src/sensorimotor_lab/models/configuration.py",
+        "src/sensorimotor_lab/models/sensorimotor.py",
+        "src/sensorimotor_lab/models/objectives.py",
+        "src/sensorimotor_lab/training/run.py",
+        "configs/model/po_developer.yaml",
+        "configs/model/predictive_small.yaml",
+        "configs/model/hybrid.yaml",
+        "configs/model/reference.yaml"
+      ],
+      "tests": "tests/test_discretized_policy_head.py (4 tests); the full suite passed (1889)",
+      "bundle_note": "the bundle is the current checkout"
+    }
+  },
+  "pipeline_sha256": "d5a43aeaba50a6d404ab2646e5e9bcbf5385c9c4b1d67f3925f051ccd1f21d71",
+  "arms_record": {
+    "deterministic-lr0.0001": {
+      "head": "deterministic",
+      "learning_rate": 0.0001,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "unique_total_parameters": 13009350,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "profile": {
+        "mean_step_seconds": 0.7146757336115804,
+        "transition_frames_per_second": 1364.8412860461722,
+        "cuda_peak_allocated_bytes": 6401252352,
+        "mean_data_seconds": 0.5816857676578902,
+        "mean_compute_seconds": 0.05679115206948633
+      },
+      "hub_receipt_step_1000": {
+        "commit_oid": "88a486b13134dc9faf87486d6ed1a89b32810887",
+        "snapshot": "runs/learning-20260911/public-po-bc-adapter-v1/deterministic-lr0.0001/step_00001000"
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 733.5932507514954,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "deterministic-lr0.0003": {
+      "head": "deterministic",
+      "learning_rate": 0.0003,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "unique_total_parameters": 13009350,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "profile": {
+        "mean_step_seconds": 0.7119851180263211,
+        "transition_frames_per_second": 1369.9990669360607,
+        "cuda_peak_allocated_bytes": 6401252352,
+        "mean_data_seconds": 0.5792630516926367,
+        "mean_compute_seconds": 0.05681621966947636
+      },
+      "hub_receipt_step_1000": {
+        "commit_oid": "d6ce70a254d6696be302747de976f7b0ab06d88b",
+        "snapshot": "runs/learning-20260911/public-po-bc-adapter-v1/deterministic-lr0.0003/step_00001000"
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 935.0732576847076,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "deterministic-lr0.001": {
+      "head": "deterministic",
+      "learning_rate": 0.001,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "unique_total_parameters": 13009350,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "profile": {
+        "mean_step_seconds": 0.7118161063536866,
+        "transition_frames_per_second": 1370.3243557736464,
+        "cuda_peak_allocated_bytes": 6401252352,
+        "mean_data_seconds": 0.5789294940557911,
+        "mean_compute_seconds": 0.05669540005158332
+      },
+      "hub_receipt_step_1000": {
+        "commit_oid": "7279d0b1fa73c7c813964bb7581835609a8be2ef",
+        "snapshot": "runs/learning-20260911/public-po-bc-adapter-v1/deterministic-lr0.001/step_00001000"
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 771.2155411243439,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "discretized-lr0.0001": {
+      "head": "discretized",
+      "learning_rate": 0.0001,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "unique_total_parameters": 13011950,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "profile": {
+        "mean_step_seconds": 0.7122468455347352,
+        "transition_frames_per_second": 1369.4956369179895,
+        "cuda_peak_allocated_bytes": 6402317824,
+        "mean_data_seconds": 0.5793413630484323,
+        "mean_compute_seconds": 0.05662569266735916
+      },
+      "hub_receipt_step_1000": {
+        "commit_oid": "c22c03e2a2a78ab960ac42400c84bab902b277d6",
+        "snapshot": "runs/learning-20260911/public-po-bc-adapter-v1/discretized-lr0.0001/step_00001000"
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 8,
+            "wrong_first_choices": 8,
+            "deadlines": 80,
+            "success_rate": 0.08333333333333333,
+            "free_actions": 17092
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 7,
+            "wrong_first_choices": 7,
+            "deadlines": 82,
+            "success_rate": 0.07291666666666667,
+            "free_actions": 17360
+          }
+        },
+        "elapsed_seconds": 879.6032180786133,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "discretized-lr0.0003": {
+      "head": "discretized",
+      "learning_rate": 0.0003,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "unique_total_parameters": 13011950,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "profile": {
+        "mean_step_seconds": 0.7139116580410356,
+        "transition_frames_per_second": 1366.3020296446175,
+        "cuda_peak_allocated_bytes": 6402317824,
+        "mean_data_seconds": 0.5799875244842003,
+        "mean_compute_seconds": 0.05702234661790786
+      },
+      "hub_receipt_step_1000": {
+        "commit_oid": "5a4284816d29b2ae4d40d8aba15bdb759d134903",
+        "snapshot": "runs/learning-20260911/public-po-bc-adapter-v1/discretized-lr0.0003/step_00001000"
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 13,
+            "wrong_first_choices": 13,
+            "deadlines": 70,
+            "success_rate": 0.13541666666666666,
+            "free_actions": 15968
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 13,
+            "wrong_first_choices": 13,
+            "deadlines": 70,
+            "success_rate": 0.13541666666666666,
+            "free_actions": 15951
+          }
+        },
+        "elapsed_seconds": 693.4809017181396,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "discretized-lr0.001": {
+      "head": "discretized",
+      "learning_rate": 0.001,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "unique_total_parameters": 13011950,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "profile": {
+        "mean_step_seconds": 0.7167421650178939,
+        "transition_frames_per_second": 1360.906327234242,
+        "cuda_peak_allocated_bytes": 6402317824,
+        "mean_data_seconds": 0.5826265785315914,
+        "mean_compute_seconds": 0.057089541193667846
+      },
+      "hub_receipt_step_1000": {
+        "commit_oid": "a59c65aaa818dcdaa311148b2bb5f89558dede74",
+        "snapshot": "runs/learning-20260911/public-po-bc-adapter-v1/discretized-lr0.001/step_00001000"
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 927.7777242660522,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    }
+  },
+  "interpretation": {
+    "schema_version": 1,
+    "date": "2026-09-28",
+    "unit_label": "T107",
+    "registration": "registration_v1.json",
+    "bands_source": "bands_v1.json",
+    "decision_key": "not_learnable",
+    "registered_next_step": "neither adapter learns the task under the registered exposure: one registered exposure step (more updates or a larger model) is the next unit, with the same search cap; not a change of task",
+    "readings": {
+      "S": {
+        "best_per_adapter": {
+          "deterministic": [
+            "deterministic-lr0.001",
+            0.0
+          ],
+          "discretized": [
+            "discretized-lr0.0003",
+            0.1354
+          ]
+        },
+        "selected_adapter": "discretized",
+        "selected_arm": "discretized-lr0.0003",
+        "chance": 0.5,
+        "not_learnable_under_this_exposure": true
+      },
+      "rules": null,
+      "T": {
+        "deterministic-lr0.0001": {
+          "status": "completed",
+          "updates": 1000,
+          "dev_bc": [
+            0.00747,
+            0.00655,
+            0.006,
+            0.0058
+          ],
+          "dev_bc_mse": [
+            0.00747,
+            0.00655,
+            0.006,
+            0.0058
+          ],
+          "train_bc_last100_median": 0.00566,
+          "mean_step_seconds": 0.715,
+          "diverged": false
+        },
+        "deterministic-lr0.0003": {
+          "status": "completed",
+          "updates": 1000,
+          "dev_bc": [
+            0.00636,
+            0.00483,
+            0.00424,
+            0.00394
+          ],
+          "dev_bc_mse": [
+            0.00636,
+            0.00483,
+            0.00424,
+            0.00394
+          ],
+          "train_bc_last100_median": 0.0039,
+          "mean_step_seconds": 0.713,
+          "diverged": false
+        },
+        "deterministic-lr0.001": {
+          "status": "completed",
+          "updates": 1000,
+          "dev_bc": [
+            0.0047,
+            0.00288,
+            0.00164,
+            0.00149
+          ],
+          "dev_bc_mse": [
+            0.0047,
+            0.00288,
+            0.00164,
+            0.00149
+          ],
+          "train_bc_last100_median": 0.00144,
+          "mean_step_seconds": 0.709,
+          "diverged": false
+        },
+        "discretized-lr0.0001": {
+          "status": "completed",
+          "updates": 1000,
+          "dev_bc": [
+            0.54782,
+            0.26363,
+            0.17958,
+            0.15622
+          ],
+          "dev_bc_mse": [
+            0.01941,
+            0.0073,
+            0.00513,
+            0.00454
+          ],
+          "train_bc_last100_median": 0.15319,
+          "mean_step_seconds": 0.714,
+          "diverged": false
+        },
+        "discretized-lr0.0003": {
+          "status": "completed",
+          "updates": 1000,
+          "dev_bc": [
+            0.16075,
+            0.04209,
+            0.02736,
+            0.0231
+          ],
+          "dev_bc_mse": [
+            0.00449,
+            0.00195,
+            0.00159,
+            0.00146
+          ],
+          "train_bc_last100_median": 0.0222,
+          "mean_step_seconds": 0.714,
+          "diverged": false
+        },
+        "discretized-lr0.001": {
+          "status": "completed",
+          "updates": 1000,
+          "dev_bc": [
+            0.02403,
+            0.01506,
+            0.01381,
+            0.01304
+          ],
+          "dev_bc_mse": [
+            0.00155,
+            0.00132,
+            0.00129,
+            0.00123
+          ],
+          "train_bc_last100_median": 0.01293,
+          "mean_step_seconds": 0.719,
+          "diverged": false
+        }
+      }
+    },
+    "selection": {
+      "deterministic-lr0.0001": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.0058
+      },
+      "deterministic-lr0.0003": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.00394
+      },
+      "deterministic-lr0.001": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.00149
+      },
+      "discretized-lr0.0001": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0781,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0833,
+          "retained": 0.0729
+        },
+        "wrong_first_choices": 15,
+        "deadlines": 162,
+        "dev_bc_final": 0.15622
+      },
+      "discretized-lr0.0003": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.1354,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.1354,
+          "retained": 0.1354
+        },
+        "wrong_first_choices": 26,
+        "deadlines": 140,
+        "dev_bc_final": 0.0231
+      },
+      "discretized-lr0.001": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.01304
+      }
+    },
+    "arms_status": {
+      "deterministic-lr0.0001": "completed",
+      "deterministic-lr0.0003": "completed",
+      "deterministic-lr0.001": "completed",
+      "discretized-lr0.0001": "completed",
+      "discretized-lr0.0003": "completed",
+      "discretized-lr0.001": "completed"
+    },
+    "pipeline_status": "completed-arms-awaiting-developer-evaluation",
+    "download_receipt": "download_receipt_v32_pobc.json",
+    "rules_not_taken": "the decision key is fixed by the selection reading (not_learnable); the failure-rule readings V/R/X are defined for a learnable selected adapter and were not evaluated",
+    "post_hoc_diagnostics": [
+      "diag_closed_loop_v1.json",
+      "diag_teacher_forced_v1.json",
+      "diag_closed_loop_drift_v1.json",
+      "diag_first_decision_v1.json"
+    ]
+  },
+  "post_hoc_diagnostics": {
+    "diag_closed_loop": {
+      "schema_version": 1,
+      "kind": "post_hoc_diagnostic_closed_loop_records",
+      "date": "2026-09-29",
+      "source": "eval_selection_<arm>_v1.json native transition records (full intervention, 192 developer episodes)",
+      "arms": {
+        "deterministic-lr0.0001": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.0843,
+            0.0908
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.373,
+          "agent_displacement_canvas_units": {
+            "median": 204.9,
+            "p90": 254.9,
+            "max": 320.3
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        },
+        "deterministic-lr0.0003": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.168,
+            0.1901
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.055,
+          "agent_displacement_canvas_units": {
+            "median": 275.2,
+            "p90": 308.2,
+            "max": 407.4
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        },
+        "deterministic-lr0.001": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.1328,
+            0.2189
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.039,
+          "agent_displacement_canvas_units": {
+            "median": 351.9,
+            "p90": 429.7,
+            "max": 503.7
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        },
+        "discretized-lr0.0001": {
+          "free_ticks": 34452,
+          "abs_mean_command": [
+            0.0111,
+            0.0604
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.712,
+          "agent_displacement_canvas_units": {
+            "median": 253.4,
+            "p90": 382.7,
+            "max": 646.6
+          },
+          "endpoint_arrivals": 30,
+          "correct_among_arrivals": 15,
+          "correct_fraction_among_arrivals": 0.5,
+          "median_free_ticks_to_arrival": 68.0,
+          "deadlines": 162
+        },
+        "discretized-lr0.0003": {
+          "free_ticks": 31919,
+          "abs_mean_command": [
+            0.0313,
+            0.0663
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.67,
+          "agent_displacement_canvas_units": {
+            "median": 221.9,
+            "p90": 383.2,
+            "max": 842.1
+          },
+          "endpoint_arrivals": 52,
+          "correct_among_arrivals": 26,
+          "correct_fraction_among_arrivals": 0.5,
+          "median_free_ticks_to_arrival": 72.0,
+          "deadlines": 140
+        },
+        "discretized-lr0.001": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.0492,
+            0.0875
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.564,
+          "agent_displacement_canvas_units": {
+            "median": 365.8,
+            "p90": 743.8,
+            "max": 893.3
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        }
+      },
+      "recorded_teacher_reference": {
+        "abs_mean_action_first_60_train_episodes": [
+          0.0547,
+          0.0916
+        ],
+        "frac_small_both_dims_lt_0.05": 0.642,
+        "note": "from the corpus actions (train), for the magnitude comparison"
+      }
+    },
+    "diag_teacher_forced": {
+      "schema_version": 1,
+      "kind": "post_hoc_diagnostic_open_loop_teacher_forcing",
+      "date": "2026-09-29",
+      "prefix_steps": 18,
+      "arms": {
+        "deterministic-lr0.0001": {
+          "ticks_post_prefix": 1808,
+          "teacher_forced": {
+            "mse": 0.0054,
+            "cosine": 0.924,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.06710000336170197,
+              0.10920000076293945
+            ],
+            "frac_small_both_dims_lt_0.05": 0.511
+          },
+          "copy_previous_baseline": {
+            "mse": 0.00681,
+            "cosine": 0.9073,
+            "sign_agreement_on_recorded_gt_0.05": 0.9044,
+            "abs_mean": [
+              0.05979999899864197,
+              0.10040000081062317
+            ],
+            "frac_small_both_dims_lt_0.05": 0.611
+          },
+          "constant_mean_baseline": {
+            "mse": 0.03647
+          },
+          "zero_baseline": {
+            "mse": 0.03691
+          },
+          "ablation_previous_zero": {
+            "mse": 0.00569,
+            "cosine": 0.9197,
+            "sign_agreement_on_recorded_gt_0.05": 0.9958,
+            "abs_mean": [
+              0.07119999825954437,
+              0.11169999837875366
+            ],
+            "frac_small_both_dims_lt_0.05": 0.521
+          },
+          "ablation_shift": {
+            "mse_pred_vs_pred0": 0.00021,
+            "cosine_pred_pred0": 0.9967
+          },
+          "recorded": {
+            "abs_mean": [
+              0.0608999989926815,
+              0.10180000215768814
+            ],
+            "frac_small_both_dims_lt_0.05": 0.602,
+            "lag1_autocorrelation": [
+              0.878,
+              0.897
+            ]
+          },
+          "prefix": {
+            "abs_mean_pred": [
+              0.09799999743700027,
+              0.149399995803833
+            ],
+            "abs_mean_recorded": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_free_tick_abs_mean_pred": [
+            0.0982000008225441,
+            0.1500999927520752
+          ],
+          "seconds": 30.9,
+          "mse_post_prefix": 0.0054,
+          "mse_constant_mean_predictor": 0.03647,
+          "sign_agreement_on_recorded_gt_0.05": 1.0
+        },
+        "deterministic-lr0.0003": {
+          "ticks_post_prefix": 1808,
+          "teacher_forced": {
+            "mse": 0.0038,
+            "cosine": 0.9472,
+            "sign_agreement_on_recorded_gt_0.05": 0.9958,
+            "abs_mean": [
+              0.07400000095367432,
+              0.11580000072717667
+            ],
+            "frac_small_both_dims_lt_0.05": 0.448
+          },
+          "copy_previous_baseline": {
+            "mse": 0.00681,
+            "cosine": 0.9073,
+            "sign_agreement_on_recorded_gt_0.05": 0.9044,
+            "abs_mean": [
+              0.05979999899864197,
+              0.10040000081062317
+            ],
+            "frac_small_both_dims_lt_0.05": 0.611
+          },
+          "constant_mean_baseline": {
+            "mse": 0.03647
+          },
+          "zero_baseline": {
+            "mse": 0.03691
+          },
+          "ablation_previous_zero": {
+            "mse": 0.00422,
+            "cosine": 0.9412,
+            "sign_agreement_on_recorded_gt_0.05": 0.9986,
+            "abs_mean": [
+              0.07940000295639038,
+              0.11819999665021896
+            ],
+            "frac_small_both_dims_lt_0.05": 0.421
+          },
+          "ablation_shift": {
+            "mse_pred_vs_pred0": 0.00052,
+            "cosine_pred_pred0": 0.9923
+          },
+          "recorded": {
+            "abs_mean": [
+              0.0608999989926815,
+              0.10180000215768814
+            ],
+            "frac_small_both_dims_lt_0.05": 0.602,
+            "lag1_autocorrelation": [
+              0.878,
+              0.897
+            ]
+          },
+          "prefix": {
+            "abs_mean_pred": [
+              0.22529999911785126,
+              0.27799999713897705
+            ],
+            "abs_mean_recorded": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_free_tick_abs_mean_pred": [
+            0.22619999945163727,
+            0.2786000072956085
+          ],
+          "seconds": 30.1,
+          "mse_post_prefix": 0.0038,
+          "mse_constant_mean_predictor": 0.03647,
+          "sign_agreement_on_recorded_gt_0.05": 0.9958
+        },
+        "deterministic-lr0.001": {
+          "ticks_post_prefix": 1808,
+          "teacher_forced": {
+            "mse": 0.00132,
+            "cosine": 0.982,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.06480000168085098,
+              0.11079999804496765
+            ],
+            "frac_small_both_dims_lt_0.05": 0.572
+          },
+          "copy_previous_baseline": {
+            "mse": 0.00681,
+            "cosine": 0.9073,
+            "sign_agreement_on_recorded_gt_0.05": 0.9044,
+            "abs_mean": [
+              0.05979999899864197,
+              0.10040000081062317
+            ],
+            "frac_small_both_dims_lt_0.05": 0.611
+          },
+          "constant_mean_baseline": {
+            "mse": 0.03647
+          },
+          "zero_baseline": {
+            "mse": 0.03691
+          },
+          "ablation_previous_zero": {
+            "mse": 0.00168,
+            "cosine": 0.977,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.06970000267028809,
+              0.1137000024318695
+            ],
+            "frac_small_both_dims_lt_0.05": 0.551
+          },
+          "ablation_shift": {
+            "mse_pred_vs_pred0": 0.00042,
+            "cosine_pred_pred0": 0.9942
+          },
+          "recorded": {
+            "abs_mean": [
+              0.0608999989926815,
+              0.10180000215768814
+            ],
+            "frac_small_both_dims_lt_0.05": 0.602,
+            "lag1_autocorrelation": [
+              0.878,
+              0.897
+            ]
+          },
+          "prefix": {
+            "abs_mean_pred": [
+              0.21799999475479126,
+              0.263700008392334
+            ],
+            "abs_mean_recorded": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_free_tick_abs_mean_pred": [
+            0.22120000422000885,
+            0.27250000834465027
+          ],
+          "seconds": 30.4,
+          "mse_post_prefix": 0.00132,
+          "mse_constant_mean_predictor": 0.03647,
+          "sign_agreement_on_recorded_gt_0.05": 1.0
+        },
+        "discretized-lr0.0001": {
+          "ticks_post_prefix": 1808,
+          "teacher_forced": {
+            "mse": 0.004,
+            "cosine": 0.9497,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.052799999713897705,
+              0.09570000320672989
+            ],
+            "frac_small_both_dims_lt_0.05": 0.529
+          },
+          "copy_previous_baseline": {
+            "mse": 0.00681,
+            "cosine": 0.9073,
+            "sign_agreement_on_recorded_gt_0.05": 0.9044,
+            "abs_mean": [
+              0.05979999899864197,
+              0.10040000081062317
+            ],
+            "frac_small_both_dims_lt_0.05": 0.611
+          },
+          "constant_mean_baseline": {
+            "mse": 0.03647
+          },
+          "zero_baseline": {
+            "mse": 0.03691
+          },
+          "ablation_previous_zero": {
+            "mse": 0.00395,
+            "cosine": 0.9496,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.05469999834895134,
+              0.09489999711513519
+            ],
+            "frac_small_both_dims_lt_0.05": 0.538
+          },
+          "ablation_shift": {
+            "mse_pred_vs_pred0": 0.00015,
+            "cosine_pred_pred0": 0.9973
+          },
+          "recorded": {
+            "abs_mean": [
+              0.0608999989926815,
+              0.10180000215768814
+            ],
+            "frac_small_both_dims_lt_0.05": 0.602,
+            "lag1_autocorrelation": [
+              0.878,
+              0.897
+            ]
+          },
+          "prefix": {
+            "abs_mean_pred": [
+              0.13189999759197235,
+              0.26100000739097595
+            ],
+            "abs_mean_recorded": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_free_tick_abs_mean_pred": [
+            0.13760000467300415,
+            0.26510000228881836
+          ],
+          "seconds": 30.8,
+          "mse_post_prefix": 0.004,
+          "mse_constant_mean_predictor": 0.03647,
+          "sign_agreement_on_recorded_gt_0.05": 1.0
+        },
+        "discretized-lr0.0003": {
+          "ticks_post_prefix": 1808,
+          "teacher_forced": {
+            "mse": 0.00111,
+            "cosine": 0.9848,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.05939999967813492,
+              0.1014999970793724
+            ],
+            "frac_small_both_dims_lt_0.05": 0.58
+          },
+          "copy_previous_baseline": {
+            "mse": 0.00681,
+            "cosine": 0.9073,
+            "sign_agreement_on_recorded_gt_0.05": 0.9044,
+            "abs_mean": [
+              0.05979999899864197,
+              0.10040000081062317
+            ],
+            "frac_small_both_dims_lt_0.05": 0.611
+          },
+          "constant_mean_baseline": {
+            "mse": 0.03647
+          },
+          "zero_baseline": {
+            "mse": 0.03691
+          },
+          "ablation_previous_zero": {
+            "mse": 0.00169,
+            "cosine": 0.9769,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.06019999831914902,
+              0.10249999910593033
+            ],
+            "frac_small_both_dims_lt_0.05": 0.576
+          },
+          "ablation_shift": {
+            "mse_pred_vs_pred0": 0.0006,
+            "cosine_pred_pred0": 0.9916
+          },
+          "recorded": {
+            "abs_mean": [
+              0.0608999989926815,
+              0.10180000215768814
+            ],
+            "frac_small_both_dims_lt_0.05": 0.602,
+            "lag1_autocorrelation": [
+              0.878,
+              0.897
+            ]
+          },
+          "prefix": {
+            "abs_mean_pred": [
+              0.20020000636577606,
+              0.27079999446868896
+            ],
+            "abs_mean_recorded": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_free_tick_abs_mean_pred": [
+            0.2062000036239624,
+            0.27230000495910645
+          ],
+          "seconds": 30.6,
+          "mse_post_prefix": 0.00111,
+          "mse_constant_mean_predictor": 0.03647,
+          "sign_agreement_on_recorded_gt_0.05": 1.0
+        },
+        "discretized-lr0.001": {
+          "ticks_post_prefix": 1808,
+          "teacher_forced": {
+            "mse": 0.00111,
+            "cosine": 0.9849,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.05979999899864197,
+              0.10249999910593033
+            ],
+            "frac_small_both_dims_lt_0.05": 0.588
+          },
+          "copy_previous_baseline": {
+            "mse": 0.00681,
+            "cosine": 0.9073,
+            "sign_agreement_on_recorded_gt_0.05": 0.9044,
+            "abs_mean": [
+              0.05979999899864197,
+              0.10040000081062317
+            ],
+            "frac_small_both_dims_lt_0.05": 0.611
+          },
+          "constant_mean_baseline": {
+            "mse": 0.03647
+          },
+          "zero_baseline": {
+            "mse": 0.03691
+          },
+          "ablation_previous_zero": {
+            "mse": 0.00121,
+            "cosine": 0.9834,
+            "sign_agreement_on_recorded_gt_0.05": 1.0,
+            "abs_mean": [
+              0.05900000035762787,
+              0.10239999741315842
+            ],
+            "frac_small_both_dims_lt_0.05": 0.589
+          },
+          "ablation_shift": {
+            "mse_pred_vs_pred0": 0.00011,
+            "cosine_pred_pred0": 0.9984
+          },
+          "recorded": {
+            "abs_mean": [
+              0.0608999989926815,
+              0.10180000215768814
+            ],
+            "frac_small_both_dims_lt_0.05": 0.602,
+            "lag1_autocorrelation": [
+              0.878,
+              0.897
+            ]
+          },
+          "prefix": {
+            "abs_mean_pred": [
+              0.2045000046491623,
+              0.2842000126838684
+            ],
+            "abs_mean_recorded": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_free_tick_abs_mean_pred": [
+            0.20579999685287476,
+            0.2840999960899353
+          ],
+          "seconds": 31.6,
+          "mse_post_prefix": 0.00111,
+          "mse_constant_mean_predictor": 0.03647,
+          "sign_agreement_on_recorded_gt_0.05": 1.0
+        }
+      }
+    },
+    "diag_closed_loop_drift": {
+      "schema_version": 1,
+      "kind": "post_hoc_diagnostic_closed_loop_drift_from_the_teacher",
+      "date": "2026-09-29",
+      "prefix_steps": 18,
+      "free_ticks_k": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8,
+        12,
+        16,
+        24,
+        32,
+        48
+      ],
+      "arms": {
+        "deterministic-lr0.001": {
+          "episodes": 192,
+          "by_free_tick": {
+            "0": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3539,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.3478,
+              "agent_position_error_median_canvas_units": 0.0,
+              "agent_position_error_p90": 0.0
+            },
+            "1": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3604,
+              "command_error_mean": 0.3582,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.4148,
+              "agent_position_error_median_canvas_units": 10.45,
+              "agent_position_error_p90": 11.67
+            },
+            "2": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3601,
+              "command_error_mean": 0.358,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.4105,
+              "agent_position_error_median_canvas_units": 24.92,
+              "agent_position_error_p90": 28.05
+            },
+            "3": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3551,
+              "command_error_mean": 0.3546,
+              "teacher_command_norm_median": 0.4974,
+              "policy_command_norm_median": 0.4051,
+              "agent_position_error_median_canvas_units": 39.49,
+              "agent_position_error_p90": 45.27
+            },
+            "5": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.2858,
+              "command_error_mean": 0.3482,
+              "teacher_command_norm_median": 0.3196,
+              "policy_command_norm_median": 0.3475,
+              "agent_position_error_median_canvas_units": 66.46,
+              "agent_position_error_p90": 85.14
+            },
+            "8": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.2832,
+              "command_error_mean": 0.2679,
+              "teacher_command_norm_median": 0.0448,
+              "policy_command_norm_median": 0.2865,
+              "agent_position_error_median_canvas_units": 88.86,
+              "agent_position_error_p90": 143.24
+            },
+            "12": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0861,
+              "command_error_mean": 0.1422,
+              "teacher_command_norm_median": 0.0022,
+              "policy_command_norm_median": 0.0856,
+              "agent_position_error_median_canvas_units": 92.99,
+              "agent_position_error_p90": 170.02
+            },
+            "16": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.2053,
+              "command_error_mean": 0.2233,
+              "teacher_command_norm_median": 0.0001,
+              "policy_command_norm_median": 0.2053,
+              "agent_position_error_median_canvas_units": 89.69,
+              "agent_position_error_p90": 158.15
+            },
+            "24": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.481,
+              "command_error_mean": 0.5014,
+              "teacher_command_norm_median": 0.3414,
+              "policy_command_norm_median": 0.4445,
+              "agent_position_error_median_canvas_units": 94.36,
+              "agent_position_error_p90": 138.58
+            },
+            "32": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.2968,
+              "command_error_mean": 0.3778,
+              "teacher_command_norm_median": 0.2129,
+              "policy_command_norm_median": 0.2276,
+              "agent_position_error_median_canvas_units": 106.84,
+              "agent_position_error_p90": 265.8
+            },
+            "48": {
+              "episodes_with_teacher_tick": 158,
+              "command_error_median": 0.421,
+              "command_error_mean": 0.432,
+              "teacher_command_norm_median": 0.0728,
+              "policy_command_norm_median": 0.3877,
+              "agent_position_error_median_canvas_units": 217.87,
+              "agent_position_error_p90": 343.36
+            }
+          }
+        },
+        "discretized-lr0.0003": {
+          "episodes": 192,
+          "by_free_tick": {
+            "0": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3557,
+              "command_error_mean": 0.3544,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.3449,
+              "agent_position_error_median_canvas_units": 0.0,
+              "agent_position_error_p90": 0.0
+            },
+            "1": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3606,
+              "command_error_mean": 0.3554,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.402,
+              "agent_position_error_median_canvas_units": 10.52,
+              "agent_position_error_p90": 12.7
+            },
+            "2": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3639,
+              "command_error_mean": 0.3544,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.4973,
+              "agent_position_error_median_canvas_units": 25.17,
+              "agent_position_error_p90": 36.36
+            },
+            "3": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3522,
+              "command_error_mean": 0.3543,
+              "teacher_command_norm_median": 0.4974,
+              "policy_command_norm_median": 0.498,
+              "agent_position_error_median_canvas_units": 39.87,
+              "agent_position_error_p90": 64.34
+            },
+            "5": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.4539,
+              "command_error_mean": 0.4106,
+              "teacher_command_norm_median": 0.3196,
+              "policy_command_norm_median": 0.3131,
+              "agent_position_error_median_canvas_units": 66.04,
+              "agent_position_error_p90": 121.73
+            },
+            "8": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0872,
+              "command_error_mean": 0.0889,
+              "teacher_command_norm_median": 0.0448,
+              "policy_command_norm_median": 0.0972,
+              "agent_position_error_median_canvas_units": 95.1,
+              "agent_position_error_p90": 172.83
+            },
+            "12": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0022,
+              "command_error_mean": 0.0022,
+              "teacher_command_norm_median": 0.0022,
+              "policy_command_norm_median": 0.0001,
+              "agent_position_error_median_canvas_units": 101.4,
+              "agent_position_error_p90": 181.85
+            },
+            "16": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0002,
+              "command_error_mean": 0.0009,
+              "teacher_command_norm_median": 0.0001,
+              "policy_command_norm_median": 0.0001,
+              "agent_position_error_median_canvas_units": 101.47,
+              "agent_position_error_p90": 182.19
+            },
+            "24": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3413,
+              "command_error_mean": 0.2967,
+              "teacher_command_norm_median": 0.3414,
+              "policy_command_norm_median": 0.0005,
+              "agent_position_error_median_canvas_units": 117.67,
+              "agent_position_error_p90": 180.31
+            },
+            "32": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.1155,
+              "command_error_mean": 0.2457,
+              "teacher_command_norm_median": 0.2129,
+              "policy_command_norm_median": 0.0006,
+              "agent_position_error_median_canvas_units": 129.58,
+              "agent_position_error_p90": 174.48
+            },
+            "48": {
+              "episodes_with_teacher_tick": 158,
+              "command_error_median": 0.0826,
+              "command_error_mean": 0.2098,
+              "teacher_command_norm_median": 0.0728,
+              "policy_command_norm_median": 0.0175,
+              "agent_position_error_median_canvas_units": 138.95,
+              "agent_position_error_p90": 271.24
+            }
+          }
+        },
+        "deterministic-lr0.0001": {
+          "episodes": 192,
+          "by_free_tick": {
+            "0": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.4128,
+              "command_error_mean": 0.3988,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.1819,
+              "agent_position_error_median_canvas_units": 0.0,
+              "agent_position_error_p90": 0.0
+            },
+            "1": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3697,
+              "command_error_mean": 0.36,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.3087,
+              "agent_position_error_median_canvas_units": 12.2,
+              "agent_position_error_p90": 12.98
+            },
+            "2": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.355,
+              "command_error_mean": 0.3558,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.3881,
+              "agent_position_error_median_canvas_units": 27.52,
+              "agent_position_error_p90": 29.77
+            },
+            "3": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3593,
+              "command_error_mean": 0.3567,
+              "teacher_command_norm_median": 0.4974,
+              "policy_command_norm_median": 0.4157,
+              "agent_position_error_median_canvas_units": 41.53,
+              "agent_position_error_p90": 45.49
+            },
+            "5": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.2872,
+              "command_error_mean": 0.2776,
+              "teacher_command_norm_median": 0.3196,
+              "policy_command_norm_median": 0.4008,
+              "agent_position_error_median_canvas_units": 66.25,
+              "agent_position_error_p90": 72.46
+            },
+            "8": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3298,
+              "command_error_mean": 0.3295,
+              "teacher_command_norm_median": 0.0448,
+              "policy_command_norm_median": 0.3707,
+              "agent_position_error_median_canvas_units": 87.62,
+              "agent_position_error_p90": 108.21
+            },
+            "12": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.2403,
+              "command_error_mean": 0.2385,
+              "teacher_command_norm_median": 0.0022,
+              "policy_command_norm_median": 0.2418,
+              "agent_position_error_median_canvas_units": 93.74,
+              "agent_position_error_p90": 165.08
+            },
+            "16": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0926,
+              "command_error_mean": 0.1023,
+              "teacher_command_norm_median": 0.0001,
+              "policy_command_norm_median": 0.0927,
+              "agent_position_error_median_canvas_units": 97.35,
+              "agent_position_error_p90": 205.8
+            },
+            "24": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.4355,
+              "command_error_mean": 0.3964,
+              "teacher_command_norm_median": 0.3414,
+              "policy_command_norm_median": 0.2193,
+              "agent_position_error_median_canvas_units": 113.53,
+              "agent_position_error_p90": 200.44
+            },
+            "32": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.4573,
+              "command_error_mean": 0.4565,
+              "teacher_command_norm_median": 0.2129,
+              "policy_command_norm_median": 0.4765,
+              "agent_position_error_median_canvas_units": 104.0,
+              "agent_position_error_p90": 183.01
+            },
+            "48": {
+              "episodes_with_teacher_tick": 158,
+              "command_error_median": 0.1171,
+              "command_error_mean": 0.2327,
+              "teacher_command_norm_median": 0.0728,
+              "policy_command_norm_median": 0.0815,
+              "agent_position_error_median_canvas_units": 113.8,
+              "agent_position_error_p90": 273.45
+            }
+          }
+        }
+      }
+    },
+    "diag_first_decision": {
+      "schema_version": 1,
+      "kind": "post_hoc_diagnostic_first_free_decision_under_teacher_forcing",
+      "date": "2026-09-29",
+      "prefix_steps": 18,
+      "arms": {
+        "deterministic-lr0.001": {
+          "recorded_inputs": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3538,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.705
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.0045,
+              "command_error_mean": 0.0046,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 1.0
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.004,
+              "command_error_mean": 0.0061,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 1.0
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.0099,
+              "command_error_mean": 0.0097,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 1.0
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.0057,
+              "command_error_mean": 0.0058,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 1.0
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.0079,
+              "command_error_mean": 0.0079,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 1.0
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.0097,
+              "command_error_mean": 0.011,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.99
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.0112,
+              "command_error_mean": 0.0112,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": -0.66
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.0189,
+              "command_error_mean": 0.0186,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": -0.411
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.2026,
+              "command_error_mean": 0.1682,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.519
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.0111,
+              "command_error_mean": 0.0111,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 1.0
+            }
+          },
+          "velocity_zeroed": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3538,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.705
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.3715,
+              "command_error_mean": 0.3727,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.669
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.3745,
+              "command_error_mean": 0.377,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.663
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.3765,
+              "command_error_mean": 0.3797,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.653
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.3162,
+              "command_error_mean": 0.3181,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.642
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.2327,
+              "command_error_mean": 0.2368,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.646
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.2254,
+              "command_error_mean": 0.2145,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.665
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.2375,
+              "command_error_mean": 0.222,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.696
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.2425,
+              "command_error_mean": 0.2334,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.707
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.3059,
+              "command_error_mean": 0.3748,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.663
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.3478,
+              "command_error_mean": 0.3738,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": -0.012
+            }
+          },
+          "seconds": 61.3
+        },
+        "discretized-lr0.0003": {
+          "recorded_inputs": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3564,
+              "command_error_mean": 0.3545,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.0073,
+              "command_error_mean": 0.0076,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 1.0
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.0064,
+              "command_error_mean": 0.0067,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 1.0
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.007,
+              "command_error_mean": 0.0072,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 1.0
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.0067,
+              "command_error_mean": 0.0064,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 1.0
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.026,
+              "command_error_mean": 0.0176,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 1.0
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.0176,
+              "command_error_mean": 0.0201,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.509
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.0023,
+              "command_error_mean": 0.0022,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.04
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.0003,
+              "command_error_mean": 0.0004,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.374
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.1444,
+              "command_error_mean": 0.159,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.503
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.0085,
+              "command_error_mean": 0.0173,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 1.0
+            }
+          },
+          "velocity_zeroed": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3564,
+              "command_error_mean": 0.3545,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.2818,
+              "command_error_mean": 0.2768,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.922
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.3433,
+              "command_error_mean": 0.3347,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.842
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.4066,
+              "command_error_mean": 0.3947,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.668
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.36,
+              "command_error_mean": 0.3498,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.525
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.2147,
+              "command_error_mean": 0.2196,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.368
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.3027,
+              "command_error_mean": 0.2607,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.351
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.3705,
+              "command_error_mean": 0.3036,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.304
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.3843,
+              "command_error_mean": 0.3208,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.284
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.398,
+              "command_error_mean": 0.3309,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.256
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.3283,
+              "command_error_mean": 0.2941,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 0.025
+            }
+          },
+          "seconds": 59.0
+        }
+      }
+    }
+  },
+  "reference_results": [
+    "po_cue_first_choice_corpus_20260928.json",
+    "head_space_planner_20260928.json"
+  ],
+  "provenance": {
+    "registration_sha256": "b1859015f5194fdb74feab6375bd63d2251e5eb9d0b25b261825e69e20edee47",
+    "registration_preceded_outcomes": true,
+    "status_sha256": "987d187d8cea8d77b253334d261a407482d338faeabf630497b491a33f4a240d",
+    "interpretation_sha256": "6713fe0026237fec990e3fed4aa795a030977577adee1baa5f059e67f0fa9bfb",
+    "tensor_files_copied_to_workstation": true,
+    "tensor_copy_note": "the six step-1,000 snapshots were downloaded for the registered developer evaluations (receipt v32); no weights are published",
+    "source_identity_semantics": "Recorded execution version; subsequent checkout changes do not relabel this result."
+  },
+  "boundaries": [
+    "One seed, one exposure, one search cap, developer families only; a developer adapter selection, not the four-arm comparison and not a campaign freeze.",
+    "The failure-rule readings are the evaluator's information interventions on the trained model (memory cleared at every observation; the required target visible at the decision), not separately tuned reactive or reveal policies; a separately tuned reactive control stays a confirmatory control.",
+    "The corpus can be solved by choosing between the two recorded routes from the cue; a high full-history rate establishes learnability under the registered exposure, not world-model necessity.",
+    "Every earlier registered run, control evaluation and diagnostic keeps its result; no gate is declared.",
+    "The post-hoc diagnostics (closed-loop records; open-loop teacher forcing on recorded developer observations) are descriptive and were not registered; they inform the next unit's design, not this unit's reading."
+  ]
+}

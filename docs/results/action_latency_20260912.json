@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-12",
+  "scope": "registered_data_level_action_latency_diagnostic_developer_split_no_training",
+  "status": "measured",
+  "overall_decision": "no_one_tick_latency_in_the_corpus; the_action_recorded_at_tick_t_explains_98.9_percent_of_the_agent_displacement_t_to_t+1_and_the_joint_fit_with_tick_t-1_99.97_percent; parity_irrelevant; zero_candidate_sensitivity_is_a_model_path_property; per_tick_displacement_is_1.5_pixels_in_the_96_pixel_frame_so_the_one_tick_target_barely_depends_on_the_candidate; next_candidate_multi_tick_prediction_horizon_with_packed_actions",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../training/latent_information_diagnostics.md",
+  "question": "Which recorded action explains the agent-position transition from tick t to t+1 in the learning corpus: the action recorded at tick t (the candidate the predictor is conditioned on) or the action recorded at tick t-1 (the previous action entering the belief)?",
+  "method": {
+    "script": "private workspace script: action_latency_check.py",
+    "script_sha256": "2ede9be86d141a23ae536f4ee46e2c5ce83b91b1e78b645834b15e54fd96bda3",
+    "displacement": "d_t = p_{t+1} - p_t (agent position, normalized xy)",
+    "regressor": "u_t^(k) = a_{t+k} - p_t for lags k in -3..+3 (recorded absolute target minus current position)",
+    "fit": "linear map with intercept by least squares; episode-level two-fold cross-validation (episodes sorted by id, alternating folds); R^2 on held-out fold, both directions, mean reported",
+    "also": [
+      "joint fits on lag pairs (0,-1), (0,+1), (-1,-2) and lags -2..+1 with coefficient block norms",
+      "per-axis correlations of d with the commanded displacement and with the raw action",
+      "direct fit of p_{t+1} on a_{t+k} and the rms of p_{t+1} - a_{t+k}",
+      "everything split by tick parity of t"
+    ]
+  },
+  "data": {
+    "manifest_sha256": "c226893e1430b10189b38b5bc7da9d36ee3e77515532b24ed1297f5f1b7d9675",
+    "dataset_id": "lerobot-pusht-7628202a2180-first206-rgb96-v1",
+    "split": "dev",
+    "episodes": 31,
+    "transitions": 3586,
+    "control_contract": {
+      "domain": "gym-pusht",
+      "control_mode": "absolute_target_xy",
+      "raw_units": "environment coordinates, 512x512 workspace",
+      "dt_seconds": 0.1,
+      "action_repeat": null,
+      "coordinate_affine": "normalized = raw / 256 - 1",
+      "inverse": "raw = (normalized + 1) * 256",
+      "proprio_semantics": "agent xy, not block pose",
+      "normalization_from_geometry_not_test_statistics": true,
+      "loader_normalize": false,
+      "geometry_source": {
+        "repository": "https://github.com/huggingface/gym-pusht",
+        "revision": "2bdbcc8bda9845f1f822b24bf2a67d61b69605b0",
+        "retrieved_date": "2026-09-09",
+        "source_url": "https://raw.githubusercontent.com/huggingface/gym-pusht/2bdbcc8bda9845f1f822b24bf2a67d61b69605b0/gym_pusht/envs/pusht.py"
+      }
+    }
+  },
+  "results": {
+    "cv_r2_by_lag": {
+      "-3": 0.7061,
+      "-2": 0.3183,
+      "-1": 0.9365,
+      "0": 0.9886,
+      "1": 0.902,
+      "2": 0.8002,
+      "3": 0.7059
+    },
+    "best_single_lag": 0,
+    "joint_cv_r2": {
+      "lag0_and_lag-1": 0.9996716074383656,
+      "lag0_and_lag+1": 0.9901352515015935,
+      "lag-1_and_lag-2": 0.9483705084605436,
+      "lags-2..+1": 0.99998573090254
+    },
+    "parity_cv_r2": {
+      "-3": {
+        "t_even": {
+          "cv_r2_mean": 0.7230152222194319,
+          "cv_r2_folds": [
+            0.730566277063728,
+            0.7154641673751359
+          ]
+        },
+        "t_odd": {
+          "cv_r2_mean": 0.687758289028973,
+          "cv_r2_folds": [
+            0.7176313574129711,
+            0.6578852206449748
+          ]
+        }
+      },
+      "-2": {
+        "t_even": {
+          "cv_r2_mean": 0.2968422659259413,
+          "cv_r2_folds": [
+            0.3475680348402522,
+            0.2461164970116304
+          ]
+        },
+        "t_odd": {
+          "cv_r2_mean": 0.3382970200636286,
+          "cv_r2_folds": [
+            0.35459837129505034,
+            0.32199566883220687
+          ]
+        }
+      },
+      "-1": {
+        "t_even": {
+          "cv_r2_mean": 0.941622321482142,
+          "cv_r2_folds": [
+            0.9422724743423703,
+            0.9409721686219138
+          ]
+        },
+        "t_odd": {
+          "cv_r2_mean": 0.930955962995416,
+          "cv_r2_folds": [
+            0.9428299919621815,
+            0.9190819340286506
+          ]
+        }
+      },
+      "0": {
+        "t_even": {
+          "cv_r2_mean": 0.9886249748131397,
+          "cv_r2_folds": [
+            0.9888406388877593,
+            0.9884093107385202
+          ]
+        },
+        "t_odd": {
+          "cv_r2_mean": 0.9883977860720925,
+          "cv_r2_folds": [
+            0.9901189616535241,
+            0.9866766104906608
+          ]
+        }
+      },
+      "1": {
+        "t_even": {
+          "cv_r2_mean": 0.8980875220745463,
+          "cv_r2_folds": [
+            0.9142462828408539,
+            0.8819287613082389
+          ]
+        },
+        "t_odd": {
+          "cv_r2_mean": 0.9054239456235271,
+          "cv_r2_folds": [
+            0.9059751812036532,
+            0.9048727100434011
+          ]
+        }
+      },
+      "2": {
+        "t_even": {
+          "cv_r2_mean": 0.8002866289784455,
+          "cv_r2_folds": [
+            0.814784202215161,
+            0.78578905574173
+          ]
+        },
+        "t_odd": {
+          "cv_r2_mean": 0.8000148712303992,
+          "cv_r2_folds": [
+            0.8145446235322824,
+            0.785485118928516
+          ]
+        }
+      },
+      "3": {
+        "t_even": {
+          "cv_r2_mean": 0.7034020045898691,
+          "cv_r2_folds": [
+            0.7235799453247653,
+            0.6832240638549729
+          ]
+        },
+        "t_odd": {
+          "cv_r2_mean": 0.7081106444848073,
+          "cv_r2_folds": [
+            0.7213470881925104,
+            0.6948742007771042
+          ]
+        }
+      }
+    },
+    "per_lag": {
+      "-3": {
+        "cv_r2_mean": 0.7061091505026188,
+        "cv_r2_folds": [
+          0.7254300905884064,
+          0.6867882104168312
+        ],
+        "in_sample_r2": 0.7118463063896396,
+        "gain_matrix": [
+          [
+            -0.9995912596778009,
+            0.013748414665801026
+          ],
+          [
+            0.020158242148745713,
+            -1.0639921046303047
+          ]
+        ],
+        "intercept": [
+          -0.0009284408504833359,
+          0.0007821331003416287
+        ],
+        "samples": 3493,
+        "corr_commanded_displacement_per_axis": [
+          -0.8300554245913488,
+          -0.8584634725509735
+        ],
+        "corr_raw_action_per_axis": [
+          -0.17264786382794603,
+          -0.17341737610077979
+        ]
+      },
+      "-2": {
+        "cv_r2_mean": 0.3183118130740598,
+        "cv_r2_folds": [
+          0.35272502108413095,
+          0.2838986050639887
+        ],
+        "in_sample_r2": 0.32862428524891285,
+        "gain_matrix": [
+          [
+            0.9258960177442564,
+            -0.02094577205104321
+          ],
+          [
+            -0.023497908203433,
+            1.008414228910969
+          ]
+        ],
+        "intercept": [
+          -0.001216879452253466,
+          0.0006120326289341651
+        ],
+        "samples": 3524,
+        "corr_commanded_displacement_per_axis": [
+          0.5567569089849612,
+          0.5907847032057705
+        ],
+        "corr_raw_action_per_axis": [
+          -0.08918557312881688,
+          -0.08599964213248763
+        ]
+      },
+      "-1": {
+        "cv_r2_mean": 0.9364804705647446,
+        "cv_r2_folds": [
+          0.9428483657805835,
+          0.9301125753489057
+        ],
+        "in_sample_r2": 0.9368861519060065,
+        "gain_matrix": [
+          [
+            0.6401851306603518,
+            -0.0010084566868784643
+          ],
+          [
+            -0.0034717501883683223,
+            0.6445901812671441
+          ]
+        ],
+        "intercept": [
+          -0.00015025524335776617,
+          3.810708017938554e-06
+        ],
+        "samples": 3555,
+        "corr_commanded_displacement_per_axis": [
+          0.9654291193808637,
+          0.9706889244849779
+        ],
+        "corr_raw_action_per_axis": [
+          0.0018413659478656546,
+          0.00635205619494994
+        ]
+      },
+      "0": {
+        "cv_r2_mean": 0.9886160083957389,
+        "cv_r2_folds": [
+          0.9896254784936269,
+          0.9876065382978508
+        ],
+        "in_sample_r2": 0.9886870081317471,
+        "gain_matrix": [
+          [
+            0.39801278985219524,
+            -0.0005188747592982362
+          ],
+          [
+            0.00012589995822982514,
+            0.39884905806810866
+          ]
+        ],
+        "intercept": [
+          -4.56348154302963e-05,
+          3.25515911867336e-05
+        ],
+        "samples": 3586,
+        "corr_commanded_displacement_per_axis": [
+          0.9940793490862122,
+          0.9946018662664817
+        ],
+        "corr_raw_action_per_axis": [
+          0.08393544445146117,
+          0.08899540452508474
+        ]
+      },
+      "1": {
+        "cv_r2_mean": 0.902045261951482,
+        "cv_r2_folds": [
+          0.9105384994944367,
+          0.8935520244085275
+        ],
+        "in_sample_r2": 0.9026319273317833,
+        "gain_matrix": [
+          [
+            0.2770843540990785,
+            -0.00043004079676401254
+          ],
+          [
+            0.0006387125264884036,
+            0.27893577740062203
+          ]
+        ],
+        "intercept": [
+          -7.143440379560563e-05,
+          0.0001385049849899959
+        ],
+        "samples": 3555,
+        "corr_commanded_displacement_per_axis": [
+          0.9474679236643581,
+          0.952946547541567
+        ],
+        "corr_raw_action_per_axis": [
+          0.14739310173552478,
+          0.15560594670347663
+        ]
+      },
+      "2": {
+        "cv_r2_mean": 0.8001565663594812,
+        "cv_r2_folds": [
+          0.814671011740017,
+          0.7856421209789453
+        ],
+        "in_sample_r2": 0.8014944263347916,
+        "gain_matrix": [
+          [
+            0.20835807104325746,
+            0.00018881617040806934
+          ],
+          [
+            0.0004890190873952931,
+            0.2096664263753763
+          ]
+        ],
+        "intercept": [
+          -0.0001369044456561297,
+          0.00019497487072628016
+        ],
+        "samples": 3524,
+        "corr_commanded_displacement_per_axis": [
+          0.8920330063953145,
+          0.8988321007944733
+        ],
+        "corr_raw_action_per_axis": [
+          0.19743669670923947,
+          0.20851003121807074
+        ]
+      },
+      "3": {
+        "cv_r2_mean": 0.705856077586655,
+        "cv_r2_folds": [
+          0.7226034896613445,
+          0.6891086655119656
+        ],
+        "in_sample_r2": 0.7080534341992843,
+        "gain_matrix": [
+          [
+            0.16491456738115728,
+            0.0005749634936923292
+          ],
+          [
+            0.0002861372402854156,
+            0.16563798985710199
+          ]
+        ],
+        "intercept": [
+          -0.00021313469040698773,
+          0.00024030983078531413
+        ],
+        "samples": 3493,
+        "corr_commanded_displacement_per_axis": [
+          0.8386669865523163,
+          0.8445431391248392
+        ],
+        "corr_raw_action_per_axis": [
+          0.2371992117596046,
+          0.2500579695799825
+        ]
+      }
+    },
+    "direct_position": {
+      "-3": {
+        "in_sample_r2_next_position_on_action": 0.979951297156209,
+        "rms_error_next_position_minus_action": 0.0554963046272004
+      },
+      "-2": {
+        "in_sample_r2_next_position_on_action": 0.9956574689998503,
+        "rms_error_next_position_minus_action": 0.025940696396553352
+      },
+      "-1": {
+        "in_sample_r2_next_position_on_action": 0.9976825675998265,
+        "rms_error_next_position_minus_action": 0.018777004536897724
+      },
+      "0": {
+        "in_sample_r2_next_position_on_action": 0.9851142484279166,
+        "rms_error_next_position_minus_action": 0.04741633242543647
+      },
+      "1": {
+        "in_sample_r2_next_position_on_action": 0.9594180603520293,
+        "rms_error_next_position_minus_action": 0.07861887515687181
+      },
+      "2": {
+        "in_sample_r2_next_position_on_action": 0.923686643383033,
+        "rms_error_next_position_minus_action": 0.10838274978501602
+      },
+      "3": {
+        "in_sample_r2_next_position_on_action": 0.8807137311220505,
+        "rms_error_next_position_minus_action": 0.13634730691637342
+      }
+    },
+    "rms_displacement_per_tick": 0.03150329491727987,
+    "rms_commanded_displacement_lag0": 0.07862323813819762
+  },
+  "interpretation": {
+    "decision_key": "no_one_tick_latency_in_the_corpus; the_action_recorded_at_tick_t_explains_98.9_percent_of_the_agent_displacement_t_to_t+1_and_the_joint_fit_with_tick_t-1_99.97_percent; parity_irrelevant; zero_candidate_sensitivity_is_a_model_path_property; per_tick_displacement_is_1.5_pixels_in_the_96_pixel_frame_so_the_one_tick_target_barely_depends_on_the_candidate; next_candidate_multi_tick_prediction_horizon_with_packed_actions",
+    "summary": "On the 31 developer episodes (4,323 transitions), the commanded displacement a_{t+k} - p_t explains the observed agent displacement p_{t+1} - p_t with cross-validated R^2 of 0.706 / 0.318 / 0.937 / 0.989 / 0.902 / 0.800 / 0.706 for lags k = -3 ... +3. Lag 0, the action recorded at tick t, is the best single lag; the joint fit on lags 0 and -1 reaches 0.9997 and on lags -2 ... +1 1.0000, so the residual 1.1 percent of variance after the current action is almost entirely the previous action, a velocity-like second-order term of the position controller. Tick parity does not change the picture (lag-0 R^2 0.9886 on even and 0.9884 on odd ticks). The next position is closest in absolute terms to the target recorded one tick earlier (rms of p_{t+1} - a_{t+k}: 0.0188 at k = -1, 0.0474 at k = 0), which is the controller reaching each target after about two ticks, while the displacement itself is set by the current target. Under the predeclared rule this is no latency: the candidate action the predictor is conditioned on is the right action for the transition it predicts, and the zero candidate sensitivity of every pilot is a property of the model path, not of the data alignment. Two magnitudes bound what the one-tick target can carry: the displacement per tick has rms 0.0315 in normalized units, about 8 pixels of the 512-pixel workspace and 1.5 pixels of the 96-pixel training frame, against a commanded displacement rms of 0.079; and 93.7 percent of the displacement variance is already explained by the previous action, which enters the belief, leaving the candidate a marginal 5 percent of a displacement that moves the agent by 1.5 pixels. The one-tick embedding target therefore barely depends on the candidate, which is consistent with the pilots' near-persistence predictions ignoring it while using the previous action. This is a property of the corpus and the target definition; it relabels no pilot and passes no gate.",
+    "findings": [
+      {
+        "id": "alignment",
+        "statement": "Cross-validated R^2 (episode-level two-fold, mean of both directions) of the displacement on the commanded displacement by lag: -3: 0.706, -2: 0.318, -1: 0.937, 0: 0.989, +1: 0.902, +2: 0.800, +3: 0.706. In-sample lag-0 gain matrix close to a scaled identity. Per-axis correlation of the displacement with the raw action at lag 0 is reported in the raw file; the commanded-displacement correlation exceeds 0.99 on both axes at lag 0."
+      },
+      {
+        "id": "second_order_residual",
+        "statement": "Joint cross-validated R^2: lags (0, -1) 0.9997, (0, +1) 0.9901, (-1, -2) 0.9484, lags -2 ... +1 1.0000. The transition is a linear function of the current target, the previous target and the current position to within 0.03 percent of the variance; the previous target enters through the controller's velocity term."
+      },
+      {
+        "id": "parity",
+        "statement": "Lag-0 cross-validated R^2 on even ticks 0.9886 and on odd ticks 0.9884; lag -1: 0.9416 and 0.9310; lag +1: 0.8981 and 0.9054. The repeated-frame parity of the corpus does not change which action explains the transition."
+      },
+      {
+        "id": "magnitudes",
+        "statement": "Displacement rms per tick 0.0315 (normalized coordinates; 8.1 pixels of 512, 1.5 pixels of 96); commanded displacement rms at lag 0 0.0786; rms of p_{t+1} - a_{t+k}: 0.0555 / 0.0259 / 0.0188 / 0.0474 / 0.0786 / 0.108 / 0.136 for k = -3 ... +3. The candidate's marginal explanatory share of the displacement beyond the previous action is about 5 percent of the variance (0.989 - 0.937)."
+      }
+    ],
+    "not_established": [
+      "Whether the embedding of frame t+1 resolves a 1.5-pixel agent displacement at all; the information diagnostic measures the model, not the frame content.",
+      "Whether a multi-tick horizon target makes the candidate action enter the prediction; not run.",
+      "Any statement about the block's dynamics; only the agent position was regressed."
+    ],
+    "decision": "No gate changes. The data alignment is excluded as the cause of the missing candidate-action sensitivity, and the one-tick target is identified as too short for the candidate to matter: its effect on the target is a 1.5-pixel displacement of which 95 percent is already implied by the previous action. The preferred next single change, relative to the fusion normalization pilot, is a multi-tick prediction horizon with packed actions: predict the embedding of tick t+H from the belief at t through H open-loop transition steps conditioned on a_t ... a_{t+H-1}, with H = 4 (displacement about 6 pixels in the training frame, persistence displacement about 9 times the one-tick value in embedding space), the loss taken on every position with t+H inside the window and the diagnostics extended to the same horizon. The alternative is a tenfold larger SIGReg weight against the low effective rank. Both need a separate decision."
+  },
+  "provenance": {
+    "registration_sha256": "80c7cd71f45dcb51ecb217d45e65c59205809068091565d0804bf13aec158cc8",
+    "raw_result_sha256": "164adbe0276b6e1d8c6a54f3a8bd26ae7868c7c8c22e518f0394d72dc714df91",
+    "checks": {
+      "script_hash_unchanged_since_registration": true,
+      "dataset_identity_matches": true,
+      "dev_split_only": true,
+      "no_gpu_no_training": true,
+      "registration_preceded_outcomes": true
+    },
+    "all_checks_passed": true,
+    "test_payloads_read": false,
+    "gpu_used": false,
+    "training_performed": false
+  },
+  "boundaries": [
+    "A property of the corpus and of the one-tick target definition on the developer split; not a model result and not a multi-seed conclusion.",
+    "Only the agent position was regressed; the block's dynamics were not examined.",
+    "No pilot is relabeled and no gate changes."
+  ]
+}

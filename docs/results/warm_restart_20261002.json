@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-02",
+  "unit_label": "T124",
+  "scope": "warm_restart_pilot_on_three_weak_matrix_runs_plus_floor_control_developer_result",
+  "registration_id": "t124-warm-restart-v1",
+  "question": "T123 showed that a matrix run arrives only when its annealed stage-2 end reaches a low teacher-forced dev BC loss, and that A01 seeds 1212 / 1213 and A00 seed 1212 did not (dev loss 1.40 / 2.09 / 0.156 at the end; S 0.00 / 0.00 / 0.31). Does one more cosine cycle with a warm restart (optimizer reset, lr 1e-3 -> 1e-4 over 1,000 updates) from those end weights bring the dev loss down and the first-choice rate up, beyond what the same number of updates at the schedule floor gives?",
+  "single_change": "one additional behavior-cloning cycle of 1,000 updates with the optimizer reset and the cosine schedule restarted, from the matrix's stage-2 step-1,000 weights (weights_from, strict); nothing else changes (fp32, batch 8, context 224, lr 1e-3 cosine warmup 50 min ratio 0.1, eval_batches 8, the same corpus, the same seed as the parent run)",
+  "control": "C1: A00 seed 1212 continued for 1,000 updates with a fresh optimizer at the constant floor learning rate 1e-4 (the same update count without the warm restart)",
+  "design": {
+    "runs": [
+      {
+        "run": "R1",
+        "arm": "A01",
+        "temporal": "hybrid",
+        "seed": 1212,
+        "treatment": "restart",
+        "updates": 1000
+      },
+      {
+        "run": "R2",
+        "arm": "A01",
+        "temporal": "hybrid",
+        "seed": 1213,
+        "treatment": "restart",
+        "updates": 1000
+      },
+      {
+        "run": "R3",
+        "arm": "A00",
+        "temporal": "attention",
+        "seed": 1212,
+        "treatment": "restart",
+        "updates": 1000
+      },
+      {
+        "run": "C1",
+        "arm": "A00",
+        "temporal": "attention",
+        "seed": 1212,
+        "treatment": "floor",
+        "updates": 1000
+      }
+    ],
+    "session": "one G4 session (sensorimotor-g4-restart-20261002)",
+    "stages_per_run": 1,
+    "developer_evaluation": {
+      "script": "scripts/evaluate_po_policy.py",
+      "script_sha256": "35957c5d5b0970b5cf8ba7e92f4eddf8a23e4d70bda5a985b90b7ff934a55c04",
+      "po_policy_sha256": "2552222d0157a11fc3f3762466405bf3fb32dd6be28f0f0e5aa5d921af020b7a",
+      "interventions": [
+        "full"
+      ],
+      "episodes": 192,
+      "free_horizon": 200,
+      "device": "cpu",
+      "threads": 3,
+      "snapshot": "the cycle-2 step-1,000 snapshot of every run"
+    }
+  },
+  "readings_registered": {
+    "D": "per run: the single-batch dev BC loss logged at cycle-2 steps 250 / 500 / 750 / 1,000 against the parent's end value; the end value is the reading",
+    "S": "per run: the full-history first-choice rate of the cycle-2 end snapshot on the 192 developer episodes, macro over the two treatments, against the parent's matrix reading",
+    "L": "the dev-loss / arrival relation of T123 extended: whether every point with dev loss <= 0.06 reads S >= 0.7 and every point with dev loss >= 0.5 reads S = 0 (the T123 bands)",
+    "C": "the control: C1's end dev loss and S against R3 (same parent)"
+  },
+  "decision_rule": {
+    "restart_reaches_low_dev_loss": "at least two of the three restart runs end with dev loss <= 0.10 and S >= 0.50, and the control reaches neither",
+    "floor_suffices": "the control also reaches dev loss <= 0.10 and S >= 0.50 (more updates at the floor explain it; the warm restart is not the lever)",
+    "restart_insufficient": "no restart run reaches S >= 0.50",
+    "partial": "otherwise",
+    "consequence": "restart_reaches_low_dev_loss -> propose freeze version 3 with stage 2 = two warm-restart cycles and the dev-loss checkpoint rule, then rerun the matrix under v3; floor_suffices -> propose a longer stage 2 at the floor instead; restart_insufficient -> the data side (more training episodes) is next; in every case the final-access evaluation is not run by this unit"
+  },
+  "decision_key": "partial",
+  "restart_runs_meeting_both": [
+    "R1"
+  ],
+  "readings": {
+    "runs": {
+      "R1": {
+        "arm": "A01",
+        "seed": 1212,
+        "treatment": "restart",
+        "status": "completed",
+        "baseline": {
+          "S": 0.0,
+          "retained": 0.0,
+          "conflict": 0.0,
+          "dev_bc_at_1000": 1.40176,
+          "dev_bc_series": {
+            "250": 2.23228,
+            "500": 1.73862,
+            "750": 1.01327,
+            "1000": 1.40176
+          },
+          "train_median100_at_1000": 0.00011
+        },
+        "dev_bc_series": {
+          "250": 1.96006,
+          "500": 1.64201,
+          "750": 1.04322,
+          "1000": 0.03122
+        },
+        "dev_bc_end": 0.03122,
+        "train_median100_end": 4e-05,
+        "updates": 1000,
+        "mean_step_seconds": 0.273,
+        "nonfinite": false,
+        "S": 0.9479,
+        "by_treatment": {
+          "conflict": 0.9375,
+          "retained": 0.9583
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 10,
+        "excluded": false
+      },
+      "R2": {
+        "arm": "A01",
+        "seed": 1213,
+        "treatment": "restart",
+        "status": "completed",
+        "baseline": {
+          "S": 0.0,
+          "retained": 0.0,
+          "conflict": 0.0,
+          "dev_bc_at_1000": 2.09016,
+          "dev_bc_series": {
+            "250": 2.17301,
+            "500": 3.06917,
+            "750": 2.92155,
+            "1000": 2.09016
+          },
+          "train_median100_at_1000": 0.0005
+        },
+        "dev_bc_series": {
+          "250": 1.33098,
+          "500": 2.24718,
+          "750": 0.46866,
+          "1000": 1.56007
+        },
+        "dev_bc_end": 1.56007,
+        "train_median100_end": 0.00011,
+        "updates": 1000,
+        "mean_step_seconds": 0.288,
+        "nonfinite": false,
+        "S": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "excluded": false
+      },
+      "R3": {
+        "arm": "A00",
+        "seed": 1212,
+        "treatment": "restart",
+        "status": "completed",
+        "baseline": {
+          "S": 0.3125,
+          "retained": 0.4479,
+          "conflict": 0.1771,
+          "dev_bc_at_1000": 0.1561,
+          "dev_bc_series": {
+            "250": 2.05466,
+            "500": 2.03792,
+            "750": 2.32067,
+            "1000": 0.1561
+          },
+          "train_median100_at_1000": 0.00023
+        },
+        "dev_bc_series": {
+          "250": 1.47259,
+          "500": 1.2379,
+          "750": 1.60192,
+          "1000": 0.27639
+        },
+        "dev_bc_end": 0.27639,
+        "train_median100_end": 7e-05,
+        "updates": 1000,
+        "mean_step_seconds": 0.17,
+        "nonfinite": false,
+        "S": 0.1354,
+        "by_treatment": {
+          "conflict": 0.0938,
+          "retained": 0.1771
+        },
+        "wrong_first_choices": 11,
+        "deadlines": 155,
+        "excluded": false
+      },
+      "C1": {
+        "arm": "A00",
+        "seed": 1212,
+        "treatment": "floor",
+        "status": "completed",
+        "baseline": {
+          "S": 0.3125,
+          "retained": 0.4479,
+          "conflict": 0.1771,
+          "dev_bc_at_1000": 0.1561,
+          "dev_bc_series": {
+            "250": 2.05466,
+            "500": 2.03792,
+            "750": 2.32067,
+            "1000": 0.1561
+          },
+          "train_median100_at_1000": 0.00023
+        },
+        "dev_bc_series": {
+          "250": 0.72893,
+          "500": 1.14142,
+          "750": 1.13732,
+          "1000": 2.13168
+        },
+        "dev_bc_end": 2.13168,
+        "train_median100_end": 9e-05,
+        "updates": 1000,
+        "mean_step_seconds": 0.17,
+        "nonfinite": false,
+        "S": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "excluded": false
+      }
+    },
+    "D_dev_loss": {
+      "R1": {
+        "parent_end": 1.40176,
+        "cycle2_series": {
+          "250": 1.96006,
+          "500": 1.64201,
+          "750": 1.04322,
+          "1000": 0.03122
+        },
+        "cycle2_end": 0.03122,
+        "delta": -1.3705
+      },
+      "R2": {
+        "parent_end": 2.09016,
+        "cycle2_series": {
+          "250": 1.33098,
+          "500": 2.24718,
+          "750": 0.46866,
+          "1000": 1.56007
+        },
+        "cycle2_end": 1.56007,
+        "delta": -0.5301
+      },
+      "R3": {
+        "parent_end": 0.1561,
+        "cycle2_series": {
+          "250": 1.47259,
+          "500": 1.2379,
+          "750": 1.60192,
+          "1000": 0.27639
+        },
+        "cycle2_end": 0.27639,
+        "delta": 0.1203
+      },
+      "C1": {
+        "parent_end": 0.1561,
+        "cycle2_series": {
+          "250": 0.72893,
+          "500": 1.14142,
+          "750": 1.13732,
+          "1000": 2.13168
+        },
+        "cycle2_end": 2.13168,
+        "delta": 1.9756
+      }
+    },
+    "S_first_choice": {
+      "R1": {
+        "parent": 0.0,
+        "cycle2": 0.9479,
+        "delta": 0.9479,
+        "by_treatment": {
+          "conflict": 0.9375,
+          "retained": 0.9583
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 10
+      },
+      "R2": {
+        "parent": 0.0,
+        "cycle2": 0.0,
+        "delta": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      },
+      "R3": {
+        "parent": 0.3125,
+        "cycle2": 0.1354,
+        "delta": -0.1771,
+        "by_treatment": {
+          "conflict": 0.0938,
+          "retained": 0.1771
+        },
+        "wrong_first_choices": 11,
+        "deadlines": 155
+      },
+      "C1": {
+        "parent": 0.3125,
+        "cycle2": 0.0,
+        "delta": -0.3125,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192
+      }
+    },
+    "L_bands": {
+      "points": [
+        {
+          "run": "R1",
+          "dev_bc_end": 0.03122,
+          "S": 0.9479
+        },
+        {
+          "run": "R2",
+          "dev_bc_end": 1.56007,
+          "S": 0.0
+        },
+        {
+          "run": "R3",
+          "dev_bc_end": 0.27639,
+          "S": 0.1354
+        },
+        {
+          "run": "C1",
+          "dev_bc_end": 2.13168,
+          "S": 0.0
+        }
+      ],
+      "low_band_holds": true,
+      "high_band_holds": true,
+      "n_low": 1,
+      "n_high": 2
+    },
+    "C_control": {
+      "control": {
+        "dev_bc_end": 2.13168,
+        "S": 0.0
+      },
+      "R3": {
+        "dev_bc_end": 0.27639,
+        "S": 0.1354
+      },
+      "control_reaches_both": false
+    }
+  },
+  "note": "dev_bc values are the single-batch dev BC loss logged by the trainer (eval_batches 8); S is the macro over the two treatments of the full-history first-choice rate on the 192 developer episodes",
+  "session": {
+    "name": "sensorimotor-g4-restart-20261002",
+    "hours": 0.944,
+    "compute_units_at_8_9": 8.4,
+    "pipeline_seconds": 1482,
+    "collection": [
+      96,
+      96
+    ]
+  },
+  "environment": {
+    "R1": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    },
+    "R2": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    },
+    "R3": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    },
+    "C1": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    }
+  },
+  "deviations": [
+    {
+      "kind": "host_runtime_image",
+      "detail": "the host's torch build was 2.11.0+cu130 (CUDA 13.0) against 2.11.0+cu128 (CUDA 12.8) in the matrix sessions; the frozen bootstrap's venv constraints were rewritten on the host to follow the installed torch / torchvision; fp32 training; same torch version",
+      "recorded_in": "00_RESUME.md E2"
+    },
+    {
+      "kind": "chain_restart",
+      "detail": "the first chain failed at the source upload (a Windows-path upload plan) and the setup had to be rerun; the session stayed allocated through both fixes, which the session hours include",
+      "recorded_in": "00_RESUME.md E1 / E2"
+    }
+  ],
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_session": true,
+      "pipeline_hash_matches_registration": true,
+      "freeze_identity_in_session": true,
+      "source_code_identical_to_matrix_snapshot": true,
+      "start_snapshots_verified_on_host": true,
+      "collection_complete_before_release": true,
+      "every_run_completed_registered_updates": true,
+      "eval_registrations_preceded_results": true,
+      "evaluator_unchanged_since_registration": true
+    },
+    "registration_sha256": "e7f9282c375ae56817c9253f517f4e5c8e51b105519b9f19060bbc5959994bbc"
+  },
+  "reference_results": [
+    "matrix_20261001.json",
+    "snapshot_stability_20261002.json",
+    "freeze_20261001_v2.json"
+  ],
+  "boundaries": [
+    "A pilot on four existing runs (three treatment, one control), one seed each; no relabel of the matrix; no gate; no final-reserved family touched; the environment deviation is disclosed above."
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-13",
+  "scope": "registered_cpu_render_and_locate_diagnostic_on_reconstruction_checkpoints",
+  "run_id": "render-locate-v1",
+  "status": "measured",
+  "overall_decision": "rendering_code_holds_the_block_decoder_decodably_but_drops_the_agent",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../training/latent_information_diagnostics.md",
+  "hypothesis": "The two reconstruction checkpoints render per-frame content from the pooled feature (the foreground-weighted one at a quarter of its reference error), yet no linear or MLP probe reads either object's position from that feature. Either the rendering code holds the positions in a form only the decoder decodes, in which case the objects appear in the rendered frames near their true places, or the decoder renders blurred or averaged objects, in which case the located positions are near the mean predictor.",
+  "task": {
+    "frames": 900,
+    "readout_seed_base": 8000,
+    "torch_seed": 4217,
+    "threads": 6,
+    "locator": {
+      "sigma": 0.08,
+      "min_mass": 3.0,
+      "description": "soft colour mask exp(-||pixel - colour||^2 / (2 sigma^2)) on [0,1] RGB with the native agent (RoyalBlue) and block (LightSlateGray) colours read from the environment; weighted centroid in canvas units; found when the mask mass is at least 3 pixels; the same locator on the true frames gives the ceiling",
+      "reference": "the primary reference for a rendered frame is the same locator applied to the true frame (rendered-located against true-located); the state is a secondary reference because the block's body position sits about 40 canvas units from its colour centroid and the agent's anti-aliased edge shifts a wide mask"
+    },
+    "manifest": "lerobot-pusht-7628202a2180-first206-rgb96-v1 (developer split)",
+    "corpus_stride": 4,
+    "environment": "stable-worldmodel 0.0.6 PushT via make_pusht, resolution 96, native reset renders with the fixed goal T"
+  },
+  "predeclared_reading": [
+    "Primary (native renders): the rms error of the block located in the rendered frames against the block located by the same locator in the true frames, over the frames where both are found, with the found fraction; the code is read as holding the block position if that error is below 30 canvas units with at least half the frames found; it is read as not holding it if the error is near the mean predictor (about 120) or the block is found in fewer than a quarter of the frames. The error against the state is reported as a secondary reference.",
+    "Agent: the same on native renders and on corpus frames; the agent is the control that the rendering code holds what the decoder demonstrably renders.",
+    "Readings: block located -> the rendering code holds the block and the question moves to why the projector, SIGReg and position path do not read it (a projector or target change is the next single change); block not located but agent located -> the decoder renders the agent only and the block is averaged; neither located -> the decoder renders blurred or mean objects and the reconstruction branch is closed as a lever at this budget.",
+    "Either outcome is reported as measured; no gate is declared; nothing is relabelled."
+  ],
+  "amendment": {
+    "amended_utc": "2026-09-13T04:03:40Z",
+    "reason": "the first run's ceiling check on true frames showed the locator miscalibrated (sigma 0.15 let the block's grey pull the agent centroid by 59 canvas units, and the block's colour centroid sits about 40 units from its body position); sigma set to 0.08 and the rendered-located positions compared with the true-frame-located positions as the primary reference; the first run's output is kept as render_locate_v1_locator_miscalibrated.json and not read",
+    "previous_sigma": 0.15
+  },
+  "snapshots": {
+    "recon_seed1211_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-recon-v1/step_00001000",
+      "commit_oid": "e927026d1468162822e6ffb953154d501034772f",
+      "model_safetensors_sha256": "dbd762085db601323fd045bc47f17d7e29984dbdc0435b7255d636080e079491",
+      "step": 1000,
+      "objective": {
+        "reconstruction_weight": 2800.0,
+        "reconstruction_weighting": null,
+        "pixel_weight": 0.0
+      }
+    },
+    "fgrecon_seed1211_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-fgrecon-v1/step_00001000",
+      "commit_oid": "4885a1495fd1e6b3123b86f2837eda360b361bea",
+      "model_safetensors_sha256": "e87959d9ee74a9e6b5dd700b0341c6780d0061ae5a5f8fc729bc84b3daff53c4",
+      "step": 1000,
+      "objective": {
+        "reconstruction_weight": 1800.0,
+        "reconstruction_weighting": "foreground",
+        "pixel_weight": 0.0
+      }
+    }
+  },
+  "hf_repo": "private-checkpoint-store",
+  "native_source": {
+    "package": "stable-worldmodel",
+    "version": "0.0.6",
+    "verified_source_sha256": {
+      "stable_worldmodel/envs/pusht/env.py": "d8d0de35aaab5b846db4e79b0fbfd6b17375178cce40a25df5301c8030ca6d68",
+      "stable_worldmodel/spaces.py": "1c4346e3498c70ef0f4ea3f8320687e52fd601d973907703bdcc5f90bf09b220",
+      "stable_worldmodel/envs/utils.py": "38314dcabc556c954d64b1c2a1b558e32b48a0db092657dd745dcb960c9cf6f0",
+      "stable_worldmodel/policy.py": "37a55735dd169f5200c79b61b760664deb996e3704d416831a3dea12102b9e7a",
+      "stable_worldmodel/solver/cem.py": "d88c86dcd1bd1e6d89221ac22079a3efe296cc7566532de0d36605e2f1536050"
+    },
+    "complete_environment_lock": false
+  },
+  "torch": "2.11.0+cpu",
+  "colors": {
+    "agent": [
+      65,
+      105,
+      225
+    ],
+    "block": [
+      119,
+      136,
+      153
+    ]
+  },
+  "native": {
+    "true_frames_vs_state": {
+      "agent": {
+        "found_fraction": 1.0,
+        "rms_found": 1.6622701434013274,
+        "median_found": 1.5482904331606613,
+        "rms_all_unfound_as_mean_predictor": 1.508782992607163,
+        "within_20_fraction": 1.0,
+        "within_30_fraction": 1.0
+      },
+      "block": {
+        "found_fraction": 1.0,
+        "rms_found": 41.87663515903302,
+        "median_found": 41.78612026779841,
+        "rms_all_unfound_as_mean_predictor": 41.76590657088497,
+        "within_20_fraction": 0.0,
+        "within_30_fraction": 0.0011111111111111111
+      }
+    },
+    "mean_predictor_rms": {
+      "agent": 161.52914201811828,
+      "block": 120.61498483365004
+    },
+    "recon_seed1211_step1000": {
+      "agent": {
+        "vs_true_frame_located": {
+          "found_fraction": 0.0,
+          "rms_found": null,
+          "median_found": null,
+          "rms_all_unfound_as_mean_predictor": 151.01435718627846,
+          "within_20_fraction": 0.0,
+          "within_30_fraction": 0.0
+        },
+        "vs_state": {
+          "found_fraction": 0.0,
+          "rms_found": null,
+          "median_found": null,
+          "rms_all_unfound_as_mean_predictor": 151.006295599315,
+          "within_20_fraction": 0.0,
+          "within_30_fraction": 0.0
+        }
+      },
+      "block": {
+        "vs_true_frame_located": {
+          "found_fraction": 0.9922222222222222,
+          "rms_found": 29.6893746685146,
+          "median_found": 11.336362353048305,
+          "rms_all_unfound_as_mean_predictor": 17.67458468067862,
+          "within_20_fraction": 0.77,
+          "within_30_fraction": 0.9155555555555556
+        },
+        "vs_state": {
+          "found_fraction": 0.9922222222222222,
+          "rms_found": 44.833946062934146,
+          "median_found": 38.16938879727704,
+          "rms_all_unfound_as_mean_predictor": 40.66015054421981,
+          "within_20_fraction": 0.042222222222222223,
+          "within_30_fraction": 0.22333333333333333
+        }
+      },
+      "rendered_mse_vs_true": 0.0021115770622667663,
+      "rendered_mass": {
+        "agent": 0.028103800180011507,
+        "block": 32.329141790279294
+      },
+      "true_mass": {
+        "agent": 11.879994383955237,
+        "block": 84.53963014995686
+      }
+    },
+    "fgrecon_seed1211_step1000": {
+      "agent": {
+        "vs_true_frame_located": {
+          "found_fraction": 0.27,
+          "rms_found": 102.40198841071101,
+          "median_found": 12.699641430955385,
+          "rms_all_unfound_as_mean_predictor": 125.85283354688973,
+          "within_20_fraction": 0.16,
+          "within_30_fraction": 0.1711111111111111
+        },
+        "vs_state": {
+          "found_fraction": 0.27,
+          "rms_found": 102.40393245639767,
+          "median_found": 12.884128815441702,
+          "rms_all_unfound_as_mean_predictor": 125.85416275245072,
+          "within_20_fraction": 0.15888888888888889,
+          "within_30_fraction": 0.17
+        }
+      },
+      "block": {
+        "vs_true_frame_located": {
+          "found_fraction": 1.0,
+          "rms_found": 20.012778928173997,
+          "median_found": 9.57454290985091,
+          "rms_all_unfound_as_mean_predictor": 13.905333923668742,
+          "within_20_fraction": 0.8077777777777778,
+          "within_30_fraction": 0.9111111111111111
+        },
+        "vs_state": {
+          "found_fraction": 1.0,
+          "rms_found": 41.700228950657454,
+          "median_found": 39.96866191610705,
+          "rms_all_unfound_as_mean_predictor": 40.090830641339274,
+          "within_20_fraction": 0.044444444444444446,
+          "within_30_fraction": 0.15555555555555556
+        }
+      },
+      "rendered_mse_vs_true": 0.003750736015692739,
+      "rendered_mass": {
+        "agent": 2.1282241300125038,
+        "block": 70.67634011600892
+      },
+      "true_mass": {
+        "agent": 11.879994383955237,
+        "block": 84.53963014995686
+      }
+    }
+  },
+  "corpus": {
+    "true_frames_vs_state": {
+      "agent": {
+        "found_fraction": 1.0,
+        "rms_found": 4.143654969560776,
+        "median_found": 4.059261632829604,
+        "rms_all_unfound_as_mean_predictor": 3.8181053794824265,
+        "within_20_fraction": 1.0,
+        "within_30_fraction": 1.0
+      }
+    },
+    "mean_predictor_rms": {
+      "agent": 141.14463806152344
+    },
+    "recon_seed1211_step1000": {
+      "agent": {
+        "vs_true_frame_located": {
+          "found_fraction": 0.0,
+          "rms_found": null,
+          "median_found": null,
+          "rms_all_unfound_as_mean_predictor": 129.3940757638314,
+          "within_20_fraction": 0.0,
+          "within_30_fraction": 0.0
+        },
+        "vs_state": {
+          "found_fraction": 0.0,
+          "rms_found": null,
+          "median_found": null,
+          "rms_all_unfound_as_mean_predictor": 129.51035498090764,
+          "within_20_fraction": 0.0,
+          "within_30_fraction": 0.0
+        }
+      },
+      "rendered_mse_vs_true": 0.0013581818664554013
+    },
+    "fgrecon_seed1211_step1000": {
+      "agent": {
+        "vs_true_frame_located": {
+          "found_fraction": 0.25190839694656486,
+          "rms_found": 57.207574559303886,
+          "median_found": 4.983130060905432,
+          "rms_all_unfound_as_mean_predictor": 99.52291472591706,
+          "within_20_fraction": 0.23336968375136313,
+          "within_30_fraction": 0.23882224645583425
+        },
+        "vs_state": {
+          "found_fraction": 0.25190839694656486,
+          "rms_found": 56.96182567800731,
+          "median_found": 3.060121873545436,
+          "rms_all_unfound_as_mean_predictor": 99.22379106598633,
+          "within_20_fraction": 0.23336968375136313,
+          "within_30_fraction": 0.23991275899672845
+        }
+      },
+      "rendered_mse_vs_true": 0.0023242164163082206
+    }
+  },
+  "corpus_frames": 917,
+  "interpretation": {
+    "schema_version": 1,
+    "date": "2026-09-13",
+    "run_id": "render-locate-v1",
+    "decision_key": "rendering_code_holds_the_block_decoder_decodably_but_drops_the_agent",
+    "locator_on_true_frames_vs_state": {
+      "native_agent_rms": 1.7,
+      "native_block_colour_centroid_offset_from_body_rms": 41.9,
+      "corpus_agent_rms": 4.1
+    },
+    "native_mean_predictor_rms": {
+      "agent": 161.5,
+      "block": 120.6
+    },
+    "table": {
+      "recon_seed1211_step1000": {
+        "native_block_vs_true_located": {
+          "rms_found": 29.7,
+          "found_fraction": 0.99,
+          "within_30_fraction": 0.92,
+          "within_20_fraction": 0.77
+        },
+        "native_block_vs_state": {
+          "rms_found": 44.8,
+          "found_fraction": 0.99,
+          "within_30_fraction": 0.22,
+          "within_20_fraction": 0.04
+        },
+        "native_agent_vs_true_located": {
+          "rms_found": null,
+          "found_fraction": 0.0,
+          "within_30_fraction": 0.0,
+          "within_20_fraction": 0.0
+        },
+        "corpus_agent_vs_true_located": {
+          "rms_found": null,
+          "found_fraction": 0.0,
+          "within_30_fraction": 0.0,
+          "within_20_fraction": 0.0
+        },
+        "rendered_mass_over_true_mass": {
+          "agent": 0.0,
+          "block": 0.38
+        },
+        "rendered_mse_vs_true": 0.00211
+      },
+      "fgrecon_seed1211_step1000": {
+        "native_block_vs_true_located": {
+          "rms_found": 20.0,
+          "found_fraction": 1.0,
+          "within_30_fraction": 0.91,
+          "within_20_fraction": 0.81
+        },
+        "native_block_vs_state": {
+          "rms_found": 41.7,
+          "found_fraction": 1.0,
+          "within_30_fraction": 0.16,
+          "within_20_fraction": 0.04
+        },
+        "native_agent_vs_true_located": {
+          "rms_found": 102.4,
+          "found_fraction": 0.27,
+          "within_30_fraction": 0.17,
+          "within_20_fraction": 0.16
+        },
+        "corpus_agent_vs_true_located": {
+          "rms_found": 57.2,
+          "found_fraction": 0.25,
+          "within_30_fraction": 0.24,
+          "within_20_fraction": 0.23
+        },
+        "rendered_mass_over_true_mass": {
+          "agent": 0.18,
+          "block": 0.84
+        },
+        "rendered_mse_vs_true": 0.00375
+      }
+    },
+    "block_held_by_predeclared_rule": {
+      "recon_seed1211_step1000": true,
+      "fgrecon_seed1211_step1000": true
+    },
+    "reading": [
+      "The rendering code holds the block. Located in the decoders' rendered frames against the same locator on the true frames, the block sits at 20 canvas units rms for the foreground-weighted checkpoint (found in every frame, 91 percent within 30 units) and 30 for the uniform one (99 percent found, 92 percent within 30), against a mean predictor of 122; the rendered block carries 84 and 38 percent of the true block's colour mass. By the predeclared rule the foreground-weighted code holds the block position, and the uniform one is at the threshold.",
+      "The rendering code drops the agent. The uniform decoder renders no agent at all (colour mass 0 against 12, never found), the foreground-weighted decoder renders a faint one in 27 percent of the native frames and 25 percent of the corpus frames, misplaced by 102 and 57 units where found. The small blue circle is the first thing the reconstruction loss gives up, even with the foreground weighting, while the large grey T is kept.",
+      "Read with the two probe diagnostics: a position that a million-parameter decoder trained on half a million frames decodes is not one that a linear or a 480-frame MLP probe decodes, so the earlier readouts of these codes bound the probes, not the code; the position-target checkpoints, whose agent position the objective organized linearly, remain the only ones the probes read. The line's two codes are complementary: the position path holds the agent and not the block, the rendering code holds the block and not the agent.",
+      "Predeclared reading: block located, so the question moves to why the projector, SIGReg and position path do not read the block from a pooled feature that holds it. Before any change to that path, the usefulness test the protocol names is available on the checkpoint that holds the block: the block-goal control evaluation, whose latent goal is the projector's embedding, together with the position-goal evaluation as the control that the agent task has not regressed."
+    ],
+    "limits": [
+      "The locator is a colour centroid with a fixed width; the first run's ceiling check exposed a miscalibration (a wide mask pulled by the block's grey; the block's body position offset from its colour centroid by 42 units) and the registration was amended before the rendered frames were read, with the first output kept unread.",
+      "Two checkpoints, one seed; the corpus frames carry no block labels."
+    ],
+    "next_step_candidates": [
+      {
+        "id": "T30",
+        "recommended": true,
+        "summary": "CPU control evaluations on the foreground-weighted reconstruction checkpoint with the two registered procedures: the block-goal evaluation (control-eval-latent-mpc-block-v1, 32 pairs, same arms) as the usefulness test of the block content the rendering code holds, and the position-goal evaluation (control-eval-latent-mpc-v1) as the control that the agent task has not regressed; the uniform reconstruction checkpoint alongside"
+      },
+      {
+        "id": "T30-alt",
+        "recommended": false,
+        "summary": "a projector-side single change so that the latent target exposes the block content of the pooled feature (for example the projector fed the pooled feature without batch standardization, or a wider projector), registered as the next pilot"
+      }
+    ]
+  },
+  "provenance": {
+    "registration_sha256": "101823dd657186e0fcfa351ea60e9eb5bd748e8d4fd2b77f5c4f8a4571355cff",
+    "registration_preceded_outcomes": true,
+    "result_sha256": "4c3450373054b276f0731d1ea05de1abe020e6b17fae7aac516add2b6d055f6c",
+    "script_sha256": "d0084d9763d4380b61e635fb445db54d3abd364a587a595c967aac26adfb981a",
+    "tensor_files_copied_to_workstation": true,
+    "gpu_sessions": 0
+  },
+  "boundaries": [
+    "The locator is a colour centroid; a blurred rendering can still yield a centroid near the object, which the found fraction, the mask mass and the ceiling on true frames put in context.",
+    "The corpus frames are video-compressed; the corpus ceiling on true frames shows how the locator fares there.",
+    "Native renders only carry block labels.",
+    "Every earlier result keeps its status; this diagnostic relabels nothing and declares no gate."
+  ]
+}

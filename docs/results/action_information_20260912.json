@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-12",
+  "scope": "registered_data_level_action_information_diagnostic_developer_split_no_training",
+  "status": "measured",
+  "overall_decision": "packed_actions_carry_29_percent_of_the_four_tick_displacement_variance_beyond_the_past_and_all_of_the_past_residual; ceiling_is_large_by_the_predeclared_rule; the_model_uses_0.4_percent_so_the_model_path_is_the_limit; ceiling_grows_with_horizon_5_12_29_56_percent_at_1_2_4_8_ticks; next_single_change_sigreg_weight_0.9_against_the_low_rank_with_a_non_online_target_as_the_alternative",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../training/latent_information_diagnostics.md",
+  "question": "At prediction horizon H, how much of the agent displacement p_{t+H} - p_t can any model explain from the packed actions a_t ... a_{t+H-1} beyond what the past (previous actions and current velocity, the belief's inputs) already implies? That marginal share bounds the candidate-action sensitivity attainable on this corpus at that horizon.",
+  "method": {
+    "script": "private workspace script: action_information_check.py",
+    "script_sha256": "090ffa7920a943cfcd1aa681f0e978966a1f61b2989ca311b6386f9ea5566910",
+    "horizons": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "target": "d_t^(H) = p_{t+H} - p_t",
+    "past_set": "a_{t-1} - p_t, a_{t-2} - p_t, p_t - p_{t-1}",
+    "future_set": "a_{t+k} - p_t for k = 0 .. H-1",
+    "fits": "linear map with intercept by least squares on (i) past, (ii) previous action only, (iii) future, (iv) both, (v) future plus previous action; episode-level two-fold cross-validation, mean R^2 over both directions; rows restricted to ticks with t >= 2 and t + H <= number of actions so every set shares the same rows",
+    "reported": "marginal R^2 of the future set given the past (both minus past), the fraction of the past residual it explains, and the rms H-tick displacement"
+  },
+  "data": {
+    "manifest_sha256": "c226893e1430b10189b38b5bc7da9d36ee3e77515532b24ed1297f5f1b7d9675",
+    "dataset_id": "lerobot-pusht-7628202a2180-first206-rgb96-v1",
+    "split": "dev",
+    "episodes": 31,
+    "horizons": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "past_set": "a_{t-1}-p_t, a_{t-2}-p_t, p_t-p_{t-1}",
+    "future_set": "a_{t+k}-p_t for k=0..H-1"
+  },
+  "results": {
+    "summary": {
+      "1": {
+        "past": 0.9481,
+        "future": 0.9897,
+        "both": 1.0,
+        "marginal_future_given_past": 0.0519,
+        "fraction_of_past_residual": 1.0,
+        "rms_displacement": 0.0317
+      },
+      "2": {
+        "past": 0.8768,
+        "future": 0.999,
+        "both": 1.0,
+        "marginal_future_given_past": 0.1232,
+        "fraction_of_past_residual": 1.0,
+        "rms_displacement": 0.0626
+      },
+      "4": {
+        "past": 0.7108,
+        "future": 1.0,
+        "both": 1.0,
+        "marginal_future_given_past": 0.2892,
+        "fraction_of_past_residual": 1.0,
+        "rms_displacement": 0.1207
+      },
+      "8": {
+        "past": 0.437,
+        "future": 1.0,
+        "both": 1.0,
+        "marginal_future_given_past": 0.563,
+        "fraction_of_past_residual": 1.0,
+        "rms_displacement": 0.2167
+      }
+    },
+    "per_horizon": {
+      "1": {
+        "past": {
+          "cv_r2_mean": 0.9481007371284822,
+          "cv_r2_folds": [
+            0.9546960191485572,
+            0.9415054551084073
+          ]
+        },
+        "previous_only": {
+          "cv_r2_mean": 0.9419754669595297,
+          "cv_r2_folds": [
+            0.9488082563415196,
+            0.9351426775775398
+          ]
+        },
+        "future": {
+          "cv_r2_mean": 0.9897308747417544,
+          "cv_r2_folds": [
+            0.9907846644215684,
+            0.9886770850619404
+          ]
+        },
+        "both": {
+          "cv_r2_mean": 0.999999999998828,
+          "cv_r2_folds": [
+            0.9999999999988994,
+            0.9999999999987568
+          ]
+        },
+        "future_plus_previous": {
+          "cv_r2_mean": 0.9997072210918048,
+          "cv_r2_folds": [
+            0.9997382366878812,
+            0.9996762054957283
+          ]
+        },
+        "samples": 3524,
+        "rms_displacement": 0.031658568326037605,
+        "marginal_future_given_past": 0.05189926287034585,
+        "marginal_future_given_previous_only": 0.05773175413227505,
+        "unexplained_after_past": 0.051899262871517804,
+        "fraction_of_past_residual_explained_by_future": 0.9999999999774187
+      },
+      "2": {
+        "past": {
+          "cv_r2_mean": 0.8767891972415347,
+          "cv_r2_folds": [
+            0.8898969202321836,
+            0.8636814742508858
+          ]
+        },
+        "previous_only": {
+          "cv_r2_mean": 0.8599825180974402,
+          "cv_r2_folds": [
+            0.8729503969786652,
+            0.8470146392162152
+          ]
+        },
+        "future": {
+          "cv_r2_mean": 0.9989669814891,
+          "cv_r2_folds": [
+            0.9991099328155504,
+            0.9988240301626495
+          ]
+        },
+        "both": {
+          "cv_r2_mean": 0.9999999999997731,
+          "cv_r2_folds": [
+            0.9999999999997807,
+            0.9999999999997654
+          ]
+        },
+        "future_plus_previous": {
+          "cv_r2_mean": 0.9999631978529929,
+          "cv_r2_folds": [
+            0.9999672245507382,
+            0.9999591711552477
+          ]
+        },
+        "samples": 3493,
+        "rms_displacement": 0.06262956243045471,
+        "marginal_future_given_past": 0.12321080275823837,
+        "marginal_future_given_previous_only": 0.13998067975555273,
+        "unexplained_after_past": 0.1232108027584653,
+        "fraction_of_past_residual_explained_by_future": 0.9999999999981583
+      },
+      "4": {
+        "past": {
+          "cv_r2_mean": 0.7108061878500472,
+          "cv_r2_folds": [
+            0.7319472756607799,
+            0.6896651000393146
+          ]
+        },
+        "previous_only": {
+          "cv_r2_mean": 0.6803674480501551,
+          "cv_r2_folds": [
+            0.6988648092772161,
+            0.6618700868230942
+          ]
+        },
+        "future": {
+          "cv_r2_mean": 0.9999791208296366,
+          "cv_r2_folds": [
+            0.9999821602764636,
+            0.9999760813828096
+          ]
+        },
+        "both": {
+          "cv_r2_mean": 0.9999999999999458,
+          "cv_r2_folds": [
+            0.9999999999999487,
+            0.9999999999999429
+          ]
+        },
+        "future_plus_previous": {
+          "cv_r2_mean": 0.9999992564515285,
+          "cv_r2_folds": [
+            0.9999993412422835,
+            0.9999991716607736
+          ]
+        },
+        "samples": 3431,
+        "rms_displacement": 0.12067742511885289,
+        "marginal_future_given_past": 0.2891938121498986,
+        "marginal_future_given_previous_only": 0.3196318084013734,
+        "unexplained_after_past": 0.28919381214995277,
+        "fraction_of_past_residual_explained_by_future": 0.9999999999998127
+      },
+      "8": {
+        "past": {
+          "cv_r2_mean": 0.43696428685092653,
+          "cv_r2_folds": [
+            0.4552635245037945,
+            0.4186650491980586
+          ]
+        },
+        "previous_only": {
+          "cv_r2_mean": 0.4030879405003149,
+          "cv_r2_folds": [
+            0.4159565892625996,
+            0.39021929173803016
+          ]
+        },
+        "future": {
+          "cv_r2_mean": 0.999999982565038,
+          "cv_r2_folds": [
+            0.9999999852136208,
+            0.9999999799164552
+          ]
+        },
+        "both": {
+          "cv_r2_mean": 0.9999999999999832,
+          "cv_r2_folds": [
+            0.9999999999999842,
+            0.9999999999999822
+          ]
+        },
+        "future_plus_previous": {
+          "cv_r2_mean": 0.9999999993758935,
+          "cv_r2_folds": [
+            0.9999999994522212,
+            0.9999999992995657
+          ]
+        },
+        "samples": 3307,
+        "rms_displacement": 0.21674341874860995,
+        "marginal_future_given_past": 0.5630357131490566,
+        "marginal_future_given_previous_only": 0.5969120588755785,
+        "unexplained_after_past": 0.5630357131490735,
+        "fraction_of_past_residual_explained_by_future": 0.99999999999997
+      }
+    }
+  },
+  "interpretation": {
+    "decision_key": "packed_actions_carry_29_percent_of_the_four_tick_displacement_variance_beyond_the_past_and_all_of_the_past_residual; ceiling_is_large_by_the_predeclared_rule; the_model_uses_0.4_percent_so_the_model_path_is_the_limit; ceiling_grows_with_horizon_5_12_29_56_percent_at_1_2_4_8_ticks; next_single_change_sigreg_weight_0.9_against_the_low_rank_with_a_non_online_target_as_the_alternative",
+    "summary": "On the 31 developer episodes, the H-tick agent displacement p_{t+H} - p_t is a deterministic linear function of the H packed commanded displacements (cross-validated R^2 1.000 at H = 4 and 8, 0.999 at 2, 0.990 at 1), as a position controller implies. The past set that mirrors the belief's inputs (previous two actions and current velocity) explains 0.948 / 0.877 / 0.711 / 0.437 of the variance at H = 1 / 2 / 4 / 8, so the marginal share of the packed actions given the past is 0.052 / 0.123 / 0.289 / 0.563 and it accounts for the whole past residual at every horizon. At the registered horizon of four ticks the ceiling is 29 percent of the displacement variance, above the predeclared 0.20 threshold: large. The four-tick pilot's packed candidates move its prediction by 0.4 percent of the prediction variance, two orders of magnitude below what the corpus makes available, so the model path, not the corpus, is the limit at this horizon. The ceiling roughly doubles with each doubling of the horizon (rms displacement 0.032 / 0.063 / 0.121 / 0.217), which is a second lever but not a selection. Under the predeclared rule the next single change is the SIGReg weight against the low effective rank; the alternative that the mechanism suggests is a target that is not the online embedding, since an online target lets the prediction loss discard exactly the directions of the future that the belief cannot predict, which are the candidate-dependent ones. This is a property of the corpus; it relabels no pilot and passes no gate.",
+    "findings": [
+      {
+        "id": "ceiling_by_horizon",
+        "statement": "Cross-validated R^2 (episode-level two-fold, mean of both directions) of the H-tick displacement: past set 0.9481 / 0.8768 / 0.7108 / 0.4370, future set 0.9897 / 0.9990 / 1.0000 / 1.0000, both 1.0000 at every H, future plus previous action only 1.0000 at every H (H = 1 / 2 / 4 / 8). Marginal of the future given the past 0.0519 / 0.1232 / 0.2892 / 0.5630; fraction of the past residual explained by the future 1.0 at every H. Previous action alone 0.937 / 0.83 / 0.62 / 0.33 in the raw file. Rms displacement 0.0317 / 0.0626 / 0.1207 / 0.2167 in normalized units (1.5 / 3.0 / 5.8 / 10.4 pixels of the 96-pixel frame)."
+      },
+      {
+        "id": "model_against_ceiling",
+        "statement": "Four-tick pilot at step 1,000: candidate zero and shuffle raise the prediction error by 13.1 and 5.8 percent and shift the prediction by 0.41 and 0.30 percent of its variance; the corpus ceiling at four ticks is 28.9 percent of the displacement variance in position space. The comparison is between position-space variance and embedding-space variance and is therefore indicative, not exact; the gap of about seventy times is far larger than that caveat."
+      },
+      {
+        "id": "determinism_of_the_controller",
+        "statement": "R^2 of 1.000 for the future set alone at H >= 4 means the agent's H-tick motion is fixed by the H commanded targets to within the numerical precision of the fit; the controller carries no hidden state beyond one or two ticks (the past set adds nothing once the future set is present, and the previous action plus the future set also reaches 1.000)."
+      }
+    ],
+    "not_established": [
+      "The embedding-space analogue of the ceiling: how much of the four-tick embedding change depends on the packed actions given the belief. It requires a model and was not measured.",
+      "Whether the block's motion, which the embedding may also encode, has a different action dependence; only the agent position was regressed.",
+      "Whether a longer horizon would be better for the gate; the sweep shows the ceiling grows with H but the per-position error and the recorded window length constrain it."
+    ],
+    "decision": "No gate changes. The corpus is not the limit at four ticks: 29 percent of the displacement variance is attributable only to the packed actions, and the model uses about 0.4 percent. By the predeclared rule the next single change is a tenfold larger SIGReg weight (0.09 to 0.9) against the effective rank of 4 to 5, relative to the four-tick pilot. The alternative, motivated by the mechanism that an online target lets the prediction loss discard the candidate-dependent directions of the future, is a non-online target (EMA target encoder and projector, whose earlier failure was the contraction that per-batch standardization has since removed). Both need a separate decision."
+  },
+  "provenance": {
+    "registration_sha256": "28f906f8ee1784d7ce0e209b25235433ba79f27c9ca2b2c78223b48e7dbb504f",
+    "raw_result_sha256": "e0b58b46cd1d7181a86a30e5307372eba1d37bf18f46a401f083f70b59aa7b16",
+    "checks": {
+      "script_hash_unchanged_since_registration": true,
+      "dataset_identity_matches": true,
+      "dev_split_only": true,
+      "no_gpu_no_training": true,
+      "registration_preceded_outcomes": true
+    },
+    "all_checks_passed": true,
+    "test_payloads_read": false,
+    "gpu_used": false,
+    "training_performed": false
+  },
+  "boundaries": [
+    "A property of the corpus on the developer split, in agent-position space; not a model result and not a multi-seed conclusion.",
+    "The comparison with the four-tick pilot's candidate shift crosses from position space to embedding space and is indicative only.",
+    "No pilot is relabeled and no gate changes."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "aistheion.contact-information.v1",
+  "unit": "T68",
+  "namespace": "contact-information-68-v1",
+  "horizon": 24,
+  "resolution": 96,
+  "blackout": [
+    1,
+    4
+  ],
+  "scripted_hold_ticks": 1,
+  "family_count": 4,
+  "variants_per_family": 2,
+  "modes": [
+    "live",
+    "blackout_reactive",
+    "blackout_memory",
+    "frozen_scene",
+    "goal_direction",
+    "hold",
+    "goal_replay"
+  ],
+  "goal_interface": "native goal image reduced to visible block palette; fixed evaluator goal agent [20,20]",
+  "actor_allowlist": [
+    "scene_rgb",
+    "goal_rgb",
+    "proprio",
+    "previous_applied_action",
+    "elapsed_tick"
+  ],
+  "evaluator_only": [
+    "family_id",
+    "variant",
+    "numeric_state",
+    "numeric_goal",
+    "contacts",
+    "reward",
+    "success"
+  ],
+  "criteria": {
+    "success_distance": 20.0,
+    "success_angle_degrees": 20.0,
+    "reset_tolerance": 1.0,
+    "competent_live_min": 6,
+    "active_blackout_min": 6,
+    "active_block_motion_min": 1.0,
+    "paired_current_alias_min": 4
+  },
+  "budget": {
+    "native_attempts": 3000,
+    "phase_seconds": 300,
+    "complete_runs": 2,
+    "training_updates": 0,
+    "gpu_hours": 0
+  },
+  "scientific_admission": false,
+  "study_family_materialization": false,
+  "final_access": false,
+  "registration_notes": [
+    "Eight engineering variants in four ancestor families, all retained regardless of outcome.",
+    "Both variants share initial agent and goal but differ in block pose; all modes begin with one hold action.",
+    "Blackout [1,4) is selected from T67 timing before T68 outcomes. It is compared with unrestricted live sensing.",
+    "Memory control retains the last visible image, no dynamics model. Frozen control always uses first image.",
+    "Goal replay uses the first variant live trace for both variants in the same goal pair. This is an evaluation-derived diagnostic, not a trained deployable baseline.",
+    "Full primary and fresh-process repeat planned; failed attempts also count. No extension after outcomes.",
+    "T67 missing eighth repeat remains incomplete; its native ledger is not used or changed.",
+    "Current alias plus different reference commands is not proof of disjoint successful actions or memory necessity."
+  ]
+}

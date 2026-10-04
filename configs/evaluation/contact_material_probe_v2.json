@@ -1,0 +1,178 @@
+{
+  "schema": "aistheion.contact-material-probe.v1",
+  "unit": "T78",
+  "status": "FROZEN_FOR_ENGINEERING_CALIBRATION",
+  "question": "Qualify effective contact materials and measured normal/tangential impulses before choosing another task/controller.",
+  "purpose": "Contact-channel calibration, not task performance, scientific admission or a silent upstream repair.",
+  "source_condition": {
+    "shape_friction": 0.0,
+    "wall_friction": 0.0,
+    "damping": 1.0,
+    "block_mass": 1.0,
+    "block_moment": 3000.0,
+    "body_cog": [
+      0.0,
+      45.0
+    ],
+    "agent_type": "KINEMATIC",
+    "agent_radius": 15.0
+  },
+  "comparison_condition": {
+    "shape_friction": 1.0,
+    "wall_friction": 0.0,
+    "damping": 1.0,
+    "block_mass": 1.0,
+    "block_moment": 3000.0,
+    "body_cog": [
+      0.0,
+      45.0
+    ],
+    "agent_type": "KINEMATIC",
+    "agent_radius": 15.0
+  },
+  "treatment": "Set agent and both block Shape.friction values after full reset and before tick zero in a separate explicit wrapper; no body-only setter, no source edits.",
+  "fixtures": {
+    "block_origin": [
+      256.0,
+      200.0
+    ],
+    "angles": [
+      0.0,
+      0.7
+    ],
+    "agent_local_offset": [
+      0.0,
+      -15.5
+    ],
+    "block_velocity": [
+      0.0,
+      0.0
+    ],
+    "block_angular_velocity": 0.0,
+    "agent_velocity": [
+      0.0,
+      0.0
+    ],
+    "goal_state_rule": [
+      20.0,
+      20.0,
+      350.0,
+      200.0,
+      "fixture_angle",
+      0.0,
+      0.0
+    ],
+    "seed_base": 780100
+  },
+  "programs": [
+    {
+      "name": "normal",
+      "body_command": [
+        0.0,
+        0.04
+      ],
+      "active_ticks": [
+        0,
+        4
+      ],
+      "remaining": "zero"
+    },
+    {
+      "name": "oblique_minus",
+      "body_command": [
+        -0.1,
+        0.04
+      ],
+      "active_ticks": [
+        0,
+        4
+      ],
+      "remaining": "zero"
+    },
+    {
+      "name": "oblique_plus",
+      "body_command": [
+        0.1,
+        0.04
+      ],
+      "active_ticks": [
+        0,
+        4
+      ],
+      "remaining": "zero"
+    },
+    {
+      "name": "withdraw",
+      "body_command": [
+        0.0,
+        -0.04
+      ],
+      "active_ticks": [
+        0,
+        4
+      ],
+      "remaining": "zero"
+    }
+  ],
+  "horizon": 8,
+  "resolution": 96,
+  "action_scale": 100,
+  "world_component_limit": 0.4,
+  "execution": {
+    "conditions": 2,
+    "orientations": 2,
+    "programs": 4,
+    "primary_trials_per_process": 16,
+    "full_reset_recorded_replays_per_process": 16,
+    "complete_processes": 2,
+    "retained_data": "all raw state/commands, collision normals/impulses/shape IDs/materials and reset receipts"
+  },
+  "requirements": [
+    "Freeze implementation, source/dependency hashes and final registration before any native outcomes.",
+    "Assert source and treatment reset images/proprioception identical before action zero; no initialization physics after material assignment.",
+    "Preserve original collision callback; copy per-substep agent/block and wall events without modifying the arbiter.",
+    "Record actual arbiter friction, total impulse, unit normal, ordering of bodies/shapes, timestamps and materials.",
+    "Separate reconstructed native scalar target from the older nominal float64 target; verify agent PD independently.",
+    "Normal and oblique probes must actually contact; withdraw is a noncontact control, with any unexpected contact reported.",
+    "For nonzero normal impulse, audit tangential impulse against the measured Coulomb bound using ordered normal conventions.",
+    "Source zero-friction tangential impulse must be negligible; oblique explicit-material probes must show a measurable channel before it is considered qualified.",
+    "Report all outcomes, including absence of useful tangential excitation, failed reconstruction, or repeat mismatches."
+  ],
+  "numeric_checks": {
+    "absolute_impulse_tolerance": 1e-07,
+    "relative_impulse_tolerance": 1e-06,
+    "minimum_oblique_tangential_impulse": 1e-06,
+    "normal_unit_tolerance": 1e-06,
+    "pd_tolerance": 1e-08
+  },
+  "budget": {
+    "native_attempts": 512,
+    "full_resets": 65,
+    "complete_runs": 2,
+    "phase_seconds": 180,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "nonpromotion": [
+    "No automatic choice of friction1 for the main study even if material channel is qualified.",
+    "No T75/T76 task or score changes, no added search, no dropped translation cases.",
+    "Any future task condition needs explicit identity, competence and common-action/wait controls before study admission.",
+    "Contact-shape friction is not floor drag or a source of haptic feedback for a kinematic agent."
+  ],
+  "instrumentation": {
+    "callback": "post_solve; call original first, copy fields only",
+    "clock": "wrap Space.step after reset; one-based substep end time",
+    "shape_ids": "body role plus sorted local geometry; arbiter order retained",
+    "impulse_convention": "raw ordered arbiter impulse and normal; signed projections descriptive, absolute projections used for cone",
+    "replay": "instrumented full-reset recorded-action replay",
+    "exception_policy": "retain callback errors and fail after Space.step returns"
+  },
+  "execution_correction": {
+    "reason": "Distinct episode identities are required for full-reset replay.",
+    "successful_native_reset_limit": 64,
+    "rejected_before_native_reset_attempts": 1,
+    "budget_full_resets_field": "charged reset attempts, including one ID rejection before native physics",
+    "recovery": "Reuse the single completed source-condition primary trace; no additional action allowance.",
+    "conditions_thresholds_and_programs_changed": false
+  }
+}

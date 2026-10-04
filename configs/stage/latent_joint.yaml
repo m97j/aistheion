@@ -1,0 +1,4 @@
+# Separate joint-training ablation; not the default pretrain-then-BC arm.
+name: latent_joint
+prediction_weight: 1.0
+policy_weight: 1.0

@@ -1,0 +1,28 @@
+{
+  "unit": "T84",
+  "status": "DRAFT_NOT_IMPLEMENTED_NOT_EXECUTED",
+  "date": "2026-09-16",
+  "objective": "Implement a retained-reference admission check so a weaker new control cannot erase verified same-task counterevidence.",
+  "reason": "T83 raw finite screen passes two mu0 rotation pairs only after its delayed controller regresses. The fixed T79 delayed controller still succeeds comparably.",
+  "scope": [
+    "Versioned registry of T79/T81/T83 task identities, material, horizon, prefix, goal and access contracts, tied to source hashes.",
+    "Offline gate aggregates compatible verified delayed/common references without rewriting any original result.",
+    "Reject mismatched task identities and unverified evidence; preserve per-reference status and provenance.",
+    "Test adversarial fixtures: weaker current control, missing evidence, incompatible material/goal/access, deterministic reporting.",
+    "Apply to all eight material-pairs and leave a concrete decision on the remaining task/reference bottleneck, without another handcrafted gain."
+  ],
+  "interpretation": "Existence of a compatible delayed privileged success blocks the current early-intervention necessity screen, not all possible learned-memory benefit. Registry is finite and not an optimal-policy proof.",
+  "non_goals": [
+    "No gain tuning or new controller variant.",
+    "No dropping cases, relaxing thresholds, changing physics or freezing main protocol.",
+    "No per-case best-controller oracle presented as an executable policy."
+  ],
+  "budget": {
+    "new_native_actions": 0,
+    "new_resets": 0,
+    "new_space_steps": 0,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "boundary": "T83 gains are rejected. Any later native comparison or task redesign needs its own concrete contract; do not reopen exhausted budgets."
+}

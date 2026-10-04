@@ -1,0 +1,5 @@
+manifest: work/data/pusht24_rgb32_v1/manifest.json
+context_length: 16
+stride: 16
+normalize: false
+

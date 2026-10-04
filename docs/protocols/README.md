@@ -1,0 +1,14 @@
+# Experimental protocols
+
+Public scientific contracts for the Aistheion scratch model family. Model code, checkpoints and experimental protocols have separate version identities. A protocol identifier names a study question and its frozen contracts; it is independent of the package version.
+
+| Protocol | Status | Question | Result |
+|---|---|---|---|
+| [v1](v1/experimental_protocol.md) (`sensorimotor-v1`, draft-2026-09-11.8; freeze [v3](v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml)) | Closed 2026-10-04 | Predictive learning x persistent belief and closed-loop control under partial observation | `main_effects_only`: [report](../results/sensorimotor_v1_main_stage_report.md), [record](../results/final_access_20261004.json) |
+| [v2](v2/README.md) | To be registered under the Aistheion name | Open: the v1 result and its boundaries set the candidates | none yet |
+
+Protocol v1 was conducted under the project's earlier working name; its identifier, frozen artifacts and records keep that name because they are hashed or cited by hash. The [revision record](v1/revisions.md) lists every draft revision, the three freeze versions and the main-stage result.
+
+One repository supports successive protocols and model variants. During development, increment the draft revision and retain a source snapshot with every run. Once frozen, preserve the artifact and its hash; consequential changes require a new amendment or version with a reason and the list of affected runs. A draft protocol is not evidence of completed training or authority to spend resources or publish results; each concrete run has its own evidence gates and resource contract.
+
+Public methods, data contracts and selected results belong in `docs/`; private planning, machine paths, raw run records and working notes remain outside the public scope. The former [research protocol entry point](../research_protocol.md) remains a compatibility link.

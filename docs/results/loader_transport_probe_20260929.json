@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-29",
+  "scope": "engineering_loader_transport_measurement_on_the_behavior_cloning_developer_configuration",
+  "status": "measured",
+  "scientific_campaign": false,
+  "reference": {
+    "configuration": "behavior-cloning developer arm (deterministic head, lr 1e-3, 1,000 updates x 8 reset-origin windows of 224 frames, bf16, seed 1211) from po_bc_adapter_selection_20260928.json",
+    "loader": {
+      "cache_max_bytes": 0,
+      "rgb_transport": "float32"
+    },
+    "mean_step_seconds": 0.7118161063536866,
+    "mean_data_seconds": 0.5789294940557911,
+    "mean_transfer_seconds": 0.07619121224631224,
+    "mean_compute_seconds": 0.05669540005158332,
+    "cuda_peak_allocated_bytes": 6401252352
+  },
+  "arms": {
+    "cached-uint8-deterministic-lr0.001": {
+      "loader": {
+        "cache_max_bytes": 20000000000,
+        "rgb_transport": "uint8"
+      },
+      "profile": {
+        "mean_step_seconds": 0.14661563444420872,
+        "mean_data_seconds": 0.0709117682610543,
+        "mean_transfer_seconds": 0.019557401212631654,
+        "mean_compute_seconds": 0.056146464970522746,
+        "transition_frames_per_second": 6652.8985879714955,
+        "cuda_peak_allocated_bytes": 6400363520,
+        "cuda_peak_reserved_bytes": 10854858752,
+        "rss_peak_sampled_bytes": 18724335616,
+        "evaluation_checkpoint_tracking_seconds": 10.882477313000663,
+        "initial_evaluation_checkpoint_seconds": 5.830431076999957,
+        "measured_steps": 950
+      },
+      "train_episode_cache": {
+        "max_bytes": 20000000000,
+        "entries": 600,
+        "resident_bytes": 14290105680,
+        "hits": 7401,
+        "misses": 600,
+        "evictions": 0
+      },
+      "bit_exact_training_ledger_vs_reference": true,
+      "bit_exact_developer_rows_vs_reference": true,
+      "median_step_seconds_last300": 0.13982506900003955,
+      "speedup_vs_reference": 4.85,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    },
+    "cached-float32-deterministic-lr0.001": {
+      "loader": {
+        "cache_max_bytes": 20000000000,
+        "rgb_transport": "float32"
+      },
+      "profile": {
+        "mean_step_seconds": 0.5084799703905355,
+        "mean_data_seconds": 0.3764207691515726,
+        "mean_transfer_seconds": 0.07549962610736705,
+        "mean_compute_seconds": 0.05655957513159592,
+        "transition_frames_per_second": 1918.303579626264,
+        "cuda_peak_allocated_bytes": 6401252352,
+        "cuda_peak_reserved_bytes": 8975810560,
+        "rss_peak_sampled_bytes": 20586545152,
+        "evaluation_checkpoint_tracking_seconds": 26.404191099013133,
+        "initial_evaluation_checkpoint_seconds": 7.492497563999677,
+        "measured_steps": 950
+      },
+      "train_episode_cache": {
+        "max_bytes": 20000000000,
+        "entries": 600,
+        "resident_bytes": 14290105680,
+        "hits": 7401,
+        "misses": 600,
+        "evictions": 0
+      },
+      "bit_exact_training_ledger_vs_reference": true,
+      "bit_exact_developer_rows_vs_reference": true,
+      "median_step_seconds_last300": 0.5031010320001315,
+      "speedup_vs_reference": 1.4,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    }
+  },
+  "reading": {
+    "loader_bound": "the T107 step (0.712 s) was 81% loader time and 11% transfer; GPU compute is 0.057 s per step and the GPU peak is 6.4 GB of 102 GB; the batch is the registered exposure, not a GPU-saturating one",
+    "selected_transport": {
+      "cache_max_bytes": 20000000000,
+      "rgb_transport": "uint8"
+    },
+    "speedup": 4.85,
+    "step_seconds": 0.14661563444420872,
+    "bit_exact": true,
+    "not_pursued": {
+      "batch_size": "a larger batch changes the registered exposure (fewer optimizer updates per sample), so it is not a throughput knob for a registered unit; the registered exposure step is more updates at batch 8",
+      "inference_engines": "vLLM / SGLang serve autoregressive decoding; the cost here is training and its loader",
+      "torch_compile_or_custom_kernels": "would act on the 8% compute share (0.057 s of 0.147 s now 38%); deferred until the loader share is gone, and compile changes kernel selection (bit-exactness would have to be re-established)"
+    },
+    "exposure_step_estimate": {
+      "per_arm_seconds_4000_updates": 777,
+      "six_arms_hours_4000_updates": 1.3,
+      "six_arms_hours_2000_updates": 0.72,
+      "previous_estimate_hours_4000_updates": 4.7,
+      "basis": "median step of the last 300 updates of the cached-uint8 arm x 4,000 + 90 s per arm (preflight, initial evaluation, checkpoint uploads) + 8 s per tracked evaluation; the CPU developer evaluations (about 15 min per arm on 3 threads, parallel lanes) come after the session and are not GPU time"
+    }
+  },
+  "code_change": {
+    "files": [
+      "src/sensorimotor_lab/data.py",
+      "src/sensorimotor_lab/training/engine.py",
+      "src/sensorimotor_lab/training/run.py",
+      "configs/data/po_developer.yaml"
+    ],
+    "semantics": "loader transport only: the model inputs are identical under either transport; the cache returns the verified decoded arrays",
+    "tests": "tests/test_rgb_transport.py (6 tests); the full suite passed (1896)"
+  },
+  "boundaries": [
+    "A loader-transport measurement on one configuration; the model's inputs, the sampler and every ledger row are identical to the reference, so no result changes.",
+    "The exposure step itself (T108) was not run.",
+    "No gate is declared."
+  ]
+}

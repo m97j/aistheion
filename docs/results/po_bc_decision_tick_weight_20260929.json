@@ -1,0 +1,3373 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-29",
+  "unit_label": "T109",
+  "scope": "registered_decision_tick_reweighting_of_the_behavior_cloning_term_on_the_frozen_cue_first_choice_corpus",
+  "run_id": "public-po-bc-decision-v1",
+  "status": "completed-arms-awaiting-developer-evaluation",
+  "overall_decision": "not_learnable",
+  "readings": {
+    "S": {
+      "best_per_adapter": {
+        "deterministic": [
+          "deterministic-lr0.001",
+          0.0
+        ],
+        "discretized": [
+          "discretized-lr0.001",
+          0.0
+        ]
+      },
+      "selected_adapter": "deterministic",
+      "selected_arm": "deterministic-lr0.001",
+      "chance": 0.5,
+      "not_learnable_under_this_exposure": true
+    },
+    "rules": null,
+    "D2_reveal": {
+      "deterministic-lr0.001": {
+        "visible_latest_cue_rate": 0.0,
+        "reading": "cue_not_read",
+        "by_treatment": {
+          "visible_latest_cue/conflict": 0.0,
+          "visible_latest_cue/retained": 0.0
+        }
+      },
+      "discretized-lr0.001": {
+        "visible_latest_cue_rate": 0.0,
+        "reading": "cue_not_read",
+        "by_treatment": {
+          "visible_latest_cue/conflict": 0.0,
+          "visible_latest_cue/retained": 0.0
+        }
+      }
+    },
+    "D2_caveat": {
+      "registered_reading": "cue_not_read",
+      "caveat": "the D2 rule presupposes that the policy executes a route to an endpoint; under the full-history and the reveal interventions no episode of any arm arrived at either endpoint (every episode at the deadline), so the letter reads cue_not_read while the evidence is 'no execution': the reweighted term (the decision tick at half the weight, the 103 other ticks sharing the other half) did not produce a policy that reaches an endpoint at all, which T107 / T108 (arrivals 0 to 52 of 192, half correct) did",
+      "alternative_branch": "reweighting_degrades_execution",
+      "alternative_next_step": "unregistered alternative: the decision-tick share was too large at parity (the route ticks lost half their weight and the closed loop no longer completes a route); a registered weight step below parity (about 10, the decision tick at about a tenth of the term) with the first-command auxiliary as the pre-read, or the separate supervision of the decision tick (option (b)) that leaves the route ticks' term unchanged"
+    },
+    "A_first_command_cosine_best_arms": {
+      "deterministic": 0.706,
+      "discretized": 0.706
+    },
+    "not_learnable_branch": "cue_not_read",
+    "T": {
+      "deterministic-lr0.0001": {
+        "status": "completed (ledger lost, E1)",
+        "updates": 1000,
+        "ledger": "lost (E1)",
+        "diverged": false,
+        "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+        "dev_bc": null,
+        "dev_bc_mse": null,
+        "dev_bc_decision": null,
+        "tracking_best_weighted_dev_total": 0.03417061844968474,
+        "tracking_best_step": 750,
+        "final_train_total_from_poll": 0.0329,
+        "train_bc_last100_median": null,
+        "mean_step_seconds": 0.139,
+        "objective_decision_tick_weight": 100
+      },
+      "deterministic-lr0.0003": {
+        "status": "completed (ledger lost, E1)",
+        "updates": 1000,
+        "ledger": "lost (E1)",
+        "diverged": false,
+        "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+        "dev_bc": null,
+        "dev_bc_mse": null,
+        "dev_bc_decision": null,
+        "tracking_best_weighted_dev_total": 0.03347661210607518,
+        "tracking_best_step": 750,
+        "final_train_total_from_poll": 0.0323,
+        "train_bc_last100_median": null,
+        "mean_step_seconds": 0.14,
+        "objective_decision_tick_weight": 100
+      },
+      "deterministic-lr0.001": {
+        "status": "completed (ledger lost, E1)",
+        "updates": 1000,
+        "ledger": "lost (E1)",
+        "diverged": false,
+        "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+        "dev_bc": null,
+        "dev_bc_mse": null,
+        "dev_bc_decision": null,
+        "tracking_best_weighted_dev_total": 0.03201661440863402,
+        "tracking_best_step": 1000,
+        "final_train_total_from_poll": 0.0307,
+        "train_bc_last100_median": null,
+        "mean_step_seconds": 0.142,
+        "objective_decision_tick_weight": 100
+      },
+      "discretized-lr0.0001": {
+        "status": "completed (ledger lost, E1)",
+        "updates": 1000,
+        "ledger": "lost (E1)",
+        "diverged": false,
+        "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+        "dev_bc": null,
+        "dev_bc_mse": null,
+        "dev_bc_decision": null,
+        "tracking_best_weighted_dev_total": 0.5006930930357353,
+        "tracking_best_step": 1000,
+        "final_train_total_from_poll": 0.4846,
+        "train_bc_last100_median": null,
+        "mean_step_seconds": 0.139,
+        "objective_decision_tick_weight": 100
+      },
+      "discretized-lr0.0003": {
+        "status": "completed (ledger lost, E1)",
+        "updates": 1000,
+        "ledger": "lost (E1)",
+        "diverged": false,
+        "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+        "dev_bc": null,
+        "dev_bc_mse": null,
+        "dev_bc_decision": null,
+        "tracking_best_weighted_dev_total": 0.3723903595305541,
+        "tracking_best_step": 1000,
+        "final_train_total_from_poll": 0.3533,
+        "train_bc_last100_median": null,
+        "mean_step_seconds": 0.141,
+        "objective_decision_tick_weight": 100
+      },
+      "discretized-lr0.001": {
+        "status": "completed (ledger lost, E1)",
+        "updates": 1000,
+        "ledger": "lost (E1)",
+        "diverged": false,
+        "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+        "dev_bc": null,
+        "dev_bc_mse": null,
+        "dev_bc_decision": null,
+        "tracking_best_weighted_dev_total": 0.3501094982174097,
+        "tracking_best_step": 1000,
+        "final_train_total_from_poll": 0.3316,
+        "train_bc_last100_median": null,
+        "mean_step_seconds": 0.141,
+        "objective_decision_tick_weight": 100
+      }
+    }
+  },
+  "registered_next_step": "the first command still hedges at parity and the reveal intervention leaves the best arm's rate below 0.75: the cue panel is not read by the developer encoder at all; the next registered change is the cue-reading capacity (a registered model change: patch or width on the cue panel, or a cue-aware pooling), not the objective weight and not the exposure",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../data/po_cue_first_choice_corpus.md",
+  "hypothesis": "The adapter selection (T107) and its exposure step (T108) both read not_learnable, and their diagnostics located the failure at the single decision tick: the adapters learn to continue the observed motion (every post-prefix tick but the first is predictable from the proprioceptive velocity) and never make the cue-conditioned first free command, whose share of the behavior-cloning term is one tick in about 104. This unit changes one thing: the first free decision of every window is weighted 100 in a weighted mean of the behavior-cloning term (parity with the mean of 103 other post-prefix targets per training episode, so the decision tick carries about half of the term); the same two adapters, three learning rates, seed, batch and the T107 exposure (1,000 updates) with the cached uint8 loader. The selection reads which adapter, at its best learning rate, reaches the higher required-target first-choice rate on the developer families under the full-history intervention; the first free command's teacher-forced error and cosine are read alongside, and, when the rate stays low, the reveal intervention on the best arm per adapter separates a cue that is not read from a cue that is not remembered.",
+  "arms": {
+    "adapters": [
+      "deterministic",
+      "discretized"
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "seed": 1211,
+    "exposure": "1000 optimizer updates x 8 reset-origin episode windows (about 13 passes over the 600 train episodes; the T107 exposure), cosine schedule with 50 warmup updates to a tenth, AdamW weight decay 0.01, clip 1.0, bf16; loader: 20 GB host episode cache, uint8 image transport (identical inputs); objective: decision_tick_weight 100 (parity 103.04 from the corpus), the reported bc_mse and bc_decision unweighted",
+    "model": "po_developer (224 x 288, patch 16, width 64, 2 spatial / 2 temporal attention layers; policy head as named; pixel head retained untrained)",
+    "history": "reset-origin, context 224 (the longest episode has 197 transitions), prefix 18 excluded from the policy targets, proprioception normalized on train, raw bounded actions"
+  },
+  "predeclared_reading": [
+    "S (selection, the primary reading): for every arm, the developer first-choice success rate under the full intervention over the 192 developer episodes (both treatments, free horizon 200 ticks = the longest scripted route plus a margin); per adapter the best registered learning rate is the one with the highest rate (tie-break: the lower developer BC term at update 1,000); the selected adapter is the one whose best rate is higher (tie: the deterministic head, the simpler adapter). Chance is 0.50 (the paired-route expectation); a rate at or below 0.60 on both adapters reads not_learnable_under_this_exposure.",
+    "V (equal-history viability, the registered failure rule): the selected adapter's full-intervention rate on the retained treatment at or above 0.75 reads viable; below reads not viable (the corpus is not admitted until a registered change of exposure or adapter).",
+    "R (reactive / cue-free reading): the selected adapter under current_only (memory cleared at every observation) at or below 0.60 reads no_shortcut; above reads shortcut (a cue or clock route the reactive use of the model can exploit; admission withheld).",
+    "X (reveal reading): the selected adapter under visible_latest_cue at or above 0.90 reads reveal_restores; below reads endpoint_or_task_defect.",
+    "D (reset at decision, descriptive): the rate under reset_at_decision (history dropped at the first free decision) reported; a rate near chance with a high full rate is the expected memory-dependence signature.",
+    "A (auxiliary, descriptive): the first free command's teacher-forced error and median cosine to the teacher's command per arm on 32 developer episodes (diag_first_decision.py, recorded inputs), with the tick-4 values alongside; a first-command cosine near 1 with a rate still at or below 0.60 would separate 'decision learned, execution fails' from 'decision not learned'; no band, no decision weight.",
+    "D2 (descriptive, taken whenever S reads not_learnable): the rate under visible_latest_cue (the required target visible at the decision) on the best arm per adapter; at or above 0.75 reads cue_readable (the failure is holding the cue across the prefix), below reads cue_not_read (the failure is reading the cue panel at all).",
+    "T (training record): the developer BC term (weighted), the unweighted decoded MSE and the decision-tick decoded error at updates 250 / 500 / 750 / 1,000 per arm; a divergence (nonfinite, or the 100-update median of the total rising by more than 3x from its minimum median) is a failed arm recorded and excluded from selection.",
+    "Decision: adapter_selected_viable iff S selects an adapter and V reads viable and R reads no_shortcut and X reads reveal_restores; adapter_selected_not_admitted iff S selects an adapter but V, R or X fails (the failing rule named); not_learnable iff S reads not_learnable_under_this_exposure.",
+    "Identity: the source bundle is the current checkout (the decision-tick weight of the behavior-cloning term added for this unit; default 1.0 leaves every earlier objective unchanged); one G4 session for the six trainings; the developer evaluations run locally on CPU from the downloaded step-1,000 snapshots with the registered evaluator; no test partition is read."
+  ],
+  "exposure": {
+    "steps": 1000,
+    "batch_size": 8,
+    "context_length": 224,
+    "prefix_steps": 18,
+    "seed": 1211,
+    "precision": "bf16",
+    "lr_schedule": "cosine, warmup 50, to a tenth",
+    "weight_decay": 0.01,
+    "clip_norm": 1.0,
+    "checkpoints": [
+      0,
+      250,
+      500,
+      750,
+      1000
+    ],
+    "developer_evaluations_every": 250,
+    "loader": {
+      "cache_max_bytes": 20000000000,
+      "rgb_transport": "uint8",
+      "note": "transport only; inputs identical (loader_transport_probe_20260929.json)"
+    },
+    "objective": {
+      "name": "pixel",
+      "decision_tick_weight": 100,
+      "parity_from_corpus": 103.04,
+      "decision_tick_share_at_parity": "about 0.49 of the behavior-cloning term",
+      "reported_errors": "bc_mse and bc_decision unweighted"
+    },
+    "relation_to_t107": "the T107 exposure and arms; the single change is the decision-tick weight (1 -> 100); the loader transport is identical in inputs"
+  },
+  "selection_rule": {
+    "metric": "developer first-choice success rate under the full intervention over the 192 developer episodes, free horizon 200",
+    "tie_break": "lower developer BC term at update 1,000; deterministic head on an adapter tie",
+    "evaluation": "local CPU, scripts/evaluate_po_policy.py, from the downloaded step-1,000 snapshots (receipt v34)",
+    "reveal_reading": "D2: visible_latest_cue on the best arm per adapter when S reads not_learnable (descriptive; decides the branch of the next step)",
+    "auxiliary": "first free command teacher-forced error and cosine per arm (diag_first_decision.py, 32 developer episodes); descriptive",
+    "failure_rule_readings": {
+      "reactive_cue_free": "current_only intervention (memory cleared at every observation) on the selected checkpoints",
+      "reveal": "visible_latest_cue intervention",
+      "equal_history_viability": "full intervention on the retained treatment",
+      "reset_at_decision": "descriptive"
+    }
+  },
+  "errata": {
+    "schema_version": 1,
+    "unit_label": "T109",
+    "date": "2026-09-29",
+    "note": "The registration and the evaluation registrations are never edited after outcomes; corrections are recorded here.",
+    "entries": [
+      {
+        "id": "E1",
+        "kind": "collection_failure_and_premature_release",
+        "found": "2026-09-29 12:09-12:10 KST: the collection's remote stage produced an empty tar (10 KB, no members) and the local extraction failed on the missing staged index; the release command that followed in the same shell command ran anyway because the collection script's failure was masked by a pipe, so the session was released at 12:10:22 before a verified collection",
+        "cause": "operator scripting: the collection and the release were chained in one command with the collection's exit status masked by a pipe; the stage most likely ran seconds after pipeline_finished.json appeared and before the job's exit_status.json was written (the stage reads that file first), a race the earlier units avoided by their slower polling",
+        "consequence": "the remote training ledgers (metrics.jsonl, profile.json, resolved_config.json, run.json, pipeline_status.json, sanitized logs) are lost with the session; the private Hub snapshots uploaded during training survive (steps 0 / 250 / 500 / 750 / 1000 per arm with the trainer contract), so the registered readings S, A and D2 on the step-1,000 snapshots are taken as registered, the training identity (objective weight, steps, loader, seed, learning rate) is read from the snapshot contracts, and the T reading (training record: developer terms over training, divergence rule, step time) is not available from ledgers; recorded in the interpretation, the public record and the closeout",
+        "code_change": "none; the collection script now checks the extraction's exit code before any release (scratch tooling), and the rule 'stage only after the job's exit_status.json exists' is added to the operating checklist",
+        "affects": [
+          "T reading (unavailable from ledgers)",
+          "closeout checks that read the remote status (recorded as lost)"
+        ],
+        "does_not_affect": [
+          "registration_v1.json",
+          "the evaluation registrations",
+          "the readings S / A / D2 on the downloaded snapshots",
+          "the six trained models"
+        ]
+      }
+    ]
+  },
+  "corpus": {
+    "manifest_sha256": "c9be17fa781e3234e0c6d5f255c9214d445ec41e4aab4719b07d04b8744a310a",
+    "manifest_file_sha256": "6aad9fc9183c034b0f4bce05994fb0956cd6b9d3201c8214fa6db0e1457f40b9",
+    "archive_sha256": "4d82d400b00285ca4ea50995867302a2a3189515f5b3b0ccf2e079452c6accf6",
+    "archive_bytes": 164178106,
+    "files": 795,
+    "evaluator_metadata_uploaded": false,
+    "splits": {
+      "train": 600,
+      "dev": 192,
+      "test": 0
+    }
+  },
+  "source": {
+    "archive_sha256": "46e58163e19121f9bf1854cda8909436a0a0c8a3b2f541302712b1d71b78b9a2",
+    "manifest_sha256": "efe0e041186ae6b98a5489e4e56f2a9f5956569d2936ca0dbfdbc3c388387d71",
+    "file_count": 257,
+    "code_change": {
+      "files": [
+        "src/sensorimotor_lab/models/objectives.py (ObjectiveConfig.decision_tick_weight, decision_tick_mask, policy_loss weighted mean and bc_decision)",
+        "src/sensorimotor_lab/training/run.py (bc_decision developer weighting)",
+        "configs/objective/pixel.yaml",
+        "configs/objective/latent_sigreg.yaml",
+        "configs/objective/latent_sigreg_variance.yaml"
+      ],
+      "tests": "tests/test_decision_tick_weight.py (6 tests); the full suite passed",
+      "bundle_note": "the bundle is the current checkout; decision_tick_weight 1.0 (default) leaves every earlier objective unchanged"
+    }
+  },
+  "pipeline_sha256": "ccf25b264b32929cde8a64541744a84aca0e245936118f33f40f543e0f8763e8",
+  "arms_record": {
+    "deterministic-lr0.0001": {
+      "head": "deterministic",
+      "learning_rate": 0.0001,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "recovered_training_identity": {
+        "objective": {
+          "name": "pixel",
+          "decision_tick_weight": 100
+        },
+        "total_steps": 1000,
+        "state_step": 1000,
+        "seed": 1211,
+        "batch_size": 8,
+        "lr": 0.0001,
+        "loader": {
+          "cache_max_bytes": 20000000000,
+          "rgb_transport": "uint8"
+        },
+        "tracking": {
+          "run_id": null,
+          "last_step": 1000,
+          "mode": "disabled",
+          "best_metric": 0.03417061844968474,
+          "best_step": 750
+        },
+        "sampler": {
+          "epoch": 13,
+          "cursor": 200
+        }
+      },
+      "poll_log_last_line": {
+        "last_observed_step": 1000,
+        "total": 0.0329,
+        "bc": 0.0329,
+        "median_step_seconds_last30": 0.139
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 997.3989856243134,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "deterministic-lr0.0003": {
+      "head": "deterministic",
+      "learning_rate": 0.0003,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "recovered_training_identity": {
+        "objective": {
+          "name": "pixel",
+          "decision_tick_weight": 100
+        },
+        "total_steps": 1000,
+        "state_step": 1000,
+        "seed": 1211,
+        "batch_size": 8,
+        "lr": 0.0003,
+        "loader": {
+          "cache_max_bytes": 20000000000,
+          "rgb_transport": "uint8"
+        },
+        "tracking": {
+          "run_id": null,
+          "last_step": 1000,
+          "mode": "disabled",
+          "best_metric": 0.03347661210607518,
+          "best_step": 750
+        },
+        "sampler": {
+          "epoch": 13,
+          "cursor": 200
+        }
+      },
+      "poll_log_last_line": {
+        "last_observed_step": 1000,
+        "total": 0.0323,
+        "bc": 0.0323,
+        "median_step_seconds_last30": 0.14
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 1057.1850385665894,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "deterministic-lr0.001": {
+      "head": "deterministic",
+      "learning_rate": 0.001,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "recovered_training_identity": {
+        "objective": {
+          "name": "pixel",
+          "decision_tick_weight": 100
+        },
+        "total_steps": 1000,
+        "state_step": 1000,
+        "seed": 1211,
+        "batch_size": 8,
+        "lr": 0.001,
+        "loader": {
+          "cache_max_bytes": 20000000000,
+          "rgb_transport": "uint8"
+        },
+        "tracking": {
+          "run_id": null,
+          "last_step": 1000,
+          "mode": "disabled",
+          "best_metric": 0.03201661440863402,
+          "best_step": 1000
+        },
+        "sampler": {
+          "epoch": 13,
+          "cursor": 200
+        }
+      },
+      "poll_log_last_line": {
+        "last_observed_step": 1000,
+        "total": 0.0307,
+        "bc": 0.0307,
+        "median_step_seconds_last30": 0.142
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 998.7725503444672,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      },
+      "developer_evaluation_reveal": {
+        "metrics": {
+          "visible_latest_cue/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "visible_latest_cue/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 896.1685762405396,
+        "interventions": [
+          "visible_latest_cue"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "discretized-lr0.0001": {
+      "head": "discretized",
+      "learning_rate": 0.0001,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "recovered_training_identity": {
+        "objective": {
+          "name": "pixel",
+          "decision_tick_weight": 100
+        },
+        "total_steps": 1000,
+        "state_step": 1000,
+        "seed": 1211,
+        "batch_size": 8,
+        "lr": 0.0001,
+        "loader": {
+          "cache_max_bytes": 20000000000,
+          "rgb_transport": "uint8"
+        },
+        "tracking": {
+          "run_id": null,
+          "last_step": 1000,
+          "mode": "disabled",
+          "best_metric": 0.5006930930357353,
+          "best_step": 1000
+        },
+        "sampler": {
+          "epoch": 13,
+          "cursor": 200
+        }
+      },
+      "poll_log_last_line": {
+        "last_observed_step": 1000,
+        "total": 0.4846,
+        "bc": 0.4846,
+        "median_step_seconds_last30": 0.139
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 1061.911839723587,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "discretized-lr0.0003": {
+      "head": "discretized",
+      "learning_rate": 0.0003,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "recovered_training_identity": {
+        "objective": {
+          "name": "pixel",
+          "decision_tick_weight": 100
+        },
+        "total_steps": 1000,
+        "state_step": 1000,
+        "seed": 1211,
+        "batch_size": 8,
+        "lr": 0.0003,
+        "loader": {
+          "cache_max_bytes": 20000000000,
+          "rgb_transport": "uint8"
+        },
+        "tracking": {
+          "run_id": null,
+          "last_step": 1000,
+          "mode": "disabled",
+          "best_metric": 0.3723903595305541,
+          "best_step": 1000
+        },
+        "sampler": {
+          "epoch": 13,
+          "cursor": 200
+        }
+      },
+      "poll_log_last_line": {
+        "last_observed_step": 1000,
+        "total": 0.3533,
+        "bc": 0.3533,
+        "median_step_seconds_last30": 0.141
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 1000.9587068557739,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    },
+    "discretized-lr0.001": {
+      "head": "discretized",
+      "learning_rate": 0.001,
+      "status": "completed",
+      "phases": [
+        [
+          "preflight",
+          "completed"
+        ],
+        [
+          "training",
+          "completed"
+        ]
+      ],
+      "recovered_training_identity": {
+        "objective": {
+          "name": "pixel",
+          "decision_tick_weight": 100
+        },
+        "total_steps": 1000,
+        "state_step": 1000,
+        "seed": 1211,
+        "batch_size": 8,
+        "lr": 0.001,
+        "loader": {
+          "cache_max_bytes": 20000000000,
+          "rgb_transport": "uint8"
+        },
+        "tracking": {
+          "run_id": null,
+          "last_step": 1000,
+          "mode": "disabled",
+          "best_metric": 0.3501094982174097,
+          "best_step": 1000
+        },
+        "sampler": {
+          "epoch": 13,
+          "cursor": 200
+        }
+      },
+      "poll_log_last_line": {
+        "last_observed_step": 1000,
+        "total": 0.3316,
+        "bc": 0.3316,
+        "median_step_seconds_last30": 0.141
+      },
+      "developer_evaluation_selection": {
+        "metrics": {
+          "full/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "full/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 1061.3020932674408,
+        "interventions": [
+          "full"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      },
+      "developer_evaluation_reveal": {
+        "metrics": {
+          "visible_latest_cue/conflict": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          },
+          "visible_latest_cue/retained": {
+            "episodes": 96,
+            "pairs": 48,
+            "successes": 0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "success_rate": 0.0,
+            "free_actions": 19200
+          }
+        },
+        "elapsed_seconds": 899.4780120849609,
+        "interventions": [
+          "visible_latest_cue"
+        ],
+        "free_horizon": 200,
+        "episodes": 192
+      }
+    }
+  },
+  "interpretation": {
+    "schema_version": 1,
+    "date": "2026-09-29",
+    "unit_label": "T109",
+    "registration": "registration_v1.json",
+    "bands_source": "bands_v1.json",
+    "decision_key": "not_learnable",
+    "registered_next_step": "the first command still hedges at parity and the reveal intervention leaves the best arm's rate below 0.75: the cue panel is not read by the developer encoder at all; the next registered change is the cue-reading capacity (a registered model change: patch or width on the cue panel, or a cue-aware pooling), not the objective weight and not the exposure",
+    "readings": {
+      "S": {
+        "best_per_adapter": {
+          "deterministic": [
+            "deterministic-lr0.001",
+            0.0
+          ],
+          "discretized": [
+            "discretized-lr0.001",
+            0.0
+          ]
+        },
+        "selected_adapter": "deterministic",
+        "selected_arm": "deterministic-lr0.001",
+        "chance": 0.5,
+        "not_learnable_under_this_exposure": true
+      },
+      "rules": null,
+      "D2_reveal": {
+        "deterministic-lr0.001": {
+          "visible_latest_cue_rate": 0.0,
+          "reading": "cue_not_read",
+          "by_treatment": {
+            "visible_latest_cue/conflict": 0.0,
+            "visible_latest_cue/retained": 0.0
+          }
+        },
+        "discretized-lr0.001": {
+          "visible_latest_cue_rate": 0.0,
+          "reading": "cue_not_read",
+          "by_treatment": {
+            "visible_latest_cue/conflict": 0.0,
+            "visible_latest_cue/retained": 0.0
+          }
+        }
+      },
+      "D2_caveat": {
+        "registered_reading": "cue_not_read",
+        "caveat": "the D2 rule presupposes that the policy executes a route to an endpoint; under the full-history and the reveal interventions no episode of any arm arrived at either endpoint (every episode at the deadline), so the letter reads cue_not_read while the evidence is 'no execution': the reweighted term (the decision tick at half the weight, the 103 other ticks sharing the other half) did not produce a policy that reaches an endpoint at all, which T107 / T108 (arrivals 0 to 52 of 192, half correct) did",
+        "alternative_branch": "reweighting_degrades_execution",
+        "alternative_next_step": "unregistered alternative: the decision-tick share was too large at parity (the route ticks lost half their weight and the closed loop no longer completes a route); a registered weight step below parity (about 10, the decision tick at about a tenth of the term) with the first-command auxiliary as the pre-read, or the separate supervision of the decision tick (option (b)) that leaves the route ticks' term unchanged"
+      },
+      "A_first_command_cosine_best_arms": {
+        "deterministic": 0.706,
+        "discretized": 0.706
+      },
+      "not_learnable_branch": "cue_not_read",
+      "T": {
+        "deterministic-lr0.0001": {
+          "status": "completed (ledger lost, E1)",
+          "updates": 1000,
+          "ledger": "lost (E1)",
+          "diverged": false,
+          "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+          "dev_bc": null,
+          "dev_bc_mse": null,
+          "dev_bc_decision": null,
+          "tracking_best_weighted_dev_total": 0.03417061844968474,
+          "tracking_best_step": 750,
+          "final_train_total_from_poll": 0.0329,
+          "train_bc_last100_median": null,
+          "mean_step_seconds": 0.139,
+          "objective_decision_tick_weight": 100
+        },
+        "deterministic-lr0.0003": {
+          "status": "completed (ledger lost, E1)",
+          "updates": 1000,
+          "ledger": "lost (E1)",
+          "diverged": false,
+          "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+          "dev_bc": null,
+          "dev_bc_mse": null,
+          "dev_bc_decision": null,
+          "tracking_best_weighted_dev_total": 0.03347661210607518,
+          "tracking_best_step": 750,
+          "final_train_total_from_poll": 0.0323,
+          "train_bc_last100_median": null,
+          "mean_step_seconds": 0.14,
+          "objective_decision_tick_weight": 100
+        },
+        "deterministic-lr0.001": {
+          "status": "completed (ledger lost, E1)",
+          "updates": 1000,
+          "ledger": "lost (E1)",
+          "diverged": false,
+          "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+          "dev_bc": null,
+          "dev_bc_mse": null,
+          "dev_bc_decision": null,
+          "tracking_best_weighted_dev_total": 0.03201661440863402,
+          "tracking_best_step": 1000,
+          "final_train_total_from_poll": 0.0307,
+          "train_bc_last100_median": null,
+          "mean_step_seconds": 0.142,
+          "objective_decision_tick_weight": 100
+        },
+        "discretized-lr0.0001": {
+          "status": "completed (ledger lost, E1)",
+          "updates": 1000,
+          "ledger": "lost (E1)",
+          "diverged": false,
+          "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+          "dev_bc": null,
+          "dev_bc_mse": null,
+          "dev_bc_decision": null,
+          "tracking_best_weighted_dev_total": 0.5006930930357353,
+          "tracking_best_step": 1000,
+          "final_train_total_from_poll": 0.4846,
+          "train_bc_last100_median": null,
+          "mean_step_seconds": 0.139,
+          "objective_decision_tick_weight": 100
+        },
+        "discretized-lr0.0003": {
+          "status": "completed (ledger lost, E1)",
+          "updates": 1000,
+          "ledger": "lost (E1)",
+          "diverged": false,
+          "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+          "dev_bc": null,
+          "dev_bc_mse": null,
+          "dev_bc_decision": null,
+          "tracking_best_weighted_dev_total": 0.3723903595305541,
+          "tracking_best_step": 1000,
+          "final_train_total_from_poll": 0.3533,
+          "train_bc_last100_median": null,
+          "mean_step_seconds": 0.141,
+          "objective_decision_tick_weight": 100
+        },
+        "discretized-lr0.001": {
+          "status": "completed (ledger lost, E1)",
+          "updates": 1000,
+          "ledger": "lost (E1)",
+          "diverged": false,
+          "divergence_rule": "not applicable: the training ledger was lost with the session (E1); the snapshot contract and the poll log show the registered updates completed",
+          "dev_bc": null,
+          "dev_bc_mse": null,
+          "dev_bc_decision": null,
+          "tracking_best_weighted_dev_total": 0.3501094982174097,
+          "tracking_best_step": 1000,
+          "final_train_total_from_poll": 0.3316,
+          "train_bc_last100_median": null,
+          "mean_step_seconds": 0.141,
+          "objective_decision_tick_weight": 100
+        }
+      }
+    },
+    "selection": {
+      "deterministic-lr0.0001": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.03417061844968474,
+        "tie_break_note": "dev_bc_final is the checkpoint tracking best weighted developer total (ledger lost, E1)"
+      },
+      "deterministic-lr0.0003": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.03347661210607518,
+        "tie_break_note": "dev_bc_final is the checkpoint tracking best weighted developer total (ledger lost, E1)"
+      },
+      "deterministic-lr0.001": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.03201661440863402,
+        "tie_break_note": "dev_bc_final is the checkpoint tracking best weighted developer total (ledger lost, E1)"
+      },
+      "discretized-lr0.0001": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.5006930930357353,
+        "tie_break_note": "dev_bc_final is the checkpoint tracking best weighted developer total (ledger lost, E1)"
+      },
+      "discretized-lr0.0003": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.3723903595305541,
+        "tie_break_note": "dev_bc_final is the checkpoint tracking best weighted developer total (ledger lost, E1)"
+      },
+      "discretized-lr0.001": {
+        "evaluated": true,
+        "excluded": false,
+        "full_rate": 0.0,
+        "episodes": 192,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "dev_bc_final": 0.3501094982174097,
+        "tie_break_note": "dev_bc_final is the checkpoint tracking best weighted developer total (ledger lost, E1)"
+      }
+    },
+    "arms_status": {
+      "deterministic-lr0.0001": "completed",
+      "deterministic-lr0.0003": "completed",
+      "deterministic-lr0.001": "completed",
+      "discretized-lr0.0001": "completed",
+      "discretized-lr0.0003": "completed",
+      "discretized-lr0.001": "completed"
+    },
+    "pipeline_status": "completed-arms-awaiting-developer-evaluation",
+    "evidence_loss": "E1: the remote training ledgers were lost with the session; the training identity comes from the snapshot contracts and the poll log (recovered_training_identity_v1.json)",
+    "download_receipt": "download_receipt_v34_pobc3.json",
+    "auxiliary_first_decision": {
+      "deterministic-lr0.0001": {
+        "recorded_inputs": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3537,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.706
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.0901,
+            "command_error_mean": 0.0893,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.989
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.0791,
+            "command_error_mean": 0.0761,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.995
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.0858,
+            "command_error_mean": 0.0798,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.999
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.1122,
+            "command_error_mean": 0.1172,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.999
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.039,
+            "command_error_mean": 0.0386,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.999
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.0434,
+            "command_error_mean": 0.0455,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.93
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.0259,
+            "command_error_mean": 0.027,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": -0.776
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.0366,
+            "command_error_mean": 0.0301,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": -0.183
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.0659,
+            "command_error_mean": 0.1331,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.49
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.0363,
+            "command_error_mean": 0.0356,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 0.996
+          }
+        },
+        "velocity_zeroed": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3537,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.706
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.3575,
+            "command_error_mean": 0.3576,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.701
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.3581,
+            "command_error_mean": 0.3589,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.7
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.3574,
+            "command_error_mean": 0.3597,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.698
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.3174,
+            "command_error_mean": 0.3185,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.694
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.2413,
+            "command_error_mean": 0.252,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.709
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.2336,
+            "command_error_mean": 0.2426,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.697
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.2511,
+            "command_error_mean": 0.2574,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.686
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.2555,
+            "command_error_mean": 0.2586,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.679
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.3202,
+            "command_error_mean": 0.3804,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.648
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.3489,
+            "command_error_mean": 0.3697,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": -0.035
+          }
+        },
+        "seconds": 95.3
+      },
+      "deterministic-lr0.0003": {
+        "recorded_inputs": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.706
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.0359,
+            "command_error_mean": 0.0373,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.998
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.0292,
+            "command_error_mean": 0.0277,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.999
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.0294,
+            "command_error_mean": 0.0304,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 1.0
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.0592,
+            "command_error_mean": 0.0601,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.998
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.0301,
+            "command_error_mean": 0.034,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.996
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.0199,
+            "command_error_mean": 0.0214,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.913
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.02,
+            "command_error_mean": 0.0209,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": -0.29
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.0153,
+            "command_error_mean": 0.0155,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.169
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.0744,
+            "command_error_mean": 0.133,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.531
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.0205,
+            "command_error_mean": 0.0231,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 0.999
+          }
+        },
+        "velocity_zeroed": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.706
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.3507,
+            "command_error_mean": 0.3496,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.713
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.3513,
+            "command_error_mean": 0.3507,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.712
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.3505,
+            "command_error_mean": 0.3509,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.71
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.3014,
+            "command_error_mean": 0.3015,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.708
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.2426,
+            "command_error_mean": 0.2466,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.707
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.2565,
+            "command_error_mean": 0.2577,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.69
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.2775,
+            "command_error_mean": 0.277,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.683
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.2816,
+            "command_error_mean": 0.2796,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.68
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.3114,
+            "command_error_mean": 0.3901,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.649
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.3494,
+            "command_error_mean": 0.3759,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": -0.01
+          }
+        },
+        "seconds": 97.1
+      },
+      "deterministic-lr0.001": {
+        "recorded_inputs": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.706
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.0114,
+            "command_error_mean": 0.0118,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 1.0
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.0081,
+            "command_error_mean": 0.0079,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 1.0
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.0151,
+            "command_error_mean": 0.0167,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 1.0
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.0203,
+            "command_error_mean": 0.0208,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.999
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.0196,
+            "command_error_mean": 0.0199,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 1.0
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.0084,
+            "command_error_mean": 0.0104,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.997
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.0212,
+            "command_error_mean": 0.0213,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": -0.165
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.0071,
+            "command_error_mean": 0.009,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.232
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.1665,
+            "command_error_mean": 0.1575,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.559
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.0159,
+            "command_error_mean": 0.0229,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 0.999
+          }
+        },
+        "velocity_zeroed": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.706
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.3498,
+            "command_error_mean": 0.3506,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.715
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.3494,
+            "command_error_mean": 0.3499,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.717
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.3477,
+            "command_error_mean": 0.348,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.717
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.2912,
+            "command_error_mean": 0.291,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.718
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.2582,
+            "command_error_mean": 0.2631,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.717
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.2912,
+            "command_error_mean": 0.3019,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.709
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.3118,
+            "command_error_mean": 0.3254,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.704
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.3138,
+            "command_error_mean": 0.328,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.704
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.328,
+            "command_error_mean": 0.4222,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.68
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.35,
+            "command_error_mean": 0.396,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 0.007
+          }
+        },
+        "seconds": 97.8
+      },
+      "discretized-lr0.0001": {
+        "recorded_inputs": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3538,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.707
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.1425,
+            "command_error_mean": 0.1368,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.97
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.1309,
+            "command_error_mean": 0.1305,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.979
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.1545,
+            "command_error_mean": 0.148,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.986
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.1354,
+            "command_error_mean": 0.1295,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.991
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.0793,
+            "command_error_mean": 0.1034,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.961
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.032,
+            "command_error_mean": 0.0472,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.714
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.0074,
+            "command_error_mean": 0.0072,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.573
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.0117,
+            "command_error_mean": 0.0108,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.219
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.0678,
+            "command_error_mean": 0.1275,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.639
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.0485,
+            "command_error_mean": 0.0488,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 0.996
+          }
+        },
+        "velocity_zeroed": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3538,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.707
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.3285,
+            "command_error_mean": 0.3272,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.763
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.3277,
+            "command_error_mean": 0.3288,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.767
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.327,
+            "command_error_mean": 0.3341,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.773
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.273,
+            "command_error_mean": 0.2818,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.776
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.2153,
+            "command_error_mean": 0.215,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.759
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.1799,
+            "command_error_mean": 0.1775,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.625
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.1995,
+            "command_error_mean": 0.2029,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.578
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.2041,
+            "command_error_mean": 0.2098,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.581
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.3337,
+            "command_error_mean": 0.3723,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.551
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.394,
+            "command_error_mean": 0.3888,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": -0.02
+          }
+        },
+        "seconds": 52.3
+      },
+      "discretized-lr0.0003": {
+        "recorded_inputs": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.707
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.0433,
+            "command_error_mean": 0.0437,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.999
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.041,
+            "command_error_mean": 0.0413,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.999
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.0391,
+            "command_error_mean": 0.0386,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.999
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.0595,
+            "command_error_mean": 0.0483,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.999
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.0463,
+            "command_error_mean": 0.059,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 1.0
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.0163,
+            "command_error_mean": 0.0161,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.99
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.0022,
+            "command_error_mean": 0.0022,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.479
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.0013,
+            "command_error_mean": 0.0012,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.87
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.112,
+            "command_error_mean": 0.1651,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.545
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.0151,
+            "command_error_mean": 0.0177,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 1.0
+          }
+        },
+        "velocity_zeroed": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.707
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.3425,
+            "command_error_mean": 0.3419,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.731
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.3471,
+            "command_error_mean": 0.3469,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.725
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.3512,
+            "command_error_mean": 0.3516,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.716
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.2999,
+            "command_error_mean": 0.2999,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.705
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.2491,
+            "command_error_mean": 0.2522,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.65
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.2321,
+            "command_error_mean": 0.2338,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.566
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.2719,
+            "command_error_mean": 0.271,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.558
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.2876,
+            "command_error_mean": 0.2866,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.578
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.3132,
+            "command_error_mean": 0.3936,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.585
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.3156,
+            "command_error_mean": 0.3646,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 0.017
+          }
+        },
+        "seconds": 52.2
+      },
+      "discretized-lr0.001": {
+        "recorded_inputs": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.706
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.0077,
+            "command_error_mean": 0.0078,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 1.0
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.0073,
+            "command_error_mean": 0.0074,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 1.0
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.0085,
+            "command_error_mean": 0.0086,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 1.0
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.0096,
+            "command_error_mean": 0.009,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 1.0
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.0161,
+            "command_error_mean": 0.0144,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 1.0
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.0213,
+            "command_error_mean": 0.0214,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.693
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.0022,
+            "command_error_mean": 0.0022,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.266
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.0002,
+            "command_error_mean": 0.0002,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.394
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.2116,
+            "command_error_mean": 0.1719,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.5
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.0086,
+            "command_error_mean": 0.0156,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 1.0
+          }
+        },
+        "velocity_zeroed": {
+          "0": {
+            "n": 32,
+            "command_error_median": 0.3536,
+            "command_error_mean": 0.3536,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.706
+          },
+          "1": {
+            "n": 32,
+            "command_error_median": 0.3514,
+            "command_error_mean": 0.3503,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.712
+          },
+          "2": {
+            "n": 32,
+            "command_error_median": 0.3519,
+            "command_error_mean": 0.351,
+            "teacher_norm_median": 0.5,
+            "cosine_median": 0.711
+          },
+          "3": {
+            "n": 32,
+            "command_error_median": 0.3508,
+            "command_error_mean": 0.3501,
+            "teacher_norm_median": 0.4974,
+            "cosine_median": 0.71
+          },
+          "4": {
+            "n": 32,
+            "command_error_median": 0.2958,
+            "command_error_mean": 0.2948,
+            "teacher_norm_median": 0.3965,
+            "cosine_median": 0.709
+          },
+          "6": {
+            "n": 32,
+            "command_error_median": 0.2488,
+            "command_error_mean": 0.252,
+            "teacher_norm_median": 0.1811,
+            "cosine_median": 0.701
+          },
+          "8": {
+            "n": 32,
+            "command_error_median": 0.2578,
+            "command_error_mean": 0.2556,
+            "teacher_norm_median": 0.0448,
+            "cosine_median": 0.683
+          },
+          "12": {
+            "n": 32,
+            "command_error_median": 0.2783,
+            "command_error_mean": 0.2731,
+            "teacher_norm_median": 0.0022,
+            "cosine_median": 0.677
+          },
+          "16": {
+            "n": 32,
+            "command_error_median": 0.289,
+            "command_error_mean": 0.2824,
+            "teacher_norm_median": 0.0001,
+            "cosine_median": 0.674
+          },
+          "24": {
+            "n": 32,
+            "command_error_median": 0.3405,
+            "command_error_mean": 0.407,
+            "teacher_norm_median": 0.1707,
+            "cosine_median": 0.657
+          },
+          "32": {
+            "n": 32,
+            "command_error_median": 0.3561,
+            "command_error_mean": 0.3943,
+            "teacher_norm_median": 0.3414,
+            "cosine_median": 0.01
+          }
+        },
+        "seconds": 53.4
+      }
+    },
+    "rules_not_taken": "the decision key is fixed by the selection reading (not_learnable); the failure-rule readings V/R/X are defined for a learnable selected adapter and were not evaluated",
+    "post_hoc_diagnostics": [
+      "diag_closed_loop_v1.json",
+      "diag_closed_loop_drift_v1.json",
+      "diag_first_decision_v1.json"
+    ]
+  },
+  "post_hoc_diagnostics": {
+    "diag_closed_loop": {
+      "schema_version": 1,
+      "kind": "post_hoc_diagnostic_closed_loop_records",
+      "date": "2026-09-29",
+      "source": "eval_selection_<arm>_v1.json native transition records (full intervention, 192 developer episodes)",
+      "arms": {
+        "deterministic-lr0.0001": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.2214,
+            0.1683
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.023,
+          "agent_displacement_canvas_units": {
+            "median": 105.9,
+            "p90": 283.3,
+            "max": 304.5
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        },
+        "deterministic-lr0.0003": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.0574,
+            0.0543
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.439,
+          "agent_displacement_canvas_units": {
+            "median": 370.6,
+            "p90": 402.4,
+            "max": 412.1
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        },
+        "deterministic-lr0.001": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.1824,
+            0.1328
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.121,
+          "agent_displacement_canvas_units": {
+            "median": 219.1,
+            "p90": 350.1,
+            "max": 455.2
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        },
+        "discretized-lr0.0001": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.0208,
+            0.0314
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.899,
+          "agent_displacement_canvas_units": {
+            "median": 302.7,
+            "p90": 321.7,
+            "max": 334.2
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        },
+        "discretized-lr0.0003": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.0484,
+            0.0842
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.614,
+          "agent_displacement_canvas_units": {
+            "median": 278.1,
+            "p90": 352.5,
+            "max": 405.6
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        },
+        "discretized-lr0.001": {
+          "free_ticks": 38400,
+          "abs_mean_command": [
+            0.0431,
+            0.1124
+          ],
+          "frac_small_command_both_dims_lt_0.05": 0.528,
+          "agent_displacement_canvas_units": {
+            "median": 250.0,
+            "p90": 305.6,
+            "max": 323.8
+          },
+          "endpoint_arrivals": 0,
+          "correct_among_arrivals": 0,
+          "correct_fraction_among_arrivals": null,
+          "median_free_ticks_to_arrival": null,
+          "deadlines": 192
+        }
+      },
+      "recorded_teacher_reference": {
+        "abs_mean_action_first_60_train_episodes": [
+          0.0547,
+          0.0916
+        ],
+        "frac_small_both_dims_lt_0.05": 0.642,
+        "note": "from the corpus actions (train), for the magnitude comparison"
+      }
+    },
+    "diag_closed_loop_drift": {
+      "schema_version": 1,
+      "kind": "post_hoc_diagnostic_closed_loop_drift_from_the_teacher",
+      "date": "2026-09-29",
+      "prefix_steps": 18,
+      "free_ticks_k": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8,
+        12,
+        16,
+        24,
+        32,
+        48
+      ],
+      "arms": {
+        "deterministic-lr0.001": {
+          "episodes": 192,
+          "by_free_tick": {
+            "0": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.3541,
+              "agent_position_error_median_canvas_units": 0.0,
+              "agent_position_error_p90": 0.0
+            },
+            "1": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3735,
+              "command_error_mean": 0.3782,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.4854,
+              "agent_position_error_median_canvas_units": 10.45,
+              "agent_position_error_p90": 11.14
+            },
+            "2": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3748,
+              "command_error_mean": 0.3698,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.464,
+              "agent_position_error_median_canvas_units": 25.03,
+              "agent_position_error_p90": 26.94
+            },
+            "3": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3579,
+              "command_error_mean": 0.357,
+              "teacher_command_norm_median": 0.4974,
+              "policy_command_norm_median": 0.4479,
+              "agent_position_error_median_canvas_units": 40.21,
+              "agent_position_error_p90": 43.15
+            },
+            "5": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.2615,
+              "command_error_mean": 0.2766,
+              "teacher_command_norm_median": 0.3196,
+              "policy_command_norm_median": 0.449,
+              "agent_position_error_median_canvas_units": 67.87,
+              "agent_position_error_p90": 89.5
+            },
+            "8": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0877,
+              "command_error_mean": 0.1013,
+              "teacher_command_norm_median": 0.0448,
+              "policy_command_norm_median": 0.1426,
+              "agent_position_error_median_canvas_units": 87.21,
+              "agent_position_error_p90": 140.43
+            },
+            "12": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3528,
+              "command_error_mean": 0.3475,
+              "teacher_command_norm_median": 0.0022,
+              "policy_command_norm_median": 0.3509,
+              "agent_position_error_median_canvas_units": 89.4,
+              "agent_position_error_p90": 149.59
+            },
+            "16": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.514,
+              "command_error_mean": 0.5041,
+              "teacher_command_norm_median": 0.0001,
+              "policy_command_norm_median": 0.514,
+              "agent_position_error_median_canvas_units": 103.52,
+              "agent_position_error_p90": 123.91
+            },
+            "24": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.4764,
+              "command_error_mean": 0.4745,
+              "teacher_command_norm_median": 0.3414,
+              "policy_command_norm_median": 0.3879,
+              "agent_position_error_median_canvas_units": 129.5,
+              "agent_position_error_p90": 198.17
+            },
+            "32": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3253,
+              "command_error_mean": 0.3685,
+              "teacher_command_norm_median": 0.2129,
+              "policy_command_norm_median": 0.2477,
+              "agent_position_error_median_canvas_units": 141.85,
+              "agent_position_error_p90": 193.34
+            },
+            "48": {
+              "episodes_with_teacher_tick": 158,
+              "command_error_median": 0.1691,
+              "command_error_mean": 0.254,
+              "teacher_command_norm_median": 0.0728,
+              "policy_command_norm_median": 0.0699,
+              "agent_position_error_median_canvas_units": 185.3,
+              "agent_position_error_p90": 256.69
+            }
+          }
+        },
+        "discretized-lr0.001": {
+          "episodes": 192,
+          "by_free_tick": {
+            "0": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.3539,
+              "agent_position_error_median_canvas_units": 0.0,
+              "agent_position_error_p90": 0.0
+            },
+            "1": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3734,
+              "command_error_mean": 0.371,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.2546,
+              "agent_position_error_median_canvas_units": 10.45,
+              "agent_position_error_p90": 11.16
+            },
+            "2": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.396,
+              "command_error_mean": 0.3891,
+              "teacher_command_norm_median": 0.5,
+              "policy_command_norm_median": 0.2432,
+              "agent_position_error_median_canvas_units": 25.18,
+              "agent_position_error_p90": 26.3
+            },
+            "3": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.4531,
+              "command_error_mean": 0.3904,
+              "teacher_command_norm_median": 0.4974,
+              "policy_command_norm_median": 0.33,
+              "agent_position_error_median_canvas_units": 40.48,
+              "agent_position_error_p90": 47.99
+            },
+            "5": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3673,
+              "command_error_mean": 0.3179,
+              "teacher_command_norm_median": 0.3196,
+              "policy_command_norm_median": 0.3818,
+              "agent_position_error_median_canvas_units": 73.4,
+              "agent_position_error_p90": 97.02
+            },
+            "8": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0725,
+              "command_error_mean": 0.1124,
+              "teacher_command_norm_median": 0.0448,
+              "policy_command_norm_median": 0.0971,
+              "agent_position_error_median_canvas_units": 95.23,
+              "agent_position_error_p90": 134.15
+            },
+            "12": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0032,
+              "command_error_mean": 0.0064,
+              "teacher_command_norm_median": 0.0022,
+              "policy_command_norm_median": 0.0,
+              "agent_position_error_median_canvas_units": 99.12,
+              "agent_position_error_p90": 144.35
+            },
+            "16": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.0002,
+              "command_error_mean": 0.0861,
+              "teacher_command_norm_median": 0.0001,
+              "policy_command_norm_median": 0.0001,
+              "agent_position_error_median_canvas_units": 99.14,
+              "agent_position_error_p90": 144.42
+            },
+            "24": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.3947,
+              "command_error_mean": 0.3041,
+              "teacher_command_norm_median": 0.3414,
+              "policy_command_norm_median": 0.0203,
+              "agent_position_error_median_canvas_units": 129.48,
+              "agent_position_error_p90": 190.52
+            },
+            "32": {
+              "episodes_with_teacher_tick": 192,
+              "command_error_median": 0.1268,
+              "command_error_mean": 0.2872,
+              "teacher_command_norm_median": 0.2129,
+              "policy_command_norm_median": 0.4887,
+              "agent_position_error_median_canvas_units": 132.62,
+              "agent_position_error_p90": 185.0
+            },
+            "48": {
+              "episodes_with_teacher_tick": 158,
+              "command_error_median": 0.0728,
+              "command_error_mean": 0.1934,
+              "teacher_command_norm_median": 0.0728,
+              "policy_command_norm_median": 0.0,
+              "agent_position_error_median_canvas_units": 124.89,
+              "agent_position_error_p90": 258.95
+            }
+          }
+        }
+      }
+    },
+    "diag_first_decision": {
+      "schema_version": 1,
+      "kind": "post_hoc_diagnostic_first_free_decision_under_teacher_forcing",
+      "date": "2026-09-29",
+      "prefix_steps": 18,
+      "arms": {
+        "deterministic-lr0.0001": {
+          "recorded_inputs": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3537,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.0901,
+              "command_error_mean": 0.0893,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.989
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.0791,
+              "command_error_mean": 0.0761,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.995
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.0858,
+              "command_error_mean": 0.0798,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.999
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.1122,
+              "command_error_mean": 0.1172,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.999
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.039,
+              "command_error_mean": 0.0386,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.999
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.0434,
+              "command_error_mean": 0.0455,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.93
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.0259,
+              "command_error_mean": 0.027,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": -0.776
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.0366,
+              "command_error_mean": 0.0301,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": -0.183
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.0659,
+              "command_error_mean": 0.1331,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.49
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.0363,
+              "command_error_mean": 0.0356,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 0.996
+            }
+          },
+          "velocity_zeroed": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3537,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.3575,
+              "command_error_mean": 0.3576,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.701
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.3581,
+              "command_error_mean": 0.3589,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.7
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.3574,
+              "command_error_mean": 0.3597,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.698
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.3174,
+              "command_error_mean": 0.3185,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.694
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.2413,
+              "command_error_mean": 0.252,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.709
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.2336,
+              "command_error_mean": 0.2426,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.697
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.2511,
+              "command_error_mean": 0.2574,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.686
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.2555,
+              "command_error_mean": 0.2586,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.679
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.3202,
+              "command_error_mean": 0.3804,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.648
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.3489,
+              "command_error_mean": 0.3697,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": -0.035
+            }
+          },
+          "seconds": 95.3
+        },
+        "deterministic-lr0.0003": {
+          "recorded_inputs": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.0359,
+              "command_error_mean": 0.0373,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.998
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.0292,
+              "command_error_mean": 0.0277,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.999
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.0294,
+              "command_error_mean": 0.0304,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 1.0
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.0592,
+              "command_error_mean": 0.0601,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.998
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.0301,
+              "command_error_mean": 0.034,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.996
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.0199,
+              "command_error_mean": 0.0214,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.913
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.02,
+              "command_error_mean": 0.0209,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": -0.29
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.0153,
+              "command_error_mean": 0.0155,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.169
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.0744,
+              "command_error_mean": 0.133,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.531
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.0205,
+              "command_error_mean": 0.0231,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 0.999
+            }
+          },
+          "velocity_zeroed": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.3507,
+              "command_error_mean": 0.3496,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.713
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.3513,
+              "command_error_mean": 0.3507,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.712
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.3505,
+              "command_error_mean": 0.3509,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.71
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.3014,
+              "command_error_mean": 0.3015,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.708
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.2426,
+              "command_error_mean": 0.2466,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.707
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.2565,
+              "command_error_mean": 0.2577,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.69
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.2775,
+              "command_error_mean": 0.277,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.683
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.2816,
+              "command_error_mean": 0.2796,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.68
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.3114,
+              "command_error_mean": 0.3901,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.649
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.3494,
+              "command_error_mean": 0.3759,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": -0.01
+            }
+          },
+          "seconds": 97.1
+        },
+        "deterministic-lr0.001": {
+          "recorded_inputs": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.0114,
+              "command_error_mean": 0.0118,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 1.0
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.0081,
+              "command_error_mean": 0.0079,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 1.0
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.0151,
+              "command_error_mean": 0.0167,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 1.0
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.0203,
+              "command_error_mean": 0.0208,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.999
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.0196,
+              "command_error_mean": 0.0199,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 1.0
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.0084,
+              "command_error_mean": 0.0104,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.997
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.0212,
+              "command_error_mean": 0.0213,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": -0.165
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.0071,
+              "command_error_mean": 0.009,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.232
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.1665,
+              "command_error_mean": 0.1575,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.559
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.0159,
+              "command_error_mean": 0.0229,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 0.999
+            }
+          },
+          "velocity_zeroed": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.3498,
+              "command_error_mean": 0.3506,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.715
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.3494,
+              "command_error_mean": 0.3499,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.717
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.3477,
+              "command_error_mean": 0.348,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.717
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.2912,
+              "command_error_mean": 0.291,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.718
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.2582,
+              "command_error_mean": 0.2631,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.717
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.2912,
+              "command_error_mean": 0.3019,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.709
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.3118,
+              "command_error_mean": 0.3254,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.704
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.3138,
+              "command_error_mean": 0.328,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.704
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.328,
+              "command_error_mean": 0.4222,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.68
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.35,
+              "command_error_mean": 0.396,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 0.007
+            }
+          },
+          "seconds": 97.8
+        },
+        "discretized-lr0.0001": {
+          "recorded_inputs": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3538,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.707
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.1425,
+              "command_error_mean": 0.1368,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.97
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.1309,
+              "command_error_mean": 0.1305,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.979
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.1545,
+              "command_error_mean": 0.148,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.986
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.1354,
+              "command_error_mean": 0.1295,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.991
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.0793,
+              "command_error_mean": 0.1034,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.961
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.032,
+              "command_error_mean": 0.0472,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.714
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.0074,
+              "command_error_mean": 0.0072,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.573
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.0117,
+              "command_error_mean": 0.0108,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.219
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.0678,
+              "command_error_mean": 0.1275,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.639
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.0485,
+              "command_error_mean": 0.0488,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 0.996
+            }
+          },
+          "velocity_zeroed": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3538,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.707
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.3285,
+              "command_error_mean": 0.3272,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.763
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.3277,
+              "command_error_mean": 0.3288,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.767
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.327,
+              "command_error_mean": 0.3341,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.773
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.273,
+              "command_error_mean": 0.2818,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.776
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.2153,
+              "command_error_mean": 0.215,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.759
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.1799,
+              "command_error_mean": 0.1775,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.625
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.1995,
+              "command_error_mean": 0.2029,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.578
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.2041,
+              "command_error_mean": 0.2098,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.581
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.3337,
+              "command_error_mean": 0.3723,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.551
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.394,
+              "command_error_mean": 0.3888,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": -0.02
+            }
+          },
+          "seconds": 52.3
+        },
+        "discretized-lr0.0003": {
+          "recorded_inputs": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.707
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.0433,
+              "command_error_mean": 0.0437,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.999
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.041,
+              "command_error_mean": 0.0413,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.999
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.0391,
+              "command_error_mean": 0.0386,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.999
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.0595,
+              "command_error_mean": 0.0483,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.999
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.0463,
+              "command_error_mean": 0.059,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 1.0
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.0163,
+              "command_error_mean": 0.0161,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.99
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.0022,
+              "command_error_mean": 0.0022,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.479
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.0013,
+              "command_error_mean": 0.0012,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.87
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.112,
+              "command_error_mean": 0.1651,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.545
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.0151,
+              "command_error_mean": 0.0177,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 1.0
+            }
+          },
+          "velocity_zeroed": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.707
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.3425,
+              "command_error_mean": 0.3419,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.731
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.3471,
+              "command_error_mean": 0.3469,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.725
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.3512,
+              "command_error_mean": 0.3516,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.716
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.2999,
+              "command_error_mean": 0.2999,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.705
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.2491,
+              "command_error_mean": 0.2522,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.65
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.2321,
+              "command_error_mean": 0.2338,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.566
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.2719,
+              "command_error_mean": 0.271,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.558
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.2876,
+              "command_error_mean": 0.2866,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.578
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.3132,
+              "command_error_mean": 0.3936,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.585
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.3156,
+              "command_error_mean": 0.3646,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 0.017
+            }
+          },
+          "seconds": 52.2
+        },
+        "discretized-lr0.001": {
+          "recorded_inputs": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.0077,
+              "command_error_mean": 0.0078,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 1.0
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.0073,
+              "command_error_mean": 0.0074,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 1.0
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.0085,
+              "command_error_mean": 0.0086,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 1.0
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.0096,
+              "command_error_mean": 0.009,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 1.0
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.0161,
+              "command_error_mean": 0.0144,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 1.0
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.0213,
+              "command_error_mean": 0.0214,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.693
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.0022,
+              "command_error_mean": 0.0022,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.266
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.0002,
+              "command_error_mean": 0.0002,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.394
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.2116,
+              "command_error_mean": 0.1719,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.5
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.0086,
+              "command_error_mean": 0.0156,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 1.0
+            }
+          },
+          "velocity_zeroed": {
+            "0": {
+              "n": 32,
+              "command_error_median": 0.3536,
+              "command_error_mean": 0.3536,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.706
+            },
+            "1": {
+              "n": 32,
+              "command_error_median": 0.3514,
+              "command_error_mean": 0.3503,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.712
+            },
+            "2": {
+              "n": 32,
+              "command_error_median": 0.3519,
+              "command_error_mean": 0.351,
+              "teacher_norm_median": 0.5,
+              "cosine_median": 0.711
+            },
+            "3": {
+              "n": 32,
+              "command_error_median": 0.3508,
+              "command_error_mean": 0.3501,
+              "teacher_norm_median": 0.4974,
+              "cosine_median": 0.71
+            },
+            "4": {
+              "n": 32,
+              "command_error_median": 0.2958,
+              "command_error_mean": 0.2948,
+              "teacher_norm_median": 0.3965,
+              "cosine_median": 0.709
+            },
+            "6": {
+              "n": 32,
+              "command_error_median": 0.2488,
+              "command_error_mean": 0.252,
+              "teacher_norm_median": 0.1811,
+              "cosine_median": 0.701
+            },
+            "8": {
+              "n": 32,
+              "command_error_median": 0.2578,
+              "command_error_mean": 0.2556,
+              "teacher_norm_median": 0.0448,
+              "cosine_median": 0.683
+            },
+            "12": {
+              "n": 32,
+              "command_error_median": 0.2783,
+              "command_error_mean": 0.2731,
+              "teacher_norm_median": 0.0022,
+              "cosine_median": 0.677
+            },
+            "16": {
+              "n": 32,
+              "command_error_median": 0.289,
+              "command_error_mean": 0.2824,
+              "teacher_norm_median": 0.0001,
+              "cosine_median": 0.674
+            },
+            "24": {
+              "n": 32,
+              "command_error_median": 0.3405,
+              "command_error_mean": 0.407,
+              "teacher_norm_median": 0.1707,
+              "cosine_median": 0.657
+            },
+            "32": {
+              "n": 32,
+              "command_error_median": 0.3561,
+              "command_error_mean": 0.3943,
+              "teacher_norm_median": 0.3414,
+              "cosine_median": 0.01
+            }
+          },
+          "seconds": 53.4
+        }
+      }
+    }
+  },
+  "reference_results": [
+    "po_bc_exposure_step_20260929.json",
+    "po_bc_adapter_selection_20260928.json",
+    "po_cue_first_choice_corpus_20260928.json"
+  ],
+  "provenance": {
+    "registration_sha256": "843fee3f6da006a7aca9edd08216eabcf516385945ce6d5f20982bc4abe2b8ac",
+    "registration_preceded_outcomes": true,
+    "status_sha256": null,
+    "recovered_identity_sha256": "c5e2b51374ebbfdb9010b6ee0bed559911e2927b3945573bdabeebe9d11dedc1",
+    "evidence_loss": "the remote training ledgers were lost with the session (errata E1); the training identity comes from the snapshot contracts and the poll log",
+    "interpretation_sha256": "0f10500167c742f1e2c9307aaa54c190413f3301c300823bdd459566c9e1cd3e",
+    "tensor_files_copied_to_workstation": true,
+    "tensor_copy_note": "the six step-1,000 snapshots were downloaded for the registered developer evaluations (receipt v34); no weights are published",
+    "source_identity_semantics": "Recorded execution version; subsequent checkout changes do not relabel this result."
+  },
+  "boundaries": [
+    "One seed, the T107 exposure with the decision tick reweighted to parity (one registered objective change), one search cap, developer families only; a developer adapter selection, not the four-arm comparison and not a campaign freeze.",
+    "The failure-rule readings are the evaluator's information interventions on the trained model (memory cleared at every observation; the required target visible at the decision), not separately tuned reactive or reveal policies; a separately tuned reactive control stays a confirmatory control.",
+    "The corpus can be solved by choosing between the two recorded routes from the cue; a high full-history rate establishes learnability under the registered exposure, not world-model necessity.",
+    "Every earlier registered run, control evaluation and diagnostic keeps its result; no gate is declared.",
+    "The post-hoc diagnostics (closed-loop records; open-loop teacher forcing on recorded developer observations) are descriptive and were not registered; they inform the next unit's design, not this unit's reading."
+  ]
+}

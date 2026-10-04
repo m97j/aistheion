@@ -1,0 +1,85 @@
+{
+  "schema": "aistheion.native-feasibility.v1",
+  "unit": "T71",
+  "parent_config": "configs/evaluation/pose_source_v1.json",
+  "horizon": 24,
+  "resolution": 96,
+  "programs": [
+    {
+      "id": "hold",
+      "approach_ticks": 0,
+      "terminal_offset": 0.0
+    },
+    {
+      "id": "rear2_offset-4",
+      "approach_ticks": 2,
+      "terminal_offset": -4.0
+    },
+    {
+      "id": "rear2_offset+0",
+      "approach_ticks": 2,
+      "terminal_offset": 0.0
+    },
+    {
+      "id": "rear2_offset+4",
+      "approach_ticks": 2,
+      "terminal_offset": 4.0
+    },
+    {
+      "id": "rear4_offset-4",
+      "approach_ticks": 4,
+      "terminal_offset": -4.0
+    },
+    {
+      "id": "rear4_offset+0",
+      "approach_ticks": 4,
+      "terminal_offset": 0.0
+    },
+    {
+      "id": "rear4_offset+4",
+      "approach_ticks": 4,
+      "terminal_offset": 4.0
+    },
+    {
+      "id": "rear6_offset-4",
+      "approach_ticks": 6,
+      "terminal_offset": -4.0
+    },
+    {
+      "id": "rear6_offset+0",
+      "approach_ticks": 6,
+      "terminal_offset": 0.0
+    },
+    {
+      "id": "rear6_offset+4",
+      "approach_ticks": 6,
+      "terminal_offset": 4.0
+    }
+  ],
+  "access": "evaluator_only",
+  "max_delta": 40.0,
+  "endpoint": {
+    "distance": 20.0,
+    "angle_degrees": 20.0
+  },
+  "budget": {
+    "native_attempts": 4500,
+    "phase_seconds": 600,
+    "complete_runs": 2,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "scientific_admission": false,
+  "deployable_baseline": false,
+  "proposal": "Initial evaluator pose sets a rear waypoint 25 units behind the body origin and a terminal waypoint projected onto the initial body normal. Terminal pusher clearance is 15 units plus the registered offset. Live proprio tracks these fixed waypoints. Tick zero holds.",
+  "selection": "Run all ten full-horizon candidates. Success first, then distance/20 + angle/radians(20), then bank ordinal. Full reset followed by replay of the selected recorded relative actions.",
+  "accounting": "8 cases * (10 candidates + 1 selected replay) * 24 actions = 2112 per run, 4224 for two complete runs. Every env.step is charged before physics; resets and serialization count toward phase time. Interpreter startup, source hashing and tests do not.",
+  "limits": [
+    "No current block feedback after plan construction; exact initial pose and goal plus native candidate scoring are privileged.",
+    "Projection deliberately leaves lateral target offset uncompensated; a success can exploit the unchanged 20-unit endpoint tolerance.",
+    "All eight inherited engineering cases retained. No additional proposal after outcomes, case filtering, gains, masks, horizon changes, training or study/final data.",
+    "A successful fully replayed trajectory is a bounded constructive witness, not sensor-only control, learned-model utility, precision manipulation or generalization.",
+    "A failed finite bank does not prove unreachability. Early ending, pin mismatch or replay divergence stops execution without resampling.",
+    "No pose-only snapshots: full reset and full action-prefix replay only. Second complete run is a fresh process."
+  ]
+}

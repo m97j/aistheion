@@ -1,0 +1,108 @@
+{
+  "schema": "aistheion.contact-feedback-admission.v1",
+  "status": "engineering_only_not_scientifically_admitted",
+  "namespace": "contact-feedback-67-v1",
+  "backend": "stable-worldmodel==0.0.6 / native PushT",
+  "capabilities": [
+    "RGB and proprioception feedback",
+    "executed bounded actions and causal histories",
+    "contact-dependent block translation",
+    "fixed-time full-scene blackout",
+    "episode reset and exact action replay"
+  ],
+  "not_required": [
+    "3D manipulation",
+    "new physics engine",
+    "new planner",
+    "language interface"
+  ],
+  "horizon": 24,
+  "resolution": 96,
+  "blackout": [
+    6,
+    10
+  ],
+  "engineering_count": 8,
+  "study_family_count": 48,
+  "split_counts": {
+    "fit": 32,
+    "developer": 8,
+    "final_reserved": 8
+  },
+  "split_seed": 670014,
+  "study_family_geometry_materialized": false,
+  "modes": [
+    "visual_feedback",
+    "frozen_first_scene",
+    "blackout_reactive"
+  ],
+  "candidate_commands": [
+    [
+      0,
+      0
+    ],
+    [
+      -0.4,
+      0
+    ],
+    [
+      0.4,
+      0
+    ],
+    [
+      0,
+      -0.4
+    ],
+    [
+      0,
+      0.4
+    ]
+  ],
+  "candidate_horizon": 4,
+  "criteria": {
+    "reset_tolerance": 1.0,
+    "branch_range_min": 5.0,
+    "branch_coverage_count_min": 6,
+    "feedback_success_count_min": 6,
+    "success_distance": 20.0,
+    "success_angle_degrees": 20.0
+  },
+  "budget": {
+    "native_transition_cap_total": 1600,
+    "full_repeats": 1,
+    "cpu_execution_seconds_cap": 300,
+    "gpu_hours": 0,
+    "training_updates": 0
+  },
+  "scope": "Eight excluded engineering fixtures only; no study family rendered or scored. No outcome-based resampling. Fixed-controller diagnostics do not validate memory necessity.",
+  "actor_fields": [
+    "rgb",
+    "proprio",
+    "previous_applied_action",
+    "goal_rgb",
+    "elapsed_tick"
+  ],
+  "evaluator_only_fields": [
+    "numeric_state",
+    "numeric_goal",
+    "family_id",
+    "role",
+    "contact_count",
+    "success",
+    "reward"
+  ],
+  "admission_requires": [
+    "source_data_family_integrity",
+    "reachability_and_feedback_controls",
+    "strong_reactive_and_equal_history_controls",
+    "shortcut_and_action_externalization_audit",
+    "paired_hidden_reveal_and_conflict_contract",
+    "fresh_family_collection_and_near_duplicate_audit",
+    "selected_learning_recipe_and_actual_gpu_profile"
+  ],
+  "scientific_training_permitted": false,
+  "final_access_permitted": false,
+  "post_training_permitted": false,
+  "praxworld_dependency": false,
+  "main_protocol": "sensorimotor-v1 draft-2026-09-11.8 unchanged"
+}

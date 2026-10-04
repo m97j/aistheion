@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-03",
+  "unit_label": "T128",
+  "scope": "freeze_artifact_identity_and_fields",
+  "version": 3,
+  "artifact": "../protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+  "freeze_identity_sha256": "09ae1adbfaedf5ae47b0485db50f87330b4e2e900be5c44fb8a6951772309845",
+  "fields": {
+    "protocol_id": "sensorimotor-v1",
+    "protocol_revision": "draft-2026-09-11.8",
+    "status": "frozen_for_the_developer_matrix_v3",
+    "frozen_utc": "2026-10-03T04:19:15Z",
+    "source_snapshot_sha256": {
+      "archive_sha256": "839f3e3120e80560bbc40a74a0a872549143d3d211e01d647a5fd49fba9302ab",
+      "manifest_sha256": "5529e567d66084fd0aff451653a280f15ec57c0746d6f8034ff2a5edb680b587",
+      "file_count": 259,
+      "scope": "configs, pyproject.toml, scripts, src of the checkout at the freeze (the bundle form the sessions upload); equals the version-2 snapshot plus scripts/evaluate_dev_loss.py (offline developer loss; not imported by training); the matrix session's bundle must reproduce this manifest hash"
+    },
+    "upstream_fidelity_record": {
+      "record": {
+        "path": "docs/results/reference_retention_20260916.json",
+        "sha256": "a435f2121b4c8a48d76eb0dec290241c85a2e72f223421c207caa8be8629af14"
+      },
+      "note": "the equal-history LeWM-derived attention architecture's reference-retention validation; the author-recipe reproduction stays a separate evidence class"
+    },
+    "published_checkpoint_evaluation_record": {
+      "path": "docs/results/lewm_reference_20260910.json",
+      "sha256": "8bec35def44ab98b79f3b62e0b40e0fab14803b7cbefe97dfd69fb95049e7390"
+    },
+    "scratch_learning_competence_record": {
+      "adapter_selection": {
+        "path": "docs/results/po_bc_adapter_selection_sym_20261001.json",
+        "sha256": "f9db3e28fa4b3eed0e0595e9a834df30166b86fb76ba5925f1e963518877e044"
+      },
+      "reveal_control": {
+        "path": "docs/results/po_bc_reveal_control_20261001.json",
+        "sha256": "57f2747e5c0bbed089cdb12a1eca97cd20178d4859d1f7ad1cb47326116e09b6"
+      },
+      "reading": "discretized head, lr 1e-3, running standardization, the standardized cue register: full-history first-choice rate 0.81 on the developer families; V 0.75, R 0.00, X (learned control) 0.99: admitted on the developer rules"
+    },
+    "matched_control_training_contract": {
+      "reveal_control": "a policy trained on the reveal treatment (cue windows [[0, 2], [18, 19]]) with the selected configuration; recorded at 0.99 (T119)",
+      "reactive_control": "the selected configuration with the register off and temporal_layers 0 (no temporal mixing), the same corpus, the same stage-1 + three-cycle stage-2 exposure, the same checkpoint rule; evaluated under the full intervention; one run per seed; must read at or below 0.60",
+      "equal_history_control": "every matrix arm sees the same 224-observation history contract; the memory factor changes the temporal model, not the allowed history"
+    },
+    "author_training_reproduction_decision": "not a prerequisite for the matrix: the upstream fidelity and published-checkpoint records stand as the reference class; an author-recipe reproduction is a separately named unit (protocol section 3, distinct reproduction gates)",
+    "dataset_manifest_sha256": {
+      "family_manifest_sha256": "ee00794a059d16028eff2c0de35bdf5b207f5f95e42f06865e20f30b8e388964",
+      "episode_manifest_file_sha256": "aecb1197632b07f0e4fcf6d025e6925f1493140c6556c1ba72c9a21ebf8ca37c",
+      "corpus": "the index-symbol cue first-choice corpus (198 families, 792 episodes, 600 train / 192 developer)",
+      "reveal_treatment_corpus": {
+        "family_manifest_sha256": "90d169cc5fdfdd548c0cae800d7bde2003cf151dfe0fb57dc11db9cd875b290d",
+        "episode_manifest_file_sha256": "d4d8807290ff2d97c85cbe57d2f71c30ef25b6738e12e99b4cfb504325bc1c2b"
+      }
+    },
+    "split_and_task_contract_sha256": {
+      "task_contract_record": {
+        "path": "docs/results/po_cue_index_symbol_corpus_20260930.json",
+        "sha256": "682c36ff136affa160555596be1898b6178663d636586b547a940007438f051c"
+      },
+      "task_freeze_record": {
+        "path": "docs/results/po_cue_first_choice_corpus_20260928.json",
+        "sha256": "83551d292fd072475955a1a6c2256d865467446a348ecab16221d9c7e6d46a1f"
+      },
+      "split": "physical connected components, hash rank, split seed 260903: 150 train / 48 developer components; the 48 final-reserved centers (root 360928) physically ungenerated until final access"
+    },
+    "actor_action_history_contract_sha256": {
+      "sha256": "28637cd715c63f85824fed7a7e6db804f169648d44ca7ef449f4a0499a3bb0cf",
+      "contract": {
+        "mode": "reset_episode",
+        "context_length": 224,
+        "prefix_steps": 18,
+        "normalize": false,
+        "normalize_proprio": true,
+        "normalize_actions": false,
+        "previous_action": "the applied action of the previous tick, zero at the episode reset",
+        "observation": "RGB 3 x 288 x 224 (native 224 plus the 64-row cue panel) and the four proprioceptive values"
+      }
+    },
+    "primary_metric_and_effect_threshold": {
+      "metric": "required-target first-choice success rate under the full-history intervention, macro-averaged over the two treatments (retained, conflict), on paired episodes with identical native initializations across arms; the developer reading on the 192 developer episodes, the final reading on the final-reserved families",
+      "effect_threshold_percentage_points": 5.0,
+      "threshold_rule": "provisional 5 points (protocol section 8); before final access the threshold is frozen as the larger of 5 points and twice the developer seed spread of the matrix (the standard deviation of the per-seed rates of the best-reading arm), and the evaluation count as the full final-reserved set",
+      "reporting": "task-level scores, per-seed contrasts S10-S00, S11-S01, S01-S00, S11-S10 and the interaction I = S11 - S10 - S01 + S00, the fully observed (reveal-trained) reference alongside"
+    },
+    "baseline_and_arm_resolved_configs": {
+      "common": {
+        "optimizer": "AdamW, weight decay 0.01, clip 1.0; peak lr 1e-3 in stage 1 and cycle A, 3e-4 in cycles B and C",
+        "schedule": "cosine to a tenth with 50 warmup updates per stage; stage 2 = three cycles of 1,000 updates (A, B, C), each with the optimizer reset and the schedule restarted, each loading the previous end strictly (weights_from)",
+        "batch": 8,
+        "seed_per_run": "the training seed",
+        "precision": "fp32",
+        "loader": "20 GB host episode cache, uint8 transport",
+        "policy_head": "discretized (21 bins)",
+        "register": "cue_register + cue_register_standardize (the first observation's visual feature, standardized, projected and added at every tick; part of the fixed policy adapter in every arm)",
+        "fp32_pool_path": true,
+        "checkpoint_rule": "the run's checkpoint is the cycle end (A, B or C) with the lowest logged developer BC loss (the trainer's 8 batches of 8, dev/bc at the cycle's step 1,000); ties to the later cycle; no developer first-choice rate is read for the choice"
+      },
+      "arms": {
+        "A00": {
+          "memory": "attention history",
+          "learning": "scratch behavior cloning",
+          "overrides": [
+            "model=po_developer",
+            "data=po_developer",
+            "objective=pixel",
+            "model.policy_head=discretized",
+            "model.vision_standardization=running",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.fp32_pool_path=true",
+            "model.temporal=attention",
+            "stage=behavior_cloning"
+          ],
+          "exposure": "N_pre behavior-cloning updates (lr 1e-3), then the three stage-2 cycles (A at 1e-3, B and C at 3e-4), the optimizer reset at every boundary"
+        },
+        "A10": {
+          "memory": "attention history",
+          "learning": "predictive pretraining then matched behavior cloning",
+          "overrides": [
+            "model=po_developer",
+            "data=po_developer",
+            "objective=pixel",
+            "model.policy_head=discretized",
+            "model.vision_standardization=running",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.fp32_pool_path=true",
+            "model.temporal=attention"
+          ],
+          "stages": [
+            "stage=latent_pretrain objective=latent_sigreg for N_pre (the register modules present and untouched)",
+            "stage=behavior_cloning objective=pixel for the three stage-2 cycles from the pretrained weights (cycle A at lr 1e-3, B and C at 3e-4; weights_from, strict, at every boundary)"
+          ]
+        },
+        "A01": {
+          "memory": "hybrid (temporal=hybrid, pattern delta + attention), the same allowed history",
+          "learning": "scratch behavior cloning",
+          "overrides": [
+            "model=po_developer",
+            "data=po_developer",
+            "objective=pixel",
+            "model.policy_head=discretized",
+            "model.vision_standardization=running",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.fp32_pool_path=true",
+            "model.temporal=hybrid",
+            "stage=behavior_cloning"
+          ],
+          "exposure": "N_pre behavior-cloning updates (lr 1e-3), then the three stage-2 cycles (A at 1e-3, B and C at 3e-4), the optimizer reset at every boundary"
+        },
+        "A11": {
+          "memory": "the same hybrid",
+          "learning": "the same predictive pretraining then matched behavior cloning",
+          "overrides": [
+            "model=po_developer",
+            "data=po_developer",
+            "objective=pixel",
+            "model.policy_head=discretized",
+            "model.vision_standardization=running",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.fp32_pool_path=true",
+            "model.temporal=hybrid"
+          ],
+          "stages": [
+            "stage=latent_pretrain objective=latent_sigreg for N_pre (the register modules present and untouched)",
+            "stage=behavior_cloning objective=pixel for the three stage-2 cycles from the pretrained weights (cycle A at lr 1e-3, B and C at 3e-4; weights_from, strict, at every boundary)"
+          ]
+        }
+      },
+      "controls": {
+        "reactive": "see matched_control_training_contract; one run per seed",
+        "reveal_trained": "the T119 arm stands as the recorded reveal control (one seed); not retrained"
+      },
+      "note_on_the_memory_factor": "the register holds the first observation in every arm; the conflict treatment's authoritative cue (ticks 4-5) and the route execution still depend on the temporal model's history, which is what the memory factor changes"
+    },
+    "pretraining_and_adaptation_exposure": {
+      "N_pre_updates": 4000,
+      "N_adapt_updates": 3000,
+      "N_adapt_structure": "three cycles of 1,000 updates (A at 1e-3, B and C at 3e-4), the optimizer reset at every boundary",
+      "window_exposure_per_run": "7,000 updates x 8 windows of 224 observations = 56,000 windows; P=1 arms: 32,000 windows of predictive learning then 24,000 of behavior cloning; P=0 arms: 56,000 windows of behavior cloning with the optimizer reset at 32,000, 40,000 and 48,000 (the same boundaries) and the same window sampling (the registered sampler seed)",
+      "repeated_source_episodes": "600 training episodes, each window a reset-origin prefix of one episode; 56,000 windows = 93.3 passes over the episode set",
+      "basis": "the version-2 matrix (T122) landed on an arriving checkpoint by seed chance (A00 0.94 / 0.31 / 0.70); the snapshot-stability, warm-restart, dense-selection, learning-rate and second-cycle units (T123-T127) showed that closed-loop arrival tracks the logged developer BC loss, that a 3e-4 cycle descends monotonically to its end, that two 3e-4 cycles rescued two of three weak version-2 parents to 0.95, and that the logged 8-batch loss selects the arriving end; the recipe is the tested chain (the version-2 stage 2, then two 3e-4 cycles) with the selection rule"
+    },
+    "model_unique_parameter_count": {
+      "attention_arms": 13016110,
+      "hybrid_arms": 13016694,
+      "counted": "unique parameter objects including the retained untrained pixel head and the register; no EMA / target network under the pixel objective; the latent predictor of the pretraining stage is counted in the same model (latent_dim 64)"
+    },
+    "cuda_profile_and_resume_evidence": {
+      "profiling": {
+        "path": "docs/results/profiling_20261001.json",
+        "sha256": "ea16ca23683523932c28b0ae0731fe7ee85bbdb3622f21bc80641c9f7f829633"
+      },
+      "precision_agreement": {
+        "path": "docs/results/precision_agreement_20261001.json",
+        "sha256": "62420ad8dba802f26acaa7892d4a22f284683753b5f7d013a1b9675792fb7534"
+      },
+      "summary": "host RTX PRO 6000 Blackwell (102 GB); behavior-cloning step 0.145 s (bf16) / about 0.17 s (fp32), predictive step 0.172 s (bf16) / about 0.20 s (fp32); 3.3 s per checkpoint with Hub receipts; fresh-process recovery exact; bf16 gradient blow-up in the learned-query pool located and removed by fp32_pool_path (step-1 gradient agreement 0.07 percent); the matrix runs in fp32 by the registered decision rule; version 3: hybrid cycles about 0.26-0.30 s per update, attention 0.16-0.17 s (T124 / T126 / T127 on the same host class)"
+    },
+    "independent_training_seeds": [
+      1211,
+      1212,
+      1213
+    ],
+    "evaluation_initializations": {
+      "developer": "the 192 developer episodes (48 families x 2 treatments x 2 sides), identical native initializations across arms by the family manifest; free horizon 200; evaluated on the run's selected checkpoint (the checkpoint rule)",
+      "final": "the 48 final-reserved centers constructed, validated and collected with the same generator and both treatments at final access (2 treatments x 2 sides x the passing families), one evaluation per arm x seed"
+    },
+    "unique_job_ledger_sha256": {
+      "path": "docs/results/unique_job_ledger_20261001.json",
+      "sha256": "442d1ff443da21bb9739dddaa2a4b4b851c43fb535bcc389d2c63ad8c2608e7e"
+    },
+    "shared_budget_reservations": {
+      "rate_compute_units_per_hour": 8.9,
+      "owned_compute_units": 1652.38,
+      "monthly_refill": {
+        "units": 600,
+        "day": 15
+      },
+      "protocol_budget_compute_units": 1500.0,
+      "spent_so_far_compute_units": 191.5,
+      "matrix_reservation_compute_units": 300.0,
+      "matrix_estimate_compute_units": 75.0,
+      "matrix_estimate_basis": "12 runs x 7,000 updates (attention about 20 min, hybrid about 35 min) + 3 reactive controls x about 19 min + session overheads with collection in the chain, about 2.7 hours per seed, 8.2 GPU hours; developer evaluations on a Colab CPU runtime or locally"
+    },
+    "final_access_policy": "the final-reserved centers are constructed, validated and collected only after a registered final-access record fixes the threshold and the evaluation count from the developer matrix; every arm x seed checkpoint is evaluated once on the final set with no tuning afterwards; the reveal treatment is not part of the final set; test scoring stays off in every training session",
+    "supersedes": {
+      "artifact": "sensorimotor-v1_freeze_20261001_v2.yaml",
+      "identity_sha256": "8c4f81267e0f273c2ff6b910cb26fa8c4c6e301d60c1b98081382e9fa1ca5d0a",
+      "reason": "FE2: the stage-2 recipe. Version 2's single 1,000-update cycle at lr 1e-3 left the arriving checkpoint to seed chance (T122: the between-seed spread 0.26 made every contrast unreadable and the final-access threshold 51.9 points); T123-T127 located the cause in the trajectory's visit to a low developer BC loss and found a recipe that reaches it on two of three weak parents: two further 3e-4 cycles and selection by the logged developer loss. Version 3 fixes stage 2 as three cycles (A 1e-3, B and C 3e-4) with that checkpoint rule; the source snapshot adds the offline developer-loss script; nothing else changes",
+      "affected_runs": "the version-2 matrix (T122) stands as a record and its final-access record is withdrawn; version 3 reruns the twelve arm x seed runs and the three reactive controls",
+      "evidence": [
+        {
+          "path": "docs/results/matrix_20261001.json",
+          "sha256": "50cbe0c6857296fbe48d1cb8366a8af289dea86213890c054608beb799697e0a"
+        },
+        {
+          "path": "docs/results/snapshot_stability_20261002.json",
+          "sha256": "17e03e3d45da1280d1e3a28beb62e80822990b872fb08b66f92f36104b2b1525"
+        },
+        {
+          "path": "docs/results/warm_restart_20261002.json",
+          "sha256": "2cb5e663d1fcc901ac995d0138a95130074251108c554003720fe399337531bc"
+        },
+        {
+          "path": "docs/results/dense_dev_loss_selection_20261002.json",
+          "sha256": "4fbb95aeea223f004e10c015f1d9656d691f92cba7883e0eec208e729cabc128"
+        },
+        {
+          "path": "docs/results/stage2_learning_rate_20261002.json",
+          "sha256": "4113ca94a9826f858e3f499dea93d74f65403334b402dd5e5c594cb1b0a6bce7"
+        },
+        {
+          "path": "docs/results/stage2_second_cycle_20261003.json",
+          "sha256": "0af95b5ba58e0658394c0587ed26366a4c0c30a618a323d749938ad0cd9e3b85"
+        }
+      ]
+    }
+  }
+}

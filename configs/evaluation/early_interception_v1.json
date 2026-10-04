@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "contract_id": "pusht-early-interception-v1",
+  "unit": "T85",
+  "status": "DESIGN_ONLY_NOT_NATIVE_IMPLEMENTED",
+  "mechanism": "finite_early_interaction_opportunity",
+  "scientific_admission": false,
+  "main_protocol": "sensorimotor-v1",
+  "main_protocol_changed": false,
+  "backend": {
+    "package": "stable-worldmodel",
+    "version": "0.0.6",
+    "source_contract": "swm-pusht-dynamic-init-v1",
+    "geometry": "existing two-polygon T block; kinematic circle agent; unchanged walls",
+    "new_required_implementation": "Separate event adapter and goal overlay; do not alter the old PushTAdapter ending contract.",
+    "praxworld_required": false,
+    "complete_environment_lock": false,
+    "source_sha256": {
+      "stable_worldmodel/envs/pusht/env.py": "d8d0de35aaab5b846db4e79b0fbfd6b17375178cce40a25df5301c8030ca6d68",
+      "stable_worldmodel/spaces.py": "1c4346e3498c70ef0f4ea3f8320687e52fd601d973907703bdcc5f90bf09b220",
+      "stable_worldmodel/envs/utils.py": "38314dcabc556c954d64b1c2a1b558e32b48a0db092657dd745dcb960c9cf6f0",
+      "stable_worldmodel/policy.py": "37a55735dd169f5200c79b61b760664deb996e3704d416831a3dea12102b9e7a",
+      "stable_worldmodel/solver/cem.py": "d88c86dcd1bd1e6d89221ac22079a3efe296cc7566532de0d36605e2f1536050"
+    },
+    "physical_geometry": {
+      "agent_radius": 15.0,
+      "T_polygons": [
+        [
+          [
+            -60,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            30
+          ],
+          [
+            -60,
+            30
+          ]
+        ],
+        [
+          [
+            -15,
+            30
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            120
+          ],
+          [
+            -15,
+            120
+          ]
+        ]
+      ],
+      "wall_centerline_rectangle": [
+        5,
+        5,
+        506,
+        506
+      ],
+      "wall_radius": 2.0,
+      "canvas_size": 512,
+      "unchanged": true
+    }
+  },
+  "timing": {
+    "control_dt": 0.1,
+    "physics_dt": 0.01,
+    "substeps": 10,
+    "horizon": 20,
+    "fork_tick": 2,
+    "shared_zero_action_ticks": [
+      0,
+      2
+    ],
+    "blackout_observation_ticks": [
+      3,
+      10
+    ],
+    "reveal_tick": 10
+  },
+  "initialization": {
+    "origin": [
+      256,
+      220
+    ],
+    "agent_local": [
+      0,
+      145
+    ],
+    "block_cog_local": [
+      0,
+      45
+    ],
+    "agent_velocity": [
+      0,
+      0
+    ],
+    "block_speed": 40,
+    "block_angular_velocity": 0,
+    "gravity": [
+      0,
+      0
+    ],
+    "damping": 1,
+    "block_mass": 1,
+    "block_moment": 3000,
+    "shape_friction": 0,
+    "shape_elasticity": 0,
+    "force": [
+      0,
+      0
+    ],
+    "torque": 0,
+    "signs": [
+      -1,
+      1
+    ],
+    "full_reset": true,
+    "snapshot_restore": false,
+    "reset_settling_steps_expected": 2,
+    "state_rule": "For rotation R(theta), e=R(1,0), n=R(0,1), p=origin: agent=p+R(agent_local), block_origin=p-sign*speed*fork_tick*control_dt*e, angle=theta; state7=[agent_x,agent_y,block_x,block_y,theta,0,0]. Native goal_state7=[20,20,p_x,p_y,theta,0,0]. Apply motion after native reset/settling, before tick zero. No later state edits.",
+    "fork_rule": "At tick 2 both signs must have block origin p and shared agent state without contact. Verify RGB/proprio/goal byte equality and full pose residual <=1e-8; fail rather than snap/warp/re-render to force equality."
+  },
+  "actions": {
+    "shape": [
+      2
+    ],
+    "dtype": "float32",
+    "bounds": [
+      -0.4,
+      0.4
+    ],
+    "semantics": "relative_agent_PD_target_offset",
+    "scale": 100,
+    "p_gain": 100,
+    "d_gain": 20,
+    "clip": false,
+    "action_access": "Actions remain available during blackout; only the delayed reference must hold through tick 9."
+  },
+  "event": {
+    "kind": "synthetic_absorbing_task_boundary_not_a_physical_cliff",
+    "center": "c_star=p+R(theta)*[0,45]",
+    "axis": "e=R(theta)*[1,0]",
+    "starts_at_tick": 2,
+    "longitudinal_half_width": 30,
+    "failure": "Latch first abs(dot(block_COM-c_star,e)) >= 30 at any physics substep from tick 2. Finish at most the current native control call, with no next action. Crossing followed by return still fails.",
+    "upstream_ending": "Log native reward/goal success, but they do not end this new task. A new adapter must own ending; continuing through an ended old adapter is forbidden.",
+    "truncation": "Unexpected backend truncation, reset, NaN or instrumentation failure invalidates the run, not a successful sample."
+  },
+  "success": {
+    "survive_to_tick": 20,
+    "terminal_linear_speed_max": 5,
+    "terminal_abs_angular_speed_max": 0.1,
+    "max_abs_lateral_displacement": 40,
+    "max_abs_wrapped_angle_error": 0.5235987755982988,
+    "inclusive_terminal_limits": true,
+    "rule": "No absorbing exit; all terminal speed limits met; lateral COM displacement and wrapped angle error bounded at EVERY substep from tick 2 through 20. Violating lateral/angle bounds fails success but does not create early termination. No old cost or 0.8 hold-ratio criterion."
+  },
+  "observation": {
+    "rgb_resolution": 96,
+    "rgb": "Native uint8 RGB, zero all RGB pixels for observation ticks 3..9 inclusive; proprio and previous applied actions stay available.",
+    "goal": "Pair-shared RGB of the permitted static goal plus mode-independent magenta boundary lines, defined in the public design; identical across signs.",
+    "learning_actor_allowlist": [
+      "masked_rgb",
+      "proprio_xy_vxy",
+      "previous_applied_action",
+      "goal_rgb",
+      "step_id",
+      "timestamp"
+    ],
+    "routing_only": [
+      "opaque_episode_id"
+    ],
+    "denied": [
+      "sign",
+      "seed",
+      "family_id",
+      "split",
+      "block_state",
+      "block_velocity",
+      "contact_events",
+      "event_margin",
+      "future_rgb",
+      "search_results"
+    ],
+    "full_state_reference": "Evaluator-only initial physical state and native dynamics for finite per-case trajectory search; not a learned actor.",
+    "goal_renderer": {
+      "base": "Native reset info goal RGB for the pair-shared static native_goal_state7, rendered at 96x96. Do not use outcome or future episode frames.",
+      "canvas_mapping": "Pixel (row i,column j) represents canvas ((j+0.5)*512/96,(i+0.5)*512/96), x right/y down; verify this convention against the pinned native renderer before search.",
+      "overlay": "Replace pixel by uint8 [255,0,255] if min(abs(dot(pixel_canvas-c_star,e)-30),abs(dot(pixel_canvas-c_star,e)+30)) <= 512/96. No anti-aliasing. Apply only to goal RGB.",
+      "pair_equality": "Same goal bytes for both signs before any action; hash and record, fail if unequal."
+    }
+  },
+  "families": [
+    {
+      "id": "ei1-dev-00",
+      "split": "development",
+      "theta": 0,
+      "seed": 850100
+    },
+    {
+      "id": "ei1-dev-01",
+      "split": "development",
+      "theta": 0.15,
+      "seed": 850101
+    },
+    {
+      "id": "ei1-train-00",
+      "split": "train_reserved",
+      "theta": 0.3,
+      "seed": 850200
+    },
+    {
+      "id": "ei1-train-01",
+      "split": "train_reserved",
+      "theta": 0.45,
+      "seed": 850201
+    },
+    {
+      "id": "ei1-val-00",
+      "split": "validation_reserved",
+      "theta": 0.6,
+      "seed": 850300
+    },
+    {
+      "id": "ei1-val-01",
+      "split": "validation_reserved",
+      "theta": 0.75,
+      "seed": 850301
+    },
+    {
+      "id": "ei1-test-00",
+      "split": "confirmatory_reserved",
+      "theta": 0.9,
+      "seed": 850400
+    },
+    {
+      "id": "ei1-test-01",
+      "split": "confirmatory_reserved",
+      "theta": 1.05,
+      "seed": 850401
+    }
+  ],
+  "split_policy": "Whole +/- family stays in one split, including prefixes, donor replays and derived windows. Only development families may run in T86. Reserved families have no trajectories and are not a sufficient main-study dataset. Do not claim unseen-task generalization from nearby angles.",
+  "admission": {
+    "required_development_pairs": 2,
+    "full_state_witness": "Both signs of BOTH development pairs must succeed with a verified finite-search witness; no partial-family promotion.",
+    "hold_timing": "Both signs must fail by boundary crossing strictly before observation tick 10. This checks the imposed opportunity window, not memory benefit.",
+    "common_counterexamples": "Optimize one fixed command sequence jointly over both signs, and cross-replay each full-state winner unchanged on both signs. Any compatible common sequence succeeding on both signs vetoes that pair.",
+    "delayed_counterexamples": "Hold through tick 9, then unrestricted full-state reference. If hold already terminated before tick 10, no post-terminal search or continuation is valid. Retain any verified compatible delayed success from future evidence.",
+    "conclusion": "At most development feasibility plus a bounded finite information screen; never scientific admission, main-protocol freeze, or proof that all common policies fail.",
+    "failure": "Any conformance mismatch stops native search. Missing competence or a known common/delayed counterexample stops promotion; keep every failure and stop, rather than tune gains, change widths, or select cases.",
+    "mandatory_later_baselines": "Before a main-study claim, compare same-history image/proprio BC and a simple two-frame motion estimator with the learned predictive/belief arms under a separately registered plan. Common fixed-sequence failure does not exclude observation-feedback policies, active external memory through agent motion, or a simple velocity estimator."
+  },
+  "evidence": {
+    "identity_fields": [
+      "contract_id",
+      "full_config_sha256",
+      "backend_source_hashes",
+      "runtime_manifest",
+      "adapter_hashes",
+      "exact_cases",
+      "materials",
+      "goal_renderer",
+      "observation_access",
+      "action_access",
+      "timing",
+      "event_success",
+      "search_budget"
+    ],
+    "retention": "Append all attempted policies and outcomes. Required compatible references may not be dropped after regression. Missing or unverified required evidence blocks a pass. Old task versions remain visible as incompatible historical evidence, never counted as new-task failures.",
+    "old_loader_support": false,
+    "reason": "T84 archived-trace loader is specialized to the old 80-trace/24-tick cohort; a separately tested reader is required."
+  },
+  "t85_budget": {
+    "native_actions": 0,
+    "resets": 0,
+    "space_steps": 0,
+    "gpu_hours": 0,
+    "training_updates": 0
+  }
+}

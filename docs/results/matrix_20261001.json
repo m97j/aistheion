@@ -1,0 +1,1469 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-02",
+  "unit_label": "T122",
+  "scope": "four_arm_matrix_of_the_sensorimotor_v1_freeze_developer_result_three_seeds",
+  "registration_id": "sensorimotor-v1-matrix-v1",
+  "freeze": {
+    "artifact": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v2.yaml",
+    "identity_sha256": "8c4f81267e0f273c2ff6b910cb26fa8c4c6e301d60c1b98081382e9fa1ca5d0a",
+    "record_sha256": "d6cbcb263f1ded5a77dff253f2a797817cce03aae9615805c5e5ca781b214a1a",
+    "supersedes_v1": {
+      "artifact": "sensorimotor-v1_freeze_20261001.yaml",
+      "identity_sha256": "6716f59db0734f06e6cd2d4d8278c992748690e8f63e47455e5ec1ad24d49aad",
+      "reason": "FE1: the reactive control's form; version 1 worded it as data.context_length=1 windows, which is not reactive at every tick; the operational form is temporal_layers 0, which needed a relaxed configuration validation (a source change after the freeze, before any matrix run); the source snapshot hash is the only other field that changes",
+      "affected_runs": "none (no matrix run existed)"
+    },
+    "plan_sha256": "d08846a0ffcade676918e137b481acaa26dde628f18cf88d83da776a57979191"
+  },
+  "design": {
+    "arms": {
+      "A00": {
+        "memory": "attention history",
+        "learning": "scratch behavior cloning",
+        "overrides": [
+          "model=po_developer",
+          "data=po_developer",
+          "objective=pixel",
+          "model.policy_head=discretized",
+          "model.vision_standardization=running",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.fp32_pool_path=true",
+          "model.temporal=attention",
+          "stage=behavior_cloning"
+        ],
+        "exposure": "N_pre + N_adapt behavior-cloning updates with the optimizer reset at the N_pre boundary"
+      },
+      "A10": {
+        "memory": "attention history",
+        "learning": "predictive pretraining then matched behavior cloning",
+        "overrides": [
+          "model=po_developer",
+          "data=po_developer",
+          "objective=pixel",
+          "model.policy_head=discretized",
+          "model.vision_standardization=running",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.fp32_pool_path=true",
+          "model.temporal=attention"
+        ],
+        "stages": [
+          "stage=latent_pretrain objective=latent_sigreg for N_pre (the register modules present and untouched)",
+          "stage=behavior_cloning objective=pixel for N_adapt from the pretrained weights (weights_from, strict)"
+        ]
+      },
+      "A01": {
+        "memory": "hybrid (temporal=hybrid, pattern delta + attention), the same allowed history",
+        "learning": "scratch behavior cloning",
+        "overrides": [
+          "model=po_developer",
+          "data=po_developer",
+          "objective=pixel",
+          "model.policy_head=discretized",
+          "model.vision_standardization=running",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.fp32_pool_path=true",
+          "model.temporal=hybrid",
+          "stage=behavior_cloning"
+        ],
+        "exposure": "as A00"
+      },
+      "A11": {
+        "memory": "the same hybrid",
+        "learning": "the same predictive pretraining then matched behavior cloning",
+        "overrides": [
+          "model=po_developer",
+          "data=po_developer",
+          "objective=pixel",
+          "model.policy_head=discretized",
+          "model.vision_standardization=running",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.fp32_pool_path=true",
+          "model.temporal=hybrid"
+        ],
+        "stages": "as A10"
+      }
+    },
+    "common": {
+      "optimizer": "AdamW lr 1e-3, weight decay 0.01, clip 1.0",
+      "schedule": "cosine to a tenth with 50 warmup updates per stage",
+      "batch": 8,
+      "seed_per_run": "the training seed",
+      "precision": "fp32",
+      "loader": "20 GB host episode cache, uint8 transport",
+      "policy_head": "discretized (21 bins)",
+      "register": "cue_register + cue_register_standardize (the first observation's visual feature, standardized, projected and added at every tick; part of the fixed policy adapter in every arm)",
+      "fp32_pool_path": true
+    },
+    "exposure": {
+      "N_pre_updates": 4000,
+      "N_adapt_updates": 1000,
+      "window_exposure_per_run": "5,000 updates x 8 windows of 224 observations = 40,000 windows; P=1 arms: 32,000 windows of predictive learning then 8,000 of behavior cloning; P=0 arms: 40,000 windows of behavior cloning with the optimizer reset at 32,000 (the same boundary) and the same window sampling (the registered sampler seed)",
+      "repeated_source_episodes": "600 training episodes, each window a reset-origin prefix of one episode; 40,000 windows = 66.7 passes over the episode set",
+      "basis": "the T117 selection exposure (1,000 updates) learned the task; N_pre at four times it gives the predictive stage its own exposure step; the T120 budget prices a run at about 15 minutes in fp32"
+    },
+    "seeds": [
+      1211,
+      1212,
+      1213
+    ],
+    "reactive_control": {
+      "config": "the register adapter's configuration with cue_register off and temporal_layers 0 (the belief is the fused current observation and previous action; no history, no register), the same two-stage behavior-cloning exposure, one run per seed",
+      "rule": "must read at or below 0.60 under the full intervention; above reads a reactive shortcut in the task and the matrix result is not admitted",
+      "freeze_erratum_FE1": "the freeze artifact words the reactive control as data.context_length=1 windows; that form is not reactive at every tick (a reset-origin window of one observation), so the operational form is temporal_layers 0 (a configuration validation relaxed to allow it; tests +1); the artifact's identity is unchanged and this erratum is recorded in the unit and the public record"
+    },
+    "sessions": "one session per training seed (A00, A10, A01, A11, reactive; two stages each; about 80 minutes); seeds in the order 1211, 1212, 1213; a failed or timed-out run is recorded and excluded; one rerun allowance (a new session registered as such) inside the reservation",
+    "stage_transfer": "stage 2 loads the stage-1 final snapshot strictly (weights_from); the register and the policy head are trained in stage 2 only for the P=1 arms (the latent path leaves them untouched in stage 1)"
+  },
+  "expected_parameters": {
+    "A00": 13016110,
+    "A10": 13016110,
+    "A01": 13016694,
+    "A11": 13016694,
+    "reactive": 12880622
+  },
+  "readings_registered": [
+    "S (per run): the full-intervention required-target first-choice rate on the 192 developer episodes from the stage-2 final checkpoint (step 1,000), macro-averaged over the two treatments; per arm the mean and the seed spread (standard deviation over the three seeds).",
+    "Contrasts (per seed and on the means): predictive effects S10-S00 and S11-S01, memory effects S01-S00 and S11-S10, the interaction I = S11 - S10 - S01 + S00; the sign and size are reported against the provisional 5-point threshold and against twice the seed spread; no significance claim beyond three seeds.",
+    "V and R (per arm, from the best-reading seed's checkpoint): the retained-treatment full rate at or above 0.75 (viable); current_only at or below 0.60 (no shortcut); X stands by the learned reveal control (T119, 0.99).",
+    "Reactive control (per seed): the full-intervention rate at or below 0.60; above, the task has a reactive shortcut and the matrix result is reported as not admitted.",
+    "T (per stage per run): the divergence rule (nonfinite, or the 100-update median of the total rising more than 3x from its minimum median) excludes a run; the stage-1 developer term and the stage-2 developer term at every 250 updates are recorded.",
+    "A (descriptive): the first free command's teacher-forced cosine on 32 developer episodes per run.",
+    "Decision: matrix_admitted iff every arm has at least two completed seeds, every reactive control reads at or below 0.60 and the A00 arm (the memory-policy baseline) reads V viable and R no_shortcut on its best seed; the effects are then reported as the developer result and the final-access record fixes the threshold (max(5 points, 2 x the seed spread of the best-reading arm)) and the evaluation count before the final-reserved centers are generated; otherwise matrix_not_admitted with the failing rule named."
+  ],
+  "decision_key": "matrix_admitted",
+  "failing_rules": [],
+  "readings": {
+    "S_by_run": {
+      "A00_s1211": {
+        "seed": 1211,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1211",
+        "S": 0.9427,
+        "S_micro": 0.9427,
+        "by_treatment": {
+          "conflict": 0.9271,
+          "retained": 0.9583
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 11,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A10_s1211": {
+        "seed": 1211,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1211",
+        "S": 0.0,
+        "S_micro": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A01_s1211": {
+        "seed": 1211,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1211",
+        "S": 0.8906,
+        "S_micro": 0.8906,
+        "by_treatment": {
+          "conflict": 0.9167,
+          "retained": 0.8646
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 21,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A11_s1211": {
+        "seed": 1211,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1211",
+        "S": 0.1823,
+        "S_micro": 0.1823,
+        "by_treatment": {
+          "conflict": 0.1979,
+          "retained": 0.1667
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 157,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "reactive_s1211": {
+        "seed": 1211,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1211-rerun",
+        "S": 0.0,
+        "S_micro": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A00_s1212": {
+        "seed": 1212,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1212",
+        "S": 0.3125,
+        "S_micro": 0.3125,
+        "by_treatment": {
+          "conflict": 0.1771,
+          "retained": 0.4479
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 132,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A10_s1212": {
+        "seed": 1212,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1212",
+        "S": 0.0729,
+        "S_micro": 0.0729,
+        "by_treatment": {
+          "conflict": 0.0833,
+          "retained": 0.0625
+        },
+        "wrong_first_choices": 16,
+        "deadlines": 162,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0208
+      },
+      "A01_s1212": {
+        "seed": 1212,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1212",
+        "S": 0.0,
+        "S_micro": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A11_s1212": {
+        "seed": 1212,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1212",
+        "S": 0.0,
+        "S_micro": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "reactive_s1212": {
+        "seed": 1212,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1212",
+        "S": 0.0,
+        "S_micro": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A00_s1213": {
+        "seed": 1213,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1213",
+        "S": 0.6979,
+        "S_micro": 0.6979,
+        "by_treatment": {
+          "conflict": 0.6979,
+          "retained": 0.6979
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 58,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A10_s1213": {
+        "seed": 1213,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1213",
+        "S": 0.5156,
+        "S_micro": 0.5156,
+        "by_treatment": {
+          "conflict": 0.4583,
+          "retained": 0.5729
+        },
+        "wrong_first_choices": 7,
+        "deadlines": 86,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A01_s1213": {
+        "seed": 1213,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1213",
+        "S": 0.0,
+        "S_micro": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "A11_s1213": {
+        "seed": 1213,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1213",
+        "S": 0.0,
+        "S_micro": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      },
+      "reactive_s1213": {
+        "seed": 1213,
+        "status": "completed",
+        "excluded": false,
+        "session_base": "s1213",
+        "S": 0.0,
+        "S_micro": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "R_current_only": 0.0,
+        "D_reset_at_decision": 0.0
+      }
+    },
+    "S_by_arm": {
+      "A00": {
+        "seeds_with_S": [
+          1211,
+          1212,
+          1213
+        ],
+        "S_by_seed": {
+          "1211": 0.9427,
+          "1212": 0.3125,
+          "1213": 0.6979
+        },
+        "mean": 0.651,
+        "spread_sd": 0.2594,
+        "min": 0.3125,
+        "max": 0.9427
+      },
+      "A10": {
+        "seeds_with_S": [
+          1211,
+          1212,
+          1213
+        ],
+        "S_by_seed": {
+          "1211": 0.0,
+          "1212": 0.0729,
+          "1213": 0.5156
+        },
+        "mean": 0.1962,
+        "spread_sd": 0.2278,
+        "min": 0.0,
+        "max": 0.5156
+      },
+      "A01": {
+        "seeds_with_S": [
+          1211,
+          1212,
+          1213
+        ],
+        "S_by_seed": {
+          "1211": 0.8906,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "mean": 0.2969,
+        "spread_sd": 0.4198,
+        "min": 0.0,
+        "max": 0.8906
+      },
+      "A11": {
+        "seeds_with_S": [
+          1211,
+          1212,
+          1213
+        ],
+        "S_by_seed": {
+          "1211": 0.1823,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "mean": 0.0608,
+        "spread_sd": 0.0859,
+        "min": 0.0,
+        "max": 0.1823
+      },
+      "reactive": {
+        "seeds_with_S": [
+          1211,
+          1212,
+          1213
+        ],
+        "S_by_seed": {
+          "1211": 0.0,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "mean": 0.0,
+        "spread_sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "contrasts_percentage_points_x100_of_rate": {
+      "predictive_S10_minus_S00": {
+        "per_seed": {
+          "1211": -0.9427,
+          "1212": -0.2396,
+          "1213": -0.1823
+        },
+        "on_means": -0.4548
+      },
+      "predictive_S11_minus_S01": {
+        "per_seed": {
+          "1211": -0.7083,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "on_means": -0.2361
+      },
+      "memory_S01_minus_S00": {
+        "per_seed": {
+          "1211": -0.0521,
+          "1212": -0.3125,
+          "1213": -0.6979
+        },
+        "on_means": -0.3541
+      },
+      "memory_S11_minus_S10": {
+        "per_seed": {
+          "1211": 0.1823,
+          "1212": -0.0729,
+          "1213": -0.5156
+        },
+        "on_means": -0.1354
+      },
+      "interaction_I": {
+        "per_seed": {
+          "1211": 0.2344,
+          "1212": 0.2396,
+          "1213": 0.1823
+        },
+        "on_means": 0.2187
+      }
+    },
+    "rules_best_seed": {
+      "A00": {
+        "best_seed": 1211,
+        "V_full_retained": 0.9583,
+        "V": "viable",
+        "R_current_only": 0.0,
+        "R": "no_shortcut",
+        "D_reset_at_decision": 0.0
+      },
+      "A10": {
+        "best_seed": 1213,
+        "V_full_retained": 0.5729,
+        "V": "not_viable",
+        "R_current_only": 0.0,
+        "R": "no_shortcut",
+        "D_reset_at_decision": 0.0
+      },
+      "A01": {
+        "best_seed": 1211,
+        "V_full_retained": 0.8646,
+        "V": "viable",
+        "R_current_only": 0.0,
+        "R": "no_shortcut",
+        "D_reset_at_decision": 0.0
+      },
+      "A11": {
+        "best_seed": 1211,
+        "V_full_retained": 0.1667,
+        "V": "not_viable",
+        "R_current_only": 0.0,
+        "R": "no_shortcut",
+        "D_reset_at_decision": 0.0
+      }
+    },
+    "reactive_control": {
+      "1211": {
+        "S": 0.0,
+        "reading": "no_shortcut"
+      },
+      "1212": {
+        "S": 0.0,
+        "reading": "no_shortcut"
+      },
+      "1213": {
+        "S": 0.0,
+        "reading": "no_shortcut"
+      }
+    },
+    "T": {
+      "A00_s1211": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.08018,
+            0.341,
+            1.5013,
+            1.09956
+          ],
+          "dev_bc": [
+            0.08018,
+            0.341,
+            1.5013,
+            1.09956
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.00043,
+          "mean_step_seconds": 0.172,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            2.52998,
+            0.8703,
+            0.82311,
+            0.02036
+          ],
+          "dev_bc": [
+            2.52998,
+            0.8703,
+            0.82311,
+            0.02036
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.00017,
+          "mean_step_seconds": 0.169,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        }
+      },
+      "A10_s1211": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.6503,
+            0.75127,
+            0.63926,
+            0.46954
+          ],
+          "dev_bc": [
+            2.99954,
+            3.01508,
+            2.98734,
+            3.06219
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.07662,
+          "mean_step_seconds": 0.196,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.05,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            1.90894,
+            1.47088,
+            1.75583,
+            1.20047
+          ],
+          "dev_bc": [
+            1.90894,
+            1.47088,
+            1.75583,
+            1.20047
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.01275,
+          "mean_step_seconds": 0.171,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        }
+      },
+      "A01_s1211": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.14581,
+            1.9334,
+            0.85256,
+            0.96492
+          ],
+          "dev_bc": [
+            0.14581,
+            1.9334,
+            0.85256,
+            0.96492
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.00035,
+          "mean_step_seconds": 0.283,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.36,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            1.21205,
+            2.38488,
+            0.49174,
+            0.04016
+          ],
+          "dev_bc": [
+            1.21205,
+            2.38488,
+            0.49174,
+            0.04016
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.0002,
+          "mean_step_seconds": 0.285,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        }
+      },
+      "A11_s1211": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.61781,
+            0.72484,
+            0.65301,
+            0.40839
+          ],
+          "dev_bc": [
+            3.26162,
+            3.07688,
+            3.02688,
+            3.22957
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.07342,
+          "mean_step_seconds": 0.312,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.06,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            1.08083,
+            0.09129,
+            0.04036,
+            0.01585
+          ],
+          "dev_bc": [
+            1.08083,
+            0.09129,
+            0.04036,
+            0.01585
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.01518,
+          "mean_step_seconds": 0.287,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.06,
+          "diverged": false
+        }
+      },
+      "reactive_s1211": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            1.20008,
+            1.14459,
+            1.59996,
+            1.95202
+          ],
+          "dev_bc": [
+            1.20008,
+            1.14459,
+            1.59996,
+            1.95202
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.0973,
+          "mean_step_seconds": 0.165,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.01,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            1.62358,
+            4.89896,
+            2.33711,
+            1.68997
+          ],
+          "dev_bc": [
+            1.62358,
+            4.89896,
+            2.33711,
+            1.68997
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.08948,
+          "mean_step_seconds": 0.168,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        }
+      },
+      "A00_s1212": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.51854,
+            2.25185,
+            2.15121,
+            1.01455
+          ],
+          "dev_bc": [
+            0.51854,
+            2.25185,
+            2.15121,
+            1.01455
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.0004,
+          "mean_step_seconds": 0.168,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.31,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            2.05466,
+            2.03792,
+            2.32067,
+            0.1561
+          ],
+          "dev_bc": [
+            2.05466,
+            2.03792,
+            2.32067,
+            0.1561
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.00023,
+          "mean_step_seconds": 0.17,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.09,
+          "diverged": false
+        }
+      },
+      "A10_s1212": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.6798,
+            0.48331,
+            0.61242,
+            0.44301
+          ],
+          "dev_bc": [
+            2.98308,
+            2.95976,
+            3.09262,
+            3.07847
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.0733,
+          "mean_step_seconds": 0.194,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.04,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            0.57035,
+            0.56508,
+            0.5122,
+            0.0382
+          ],
+          "dev_bc": [
+            0.57035,
+            0.56508,
+            0.5122,
+            0.0382
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.01648,
+          "mean_step_seconds": 0.169,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.01,
+          "diverged": false
+        }
+      },
+      "A01_s1212": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.17654,
+            0.57988,
+            2.48717,
+            1.78214
+          ],
+          "dev_bc": [
+            0.17654,
+            0.57988,
+            2.48717,
+            1.78214
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.00025,
+          "mean_step_seconds": 0.278,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.4,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            2.23228,
+            1.73862,
+            1.01327,
+            1.40176
+          ],
+          "dev_bc": [
+            2.23228,
+            1.73862,
+            1.01327,
+            1.40176
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.00011,
+          "mean_step_seconds": 0.283,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.02,
+          "diverged": false
+        }
+      },
+      "A11_s1212": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.61709,
+            0.52007,
+            0.54285,
+            0.55651
+          ],
+          "dev_bc": [
+            2.80001,
+            2.85846,
+            3.00414,
+            2.90499
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.07894,
+          "mean_step_seconds": 0.307,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.04,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            1.38347,
+            2.18849,
+            1.1065,
+            1.16238
+          ],
+          "dev_bc": [
+            1.38347,
+            2.18849,
+            1.1065,
+            1.16238
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.01448,
+          "mean_step_seconds": 0.276,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.04,
+          "diverged": false
+        }
+      },
+      "reactive_s1212": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.98475,
+            1.33123,
+            2.10767,
+            1.40625
+          ],
+          "dev_bc": [
+            0.98475,
+            1.33123,
+            2.10767,
+            1.40625
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.0971,
+          "mean_step_seconds": 0.169,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            2.02801,
+            1.65964,
+            2.3318,
+            2.0614
+          ],
+          "dev_bc": [
+            2.02801,
+            1.65964,
+            2.3318,
+            2.0614
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.09089,
+          "mean_step_seconds": 0.165,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        }
+      },
+      "A00_s1213": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            1.53197,
+            1.36026,
+            3.84721,
+            0.71858
+          ],
+          "dev_bc": [
+            1.53197,
+            1.36026,
+            3.84721,
+            0.71858
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.00011,
+          "mean_step_seconds": 0.171,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.35,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            2.13411,
+            2.25374,
+            3.89228,
+            0.05767
+          ],
+          "dev_bc": [
+            2.13411,
+            2.25374,
+            3.89228,
+            0.05767
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 5e-05,
+          "mean_step_seconds": 0.167,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.04,
+          "diverged": false
+        }
+      },
+      "A10_s1213": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.60248,
+            0.65915,
+            0.57426,
+            0.54933
+          ],
+          "dev_bc": [
+            3.11051,
+            3.05504,
+            3.13469,
+            3.1757
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.07325,
+          "mean_step_seconds": 0.195,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.04,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            0.39876,
+            0.78396,
+            0.01559,
+            0.01255
+          ],
+          "dev_bc": [
+            0.39876,
+            0.78396,
+            0.01559,
+            0.01255
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.01271,
+          "mean_step_seconds": 0.169,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.04,
+          "diverged": false
+        }
+      },
+      "A01_s1213": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            2.52739,
+            0.91972,
+            2.25503,
+            0.9125
+          ],
+          "dev_bc": [
+            2.52739,
+            0.91972,
+            2.25503,
+            0.9125
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.0009,
+          "mean_step_seconds": 0.285,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.42,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            2.17301,
+            3.06917,
+            2.92155,
+            2.09016
+          ],
+          "dev_bc": [
+            2.17301,
+            3.06917,
+            2.92155,
+            2.09016
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.0005,
+          "mean_step_seconds": 0.286,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.14,
+          "diverged": false
+        }
+      },
+      "A11_s1213": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            0.51957,
+            0.57732,
+            0.62968,
+            0.3782
+          ],
+          "dev_bc": [
+            3.1456,
+            3.06296,
+            3.00739,
+            3.00508
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.07318,
+          "mean_step_seconds": 0.303,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.04,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            0.93312,
+            0.86472,
+            0.69006,
+            2.24578
+          ],
+          "dev_bc": [
+            0.93312,
+            0.86472,
+            0.69006,
+            2.24578
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.02913,
+          "mean_step_seconds": 0.276,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        }
+      },
+      "reactive_s1213": {
+        "1": {
+          "updates": 4000,
+          "dev_total": [
+            1.74658,
+            3.27487,
+            2.35225,
+            1.55555
+          ],
+          "dev_bc": [
+            1.74658,
+            3.27487,
+            2.35225,
+            1.55555
+          ],
+          "dev_steps": [
+            1000,
+            2000,
+            3000,
+            4000
+          ],
+          "train_last100_median": 0.09544,
+          "mean_step_seconds": 0.17,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        },
+        "2": {
+          "updates": 1000,
+          "dev_total": [
+            2.92817,
+            1.65021,
+            2.06685,
+            1.47632
+          ],
+          "dev_bc": [
+            2.92817,
+            1.65021,
+            2.06685,
+            1.47632
+          ],
+          "dev_steps": [
+            250,
+            500,
+            750,
+            1000
+          ],
+          "train_last100_median": 0.08889,
+          "mean_step_seconds": 0.167,
+          "nonfinite": false,
+          "median100_max_after_min_over_min": 1.0,
+          "diverged": false
+        }
+      }
+    },
+    "final_access_threshold_percentage_points": 51.88,
+    "best_reading_arm": "A00"
+  },
+  "note": "S is the macro average over the two treatments of the required-target first-choice rate on the 192 developer episodes; contrasts are differences of rates (multiply by 100 for percentage points); the interaction I = S11 - S10 - S01 + S00; the final-access threshold is max(5 points, 2 x the seed spread (population sd) of the best-reading arm) once three seeds exist",
+  "sessions": [
+    {
+      "base": "s1211",
+      "seed": 1211,
+      "rerun": false,
+      "hours": 2.138,
+      "compute_units_at_8_9": 19.03,
+      "status": "completed-with-failed-runs",
+      "runs": {
+        "A00": "completed",
+        "A10": "completed",
+        "A01": "completed",
+        "A11": "completed",
+        "reactive": "timed-out"
+      }
+    },
+    {
+      "base": "s1211-rerun",
+      "seed": 1211,
+      "rerun": true,
+      "hours": 0.54,
+      "compute_units_at_8_9": 4.81,
+      "status": "completed-runs-awaiting-developer-evaluation",
+      "runs": {
+        "reactive": "completed"
+      }
+    },
+    {
+      "base": "s1212",
+      "seed": 1212,
+      "rerun": false,
+      "hours": 2.152,
+      "compute_units_at_8_9": 19.15,
+      "status": "completed-runs-awaiting-developer-evaluation",
+      "runs": {
+        "A00": "completed",
+        "A10": "completed",
+        "A01": "completed",
+        "A11": "completed",
+        "reactive": "completed"
+      }
+    },
+    {
+      "base": "s1213",
+      "seed": 1213,
+      "rerun": false,
+      "hours": 2.235,
+      "compute_units_at_8_9": 19.89,
+      "status": "completed-runs-awaiting-developer-evaluation",
+      "runs": {
+        "A00": "completed",
+        "A10": "completed",
+        "A01": "completed",
+        "A11": "completed",
+        "reactive": "completed"
+      }
+    }
+  ],
+  "total_hours": 7.06,
+  "total_compute_units_at_8_9": 62.9,
+  "final_access": {
+    "schema_version": 1,
+    "date": "2026-10-02",
+    "unit_label": "T122",
+    "kind": "final_access_record_registered_before_the_final_reserved_centers_are_generated",
+    "effect_threshold_percentage_points": 51.88,
+    "rule": "max(5 points, 2 x the developer seed spread (population sd) of the best-reading arm)",
+    "best_reading_arm": "A00",
+    "best_arm_seed_spread": 0.2594,
+    "evaluation_count": "every passing family of the 48 final-reserved centers x 2 treatments x 2 sides (about 160 episodes if the pass rate of the developer generation holds), one evaluation per arm x seed checkpoint (the stage-2 step-1,000 snapshot), free horizon 200",
+    "procedure": "construct, validate (A and B, fresh process) and collect the final-reserved centers (root 360928) with the registered generator, the index-symbol cue code and both treatments in a registered unit; evaluate the twelve checkpoints once; report the four arms' final rates, the per-seed contrasts and the interaction against the threshold; no tuning, no rerun on the final set",
+    "registration_sha256": "a64297bb255347314d312f345c9c04cfac9400a47a5f82ce11baa3df887da4c8",
+    "interpretation_sha256": "40709f33a0441093bd6156d036405f7f3a7f602a8c84f23c067dfa1e3069fbde"
+  },
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_sessions": true,
+      "every_session_pipeline_hash_matches_its_registration": true,
+      "collections_complete_before_release": true,
+      "eval_registrations_preceded_results": true,
+      "freeze_identity_in_every_session": true
+    },
+    "registration_sha256": "a64297bb255347314d312f345c9c04cfac9400a47a5f82ce11baa3df887da4c8"
+  },
+  "reference_results": [
+    "freeze_20261001_v2.json",
+    "po_bc_adapter_selection_sym_20261001.json",
+    "po_bc_reveal_control_20261001.json",
+    "profiling_20261001.json",
+    "precision_agreement_20261001.json"
+  ],
+  "boundaries": [
+    "A developer result on the 192 developer episodes of the index-symbol cue first-choice corpus; three training seeds; no final-reserved family was generated or scored; the effect threshold is frozen here and the final evaluation is a separate registered unit.",
+    "The register adapter holds the first observation in every arm; the memory factor changes the temporal model (attention against hybrid delta + attention) for the conflict treatment's authoritative cue and the route execution.",
+    "The predictive pretraining stage is latent_sigreg without privileged-label heads; the fully observed reference is the learned reveal control of the selection unit.",
+    "Contrasts are differences of rates; multiply by 100 for percentage points; with three seeds the seed spread is descriptive."
+  ]
+}

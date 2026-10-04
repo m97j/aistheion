@@ -1,0 +1,17 @@
+# Full reset-origin histories; never use sliding windows for a missing cue.
+mode: reset_episode
+manifest: work/data/po_manipulation_20260911_v1/manifest.json
+context_length: 192
+prefix_steps: 18
+normalize: false
+normalize_proprio: true
+normalize_actions: false
+# Loader transport only (the model's inputs are identical): a host cache of decoded episodes in bytes
+# (0 = decode from disk on every sample) and the image transport dtype (float32 or uint8, converted on the device).
+cache_max_bytes: 0
+rgb_transport: float32
+# Per-episode cue labels for the cue-retention term: a family manifest path and the field read from its episodes (null = no labels).
+cue_labels_manifest: null
+cue_label_field: required_target
+# Order the windows as adjacent pairs (both sides of a developer pair, cue index 0 then 1) from the same family manifest.
+pair_episodes: false

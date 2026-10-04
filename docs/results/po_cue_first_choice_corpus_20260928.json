@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-28",
+  "unit_label": "T106",
+  "scope": "task_contract_freeze_and_developer_fit_corpus_for_the_cue_first_choice_family",
+  "status": "collected_short",
+  "shortfall": {
+    "corpus_short_by_registered_rule": true,
+    "passed_families": 198,
+    "registered_short_threshold": 200,
+    "rule": "fixed before construction: the developer count is 48 whatever the pass rate; a family that fails construction or validation is recorded and excluded, never resampled; if fewer than 200 families pass, the corpus is reported as short and the shortfall is a registered outcome, not a reason to extend"
+  },
+  "registration_id": "po-cue-first-choice-corpus-v2",
+  "amends": {
+    "registration": "registration_v1.json",
+    "registration_v1_sha256": "5079f7c818549d232309820783d480cedfdcbf1f064c70c7f030df3fd96d90ee",
+    "reason": "the validator aborted the whole run on one family's failure; the construction stage already had the registered per-family failure tolerance, the validation stage did not; the validator pins its own source, so the tolerance change made the v1 construction's identity differ from the current validator; construction and validation are rerun together under this amendment",
+    "changed_source_files": [
+      "scripts/validate_po_reachability.py"
+    ],
+    "what_is_unchanged": "task, generator (centers_v1.json), roots, split rule, failure rules, budget policy; nothing resampled"
+  },
+  "task": {
+    "task_id": "swm-pusht-cue-first-choice-v1-diagnostic",
+    "family_recipe": "swm-pusht-translated-vertical-push-witness-v1",
+    "envelope": "extended",
+    "treatments": {
+      "retained": {
+        "cue_windows": [
+          [
+            0,
+            2
+          ]
+        ],
+        "cue_roi": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "decision_tick": 18,
+        "history_observations": 19,
+        "gap_ticks_after_last_cue": 16
+      },
+      "conflict": {
+        "cue_windows": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "cue_roi": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "decision_tick": 18,
+        "history_observations": 19,
+        "gap_ticks_after_last_cue": 12
+      }
+    },
+    "prefix": "18 zero commands (the agent holds during the cue and the hidden interval); the first free decision at observation 18",
+    "resolution": "3 x 288 x 224 (native 224 plus the 64-row cue panel)",
+    "endpoint": "exclusive first-choice: the required target must be entered first (native region: position within 20 units and angle within 20 degrees); entering the other target first is terminal failure; the control score S of the four-arm matrix is the required-target first-choice rate on the developer families",
+    "coverage": "translated upright-T vertical pushes only (two recorded routes per family, waypoint duration 20 / 24 / 28 ticks); not broader manipulation coverage"
+  },
+  "generator": {
+    "centers_file_sha256": "c519be11d754fcd37be668b6dd0a7f3555e383cd4347d37e05a4e1afad2dfb40",
+    "count": 240,
+    "rule": "uniform block centers inside the extended envelope, one decimal; waypoint duration from {20, 24, 28}; distinct centers; no resampling on outcomes",
+    "center_root": 260928,
+    "final_reserved_root": 360928,
+    "final_reserved_count": 48,
+    "final_reserved_policy": "the 48 final-reserved centers are listed in the centers file and physically ungenerated; they are constructed only when the freeze artifact opens final access; no developer or training use"
+  },
+  "roots": {
+    "family_root": 260901,
+    "cue_root": 260902,
+    "split_seed": 260903,
+    "note": "new roots distinct from the diagnostic (103 / 907), the first collection (cue 1207, split 811) and each other"
+  },
+  "split": {
+    "method": "physical_connected_components_hash_rank_v1 (po_manifest)",
+    "developer_components": 48,
+    "train_components": "passed physical components minus 48",
+    "test_components": 0,
+    "rule": "fixed before construction: the developer count is 48 whatever the pass rate; a family that fails construction or validation is recorded and excluded, never resampled; if fewer than 200 families pass, the corpus is reported as short and the shortfall is a registered outcome, not a reason to extend"
+  },
+  "failure_rules_for_the_learned_arms": {
+    "score": "required-target first-choice rate on the 48 developer families (chance 0.5; the scripted route pair gives 0.5 by construction)",
+    "reactive_no_shortcut": "a tuned reactive policy (history 1 observation, no cue in its history) must read at or below 0.60; above reads a cue or clock shortcut in the task and the corpus is not admitted",
+    "equal_history_viable": "an equal-history attention policy with the complete cue in its history must read at or above 0.75 on the retained treatment; below, the task is not learnable under the registered exposure and the corpus is not admitted",
+    "reveal_restores": "the reveal control (the required target visible at the decision) must read at or above 0.90; below, the endpoint or the task is defective",
+    "cue_free_control": "the cue-free control (history without any cue-containing observation) must read at or below 0.60",
+    "evaluation": "these rules are evaluated on the developer families after the behavior-cloning adapter selection and before the freeze artifact; none of them is evaluated in this unit"
+  },
+  "outcome": {
+    "centers": 240,
+    "constructed_families": 198,
+    "failed_families": [
+      {
+        "family_index": 0,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 5,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 13,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 16,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 21,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 22,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 30,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 33,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 34,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 37,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 47,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 48,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 61,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 65,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 76,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 79,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 86,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 93,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 96,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 98,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 104,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 107,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 111,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 118,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 126,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 127,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 128,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 130,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 143,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 147,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 149,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 152,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 155,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 167,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 185,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 189,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 192,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 196,
+        "stage": "validation",
+        "error": {
+          "type": "ValueError",
+          "message": "reset settling changed a cue target; register its actual state instead"
+        }
+      },
+      {
+        "family_index": 201,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 219,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 228,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      },
+      {
+        "family_index": 235,
+        "stage": "construction",
+        "error": {
+          "type": "ValueError",
+          "message": "candidate initial state changed during native reset"
+        }
+      }
+    ],
+    "episodes": 792,
+    "train_episodes": 600,
+    "dev_episodes": 192,
+    "transitions": 96840,
+    "components": 198,
+    "block_displacement_canvas_units": {
+      "min": 70.0,
+      "median": 83.1,
+      "max": 90.0
+    },
+    "fresh_process_replay_exact": true,
+    "seconds": {
+      "construct": 119.6690423488617,
+      "validate_a": 679.620974779129,
+      "validate_b": 770.8406066894531,
+      "collect": 702.5696797370911
+    }
+  },
+  "identity": {
+    "family_manifest_sha256": "8c05e5dff114057caa76ccc077b61fe4a9274dd9ba0bba07733665e120b1e157",
+    "episode_manifest_file_sha256": "6aad9fc9183c034b0f4bce05994fb0956cd6b9d3201c8214fa6db0e1457f40b9",
+    "dataset_id": "po-scripted-developer-8c05e5dff114057c",
+    "image_shape": [
+      3,
+      288,
+      224
+    ],
+    "teacher": "evaluator_selected_recorded_correct_route",
+    "native_source": {
+      "package": "stable-worldmodel",
+      "version": "0.0.6",
+      "verified_source_sha256": {
+        "stable_worldmodel/envs/pusht/env.py": "d8d0de35aaab5b846db4e79b0fbfd6b17375178cce40a25df5301c8030ca6d68",
+        "stable_worldmodel/spaces.py": "1c4346e3498c70ef0f4ea3f8320687e52fd601d973907703bdcc5f90bf09b220",
+        "stable_worldmodel/envs/utils.py": "38314dcabc556c954d64b1c2a1b558e32b48a0db092657dd745dcb960c9cf6f0",
+        "stable_worldmodel/policy.py": "37a55735dd169f5200c79b61b760664deb996e3704d416831a3dea12102b9e7a",
+        "stable_worldmodel/solver/cem.py": "d88c86dcd1bd1e6d89221ac22079a3efe296cc7566532de0d36605e2f1536050"
+      },
+      "complete_environment_lock": false
+    },
+    "runtime": {
+      "stable-worldmodel": "0.0.6",
+      "gymnasium": "1.3.0",
+      "pygame": "2.6.1",
+      "pymunk": "7.3.0",
+      "numpy": "2.2.6",
+      "opencv-python": "4.10.0.84"
+    }
+  },
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_construction": true,
+      "centers_file_pinned_and_used": true,
+      "roots_as_registered": true,
+      "construction_validation_passed": true,
+      "validation_bound_to_construction": true,
+      "source_pins_unchanged_at_closeout": true,
+      "failed_families_recorded_not_resampled": true,
+      "validation_rerun_recorded": true,
+      "registration_v2_amends_v1_unchanged": true,
+      "first_attempts_preserved": true,
+      "split_rule_applied": true,
+      "collection_passed_and_bound": true,
+      "four_episodes_per_family_all_bound": true,
+      "episode_audit_valid": true,
+      "final_reserved_ungenerated": true,
+      "no_test_partition": true
+    },
+    "registration_sha256": "b94c53f34ac4bb8dbb4c16eac1626c4d9e1f23ee34a0a8530b65f3b8887dc638"
+  },
+  "code_change": {
+    "files": [
+      "src/sensorimotor_lab/environments/po_reachability.py",
+      "scripts/validate_po_reachability.py",
+      "scripts/collect_po_developer.py"
+    ],
+    "added": "extended candidate envelope (recipe-marked); registered centers file with per-center waypoint duration and recorded failure tolerance; registered collection counts",
+    "tests": "tests/test_po_reachability.py +1; the PO test files pass"
+  },
+  "rerun_record": {
+    "schema_version": 1,
+    "unit_label": "T106",
+    "date": "2026-09-28",
+    "stage": "validation",
+    "first_attempt": {
+      "reports": [
+        "validation_a_v1.json",
+        "validation_b_v1.json"
+      ],
+      "outcome": "validation A aborted at family index 16 (retained treatment) with 'reset settling changed a cue target; register its actual state instead' (the cue renderer resets and renders each measured target state; for some extended-envelope endpoints the native reset settling moves the state, so the cue asset would not match the registered target); validation B, started by the pipeline after A's failure, aborted the same way; the manifest stage refused to run on a failed validation; no corpus was written",
+      "families_validated_before_abort": 14,
+      "construction": "construction_v1.json is unaffected and kept: 203 of 240 families passed, 37 failed with 'candidate initial state changed during native reset' (recorded, not resampled)"
+    },
+    "cause": "the validator aborted the whole run on one family's failure; the construction stage already had the registered per-family failure tolerance, the validation stage did not",
+    "code_change": "scripts/validate_po_reachability.py: the registered --tolerate-family-failures flag now also applies in validate mode (the family is recorded as failed validation with its error and excluded downstream; nothing is resampled); build_manifest.py uses only families that passed both construction and validation and records the validation-failed ones with their stage",
+    "rerun": "validation A and B rerun as v2 reports with the tolerance flag from the unchanged construction_v1.json; the registration's budget policy allows a rerun under a new report name after the cause is recorded",
+    "validation_reports": [
+      "validation_a_v2.json",
+      "validation_b_v2.json"
+    ],
+    "registration_unchanged": "registration_v1.json unchanged; amended by registration_v2.json",
+    "second_attempt": {
+      "reports": [
+        "validation_a_v2.json (first file renamed validation_a_v2_failed_identity.json)"
+      ],
+      "outcome": "validation A v2 refused: construction/validation identity mismatch: source_sha256 (the validator pins its own source and had changed after the v1 construction)",
+      "resolution": "registration_v2.json (pre-run amendment; v1 kept) with the current source pins; construction and validation rerun together as v2 reports under one source identity; nothing resampled"
+    },
+    "construction_reports": [
+      "construction_v1.json (kept; 203 / 240 passed)",
+      "construction_v2.json (the one bound to the v2 validation)"
+    ]
+  },
+  "reference_results": [
+    "../evaluation/po_manipulation.md",
+    "../evaluation/po_contract.md",
+    "../data/po_families.md",
+    "head_space_planner_20260928.json"
+  ],
+  "boundaries": [
+    "A developer / fit corpus of one physical family recipe (translated upright-T vertical pushes, two recorded routes, three waypoint durations); not broader manipulation coverage and not a benchmark.",
+    "The scripted teacher follows the recorded correct route; the corpus can be solved by choosing between the two routes from the cue, so it does not by itself establish that world dynamics must be learned; the registered failure rules for the learned arms decide admission after the behavior-cloning adapter selection.",
+    "memory_requirement_validated stays false; no learned control has been trained on this corpus; no scientific test partition exists; the 48 final-reserved centers are physically ungenerated.",
+    "The main protocol stays draft-2026-09-11.8; this freeze covers the task contract and the developer / fit corpus, not the freeze artifact of section 9."
+  ]
+}

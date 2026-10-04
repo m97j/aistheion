@@ -1,0 +1,10 @@
+{
+  "image_size": 96,
+  "patch_size": 8,
+  "width": 256,
+  "heads": 8,
+  "spatial_layers": 2,
+  "temporal_layers": 4,
+  "temporal": "hybrid",
+  "mlp_ratio": 3
+}

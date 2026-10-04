@@ -1,0 +1,1364 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-04",
+  "unit_label": "T129",
+  "scope": "final_access_of_the_sensorimotor_v1_freeze_version_3_four_arm_matrix_on_the_final_reserved_centers",
+  "registration_id": "sensorimotor-v1-final-access-v3",
+  "amendments": {
+    "v2": {
+      "registration": "registration_v1.json",
+      "sha256": "9fb28868f901575d4e881d664415e85b7d8861eebe168d2c99392679e9f3044e",
+      "when": "after the final corpus was constructed, validated and collected (three sessions) and before any checkpoint produced a final reading (every evaluation attempt failed at the evaluator's corpus-identity gate, producing no outcome)",
+      "reasons": [
+        "E1: scripts/collect_po_developer.py compared the witness contract dict with the manifest's serialized treatment (which omits reveal_at_decision when False) and refused every new collection; fixed to compare contracts (tests/test_collect_po_developer.py, 31 passed).",
+        "E4: scripts/evaluate_po_policy.py refused any corpus the checkpoint was not trained on; the registered final set needs an explicit --allow-foreign-corpus request, which skips only the training-corpus identity and recomputed-moments checks, keeps the checkpoint's training moments, records both dataset hashes in the report and still refuses the test split (tests/test_po_policy.py, 25 passed).",
+        "Sessions a / b / c failed at the collector; a2 / b2 / c2 rebuilt the corpus with the collector fix and failed at the evaluator gate; evaluation-only sessions d / e / f score the final corpus downloaded from the hub (uploaded by a2) with the amended evaluator."
+      ],
+      "nothing_else_changes": "centers, roots, cue code, treatments, checkpoints, readings and the decision rule are those of version 1"
+    },
+    "v3": {
+      "registration": "registration_v2.json",
+      "sha256": "2197d31393cf241d747f54d8f9722897cdf2577253841099135ef8b7255f2fd1",
+      "when": "before any final reading (sessions d / e failed at the hub download; no checkpoint was scored)",
+      "reasons": [
+        "E5: the checkpoint receipts pin hub commit ids; the hub history was squashed on 2026-10-04 (storage policy) so those revisions no longer resolve (404) while the snapshots are intact at the head. The evaluation sessions fetch at the head and bind every snapshot by content: the snapshot manifest's sha256 must equal the training-time receipt's manifest_sha256 and every payload must match the manifest's listed hash."
+      ],
+      "nothing_else_changes": "centers, roots, corpus, checkpoints, readings and the decision rule are those of versions 1 and 2"
+    }
+  },
+  "post_outcome_addendum": {
+    "unit_label": "T129",
+    "kind": "post_outcome_addendum",
+    "written_utc": "2026-10-04T02:45:00Z",
+    "amends_nothing": "registration_v3.json (sha256 90521a51...) stays the registration of record: final set, checkpoints, readings and the decision rule are unchanged; this addendum records an interruption and the resulting evidence path, written before the analysis read any final metric",
+    "interruption_E6": {
+      "host": "Windows Modern Standby entered 09:28:23 KST and exited 10:50:25 KST (System log: Kernel-Power 566/507)",
+      "effect": "the three WSL idle guards (one per evaluation session d2 / e2 / f2) were suspended with the host; on resume each counted the 82-minute gap as idle (its first heartbeat read after the resume failed) and released its session at 10:50:35-10:50:38 KST while the session's pipeline was still running the per-target loop; the local collection step never ran",
+      "evaluations": "the Colab CPU runtimes kept running during the standby: every one of the 15 registered targets completed and its full report (gzipped) was uploaded to the private hub under final/public-finaleval-<label>-v1/evals/ before the release (15 files listed at 11:36 KST)",
+      "guard_defect": "scripts/colab_idle_guard.py measured idle time as wall-clock since the last successful heartbeat read, so a host suspension counted as idle and a failed read right after the resume could release; fixed in public code (suspend gap excluded from idle time; release requires a successful read, or failed reads spanning the idle window of guard run time) with a regression test"
+    },
+    "evidence_path": {
+      "readings_source": "the 15 hub full reports (evaluate_po_policy.py output, status passed), downloaded at main into final_access_20261004/e_<label>/evidence-v1/hub_full_reports/ with download_note.json (gz and decompressed sha256, sizes)",
+      "binding_checks_applied_by_make_readings": [
+        "report.status == passed",
+        "report.bindings.episode_bindings.episode_manifest_sha256 == the registered final corpus hash 9cd050fd... and report.family_manifest_sha256 == the construction sessions' family-manifest hash",
+        "report.bindings.episode_bindings.foreign_corpus.training_dataset_hash == the developer corpus hash and .requested == true",
+        "report.checkpoint_config_sha256 == the registered target's config_sha256 and report.bindings.snapshot.files.config.json.sha256 == the same (checkpoint identity by content)",
+        "report.source_sha256 of evaluate_po_policy.py == the registered evaluator hash f579e91e..."
+      ],
+      "compact_reports": "not available locally (lost with the sessions); the public record's per-run figures come from the full reports' metrics blocks",
+      "sessions_table": "evaluation sessions' allocation from allocation_result.json and release from the guard's release record (guard/guard.jsonl), both CPU, 0 compute units"
+    },
+    "one_evaluation_per_checkpoint": "holds: each of the 15 checkpoints was evaluated exactly once on the final set; nothing was rerun",
+    "report_field_note_E7": "the foreign-corpus record sat under bindings.episode_bindings (the gate stored it on the episode-binding dict) and the report's normalization_recomputed_from_train flag read true although the checkpoint's own moments were used; public code now surfaces foreign_corpus at the top level of the bindings and sets the flag from it; the 15 reports of record carry the nested form"
+  },
+  "final_access_record": {
+    "path": "final_access_v1.json (T128)",
+    "sha256": "e842156946d0f42a148e32cd1bfd77929fddae94dd749bd5edb610ef8d2046c4",
+    "effect_threshold_percentage_points": 24.6,
+    "freeze": {
+      "artifact": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "identity_sha256": "09ae1adbfaedf5ae47b0485db50f87330b4e2e900be5c44fb8a6951772309845",
+      "record_sha256": "7c37332a53d79c5ee2a92ec8a69c8c2b83477a34cf3bd0cc510eb1f4faa062f7",
+      "supersedes_v2": {
+        "artifact": "sensorimotor-v1_freeze_20261001_v2.yaml",
+        "identity_sha256": "8c4f81267e0f273c2ff6b910cb26fa8c4c6e301d60c1b98081382e9fa1ca5d0a",
+        "reason": "FE2: the stage-2 recipe. Version 2's single 1,000-update cycle at lr 1e-3 left the arriving checkpoint to seed chance (T122: the between-seed spread 0.26 made every contrast unreadable and the final-access threshold 51.9 points); T123-T127 located the cause in the trajectory's visit to a low developer BC loss and found a recipe that reaches it on two of three weak parents: two further 3e-4 cycles and selection by the logged developer loss. Version 3 fixes stage 2 as three cycles (A 1e-3, B and C 3e-4) with that checkpoint rule; the source snapshot adds the offline developer-loss script; nothing else changes",
+        "affected_runs": "the version-2 matrix (T122) stands as a record and its final-access record is withdrawn; version 3 reruns the twelve arm x seed runs and the three reactive controls",
+        "evidence": [
+          {
+            "path": "docs/results/matrix_20261001.json",
+            "sha256": "50cbe0c6857296fbe48d1cb8366a8af289dea86213890c054608beb799697e0a"
+          },
+          {
+            "path": "docs/results/snapshot_stability_20261002.json",
+            "sha256": "17e03e3d45da1280d1e3a28beb62e80822990b872fb08b66f92f36104b2b1525"
+          },
+          {
+            "path": "docs/results/warm_restart_20261002.json",
+            "sha256": "2cb5e663d1fcc901ac995d0138a95130074251108c554003720fe399337531bc"
+          },
+          {
+            "path": "docs/results/dense_dev_loss_selection_20261002.json",
+            "sha256": "4fbb95aeea223f004e10c015f1d9656d691f92cba7883e0eec208e729cabc128"
+          },
+          {
+            "path": "docs/results/stage2_learning_rate_20261002.json",
+            "sha256": "4113ca94a9826f858e3f499dea93d74f65403334b402dd5e5c594cb1b0a6bce7"
+          },
+          {
+            "path": "docs/results/stage2_second_cycle_20261003.json",
+            "sha256": "0af95b5ba58e0658394c0587ed26366a4c0c30a618a323d749938ad0cd9e3b85"
+          }
+        ]
+      },
+      "plan_sha256": "bbc8b3560c3dec7cadc1d3eb8dc6a67c599be72641aaf456c67cb4adce9b419e"
+    }
+  },
+  "final_set": {
+    "center_count": 48,
+    "roots": {
+      "center_root": 360928,
+      "family_root": 360901,
+      "cue_root": 360902,
+      "split_seed": 360903,
+      "derivation": "the registered final-reserved center root (360928) is the developer center root (260928) plus 100,000; the family, cue and split roots follow the same offset from the registered developer roots (260901 / 260902 / 260903); distinct from every earlier root"
+    },
+    "cue_code": "index_symbol",
+    "treatments": "retained and conflict (the registered contracts of the developer corpus builder)",
+    "generator": "scripts/validate_po_reachability.py construct -> validate A -> validate B (fresh process, compared) -> the frozen manifest builder's binding -> scripts/collect_po_developer.py; identical to the developer corpus pipeline of T116 except the centers, the roots and the split label",
+    "split_label": "every passed final component carries the label 'train' because the frozen manifest builder requires at least one training component and the evaluator reads the train or dev split; this is a mechanical label: no model trains on the final corpus, test scoring stays off, and the evaluator is invoked with --split train on the final corpus only",
+    "failure_rule": "a center whose family fails construction or validation is recorded and excluded, never resampled; the final count is the passed count",
+    "replication": "three CPU sessions build the final corpus independently from the same roots; their family-manifest hashes must agree (deterministic generator); the first session uploads the corpus archive and the construction / validation reports to the private Hub",
+    "constructed": {
+      "first_completed_session": "c2",
+      "episode_manifest_sha256": "9cd050fddaee1be3697f6f78264fd45d6bde30c589634102ee8f19cb4bfd3483",
+      "agreement_rule": "the a2 / b2 / c2 constructions must report the same family- and episode-manifest hashes; the evaluation sessions verify the downloaded corpus against this hash before scoring",
+      "corpus_source": "the archive uploaded by session a2 to the private hub (final/public-final-a2-v1/)"
+    }
+  },
+  "center_count": 48,
+  "checkpoints": [
+    {
+      "key": "final_A00_s1211",
+      "arm": "A00",
+      "seed": 1211,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 4,
+      "developer_S": 0.9375,
+      "manifest_sha256": "e27992eff03c12c1362c40aaec59ec967409ae8a3c6523ab23e0f131ef078958",
+      "config_sha256": "14a568023e472f820fbcb3b4b4e16ebd5d9a9b96247476b16c43189bbc837d1e"
+    },
+    {
+      "key": "final_A10_s1211",
+      "arm": "A10",
+      "seed": 1211,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 2,
+      "developer_S": 0.875,
+      "manifest_sha256": "87158d0118b9cbfc0089eaf01ae54e4166bddbd1534b800d83acb422fe6c8ba1",
+      "config_sha256": "d559665c25406c66906dbb00a16cd73c72e98e5b1b7022af5b1b42ba51ff5b67"
+    },
+    {
+      "key": "final_A01_s1211",
+      "arm": "A01",
+      "seed": 1211,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 3,
+      "developer_S": 0.4688,
+      "manifest_sha256": "97e2f49b3a4fb4900d76789eb7ff63cf053c769bf8750ea7da186f852ebbad64",
+      "config_sha256": "0e808f1f74a3bcaa5219cd4dc6b8a504b47f39743d78f6dccec073d7054fea13"
+    },
+    {
+      "key": "final_A11_s1211",
+      "arm": "A11",
+      "seed": 1211,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 2,
+      "developer_S": 0.8281,
+      "manifest_sha256": "bcfb1272b07f8aadac31e1ddaa29c74e9c7dc34cd56b350c67370c38701f2a9b",
+      "config_sha256": "24c2c42a273f892aa771908711161672c247039e38f4fc2e2cc5d409f0f20f9f"
+    },
+    {
+      "key": "final_reactive_s1211",
+      "arm": "reactive",
+      "seed": 1211,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 3,
+      "developer_S": 0.0,
+      "manifest_sha256": "411e72460537f754565b8c3fa1f52c8c8da004eaec35b95788a33abfbbe98bc9",
+      "config_sha256": "4dbab5df1b1947068a0bd9475e9fc1b1303a48d6a79b802933837e5cfc83bbc7"
+    },
+    {
+      "key": "final_A00_s1212",
+      "arm": "A00",
+      "seed": 1212,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 2,
+      "developer_S": 0.7135,
+      "manifest_sha256": "f9be112788c715ce9e4de7b99389fae94998b96f0ec11caf45da2c344730a30e",
+      "config_sha256": "6dad982e39eb94c910e6567e256282fa173eaf46153c1f35f965672f7f109663"
+    },
+    {
+      "key": "final_A10_s1212",
+      "arm": "A10",
+      "seed": 1212,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 4,
+      "developer_S": 0.0,
+      "manifest_sha256": "77e1ff8d7187669b53e8e1c435416f114527cd564e9cc13b3ef86d8d3cbab806",
+      "config_sha256": "3c5961f2d14dd92d2512d3bb137951f1af634e293c87860e1ab67fc59bf696fe"
+    },
+    {
+      "key": "final_A01_s1212",
+      "arm": "A01",
+      "seed": 1212,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 4,
+      "developer_S": 0.8438,
+      "manifest_sha256": "7dd7bb476044cb8a9ef22e42666d8fbe259f4ceafed4d51ebfe5f6c9d38daa8c",
+      "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb"
+    },
+    {
+      "key": "final_A11_s1212",
+      "arm": "A11",
+      "seed": 1212,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 4,
+      "developer_S": 0.0,
+      "manifest_sha256": "97629064554d4956859381b5965b5f4a8c0e5cb9f4fd644ca6aeb6b24ad38dd5",
+      "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb"
+    },
+    {
+      "key": "final_reactive_s1212",
+      "arm": "reactive",
+      "seed": 1212,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 4,
+      "developer_S": 0.0,
+      "manifest_sha256": "8e89c14a3cee6b2137ce508873eb78768a12ba9aa36e99e5da05e62f596e3fe8",
+      "config_sha256": "02b3fb5e102435072adf35bce6550571b9691b874b88b51be3d64efb25589555"
+    },
+    {
+      "key": "final_A00_s1213",
+      "arm": "A00",
+      "seed": 1213,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 4,
+      "developer_S": 1.0,
+      "manifest_sha256": "f792c66b2993765bf0e93810020af7a1477209e5e8f1494654340f194049798c",
+      "config_sha256": "c525a3d9453492270bcbf6b2eabfced77145ec6a86317a79d540c123459e8fe7"
+    },
+    {
+      "key": "final_A10_s1213",
+      "arm": "A10",
+      "seed": 1213,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 3,
+      "developer_S": 0.5521,
+      "manifest_sha256": "29a78556bfcfcb11bb5bf9ab90f5c167882dd6a3f5c5861f6ff8a614cd17f8a3",
+      "config_sha256": "c525a3d9453492270bcbf6b2eabfced77145ec6a86317a79d540c123459e8fe7"
+    },
+    {
+      "key": "final_A01_s1213",
+      "arm": "A01",
+      "seed": 1213,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 3,
+      "developer_S": 0.9271,
+      "manifest_sha256": "78b861b910c59d396ea041d1050bd7148147ba0f9f0334c0449f533145d8ea9c",
+      "config_sha256": "1e46a5d500bf75aa506d735ac2660337e2bbf7937029d06a4d7c5b707d5ae7f9"
+    },
+    {
+      "key": "final_A11_s1213",
+      "arm": "A11",
+      "seed": 1213,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 3,
+      "developer_S": 0.2552,
+      "manifest_sha256": "88f767bc47f5567e842c6cbcf046b2518ae87b91edc5bc4a2d8e700a3e044d40",
+      "config_sha256": "1e46a5d500bf75aa506d735ac2660337e2bbf7937029d06a4d7c5b707d5ae7f9"
+    },
+    {
+      "key": "final_reactive_s1213",
+      "arm": "reactive",
+      "seed": 1213,
+      "interventions": [
+        "full"
+      ],
+      "selected_stage": 3,
+      "developer_S": 0.0,
+      "manifest_sha256": "1278b27af7db530f425c3a332538321c1a464437762b6e6e807337cb8b5163c4",
+      "config_sha256": "6642b8d02aa570b7c19de78960424a8eb3cffa873f4b18f0108ce1801a04cb73"
+    }
+  ],
+  "readings_registered": {
+    "F": "per checkpoint: the required-target first-choice rate under the full intervention on the final episodes, macro over the two treatments; per arm the mean and the seed spread",
+    "contrasts": "per seed and on the means: S10-S00, S11-S01, S01-S00, S11-S10 and the interaction I = S11 - S10 - S01 + S00, in percentage points against the frozen threshold",
+    "reactive": "the three reactive controls' final rates (at or below 0.60 keeps the no-shortcut reading on the final set)",
+    "agreement": "sign agreement between the developer and final readings of every contrast on the means"
+  },
+  "decision_rule": {
+    "interaction_detected": "|I on the means| >= threshold and the sign of I agrees on at least two of the three seeds",
+    "main_effects_only": "no interaction by the rule above, and at least one main-effect contrast on the means has |value| >= threshold with its sign agreeing on at least two seeds",
+    "no_effect_beyond_threshold": "otherwise",
+    "note": "the readings are applied as predeclared; the matrix stays admitted whatever the final result; the reactive rule is reported, not used to drop the result"
+  },
+  "decision_key": "main_effects_only",
+  "threshold_percentage_points": 24.6,
+  "readings": {
+    "F_by_run": {
+      "A00_s1211": {
+        "arm": "A00",
+        "seed": 1211,
+        "session": "d2",
+        "F": 0.9583,
+        "by_treatment": {
+          "conflict": 0.9722,
+          "retained": 0.9444
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 6,
+        "developer_S": 0.9375,
+        "seconds": 323.5
+      },
+      "A01_s1211": {
+        "arm": "A01",
+        "seed": 1211,
+        "session": "d2",
+        "F": 0.4167,
+        "by_treatment": {
+          "conflict": 0.3472,
+          "retained": 0.4861
+        },
+        "episodes": 144,
+        "wrong_first_choices": 1,
+        "deadlines": 83,
+        "developer_S": 0.4688,
+        "seconds": 454.3
+      },
+      "A10_s1211": {
+        "arm": "A10",
+        "seed": 1211,
+        "session": "d2",
+        "F": 0.9375,
+        "by_treatment": {
+          "conflict": 0.9444,
+          "retained": 0.9306
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 9,
+        "developer_S": 0.875,
+        "seconds": 353.6
+      },
+      "A11_s1211": {
+        "arm": "A11",
+        "seed": 1211,
+        "session": "d2",
+        "F": 0.7569,
+        "by_treatment": {
+          "conflict": 0.7639,
+          "retained": 0.75
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 35,
+        "developer_S": 0.8281,
+        "seconds": 372.7
+      },
+      "reactive_s1211": {
+        "arm": "reactive",
+        "seed": 1211,
+        "session": "d2",
+        "F": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 144,
+        "developer_S": 0.0,
+        "seconds": 509.4
+      },
+      "A00_s1212": {
+        "arm": "A00",
+        "seed": 1212,
+        "session": "e2",
+        "F": 0.8056,
+        "by_treatment": {
+          "conflict": 0.7639,
+          "retained": 0.8472
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 28,
+        "developer_S": 0.7135,
+        "seconds": 232.3
+      },
+      "A01_s1212": {
+        "arm": "A01",
+        "seed": 1212,
+        "session": "e2",
+        "F": 0.7639,
+        "by_treatment": {
+          "conflict": 0.8194,
+          "retained": 0.7083
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 34,
+        "developer_S": 0.8438,
+        "seconds": 257.1
+      },
+      "A10_s1212": {
+        "arm": "A10",
+        "seed": 1212,
+        "session": "e2",
+        "F": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 144,
+        "developer_S": 0.0,
+        "seconds": 380.7
+      },
+      "A11_s1212": {
+        "arm": "A11",
+        "seed": 1212,
+        "session": "e2",
+        "F": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "episodes": 144,
+        "wrong_first_choices": 39,
+        "deadlines": 105,
+        "developer_S": 0.0,
+        "seconds": 317.3
+      },
+      "reactive_s1212": {
+        "arm": "reactive",
+        "seed": 1212,
+        "session": "e2",
+        "F": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 144,
+        "developer_S": 0.0,
+        "seconds": 332.6
+      },
+      "A00_s1213": {
+        "arm": "A00",
+        "seed": 1213,
+        "session": "f2",
+        "F": 1.0,
+        "by_treatment": {
+          "conflict": 1.0,
+          "retained": 1.0
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 0,
+        "developer_S": 1.0,
+        "seconds": 235.0
+      },
+      "A01_s1213": {
+        "arm": "A01",
+        "seed": 1213,
+        "session": "f2",
+        "F": 0.8958,
+        "by_treatment": {
+          "conflict": 0.9028,
+          "retained": 0.8889
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 15,
+        "developer_S": 0.9271,
+        "seconds": 237.2
+      },
+      "A10_s1213": {
+        "arm": "A10",
+        "seed": 1213,
+        "session": "f2",
+        "F": 0.5972,
+        "by_treatment": {
+          "conflict": 0.4861,
+          "retained": 0.7083
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 58,
+        "developer_S": 0.5521,
+        "seconds": 286.2
+      },
+      "A11_s1213": {
+        "arm": "A11",
+        "seed": 1213,
+        "session": "f2",
+        "F": 0.2778,
+        "by_treatment": {
+          "conflict": 0.2917,
+          "retained": 0.2639
+        },
+        "episodes": 144,
+        "wrong_first_choices": 40,
+        "deadlines": 64,
+        "developer_S": 0.2552,
+        "seconds": 264.3
+      },
+      "reactive_s1213": {
+        "arm": "reactive",
+        "seed": 1213,
+        "session": "f2",
+        "F": 0.0,
+        "by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "episodes": 144,
+        "wrong_first_choices": 0,
+        "deadlines": 144,
+        "developer_S": 0.0,
+        "seconds": 342.9
+      }
+    },
+    "F_by_arm": {
+      "A00": {
+        "F_by_seed": {
+          "1211": 0.9583,
+          "1212": 0.8056,
+          "1213": 1.0
+        },
+        "mean": 0.9213,
+        "spread_sd": 0.0836,
+        "developer_mean": 0.8837
+      },
+      "A10": {
+        "F_by_seed": {
+          "1211": 0.9375,
+          "1212": 0.0,
+          "1213": 0.5972
+        },
+        "mean": 0.5116,
+        "spread_sd": 0.3875,
+        "developer_mean": 0.4757
+      },
+      "A01": {
+        "F_by_seed": {
+          "1211": 0.4167,
+          "1212": 0.7639,
+          "1213": 0.8958
+        },
+        "mean": 0.6921,
+        "spread_sd": 0.2021,
+        "developer_mean": 0.7466
+      },
+      "A11": {
+        "F_by_seed": {
+          "1211": 0.7569,
+          "1212": 0.0,
+          "1213": 0.2778
+        },
+        "mean": 0.3449,
+        "spread_sd": 0.3126,
+        "developer_mean": 0.3611
+      },
+      "reactive": {
+        "F_by_seed": {
+          "1211": 0.0,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "mean": 0.0,
+        "spread_sd": 0.0,
+        "developer_mean": 0.0
+      }
+    },
+    "contrasts": {
+      "predictive_S10_minus_S00": {
+        "per_seed": {
+          "1211": -0.0208,
+          "1212": -0.8056,
+          "1213": -0.4028
+        },
+        "on_means": -0.4097,
+        "percentage_points": -41.0,
+        "beyond_threshold": true,
+        "sign_agrees_on_two_seeds": true,
+        "developer_on_means": -0.408,
+        "developer_sign_agrees": true
+      },
+      "predictive_S11_minus_S01": {
+        "per_seed": {
+          "1211": 0.3402,
+          "1212": -0.7639,
+          "1213": -0.618
+        },
+        "on_means": -0.3472,
+        "percentage_points": -34.7,
+        "beyond_threshold": true,
+        "sign_agrees_on_two_seeds": true,
+        "developer_on_means": -0.3855,
+        "developer_sign_agrees": true
+      },
+      "memory_S01_minus_S00": {
+        "per_seed": {
+          "1211": -0.5416,
+          "1212": -0.0417,
+          "1213": -0.1042
+        },
+        "on_means": -0.2292,
+        "percentage_points": -22.9,
+        "beyond_threshold": false,
+        "sign_agrees_on_two_seeds": true,
+        "developer_on_means": -0.1371,
+        "developer_sign_agrees": true
+      },
+      "memory_S11_minus_S10": {
+        "per_seed": {
+          "1211": -0.1806,
+          "1212": 0.0,
+          "1213": -0.3194
+        },
+        "on_means": -0.1667,
+        "percentage_points": -16.7,
+        "beyond_threshold": false,
+        "sign_agrees_on_two_seeds": true,
+        "developer_on_means": -0.1146,
+        "developer_sign_agrees": true
+      },
+      "interaction_I": {
+        "per_seed": {
+          "1211": 0.361,
+          "1212": 0.0417,
+          "1213": -0.2152
+        },
+        "on_means": 0.0625,
+        "percentage_points": 6.2,
+        "beyond_threshold": false,
+        "sign_agrees_on_two_seeds": true,
+        "developer_on_means": 0.0225,
+        "developer_sign_agrees": true
+      }
+    },
+    "reactive": {
+      "1211": {
+        "F": 0.0,
+        "reading": "no_shortcut"
+      },
+      "1212": {
+        "F": 0.0,
+        "reading": "no_shortcut"
+      },
+      "1213": {
+        "F": 0.0,
+        "reading": "no_shortcut"
+      }
+    },
+    "replication": {
+      "family_manifest_hashes_agree": true,
+      "episode_manifest_hashes_agree": true,
+      "passed_families": {
+        "a2": 36,
+        "b2": 36,
+        "c2": 36
+      }
+    },
+    "corpora": {
+      "a2": {
+        "episode_manifest_sha256": "9cd050fddaee1be3697f6f78264fd45d6bde30c589634102ee8f19cb4bfd3483",
+        "family_manifest_sha256": "af19c319da09dc5e581a631ee3d6aeeb871603f06feff7e632a2b38a32d93833",
+        "passed_families": 36,
+        "skipped": [
+          {
+            "family_index": 1,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 2,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 4,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 9,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 13,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 17,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 20,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 22,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 24,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 29,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 36,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 41,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          }
+        ],
+        "episodes": 144,
+        "steps": {
+          "construct": 58.6,
+          "validate_a": 239.4,
+          "validate_b": 241.7,
+          "collect": 194.4
+        },
+        "hub_uploads": [
+          {
+            "path": "final/public-final-a2-v1/po_cue_index_symbol_final_20261004_v1.zip",
+            "commit_oid": "72f82077c52c21012dbfde7e149761a5ae1332dd",
+            "sha256": "875d610de716ecd95783ffd2d220363fbdd0af4851f047737b153bb8f16ec651",
+            "bytes": 11874025
+          },
+          {
+            "path": "final/public-final-a2-v1/construction_final_v1.json",
+            "commit_oid": "ce2d9d73b15811c1b3dff98839f4dc6a06d3b4af",
+            "sha256": "614c3875368b385820aae4d83ba91b0e8a8ecb7778d79f01730feeaea37c039e",
+            "bytes": 39076350
+          },
+          {
+            "path": "final/public-final-a2-v1/validation_a_final_v1.json",
+            "commit_oid": "2baa6d6e3ee0d15f07ff8fbeb2d6478c9659aba7",
+            "sha256": "ec6c0e14d21685c4fbd4ce1f133dee02a7af8c07f961ff219ef807d80f7d0413",
+            "bytes": 167815510
+          },
+          {
+            "path": "final/public-final-a2-v1/validation_b_final_v1.json",
+            "commit_oid": "3897a6c17e566edb98f80152e452a72adbbdb47d",
+            "sha256": "750b8a8028b35092146d9f9dc0c4f4e194393bae2b646caad3381a284248f69f",
+            "bytes": 167815551
+          },
+          {
+            "path": "final/public-final-a2-v1/po_families_final_v1.json",
+            "commit_oid": "e0f8834d3146c8731095d6eb73f22822ed70b6ad",
+            "sha256": "2c80693a4691d271ad06eafae3f6af330add1d081415b99bea4331bb8112f26b",
+            "bytes": 184827
+          }
+        ]
+      },
+      "b2": {
+        "episode_manifest_sha256": "9cd050fddaee1be3697f6f78264fd45d6bde30c589634102ee8f19cb4bfd3483",
+        "family_manifest_sha256": "af19c319da09dc5e581a631ee3d6aeeb871603f06feff7e632a2b38a32d93833",
+        "passed_families": 36,
+        "skipped": [
+          {
+            "family_index": 1,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 2,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 4,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 9,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 13,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 17,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 20,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 22,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 24,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 29,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 36,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 41,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          }
+        ],
+        "episodes": 144,
+        "steps": {
+          "construct": 74.4,
+          "validate_a": 305.8,
+          "validate_b": 307.8,
+          "collect": 242.5
+        },
+        "hub_uploads": []
+      },
+      "c2": {
+        "episode_manifest_sha256": "9cd050fddaee1be3697f6f78264fd45d6bde30c589634102ee8f19cb4bfd3483",
+        "family_manifest_sha256": "af19c319da09dc5e581a631ee3d6aeeb871603f06feff7e632a2b38a32d93833",
+        "passed_families": 36,
+        "skipped": [
+          {
+            "family_index": 1,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 2,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 4,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 9,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 13,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 17,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 20,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 22,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 24,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 29,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 36,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          },
+          {
+            "family_index": 41,
+            "stage": "construction",
+            "error": {
+              "type": "ValueError",
+              "message": "candidate initial state changed during native reset"
+            }
+          }
+        ],
+        "episodes": 144,
+        "steps": {
+          "construct": 58.0,
+          "validate_a": 242.8,
+          "validate_b": 249.2,
+          "collect": 195.1
+        },
+        "hub_uploads": []
+      }
+    },
+    "report_bindings": {
+      "final_A00_s1211": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "e5c7735e99e86293a5b152846c5c707b161ee35009a0fa5c90793365ff2ba5f0",
+        "full_sha256": "c1d2ffe5a10420e790335d2c343d4ee170bd152850e6ac01594db553b0696039",
+        "hub_path": "final/public-finaleval-d2-v1/evals/final_A00_s1211.json.gz"
+      },
+      "final_A01_s1211": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "cc6783b1c995b35c6550a3c285b8df0bf5b1374ceded2c1f50d1940f63a761df",
+        "full_sha256": "70c11ef9432d2f2b44202d5c9343c6f999985a7fc3b92440050a49af399b6fbd",
+        "hub_path": "final/public-finaleval-d2-v1/evals/final_A01_s1211.json.gz"
+      },
+      "final_A10_s1211": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "fa1cb23765539eaba1c368ac525ad98c245e4bb7ee2fb3cf1230f4fb886a1ac1",
+        "full_sha256": "ce6afe5d379ce5b321cc15b5084e5f10c885b177841962b006d83b32748737d8",
+        "hub_path": "final/public-finaleval-d2-v1/evals/final_A10_s1211.json.gz"
+      },
+      "final_A11_s1211": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "6e2b59a0dc908dfb22baea2d96463513dafa5a1fd0f8e2cf100c5f908c2df5a4",
+        "full_sha256": "40ba6621734c92d77a482e5fe766a27950da08154f65c198311606e70457b5c6",
+        "hub_path": "final/public-finaleval-d2-v1/evals/final_A11_s1211.json.gz"
+      },
+      "final_reactive_s1211": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "025b8da084dd36470dd07866ce35eed97361cf12c84a9bfe315c433c33f9eac0",
+        "full_sha256": "b1a2d142dab1fd9452f6971c23785a453658106002a1838b13bf9aa09364c2f4",
+        "hub_path": "final/public-finaleval-d2-v1/evals/final_reactive_s1211.json.gz"
+      },
+      "final_A00_s1212": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "7addd1e3ba37619eba59d95ba42f13e2b56ec05f6622f30c30ca35f8f4c4c372",
+        "full_sha256": "1e976ae192fa3bac57b6f6626d94c050ee5e2eb0268e548bf0a887243ba2573f",
+        "hub_path": "final/public-finaleval-e2-v1/evals/final_A00_s1212.json.gz"
+      },
+      "final_A01_s1212": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "e23ca38c2a95ab2fad8f50b13270063802fb35ebe4f8613de8ed0b23915e772e",
+        "full_sha256": "f46fb9d50a735b91a97aad5f67a51f2c097a99fcc58153d576e5d4d40d0423c2",
+        "hub_path": "final/public-finaleval-e2-v1/evals/final_A01_s1212.json.gz"
+      },
+      "final_A10_s1212": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "cbdee470140249d4a932d31bffd9a91ae6fe889250547145ed6556a46b362bd4",
+        "full_sha256": "040210ede1ed69b7f36ccf067025dad28f24eff7b6aa94fb3cebe629c23b9cf9",
+        "hub_path": "final/public-finaleval-e2-v1/evals/final_A10_s1212.json.gz"
+      },
+      "final_A11_s1212": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "0917c2d0471025bd730bfccef017251ce44c0ed0eefd9e09d4c2b3c7d9cbc33e",
+        "full_sha256": "8b88919a875688e26022ca2d8c1130d2d6009b3d908001c14a8fafbe3f0c54e4",
+        "hub_path": "final/public-finaleval-e2-v1/evals/final_A11_s1212.json.gz"
+      },
+      "final_reactive_s1212": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "4ea25f1f5406658147bb0049677a89c42682f35c5948fd6a68e06b0b667d55ef",
+        "full_sha256": "3f95bc8eb515439e33afebf52dc52413be4d51e2beae5d5011d4b278c2211216",
+        "hub_path": "final/public-finaleval-e2-v1/evals/final_reactive_s1212.json.gz"
+      },
+      "final_A00_s1213": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "d3b05ae0574a327e404a819588a43abcd6466db666692ac72763b0a984df0b6d",
+        "full_sha256": "a53f4dc5377653a86f2c819941652e32b1362f1c80f2dda2f9d0f07bbd71a4ac",
+        "hub_path": "final/public-finaleval-f2-v1/evals/final_A00_s1213.json.gz"
+      },
+      "final_A01_s1213": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "715605144ac0a2bb06facc5dfd91fa0cbc5439714ec10c15fadd1a7085eea087",
+        "full_sha256": "211b80bb27d569181b62f3e11fd804fe78e2082ad76cebac4d09122519ff0e3e",
+        "hub_path": "final/public-finaleval-f2-v1/evals/final_A01_s1213.json.gz"
+      },
+      "final_A10_s1213": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "ff4ac470115b755471c627b1d8173c189702dbc739ea59d3a2aa23c35a22ebb1",
+        "full_sha256": "473a849571dcf9aad7f21681fbdeca9458ca5df0c50001a730e62fa332ecbf4b",
+        "hub_path": "final/public-finaleval-f2-v1/evals/final_A10_s1213.json.gz"
+      },
+      "final_A11_s1213": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "56450d0880d8582b946839b74a2ede6d5d5ef575ca2d745b93f55b0cf545f755",
+        "full_sha256": "d2c0d6ce6e2081f7b2f706cc9dc2279c39463e83ea455ad55c96f82cf72cf07d",
+        "hub_path": "final/public-finaleval-f2-v1/evals/final_A11_s1213.json.gz"
+      },
+      "final_reactive_s1213": {
+        "status_passed": true,
+        "final_corpus_episode_hash": true,
+        "final_corpus_family_hash": true,
+        "foreign_corpus_requested_from_developer_corpus": true,
+        "checkpoint_config_matches_registration": true,
+        "evaluator_matches_registration": true,
+        "split_train_full_only": true,
+        "gz_sha256": "53df8f8e7c989e877e3dbec8965058d406a445e5cd6926347b330b3aa026d030",
+        "full_sha256": "c3190049b83f181e6c3ba7dec3e68e301143a22262eb14fbbaefa3c28e44f27f",
+        "hub_path": "final/public-finaleval-f2-v1/evals/final_reactive_s1213.json.gz"
+      }
+    },
+    "evidence_path": "hub full reports (registration_addendum_v1.json, E6)"
+  },
+  "note": "F = the required-target first-choice rate under the full intervention on the final-reserved episodes, macro over the two treatments, one evaluation per checkpoint (sessions d2 / e2 / f2 on the hub corpus built by a2 and replicated by b2 / c2); contrasts in rate units with percentage points alongside; the final set carries the train split label by the builder constraint and nothing trained on it",
+  "sessions": [
+    {
+      "label": "a2",
+      "role": "construction",
+      "accelerator": "CPU",
+      "hours": 0.455,
+      "compute_units": 0.0,
+      "targets": 0,
+      "corpus_steps_seconds": {
+        "construct": 58.6,
+        "validate_a": 239.4,
+        "validate_b": 241.7,
+        "collect": 194.4
+      },
+      "hub_uploads": [
+        "final/public-final-a2-v1/po_cue_index_symbol_final_20261004_v1.zip",
+        "final/public-final-a2-v1/construction_final_v1.json",
+        "final/public-final-a2-v1/validation_a_final_v1.json",
+        "final/public-final-a2-v1/validation_b_final_v1.json",
+        "final/public-final-a2-v1/po_families_final_v1.json"
+      ]
+    },
+    {
+      "label": "b2",
+      "role": "construction",
+      "accelerator": "CPU",
+      "hours": 0.658,
+      "compute_units": 0.0,
+      "targets": 0,
+      "corpus_steps_seconds": {
+        "construct": 74.4,
+        "validate_a": 305.8,
+        "validate_b": 307.8,
+        "collect": 242.5
+      },
+      "hub_uploads": []
+    },
+    {
+      "label": "c2",
+      "role": "construction",
+      "accelerator": "CPU",
+      "hours": 0.462,
+      "compute_units": 0.0,
+      "targets": 0,
+      "corpus_steps_seconds": {
+        "construct": 58.0,
+        "validate_a": 242.8,
+        "validate_b": 249.2,
+        "collect": 195.1
+      },
+      "hub_uploads": []
+    },
+    {
+      "label": "d2",
+      "role": "evaluation",
+      "accelerator": "CPU",
+      "hours": 1.561,
+      "compute_units": 0.0,
+      "targets": 5,
+      "released_by": "idle guard after the host standby (E6)",
+      "hub_uploads": [
+        "final/public-finaleval-d2-v1/evals/final_A00_s1211.json.gz",
+        "final/public-finaleval-d2-v1/evals/final_A10_s1211.json.gz",
+        "final/public-finaleval-d2-v1/evals/final_A01_s1211.json.gz",
+        "final/public-finaleval-d2-v1/evals/final_A11_s1211.json.gz",
+        "final/public-finaleval-d2-v1/evals/final_reactive_s1211.json.gz"
+      ]
+    },
+    {
+      "label": "e2",
+      "role": "evaluation",
+      "accelerator": "CPU",
+      "hours": 1.552,
+      "compute_units": 0.0,
+      "targets": 5,
+      "released_by": "idle guard after the host standby (E6)",
+      "hub_uploads": [
+        "final/public-finaleval-e2-v1/evals/final_A00_s1212.json.gz",
+        "final/public-finaleval-e2-v1/evals/final_A10_s1212.json.gz",
+        "final/public-finaleval-e2-v1/evals/final_A01_s1212.json.gz",
+        "final/public-finaleval-e2-v1/evals/final_A11_s1212.json.gz",
+        "final/public-finaleval-e2-v1/evals/final_reactive_s1212.json.gz"
+      ]
+    },
+    {
+      "label": "f2",
+      "role": "evaluation",
+      "accelerator": "CPU",
+      "hours": 1.544,
+      "compute_units": 0.0,
+      "targets": 5,
+      "released_by": "idle guard after the host standby (E6)",
+      "hub_uploads": [
+        "final/public-finaleval-f2-v1/evals/final_A00_s1213.json.gz",
+        "final/public-finaleval-f2-v1/evals/final_A10_s1213.json.gz",
+        "final/public-finaleval-f2-v1/evals/final_A01_s1213.json.gz",
+        "final/public-finaleval-f2-v1/evals/final_A11_s1213.json.gz",
+        "final/public-finaleval-f2-v1/evals/final_reactive_s1213.json.gz"
+      ]
+    }
+  ],
+  "verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "registration_preceded_sessions": true,
+      "every_session_pipeline_hash_matches_its_registration": true,
+      "collections_complete_before_release": true,
+      "every_target_completed_once": true,
+      "corpus_replicated_across_sessions": true,
+      "evaluator_of_record_matches_registration": true,
+      "final_access_record_unchanged": true,
+      "evaluation_reports_bound_by_content": true
+    },
+    "registration_sha256": "90521a5182c65932823b45bd7eb3d3f7e5cd7aef4354ffd09f37c670e8814b3e",
+    "evaluator_edited_after_outcomes": "E7: the foreign-corpus record is surfaced at the top level of the report bindings and normalization_recomputed_from_train follows it; the 15 reports of record were produced by the registered evaluator (hash checked per report)"
+  },
+  "reference_results": [
+    "matrix_v3_20261003.json",
+    "freeze_20261001_v3.json",
+    "matrix_20261001.json",
+    "po_cue_index_symbol_corpus_20260930.json"
+  ],
+  "boundaries": [
+    "One evaluation per checkpoint on the final-reserved set; the final episodes were generated, validated and scored only in this unit; the matrix stays admitted whatever the final result; with three seeds the seed spread is descriptive.",
+    "The final corpus archive, the construction / validation reports and the full evaluation reports are on the private hub (see the session uploads)."
+  ]
+}

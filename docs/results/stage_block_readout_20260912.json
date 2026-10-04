@@ -1,0 +1,991 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-12",
+  "scope": "registered_cpu_stage_wise_block_and_agent_readout_on_native_pusht_renders",
+  "run_id": "stage-block-readout-v1",
+  "status": "measured",
+  "overall_decision": "block_absent_from_visual_tokens_encoder_is_the_lever",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../training/latent_information_diagnostics.md",
+  "hypothesis": "The position-target embeddings and the SIGReg-0.9 position-target embedding carry no more linearly decodable block position than random features (about 60 canvas units against a mean predictor of 122), while the native renders show the block plainly. Either the visual tokens already lack the block (the encoder discards it) or the tokens carry it and the pool, projector or fusion discard it. The stage at which the block residual first rises to the random-feature level names the next single change.",
+  "task": {
+    "frames": 900,
+    "readout_seed_base": 8000,
+    "rng_seed": 20260913,
+    "torch_seed": 4217,
+    "threads": 6,
+    "lambdas": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "stages": [
+      "tokens_per_patch (144 patches x 192 = 27,648 features, dual ridge)",
+      "tokens_mean (192)",
+      "pooled (192, flatten pool output)",
+      "embedding (192, projector, evaluation-mode standardization)",
+      "fused (192, RMSNorm per modality then sum; true proprioception, zero previous action)",
+      "belief (192, causal backbone on the single frame)"
+    ],
+    "probe": "ridge on standardized features, held-out third, strength selected as the best of the sweep on the held-out set and reported in full (an optimistic selection applied identically to every stage and checkpoint)",
+    "environment": "stable-worldmodel 0.0.6 PushT via make_pusht, resolution 96, native reset renders with the fixed goal T"
+  },
+  "predeclared_reading": [
+    "Primary: for each trained checkpoint, the block readout residual at each stage against the mean predictor (about 122 canvas units) and against the untrained checkpoint at the same stage. Block content is read as present at a stage if the residual is below 30 canvas units (a quarter of the mean predictor and comparable to the agent residual of the embedding stage in earlier probes). The loss stage is the first stage whose residual exceeds twice the token-stage (per-patch) residual.",
+    "Readings: tokens present and pooled or embedding absent -> the flatten pool and projector are the next single change; tokens absent -> the visual encoder is; present through the embedding but absent at the fused input or belief -> the fusion sum is.",
+    "Secondary: the agent residual at each stage as a control that the probe works at every stage, the dimensions and feature spread, and the untrained checkpoint's stage profile as the random-feature baseline.",
+    "Either outcome is reported as measured; no gate is declared; nothing is relabelled."
+  ],
+  "snapshots": {
+    "untrained_seed1211_step0": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-v1/step_00000000",
+      "commit_oid": "5f8879c8bebc85a3e7d0479c1ba7a18f7523177b",
+      "model_safetensors_sha256": "499a8d52cc501943b91fb16f236ee34c87ce6aac3a19955e62db9997b6fc3d3c",
+      "step": 0,
+      "training_seed": 1211,
+      "sigreg_weight": 0.09,
+      "proprio_weight": 1.0
+    },
+    "proprio_seed1211_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-v1/step_00001000",
+      "commit_oid": "22638780c1e549115255abf653ee918e63ae1074",
+      "model_safetensors_sha256": "a6983dc66e812508db994b240aeacea22ab5e7db444bd93b9a0f6d90602889b8",
+      "step": 1000,
+      "training_seed": 1211,
+      "sigreg_weight": 0.09,
+      "proprio_weight": 1.0
+    },
+    "proprio_seed1212_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-seed1212-v1/step_00001000",
+      "commit_oid": "7830184a3dafd0af77019d901c347f5c894ae805",
+      "model_safetensors_sha256": "e9aac3c2cfbdb00715b0b76ef09e1b54799d3ac2b2b16483f3f48fc6d7007abc",
+      "step": 1000,
+      "training_seed": 1212,
+      "sigreg_weight": 0.09,
+      "proprio_weight": 1.0
+    },
+    "propsig_seed1211_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-propsig-v1/step_00001000",
+      "commit_oid": "4441335fdecd8b5bf2950d4595d68851e939551f",
+      "model_safetensors_sha256": "79124f456c14029c2bfc6ebc1e7f4c8d50924bd5a7c8ca0f9334478c3b83f180",
+      "step": 1000,
+      "training_seed": 1211,
+      "sigreg_weight": 0.9,
+      "proprio_weight": 1.0
+    }
+  },
+  "hf_repo": "private-checkpoint-store",
+  "native_source": {
+    "package": "stable-worldmodel",
+    "version": "0.0.6",
+    "verified_source_sha256": {
+      "stable_worldmodel/envs/pusht/env.py": "d8d0de35aaab5b846db4e79b0fbfd6b17375178cce40a25df5301c8030ca6d68",
+      "stable_worldmodel/spaces.py": "1c4346e3498c70ef0f4ea3f8320687e52fd601d973907703bdcc5f90bf09b220",
+      "stable_worldmodel/envs/utils.py": "38314dcabc556c954d64b1c2a1b558e32b48a0db092657dd745dcb960c9cf6f0",
+      "stable_worldmodel/policy.py": "37a55735dd169f5200c79b61b760664deb996e3704d416831a3dea12102b9e7a",
+      "stable_worldmodel/solver/cem.py": "d88c86dcd1bd1e6d89221ac22079a3efe296cc7566532de0d36605e2f1536050"
+    },
+    "complete_environment_lock": false
+  },
+  "torch": "2.11.0+cpu",
+  "mean_predictor_rms_canvas": {
+    "agent": 161.25793061721018,
+    "block": 122.08430417336308
+  },
+  "results": {
+    "untrained_seed1211_step0": {
+      "tokens_per_patch": {
+        "dimension": 27648,
+        "feature_std_mean": 0.034423390032652705,
+        "agent_rms_by_lambda": {
+          "0.001": 160.73160659599708,
+          "0.01": 160.73159462657281,
+          "0.1": 160.73147493749565,
+          "1": 160.7302785630578,
+          "10": 160.71836619719687,
+          "100": 160.6041372087615,
+          "1000": 159.7875404218545,
+          "10000": 157.23199770983177
+        },
+        "agent_best_rms": 157.23199770983177,
+        "agent_best_lambda": "10000",
+        "block_rms_by_lambda": {
+          "0.001": 54.45210475678443,
+          "0.01": 54.45207853354836,
+          "0.1": 54.451816309993745,
+          "1": 54.44919495472462,
+          "10": 54.423069102566174,
+          "100": 54.17026609630845,
+          "1000": 52.262346780435195,
+          "10000": 47.595832877726394
+        },
+        "block_best_rms": 47.595832877726394,
+        "block_best_lambda": "10000"
+      },
+      "tokens_mean": {
+        "dimension": 192,
+        "feature_std_mean": 0.0034807051841188076,
+        "agent_rms_by_lambda": {
+          "0.001": 201.24908837689804,
+          "0.01": 200.7755116052857,
+          "0.1": 197.28735461307346,
+          "1": 187.48599933834595,
+          "10": 177.78929238896444,
+          "100": 170.22267791706517,
+          "1000": 164.37400077813166,
+          "10000": 161.6042950710779
+        },
+        "agent_best_rms": 161.6042950710779,
+        "agent_best_lambda": "10000",
+        "block_rms_by_lambda": {
+          "0.001": 110.43707026559551,
+          "0.01": 110.22961950861537,
+          "0.1": 108.94319469180523,
+          "1": 108.24937768223948,
+          "10": 112.94962486840113,
+          "100": 117.72897942271464,
+          "1000": 119.2522528925707,
+          "10000": 120.30099070780784
+        },
+        "block_best_rms": 108.24937768223948,
+        "block_best_lambda": "1"
+      },
+      "pooled": {
+        "dimension": 192,
+        "feature_std_mean": 0.024583994670515513,
+        "agent_rms_by_lambda": {
+          "0.001": 184.36623237553613,
+          "0.01": 184.36194495928999,
+          "0.1": 184.31914589040753,
+          "1": 183.89853247842845,
+          "10": 180.3186087359179,
+          "100": 167.27782119307125,
+          "1000": 160.13912263448503,
+          "10000": 160.52288391981332
+        },
+        "agent_best_rms": 160.13912263448503,
+        "agent_best_lambda": "1000",
+        "block_rms_by_lambda": {
+          "0.001": 64.3711516080741,
+          "0.01": 64.36998424222757,
+          "0.1": 64.35833003101231,
+          "1": 64.24369808639601,
+          "10": 63.259414578951905,
+          "100": 59.459925112815164,
+          "1000": 61.61348930445703,
+          "10000": 94.33385841123352
+        },
+        "block_best_rms": 59.459925112815164,
+        "block_best_lambda": "100"
+      },
+      "embedding": {
+        "dimension": 192,
+        "feature_std_mean": 0.015719236129022974,
+        "agent_rms_by_lambda": {
+          "0.001": 187.0298616091827,
+          "0.01": 186.6784104131006,
+          "0.1": 184.60114224321234,
+          "1": 180.11142781302914,
+          "10": 171.6624686237712,
+          "100": 163.4571077329999,
+          "1000": 159.6210955469415,
+          "10000": 160.2306394005867
+        },
+        "agent_best_rms": 159.6210955469415,
+        "agent_best_lambda": "1000",
+        "block_rms_by_lambda": {
+          "0.001": 64.76171985934604,
+          "0.01": 64.68718097862396,
+          "0.1": 64.25670513975986,
+          "1": 63.55143110108243,
+          "10": 62.22533543506748,
+          "100": 60.63245714882296,
+          "1000": 66.30007578179747,
+          "10000": 94.73194812124818
+        },
+        "block_best_rms": 60.63245714882296,
+        "block_best_lambda": "100"
+      },
+      "fused": {
+        "dimension": 192,
+        "feature_std_mean": 0.49109954032173,
+        "agent_rms_by_lambda": {
+          "0.001": 15.546791969868488,
+          "0.01": 15.486809004528338,
+          "0.1": 15.10283409800294,
+          "1": 14.125578912366036,
+          "10": 13.594546834019216,
+          "100": 13.573152828891562,
+          "1000": 13.853403677897932,
+          "10000": 28.34685955505979
+        },
+        "agent_best_rms": 13.573152828891562,
+        "agent_best_lambda": "100",
+        "block_rms_by_lambda": {
+          "0.001": 62.83490906813293,
+          "0.01": 62.72870054306364,
+          "0.1": 61.72910567313395,
+          "1": 59.68187736346295,
+          "10": 65.28941380940141,
+          "100": 95.08867252401637,
+          "1000": 117.96667992853644,
+          "10000": 121.81508944897243
+        },
+        "block_best_rms": 59.68187736346295,
+        "block_best_lambda": "1"
+      },
+      "belief": {
+        "dimension": 192,
+        "feature_std_mean": 0.36137631257818453,
+        "agent_rms_by_lambda": {
+          "0.001": 6.316519120100868,
+          "0.01": 6.29207188922904,
+          "0.1": 6.187549648965416,
+          "1": 6.555163776247116,
+          "10": 8.821596278964885,
+          "100": 12.300123978335527,
+          "1000": 13.93453278448409,
+          "10000": 28.776133621310244
+        },
+        "agent_best_rms": 6.187549648965416,
+        "agent_best_lambda": "0.1",
+        "block_rms_by_lambda": {
+          "0.001": 66.08877316785033,
+          "0.01": 65.79575267987644,
+          "0.1": 63.95974960838069,
+          "1": 61.096390113540515,
+          "10": 66.3691977126321,
+          "100": 93.48936958216412,
+          "1000": 117.2986143610977,
+          "10000": 121.75388109420456
+        },
+        "block_best_rms": 61.096390113540515,
+        "block_best_lambda": "1"
+      }
+    },
+    "proprio_seed1211_step1000": {
+      "tokens_per_patch": {
+        "dimension": 27648,
+        "feature_std_mean": 0.3343655083358654,
+        "agent_rms_by_lambda": {
+          "0.001": 21.702420552979188,
+          "0.01": 21.702421327135163,
+          "0.1": 21.702429088319843,
+          "1": 21.702508658343962,
+          "10": 21.703495894093166,
+          "100": 21.729061598809565,
+          "1000": 22.516438870061364,
+          "10000": 32.93649625072544
+        },
+        "agent_best_rms": 21.702420552979188,
+        "agent_best_lambda": "0.001",
+        "block_rms_by_lambda": {
+          "0.001": 64.87331921154045,
+          "0.01": 64.87307826170228,
+          "0.1": 64.87066915579348,
+          "1": 64.84661727166042,
+          "10": 64.60994490543023,
+          "100": 62.56835073190422,
+          "1000": 54.05560556234205,
+          "10000": 47.60337401533764
+        },
+        "block_best_rms": 47.60337401533764,
+        "block_best_lambda": "10000"
+      },
+      "tokens_mean": {
+        "dimension": 192,
+        "feature_std_mean": 0.05341149640579834,
+        "agent_rms_by_lambda": {
+          "0.001": 186.62763510475787,
+          "0.01": 185.89087406194977,
+          "0.1": 181.7035000348484,
+          "1": 174.05646605099065,
+          "10": 168.07512198821837,
+          "100": 163.4884288789274,
+          "1000": 160.89461198118772,
+          "10000": 160.63273868964484
+        },
+        "agent_best_rms": 160.63273868964484,
+        "agent_best_lambda": "10000",
+        "block_rms_by_lambda": {
+          "0.001": 128.62298195822234,
+          "0.01": 128.10656463887238,
+          "0.1": 125.37853519794203,
+          "1": 121.3690792207651,
+          "10": 119.61925819424796,
+          "100": 119.35375188968308,
+          "1000": 119.86872617049276,
+          "10000": 120.79031447400266
+        },
+        "block_best_rms": 119.35375188968308,
+        "block_best_lambda": "100"
+      },
+      "pooled": {
+        "dimension": 192,
+        "feature_std_mean": 3.518701110281775,
+        "agent_rms_by_lambda": {
+          "0.001": 15.672146287425365,
+          "0.01": 15.543620659732156,
+          "0.1": 14.929228229896824,
+          "1": 14.57664156670433,
+          "10": 15.295525548671524,
+          "100": 16.93460292740231,
+          "1000": 21.575682124061245,
+          "10000": 53.024576992781185
+        },
+        "agent_best_rms": 14.57664156670433,
+        "agent_best_lambda": "1",
+        "block_rms_by_lambda": {
+          "0.001": 75.58379149317578,
+          "0.01": 74.25296469928854,
+          "0.1": 69.3812621442417,
+          "1": 72.89930514188751,
+          "10": 90.20579590587893,
+          "100": 109.32566492668697,
+          "1000": 118.37036974815823,
+          "10000": 121.3893009328264
+        },
+        "block_best_rms": 69.3812621442417,
+        "block_best_lambda": "0.1"
+      },
+      "embedding": {
+        "dimension": 192,
+        "feature_std_mean": 1.1550123243502648,
+        "agent_rms_by_lambda": {
+          "0.001": 14.078037046369193,
+          "0.01": 14.119652411140816,
+          "0.1": 14.61513101677758,
+          "1": 15.488620530757611,
+          "10": 17.77159571312249,
+          "100": 20.987200948440734,
+          "1000": 24.05880749488653,
+          "10000": 51.91421998189043
+        },
+        "agent_best_rms": 14.078037046369193,
+        "agent_best_lambda": "0.001",
+        "block_rms_by_lambda": {
+          "0.001": 72.52767197047395,
+          "0.01": 78.41388677143131,
+          "0.1": 88.03622849281285,
+          "1": 104.691471654155,
+          "10": 118.27384736005762,
+          "100": 122.01013801581932,
+          "1000": 122.3837868858044,
+          "10000": 122.10177938491995
+        },
+        "block_best_rms": 72.52767197047395,
+        "block_best_lambda": "0.001"
+      },
+      "fused": {
+        "dimension": 192,
+        "feature_std_mean": 0.5125984900247468,
+        "agent_rms_by_lambda": {
+          "0.001": 2.2814569582342537,
+          "0.01": 2.155816236375833,
+          "0.1": 2.2452692882882697,
+          "1": 2.95450135122313,
+          "10": 4.907050802820998,
+          "100": 7.224195288528896,
+          "1000": 10.610831040625666,
+          "10000": 28.02526313827196
+        },
+        "agent_best_rms": 2.155816236375833,
+        "agent_best_lambda": "0.01",
+        "block_rms_by_lambda": {
+          "0.001": 73.79060275625403,
+          "0.01": 70.26008778059568,
+          "0.1": 81.98680406076159,
+          "1": 102.90080280042542,
+          "10": 117.21968629324292,
+          "100": 121.62064213482701,
+          "1000": 122.30308249934605,
+          "10000": 122.26414950720073
+        },
+        "block_best_rms": 70.26008778059568,
+        "block_best_lambda": "0.01"
+      },
+      "belief": {
+        "dimension": 192,
+        "feature_std_mean": 0.4378617452816825,
+        "agent_rms_by_lambda": {
+          "0.001": 0.7419860843261789,
+          "0.01": 0.7455500289704934,
+          "0.1": 1.0192860103714703,
+          "1": 1.787753379613155,
+          "10": 3.013078360294087,
+          "100": 4.987802623427888,
+          "1000": 10.513895608486703,
+          "10000": 34.42880863938938
+        },
+        "agent_best_rms": 0.7419860843261789,
+        "agent_best_lambda": "0.001",
+        "block_rms_by_lambda": {
+          "0.001": 74.71205302398765,
+          "0.01": 75.39696678680961,
+          "0.1": 88.88771721102155,
+          "1": 109.39571382289968,
+          "10": 119.32387634866498,
+          "100": 121.85940915540196,
+          "1000": 122.48444887165547,
+          "10000": 122.33086642912053
+        },
+        "block_best_rms": 74.71205302398765,
+        "block_best_lambda": "0.001"
+      }
+    },
+    "proprio_seed1212_step1000": {
+      "tokens_per_patch": {
+        "dimension": 27648,
+        "feature_std_mean": 0.4520702190236843,
+        "agent_rms_by_lambda": {
+          "0.001": 22.529143840179845,
+          "0.01": 22.52912308766441,
+          "0.1": 22.5289156107499,
+          "1": 22.526845650098643,
+          "10": 22.506612079895696,
+          "100": 22.340748669687052,
+          "1000": 22.130963569125814,
+          "10000": 32.7426674339548
+        },
+        "agent_best_rms": 22.130963569125814,
+        "agent_best_lambda": "1000",
+        "block_rms_by_lambda": {
+          "0.001": 71.62463726251113,
+          "0.01": 71.62415583689194,
+          "0.1": 71.61934291055383,
+          "1": 71.57134620220535,
+          "10": 71.1042183697964,
+          "100": 67.40656701494629,
+          "1000": 55.32022028330138,
+          "10000": 44.81582800473572
+        },
+        "block_best_rms": 44.81582800473572,
+        "block_best_lambda": "10000"
+      },
+      "tokens_mean": {
+        "dimension": 192,
+        "feature_std_mean": 0.05091083344516151,
+        "agent_rms_by_lambda": {
+          "0.001": 175.02992990953453,
+          "0.01": 173.65347826228992,
+          "0.1": 167.68528298612094,
+          "1": 162.26777378935972,
+          "10": 160.69496739435948,
+          "100": 160.68805289450907,
+          "1000": 161.19580908856832,
+          "10000": 161.40294513330068
+        },
+        "agent_best_rms": 160.68805289450907,
+        "agent_best_lambda": "100",
+        "block_rms_by_lambda": {
+          "0.001": 117.57741851762074,
+          "0.01": 116.67829276896732,
+          "0.1": 113.3368148696558,
+          "1": 110.93827728426649,
+          "10": 111.48089129125424,
+          "100": 115.08964213252281,
+          "1000": 117.36164421069586,
+          "10000": 119.68606376011236
+        },
+        "block_best_rms": 110.93827728426649,
+        "block_best_lambda": "1"
+      },
+      "pooled": {
+        "dimension": 192,
+        "feature_std_mean": 4.629323915137178,
+        "agent_rms_by_lambda": {
+          "0.001": 16.33578521574377,
+          "0.01": 16.221567711098263,
+          "0.1": 15.779792500498377,
+          "1": 15.337448785821147,
+          "10": 15.562322139981232,
+          "100": 16.89956740100665,
+          "1000": 21.51371282644735,
+          "10000": 53.582157799421864
+        },
+        "agent_best_rms": 15.337448785821147,
+        "agent_best_lambda": "1",
+        "block_rms_by_lambda": {
+          "0.001": 55.57895274048088,
+          "0.01": 55.0900252633021,
+          "0.1": 53.22848437306394,
+          "1": 52.49494551283033,
+          "10": 57.707567561465396,
+          "100": 70.07602808400908,
+          "1000": 86.09301907148763,
+          "10000": 112.37747909280003
+        },
+        "block_best_rms": 52.49494551283033,
+        "block_best_lambda": "1"
+      },
+      "embedding": {
+        "dimension": 192,
+        "feature_std_mean": 1.1299023926822818,
+        "agent_rms_by_lambda": {
+          "0.001": 15.275207909481825,
+          "0.01": 14.913824887415565,
+          "0.1": 15.164987992019304,
+          "1": 15.876611050410396,
+          "10": 17.669448321683337,
+          "100": 20.90509311791581,
+          "1000": 24.2499279681472,
+          "10000": 53.39911184522331
+        },
+        "agent_best_rms": 14.913824887415565,
+        "agent_best_lambda": "0.01",
+        "block_rms_by_lambda": {
+          "0.001": 57.836907164891144,
+          "0.01": 57.37873664150598,
+          "0.1": 58.634842463662146,
+          "1": 66.25425136365124,
+          "10": 85.54959321396808,
+          "100": 112.7550822300064,
+          "1000": 120.43373229007659,
+          "10000": 121.5092511546041
+        },
+        "block_best_rms": 57.37873664150598,
+        "block_best_lambda": "0.01"
+      },
+      "fused": {
+        "dimension": 192,
+        "feature_std_mean": 0.5396921243440999,
+        "agent_rms_by_lambda": {
+          "0.001": 2.627523702421905,
+          "0.01": 2.550197939221696,
+          "0.1": 2.5931584533927174,
+          "1": 3.05267326411257,
+          "10": 4.691971711865384,
+          "100": 8.014546562871768,
+          "1000": 10.103000874607613,
+          "10000": 28.077850062228528
+        },
+        "agent_best_rms": 2.550197939221696,
+        "agent_best_lambda": "0.01",
+        "block_rms_by_lambda": {
+          "0.001": 54.84859745138924,
+          "0.01": 53.97723411907926,
+          "0.1": 54.26971810577208,
+          "1": 60.555072716085355,
+          "10": 77.66135452164484,
+          "100": 104.00899179658768,
+          "1000": 119.38904239553607,
+          "10000": 121.83343501212933
+        },
+        "block_best_rms": 53.97723411907926,
+        "block_best_lambda": "0.01"
+      },
+      "belief": {
+        "dimension": 192,
+        "feature_std_mean": 0.4456876862496084,
+        "agent_rms_by_lambda": {
+          "0.001": 1.653137003981619,
+          "0.01": 1.6174788732876393,
+          "0.1": 1.8055621032599258,
+          "1": 2.4151432157707102,
+          "10": 4.103667702118671,
+          "100": 6.680569315955751,
+          "1000": 10.721970627700944,
+          "10000": 35.41479191732506
+        },
+        "agent_best_rms": 1.6174788732876393,
+        "agent_best_lambda": "0.01",
+        "block_rms_by_lambda": {
+          "0.001": 54.615838399317994,
+          "0.01": 53.96824280838471,
+          "0.1": 55.93326042942334,
+          "1": 64.15348708459548,
+          "10": 80.41640047740002,
+          "100": 107.62436709821566,
+          "1000": 120.17629721031243,
+          "10000": 121.9989322143649
+        },
+        "block_best_rms": 53.96824280838471,
+        "block_best_lambda": "0.01"
+      }
+    },
+    "propsig_seed1211_step1000": {
+      "tokens_per_patch": {
+        "dimension": 27648,
+        "feature_std_mean": 0.3349118482021036,
+        "agent_rms_by_lambda": {
+          "0.001": 42.429405796381666,
+          "0.01": 42.42938839266692,
+          "0.1": 42.429214415025115,
+          "1": 42.42748057802921,
+          "10": 42.41072524596455,
+          "100": 42.29238844996001,
+          "1000": 42.92878808271352,
+          "10000": 59.60803312021858
+        },
+        "agent_best_rms": 42.29238844996001,
+        "agent_best_lambda": "100",
+        "block_rms_by_lambda": {
+          "0.001": 65.91673946353497,
+          "0.01": 65.91653407051206,
+          "0.1": 65.91448042196475,
+          "1": 65.89397205754744,
+          "10": 65.69165418454732,
+          "100": 63.90584316000442,
+          "1000": 55.48472553578916,
+          "10000": 45.67765701153115
+        },
+        "block_best_rms": 45.67765701153115,
+        "block_best_lambda": "10000"
+      },
+      "tokens_mean": {
+        "dimension": 192,
+        "feature_std_mean": 0.035360380269820545,
+        "agent_rms_by_lambda": {
+          "0.001": 194.373522780839,
+          "0.01": 194.23891275695306,
+          "0.1": 193.0109298058377,
+          "1": 186.25705422445006,
+          "10": 173.949962767021,
+          "100": 165.44565697090084,
+          "1000": 162.4677979594245,
+          "10000": 161.3776728890828
+        },
+        "agent_best_rms": 161.3776728890828,
+        "agent_best_lambda": "10000",
+        "block_rms_by_lambda": {
+          "0.001": 111.63766492433554,
+          "0.01": 111.5703820366375,
+          "0.1": 110.98318011708075,
+          "1": 108.63367775883528,
+          "10": 108.06673934601018,
+          "100": 111.32747614876384,
+          "1000": 114.52869965231484,
+          "10000": 118.20167368017519
+        },
+        "block_best_rms": 108.06673934601018,
+        "block_best_lambda": "10"
+      },
+      "pooled": {
+        "dimension": 192,
+        "feature_std_mean": 2.3472926723222605,
+        "agent_rms_by_lambda": {
+          "0.001": 71.65016165044922,
+          "0.01": 71.60604053574072,
+          "0.1": 71.2050855633867,
+          "1": 69.23420592847303,
+          "10": 68.97859510183459,
+          "100": 77.45882752711147,
+          "1000": 100.70681720190115,
+          "10000": 136.1603752086522
+        },
+        "agent_best_rms": 68.97859510183459,
+        "agent_best_lambda": "10",
+        "block_rms_by_lambda": {
+          "0.001": 56.68221359273022,
+          "0.01": 56.65130217917328,
+          "0.1": 56.36780653333162,
+          "1": 54.875711910057476,
+          "10": 53.53453170318499,
+          "100": 55.58499658685461,
+          "1000": 63.55958554558681,
+          "10000": 87.38420424125651
+        },
+        "block_best_rms": 53.53453170318499,
+        "block_best_lambda": "10"
+      },
+      "embedding": {
+        "dimension": 192,
+        "feature_std_mean": 0.9693115138142284,
+        "agent_rms_by_lambda": {
+          "0.001": 86.96615114373573,
+          "0.01": 86.75913847091805,
+          "0.1": 85.13099259710067,
+          "1": 80.65757649743612,
+          "10": 82.42176594775859,
+          "100": 94.57549278161675,
+          "1000": 107.84823141261852,
+          "10000": 132.3809454563683
+        },
+        "agent_best_rms": 80.65757649743612,
+        "agent_best_lambda": "1",
+        "block_rms_by_lambda": {
+          "0.001": 65.89356075357067,
+          "0.01": 65.74712595191274,
+          "0.1": 64.5490651455301,
+          "1": 60.49495477394397,
+          "10": 59.03051386171247,
+          "100": 63.72131696241995,
+          "1000": 70.00825322786356,
+          "10000": 89.30165025170844
+        },
+        "block_best_rms": 59.03051386171247,
+        "block_best_lambda": "10"
+      },
+      "fused": {
+        "dimension": 192,
+        "feature_std_mean": 0.7386619666228581,
+        "agent_rms_by_lambda": {
+          "0.001": 7.933769505375152,
+          "0.01": 7.92135416095031,
+          "0.1": 7.8146037723129504,
+          "1": 7.46886518063499,
+          "10": 8.200193541150792,
+          "100": 10.887827179240976,
+          "1000": 18.031859817663214,
+          "10000": 51.29763173456211
+        },
+        "agent_best_rms": 7.46886518063499,
+        "agent_best_lambda": "1",
+        "block_rms_by_lambda": {
+          "0.001": 52.25067446627496,
+          "0.01": 52.19987526486425,
+          "0.1": 51.763505139342634,
+          "1": 50.07567566114746,
+          "10": 49.0524427140241,
+          "100": 49.76507019632982,
+          "1000": 59.33697582540881,
+          "10000": 95.58769834769296
+        },
+        "block_best_rms": 49.0524427140241,
+        "block_best_lambda": "10"
+      },
+      "belief": {
+        "dimension": 192,
+        "feature_std_mean": 0.6687268388406934,
+        "agent_rms_by_lambda": {
+          "0.001": 10.788774909039429,
+          "0.01": 10.780283270236945,
+          "0.1": 10.702118201472416,
+          "1": 10.284232826082501,
+          "10": 10.20264657211799,
+          "100": 12.643278724066612,
+          "1000": 21.460876898211716,
+          "10000": 61.18378212295299
+        },
+        "agent_best_rms": 10.20264657211799,
+        "agent_best_lambda": "10",
+        "block_rms_by_lambda": {
+          "0.001": 55.59218253190335,
+          "0.01": 55.56660537582812,
+          "0.1": 55.327881210125355,
+          "1": 53.89169423418358,
+          "10": 51.583917147397244,
+          "100": 51.440960955508245,
+          "1000": 60.38834608668251,
+          "10000": 94.69342194310282
+        },
+        "block_best_rms": 51.440960955508245,
+        "block_best_lambda": "100"
+      }
+    }
+  },
+  "interpretation": {
+    "schema_version": 1,
+    "date": "2026-09-12",
+    "run_id": "stage-block-readout-v1",
+    "decision_key": "block_absent_from_visual_tokens_encoder_is_the_lever",
+    "mean_predictor_rms_canvas": {
+      "agent": 161.3,
+      "block": 122.1
+    },
+    "stage_table": {
+      "untrained_seed1211_step0": {
+        "tokens_per_patch": {
+          "block": 47.6,
+          "agent": 157.2,
+          "dimension": 27648
+        },
+        "tokens_mean": {
+          "block": 108.2,
+          "agent": 161.6,
+          "dimension": 192
+        },
+        "pooled": {
+          "block": 59.5,
+          "agent": 160.1,
+          "dimension": 192
+        },
+        "embedding": {
+          "block": 60.6,
+          "agent": 159.6,
+          "dimension": 192
+        },
+        "fused": {
+          "block": 59.7,
+          "agent": 13.6,
+          "dimension": 192
+        },
+        "belief": {
+          "block": 61.1,
+          "agent": 6.2,
+          "dimension": 192
+        }
+      },
+      "proprio_seed1211_step1000": {
+        "tokens_per_patch": {
+          "block": 47.6,
+          "agent": 21.7,
+          "dimension": 27648
+        },
+        "tokens_mean": {
+          "block": 119.4,
+          "agent": 160.6,
+          "dimension": 192
+        },
+        "pooled": {
+          "block": 69.4,
+          "agent": 14.6,
+          "dimension": 192
+        },
+        "embedding": {
+          "block": 72.5,
+          "agent": 14.1,
+          "dimension": 192
+        },
+        "fused": {
+          "block": 70.3,
+          "agent": 2.2,
+          "dimension": 192
+        },
+        "belief": {
+          "block": 74.7,
+          "agent": 0.7,
+          "dimension": 192
+        }
+      },
+      "proprio_seed1212_step1000": {
+        "tokens_per_patch": {
+          "block": 44.8,
+          "agent": 22.1,
+          "dimension": 27648
+        },
+        "tokens_mean": {
+          "block": 110.9,
+          "agent": 160.7,
+          "dimension": 192
+        },
+        "pooled": {
+          "block": 52.5,
+          "agent": 15.3,
+          "dimension": 192
+        },
+        "embedding": {
+          "block": 57.4,
+          "agent": 14.9,
+          "dimension": 192
+        },
+        "fused": {
+          "block": 54.0,
+          "agent": 2.6,
+          "dimension": 192
+        },
+        "belief": {
+          "block": 54.0,
+          "agent": 1.6,
+          "dimension": 192
+        }
+      },
+      "propsig_seed1211_step1000": {
+        "tokens_per_patch": {
+          "block": 45.7,
+          "agent": 42.3,
+          "dimension": 27648
+        },
+        "tokens_mean": {
+          "block": 108.1,
+          "agent": 161.4,
+          "dimension": 192
+        },
+        "pooled": {
+          "block": 53.5,
+          "agent": 69.0,
+          "dimension": 192
+        },
+        "embedding": {
+          "block": 59.0,
+          "agent": 80.7,
+          "dimension": 192
+        },
+        "fused": {
+          "block": 49.1,
+          "agent": 7.5,
+          "dimension": 192
+        },
+        "belief": {
+          "block": 51.4,
+          "agent": 10.2,
+          "dimension": 192
+        }
+      }
+    },
+    "block_present_below_30": {
+      "proprio_seed1211_step1000": {
+        "tokens_per_patch": false,
+        "tokens_mean": false,
+        "pooled": false,
+        "embedding": false,
+        "fused": false,
+        "belief": false
+      },
+      "proprio_seed1212_step1000": {
+        "tokens_per_patch": false,
+        "tokens_mean": false,
+        "pooled": false,
+        "embedding": false,
+        "fused": false,
+        "belief": false
+      },
+      "propsig_seed1211_step1000": {
+        "tokens_per_patch": false,
+        "tokens_mean": false,
+        "pooled": false,
+        "embedding": false,
+        "fused": false,
+        "belief": false
+      }
+    },
+    "loss_stage_by_doubling_rule": {
+      "proprio_seed1211_step1000": null,
+      "proprio_seed1212_step1000": null,
+      "propsig_seed1211_step1000": null
+    },
+    "loss_stage_note": "the doubling rule is applied along the pipeline (per-patch tokens, pooled, embedding, fused, belief); the patch mean is a reference average that discards the spatial layout the flatten pool keeps",
+    "reading": [
+      "The block is absent from the visual tokens of every trained checkpoint: the per-patch token readout of the block position is 45 to 48 canvas units for the two position-target checkpoints and the SIGReg-0.9 checkpoint, exactly the 48 of the untrained encoder's random patch features, against a mean predictor of 122 and the predeclared presence threshold of 30. Training changed the tokens' block content by nothing.",
+      "The same tokens carry the agent: the per-patch readout of the agent position is 22 units for the position-target checkpoints (157 untrained) and 42 for the SIGReg-0.9 checkpoint, so the probe decodes a position when the tokens hold one; the encoder learned the quantity the objective asked for and only that.",
+      "Downstream stages add nothing and lose little: the pooled feature and embedding sit at 53 to 73 units for the block (random-feature level, 60 untrained), the fused input and belief the same, while the agent passes from the tokens through the pool and projector (14 to 15) and then enters exactly through proprioception at the fused input (2 units) for every checkpoint including the untrained one. The doubling rule finds no loss stage after the tokens because there is no block content to lose.",
+      "Predeclared reading: tokens absent, so the visual encoder is the lever. No pool, projector, fusion or regulariser change can supply a block position the tokens do not carry; the objective must require visual content beyond the agent position."
+    ],
+    "limits": [
+      "Linear probes on 900 native reset renders with the ridge strength chosen optimistically on the held-out set, identically at every stage; a nonlinear readout could decode more from the 27,648-dimensional tokens, but the untrained-equal residual of the trained tokens is the reading, not the absolute value.",
+      "The block's orientation varies across renders and is not read out here; the position readout is the registered quantity.",
+      "Native renders, not corpus frames; the agent transfer (22 units from tokens) shows the probe applies to the trained quantity."
+    ],
+    "next_step_candidates": [
+      {
+        "id": "T24",
+        "recommended": true,
+        "summary": "single-treatment pilot: an explicit pixel target on the position-target pipeline, in the form of the position target that worked: the rolled belief predicts the frame four ticks ahead through the existing pixel head (objective.pixel_weight, masked MSE on the same positions), everything else as in the explicit-position-target pilot; predeclared readings are the native block readout from the tokens and the embedding (CPU follow-up, strength-selected probe), the position and latent criteria, and pixel prediction over persistence with candidate interventions; one G4 session, seed 1211"
+      },
+      {
+        "id": "T24-alt",
+        "recommended": false,
+        "summary": "token-level visual target (per-patch four-tick prediction from the rolled belief) as the larger implementation"
+      }
+    ]
+  },
+  "provenance": {
+    "registration_sha256": "7bb6a70c9e93cd2fe4b6ca7ae01ce68b7a4548edd5c20d1678e7b16901620c7c",
+    "registration_preceded_outcomes": true,
+    "result_sha256": "9816eec06645bf69b44e234de1811150d239450bf5ca73d247113889c07bf026",
+    "script_sha256": "3d9d1be0bfb9c64bd9111bc42c30487a9ee5f41b2ec5854ce690d7faed807104",
+    "tensor_files_copied_to_workstation": true,
+    "gpu_sessions": 0
+  },
+  "boundaries": [
+    "Linear probes measure linearly decodable content only; a nonlinear readout could differ.",
+    "Native renders differ from corpus frames by the absence of video compression; the agent readout of the position-target checkpoints on native renders (14 to 17 canvas units) shows the transfer holds for the quantity that was trained.",
+    "The strength selection on the held-out set is optimistic by the same amount at every stage; comparisons across stages and checkpoints are the reading, not the absolute residuals.",
+    "Every earlier result keeps its status; this diagnostic relabels nothing and declares no gate."
+  ]
+}

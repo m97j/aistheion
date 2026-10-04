@@ -1,0 +1,1673 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-09-12",
+  "scope": "registered_cpu_latent_mpc_block_goal_evaluation_on_native_pusht",
+  "run_id": "control-eval-latent-mpc-block-v1",
+  "status": "measured",
+  "overall_decision": "trained_latent_goal_does_not_move_block_toward_goal",
+  "protocol_revision_at_close": "draft-2026-09-11.8",
+  "public_report": "../latent_control.md",
+  "extends": "latent_control_eval_20260912.json",
+  "hypothesis": "The position-goal evaluation showed the trained latent planner reaches a displaced agent position from the goal image. The embedding has effective rank about 5 and was trained with an agent-position target, so the expectation is that the latent goal carries little beyond the agent position: with the agent kept in the goal state and the block moved, the trained planner should not move the block toward its goal position better than holding still. If it does, the latent goal carries block information the position target did not ask for.",
+  "task": {
+    "environment": "stable-worldmodel 0.0.6 PushT via sensorimotor_lab.environments.pusht.make_pusht (contract swm-pusht-live-v1), resolution 96, action_mode reject, with_target True (fixed goal T as in the corpus renders)",
+    "episodes": 32,
+    "seed_base": 7000,
+    "goal_rng_seed": 20260913,
+    "policy_seed": 13,
+    "torch_seed": 4217,
+    "threads": 6,
+    "displacement": 30.0,
+    "ticks": 24,
+    "radius": 40.0,
+    "goal_definition": "native reset state (seed) with the agent kept at its start position and the block moved 30 canvas units in a random direction with its angle kept (goal block inside [110,402]^2, the contact point 60 units behind it inside the canvas, agent at least 60 units from the block and 70 from the goal block); the goal image is the native render of that state; the numeric goal state is evaluator-only except for the privileged scripted pusher",
+    "cem": {
+      "horizon": 4,
+      "candidates": 128,
+      "elites": 16,
+      "iterations": 5,
+      "action_penalty": 0.001,
+      "min_std": 0.05
+    },
+    "action_adaptation": "candidate targets are parameterised relative to the current agent position: canvas target = agent + r*radius with r in [-1,1]^2 per step (radius 40 = corpus p90 of |target-agent|), mapped to the model's absolute-target coordinates target/256-1 for the rollout; the native relative command is r*radius/100; the executed action is recorded back in model coordinates from the applied command",
+    "manifest": "lerobot-pusht-7628202a2180-first206-rgb96-v1 (developer split; corpus frames used only by the domain check)",
+    "arms": [
+      "hold",
+      "random",
+      "oracle_push (privileged scripted; feasibility reference)",
+      "latent_mpc_seed1211_step0",
+      "latent_mpc_seed1211_step1000",
+      "latent_mpc_seed1212_step0",
+      "latent_mpc_seed1212_step1000"
+    ],
+    "oracle": {
+      "contact_offset": 60.0,
+      "orbit": 85.0,
+      "step": 6.0,
+      "stop": 14.0
+    },
+    "oracle_note": "privileged scripted pusher (orbit to the contact point opposite the goal direction, creep-push, retreat inside the stop radius); crude feasibility reference tuned on eight non-registered pairs (seed base 6000, rng 20260913) before registration, reaching within 20 units in three of eight; not an optimal controller",
+    "readout_frames": 300,
+    "readout_seed_base": 8000
+  },
+  "predeclared_reading": [
+    "Primary: final block distance to the goal block position (canvas units) after 24 ticks (or at native success), paired over the 32 registered pairs. The trained planner is read as carrying block information if, on both seeds, its mean final block distance is lower than hold and lower than the untrained step-0 planner with the bootstrap 95 percent interval of the paired difference excluding zero. It is read as not carrying block information if it does not beat hold on either seed; block displacement away from the goal (final distance above the initial 30 units) is reported as disturbance.",
+    "Secondary: minimum block distance over the episode, final block angle error, the block-within-20-units-and-angle rate (native block criterion), the agent's final distance from its start (the goal keeps the agent there), and the scripted pusher as a crude feasibility reference.",
+    "Registered diagnostics: (a) native readout, held-out ridge readouts of the agent position and of the block position from embeddings of 300 native reset renders, against their mean-predictor residuals, for all four snapshots; (b) the corpus-to-native agent-position domain check and the streaming check as before.",
+    "Either outcome is reported as measured; no gate is declared by this evaluation."
+  ],
+  "snapshots": {
+    "seed1211_step0": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-v1/step_00000000",
+      "commit_oid": "5f8879c8bebc85a3e7d0479c1ba7a18f7523177b",
+      "model_safetensors_sha256": "499a8d52cc501943b91fb16f236ee34c87ce6aac3a19955e62db9997b6fc3d3c",
+      "step": 0,
+      "training_seed": 1211
+    },
+    "seed1211_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-v1/step_00001000",
+      "commit_oid": "22638780c1e549115255abf653ee918e63ae1074",
+      "model_safetensors_sha256": "a6983dc66e812508db994b240aeacea22ab5e7db444bd93b9a0f6d90602889b8",
+      "step": 1000,
+      "training_seed": 1211
+    },
+    "seed1212_step0": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-seed1212-v1/step_00000000",
+      "commit_oid": "59542a2a9fcc95ac5d6dfff329b962113b6edbd5",
+      "model_safetensors_sha256": "d4f3ec6feedc13b495d32390d5ef9a1b7b361f2dc670a2d3a9c45719e2aed47a",
+      "step": 0,
+      "training_seed": 1212
+    },
+    "seed1212_step1000": {
+      "hub_snapshot": "runs/learning-20260911/public-latent-proprio-seed1212-v1/step_00001000",
+      "commit_oid": "7830184a3dafd0af77019d901c347f5c894ae805",
+      "model_safetensors_sha256": "e9aac3c2cfbdb00715b0b76ef09e1b54799d3ac2b2b16483f3f48fc6d7007abc",
+      "step": 1000,
+      "training_seed": 1212
+    }
+  },
+  "hf_repo": "private-checkpoint-store",
+  "contract": {
+    "contract_id": "swm-pusht-live-v1",
+    "source_kind": "native_simulation",
+    "backend": "stable-worldmodel/PushT",
+    "backend_version": "0.0.6",
+    "actor_allowlist": [
+      "rgb",
+      "proprio",
+      "timestamp",
+      "episode_id",
+      "step_id"
+    ],
+    "goal_allowlist": [
+      "rgb",
+      "goal_id",
+      "provenance"
+    ],
+    "proprio_fields": [
+      "agent_x",
+      "agent_y",
+      "agent_velocity_x",
+      "agent_velocity_y"
+    ],
+    "proprio_units": [
+      "canvas_coordinate",
+      "canvas_coordinate",
+      "canvas_coordinate/s",
+      "canvas_coordinate/s"
+    ],
+    "action_space": "relative_agent_PD_target_offset",
+    "action_mode": "reject",
+    "action_scale": 100,
+    "declared_action_bounds": [
+      -1,
+      1
+    ],
+    "clipping": "none",
+    "control_dt": 0.1,
+    "physics_dt": 0.01,
+    "physics_steps_per_action": 10,
+    "action_duration_control_ticks": 1,
+    "observation_clock": "elapsed_control_time_since_post_reset_observation",
+    "reset_note": "upstream reset includes internal physics settling; clock starts afterward",
+    "horizon": 24,
+    "resolution": 96,
+    "autoreset": false,
+    "vector_slots": 1,
+    "snapshot_restore": false,
+    "partial_vector_reset_verified": false,
+    "memory_requirement_validated": false,
+    "sibling_contract_adopted": false,
+    "upstream_dataset_evaluator_reproduction": false
+  },
+  "native_source": {
+    "package": "stable-worldmodel",
+    "version": "0.0.6",
+    "verified_source_sha256": {
+      "stable_worldmodel/envs/pusht/env.py": "d8d0de35aaab5b846db4e79b0fbfd6b17375178cce40a25df5301c8030ca6d68",
+      "stable_worldmodel/spaces.py": "1c4346e3498c70ef0f4ea3f8320687e52fd601d973907703bdcc5f90bf09b220",
+      "stable_worldmodel/envs/utils.py": "38314dcabc556c954d64b1c2a1b558e32b48a0db092657dd745dcb960c9cf6f0",
+      "stable_worldmodel/policy.py": "37a55735dd169f5200c79b61b760664deb996e3704d416831a3dea12102b9e7a",
+      "stable_worldmodel/solver/cem.py": "d88c86dcd1bd1e6d89221ac22079a3efe296cc7566532de0d36605e2f1536050"
+    },
+    "complete_environment_lock": false
+  },
+  "runtime": {
+    "python": "3.10.2 (tags/v3.10.2:a58ebcc, Jan 17 2022, 14:12:15) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.11.0+cpu",
+    "stable-worldmodel": "0.0.6",
+    "gymnasium": "1.3.0",
+    "pygame": "2.6.1",
+    "pymunk": "7.3.0",
+    "numpy": "2.2.6",
+    "opencv-python": "4.10.0.84"
+  },
+  "summary": {
+    "hold": {
+      "episodes": 32,
+      "final_distance_mean": 30.048466234286426,
+      "final_distance_median": 29.999999999999993,
+      "min_distance_mean": 29.951652780062282,
+      "block_within_20_at_end_rate": 0.0,
+      "block_within_20_and_angle_at_end_rate": 0.0,
+      "block_angle_error_final_mean": 0.0008694448523988915,
+      "agent_distance_to_start_final_mean": 0.0,
+      "native_joint_success_rate": 0.0,
+      "block_displacement_mean": 0.7767583435092675,
+      "path_length_mean": 0.0,
+      "mean_act_seconds": 5.196354057564652e-06
+    },
+    "random": {
+      "episodes": 32,
+      "final_distance_mean": 30.048466234286426,
+      "final_distance_median": 29.999999999999993,
+      "min_distance_mean": 29.951652780062282,
+      "block_within_20_at_end_rate": 0.0,
+      "block_within_20_and_angle_at_end_rate": 0.0,
+      "block_angle_error_final_mean": 0.0008694448523988915,
+      "agent_distance_to_start_final_mean": 52.74203834579814,
+      "native_joint_success_rate": 0.0,
+      "block_displacement_mean": 0.7767583435092675,
+      "path_length_mean": 225.40356957611505,
+      "mean_act_seconds": 3.313997441030854e-05
+    },
+    "oracle_push": {
+      "episodes": 32,
+      "final_distance_mean": 29.858531166097613,
+      "final_distance_median": 29.999999999999993,
+      "min_distance_mean": 23.092207286036675,
+      "block_within_20_at_end_rate": 0.3125,
+      "block_within_20_and_angle_at_end_rate": 0.3125,
+      "block_angle_error_final_mean": 0.47785665290202967,
+      "agent_distance_to_start_final_mean": 222.2127291100614,
+      "native_joint_success_rate": 0.0,
+      "block_displacement_mean": 23.01787415302531,
+      "path_length_mean": 275.73027484066847,
+      "mean_act_seconds": 0.00014522382813690154
+    },
+    "latent_mpc_seed1211_step0": {
+      "episodes": 32,
+      "final_distance_mean": 30.048466234286426,
+      "final_distance_median": 29.999999999999993,
+      "min_distance_mean": 29.951652780062282,
+      "block_within_20_at_end_rate": 0.0,
+      "block_within_20_and_angle_at_end_rate": 0.0,
+      "block_angle_error_final_mean": 0.0008694448523988915,
+      "agent_distance_to_start_final_mean": 63.9179766216213,
+      "native_joint_success_rate": 0.0,
+      "block_displacement_mean": 0.7767583435092675,
+      "path_length_mean": 66.48118314670069,
+      "mean_act_seconds": 0.12699276601608744
+    },
+    "latent_mpc_seed1211_step1000": {
+      "episodes": 32,
+      "final_distance_mean": 30.048466234286426,
+      "final_distance_median": 29.999999999999993,
+      "min_distance_mean": 29.951652780062282,
+      "block_within_20_at_end_rate": 0.0,
+      "block_within_20_and_angle_at_end_rate": 0.0,
+      "block_angle_error_final_mean": 0.0008694448523988915,
+      "agent_distance_to_start_final_mean": 23.312156751154824,
+      "native_joint_success_rate": 0.0,
+      "block_displacement_mean": 0.7767583435092675,
+      "path_length_mean": 241.55332975722666,
+      "mean_act_seconds": 0.12561583372481286
+    },
+    "latent_mpc_seed1212_step0": {
+      "episodes": 32,
+      "final_distance_mean": 30.237801832385763,
+      "final_distance_median": 29.999999999999996,
+      "min_distance_mean": 29.95092575395106,
+      "block_within_20_at_end_rate": 0.0,
+      "block_within_20_and_angle_at_end_rate": 0.0,
+      "block_angle_error_final_mean": 0.007833363121295185,
+      "agent_distance_to_start_final_mean": 136.3174351763418,
+      "native_joint_success_rate": 0.0,
+      "block_displacement_mean": 1.5250617113723448,
+      "path_length_mean": 138.62247905430667,
+      "mean_act_seconds": 0.1264694912759599
+    },
+    "latent_mpc_seed1212_step1000": {
+      "episodes": 32,
+      "final_distance_mean": 30.048466234286426,
+      "final_distance_median": 29.999999999999993,
+      "min_distance_mean": 29.951652780062282,
+      "block_within_20_at_end_rate": 0.0,
+      "block_within_20_and_angle_at_end_rate": 0.0,
+      "block_angle_error_final_mean": 0.0008694448523988915,
+      "agent_distance_to_start_final_mean": 26.05221820624511,
+      "native_joint_success_rate": 0.0,
+      "block_displacement_mean": 0.7767583435092675,
+      "path_length_mean": 245.00056185111836,
+      "mean_act_seconds": 0.12560289934909483
+    }
+  },
+  "paired_final_distance": [
+    {
+      "arm": "latent_mpc_seed1211_step1000",
+      "control": "hold",
+      "n": 32,
+      "mean_difference_canvas": 0.0,
+      "bootstrap_95ci": [
+        0.0,
+        0.0
+      ],
+      "arm_lower_fraction": 0.0,
+      "median_difference": 0.0
+    },
+    {
+      "arm": "latent_mpc_seed1211_step1000",
+      "control": "random",
+      "n": 32,
+      "mean_difference_canvas": 0.0,
+      "bootstrap_95ci": [
+        0.0,
+        0.0
+      ],
+      "arm_lower_fraction": 0.0,
+      "median_difference": 0.0
+    },
+    {
+      "arm": "latent_mpc_seed1211_step1000",
+      "control": "latent_mpc_seed1211_step0",
+      "n": 32,
+      "mean_difference_canvas": 0.0,
+      "bootstrap_95ci": [
+        0.0,
+        0.0
+      ],
+      "arm_lower_fraction": 0.0,
+      "median_difference": 0.0
+    },
+    {
+      "arm": "latent_mpc_seed1211_step1000",
+      "control": "oracle_push",
+      "n": 32,
+      "mean_difference_canvas": 0.18993506818881434,
+      "bootstrap_95ci": [
+        -6.573132715181316,
+        6.421002106213157
+      ],
+      "arm_lower_fraction": 0.25,
+      "median_difference": 0.0
+    },
+    {
+      "arm": "latent_mpc_seed1212_step1000",
+      "control": "hold",
+      "n": 32,
+      "mean_difference_canvas": 0.0,
+      "bootstrap_95ci": [
+        0.0,
+        0.0
+      ],
+      "arm_lower_fraction": 0.0,
+      "median_difference": 0.0
+    },
+    {
+      "arm": "latent_mpc_seed1212_step1000",
+      "control": "random",
+      "n": 32,
+      "mean_difference_canvas": 0.0,
+      "bootstrap_95ci": [
+        0.0,
+        0.0
+      ],
+      "arm_lower_fraction": 0.0,
+      "median_difference": 0.0
+    },
+    {
+      "arm": "latent_mpc_seed1212_step1000",
+      "control": "latent_mpc_seed1212_step0",
+      "n": 32,
+      "mean_difference_canvas": -0.1893355980993331,
+      "bootstrap_95ci": [
+        -0.5002535456527456,
+        0.0
+      ],
+      "arm_lower_fraction": 0.0625,
+      "median_difference": 0.0
+    },
+    {
+      "arm": "latent_mpc_seed1212_step1000",
+      "control": "oracle_push",
+      "n": 32,
+      "mean_difference_canvas": 0.18993506818881434,
+      "bootstrap_95ci": [
+        -6.573132715181316,
+        6.421002106213157
+      ],
+      "arm_lower_fraction": 0.25,
+      "median_difference": 0.0
+    }
+  ],
+  "distance_by_tick_mean": {
+    "hold": [
+      29.998187209633738,
+      29.951652780062286,
+      29.97853934410082,
+      30.006524204571964,
+      30.024903277079027,
+      30.035596316679896,
+      30.04153030665115,
+      30.044753293957367,
+      30.046485495465376,
+      30.047411495082862,
+      30.047905139444364,
+      30.04816791366243,
+      30.04830768435701,
+      30.048381998583448,
+      30.048421501905747,
+      30.048442498327177,
+      30.04845365745831,
+      30.04845958809568,
+      30.048462739940746,
+      30.0484644149776,
+      30.048465305165646,
+      30.048465778249383,
+      30.048466029665832,
+      30.048466163278928,
+      30.04846623428643
+    ],
+    "random": [
+      29.998187209633738,
+      29.951652780062286,
+      29.97853934410082,
+      30.006524204571964,
+      30.024903277079027,
+      30.035596316679896,
+      30.04153030665115,
+      30.044753293957367,
+      30.046485495465376,
+      30.047411495082862,
+      30.047905139444364,
+      30.04816791366243,
+      30.04830768435701,
+      30.048381998583448,
+      30.048421501905747,
+      30.048442498327177,
+      30.04845365745831,
+      30.04845958809568,
+      30.048462739940746,
+      30.0484644149776,
+      30.048465305165646,
+      30.048465778249383,
+      30.048466029665832,
+      30.048466163278928,
+      30.04846623428643
+    ],
+    "oracle_push": [
+      29.998187209633738,
+      29.951652780062286,
+      29.97853934410082,
+      30.006346627923314,
+      29.996561305111285,
+      30.208374794858322,
+      30.818824071356566,
+      31.0530904087906,
+      30.82345222724597,
+      30.768912440488858,
+      30.688812442943302,
+      30.828170833675532,
+      30.851408080309355,
+      30.665491059786298,
+      30.35922811902153,
+      30.405905612643455,
+      30.207634461667503,
+      29.8390376405539,
+      29.350274251180753,
+      28.876266977312874,
+      28.785714819114215,
+      28.999700491377602,
+      29.31753244590579,
+      29.60586325071746,
+      29.858531166097613
+    ],
+    "latent_mpc_seed1211_step0": [
+      29.998187209633738,
+      29.951652780062286,
+      29.97853934410082,
+      30.006524204571964,
+      30.024903277079027,
+      30.035596316679896,
+      30.04153030665115,
+      30.044753293957367,
+      30.046485495465376,
+      30.047411495082862,
+      30.047905139444364,
+      30.04816791366243,
+      30.04830768435701,
+      30.048381998583448,
+      30.048421501905747,
+      30.048442498327177,
+      30.04845365745831,
+      30.04845958809568,
+      30.048462739940746,
+      30.0484644149776,
+      30.048465305165646,
+      30.048465778249383,
+      30.048466029665832,
+      30.048466163278928,
+      30.04846623428643
+    ],
+    "latent_mpc_seed1211_step1000": [
+      29.998187209633738,
+      29.951652780062286,
+      29.97853934410082,
+      30.006524204571964,
+      30.024903277079027,
+      30.035596316679896,
+      30.04153030665115,
+      30.044753293957367,
+      30.046485495465376,
+      30.047411495082862,
+      30.047905139444364,
+      30.04816791366243,
+      30.04830768435701,
+      30.048381998583448,
+      30.048421501905747,
+      30.048442498327177,
+      30.04845365745831,
+      30.04845958809568,
+      30.048462739940746,
+      30.0484644149776,
+      30.048465305165646,
+      30.048465778249383,
+      30.048466029665832,
+      30.048466163278928,
+      30.04846623428643
+    ],
+    "latent_mpc_seed1212_step0": [
+      29.998187209633738,
+      29.951652780062286,
+      29.97853934410082,
+      30.006524204571964,
+      30.024903277079027,
+      30.035596316679896,
+      30.04153030665115,
+      30.044753293957367,
+      30.046485495465376,
+      30.047411495082862,
+      30.047905139444364,
+      30.04816791366243,
+      30.05469667071211,
+      30.093394360479294,
+      30.115827939650874,
+      30.115468720861212,
+      30.11649690112261,
+      30.118382529431376,
+      30.122373264200256,
+      30.127337237154343,
+      30.13371101554145,
+      30.141649044331853,
+      30.144210475283415,
+      30.16042153347059,
+      30.237801832385763
+    ],
+    "latent_mpc_seed1212_step1000": [
+      29.998187209633738,
+      29.951652780062286,
+      29.97853934410082,
+      30.006524204571964,
+      30.024903277079027,
+      30.035596316679896,
+      30.04153030665115,
+      30.044753293957367,
+      30.046485495465376,
+      30.047411495082862,
+      30.047905139444364,
+      30.04816791366243,
+      30.04830768435701,
+      30.048381998583448,
+      30.048421501905747,
+      30.048442498327177,
+      30.04845365745831,
+      30.04845958809568,
+      30.048462739940746,
+      30.0484644149776,
+      30.048465305165646,
+      30.048465778249383,
+      30.048466029665832,
+      30.048466163278928,
+      30.04846623428643
+    ]
+  },
+  "episodes_terminated_by_native_success": {
+    "hold": 0,
+    "random": 0,
+    "oracle_push": 0,
+    "latent_mpc_seed1211_step0": 0,
+    "latent_mpc_seed1211_step1000": 0,
+    "latent_mpc_seed1212_step0": 0,
+    "latent_mpc_seed1212_step1000": 0
+  },
+  "native_readout": {
+    "seed1211_step0": {
+      "frames": 300,
+      "agent_heldout_rms_canvas": 225.73829154394846,
+      "agent_mean_predictor_rms_canvas": 161.56208217011036,
+      "block_heldout_rms_canvas": 68.5246119662815,
+      "block_mean_predictor_rms_canvas": 116.0267759824488
+    },
+    "seed1211_step1000": {
+      "frames": 300,
+      "agent_heldout_rms_canvas": 16.608824354223856,
+      "agent_mean_predictor_rms_canvas": 161.56208217011036,
+      "block_heldout_rms_canvas": 100.56635208954627,
+      "block_mean_predictor_rms_canvas": 116.0267759824488
+    },
+    "seed1212_step0": {
+      "frames": 300,
+      "agent_heldout_rms_canvas": 219.3038884130961,
+      "agent_mean_predictor_rms_canvas": 161.56208217011036,
+      "block_heldout_rms_canvas": 78.67206046379657,
+      "block_mean_predictor_rms_canvas": 116.0267759824488
+    },
+    "seed1212_step1000": {
+      "frames": 300,
+      "agent_heldout_rms_canvas": 17.57480293738193,
+      "agent_mean_predictor_rms_canvas": 161.56208217011036,
+      "block_heldout_rms_canvas": 69.943876660818,
+      "block_mean_predictor_rms_canvas": 116.0267759824488
+    }
+  },
+  "domain_check": {
+    "seed1211_step0": {
+      "corpus_frames": 917,
+      "corpus_heldout_rms_canvas": 90.25938013134552,
+      "native_frames": 64,
+      "native_rms_canvas": 214.24461270804073,
+      "corpus_mean_predictor_rms_canvas": 136.83883666992188,
+      "embedding_std_corpus": 0.014306627839761442,
+      "embedding_std_native": 0.015375203877947413,
+      "corpus_native_centroid_distance_over_corpus_spread": 0.31617539777789005
+    },
+    "seed1211_step1000": {
+      "corpus_frames": 917,
+      "corpus_heldout_rms_canvas": 13.956410477848278,
+      "native_frames": 64,
+      "native_rms_canvas": 15.959100349406652,
+      "corpus_mean_predictor_rms_canvas": 136.83883666992188,
+      "embedding_std_corpus": 1.0386108625668973,
+      "embedding_std_native": 1.1307550346668442,
+      "corpus_native_centroid_distance_over_corpus_spread": 0.214035227092781
+    },
+    "seed1212_step0": {
+      "corpus_frames": 917,
+      "corpus_heldout_rms_canvas": 92.05841164770685,
+      "native_frames": 64,
+      "native_rms_canvas": 208.01047065935828,
+      "corpus_mean_predictor_rms_canvas": 136.83883666992188,
+      "embedding_std_corpus": 0.01606351063546981,
+      "embedding_std_native": 0.017141454852044397,
+      "corpus_native_centroid_distance_over_corpus_spread": 0.35034054711504903
+    },
+    "seed1212_step1000": {
+      "corpus_frames": 917,
+      "corpus_heldout_rms_canvas": 15.144489474504622,
+      "native_frames": 64,
+      "native_rms_canvas": 17.014377415998343,
+      "corpus_mean_predictor_rms_canvas": 136.83883666992188,
+      "embedding_std_corpus": 1.0273675098788895,
+      "embedding_std_native": 1.0980396892562043,
+      "corpus_native_centroid_distance_over_corpus_spread": 0.2085501389954879
+    }
+  },
+  "streaming_check": {
+    "seed1211_step0": {
+      "ticks": 24,
+      "max_abs_belief_difference": 1.430511474609375e-06,
+      "passed": true
+    },
+    "seed1211_step1000": {
+      "ticks": 24,
+      "max_abs_belief_difference": 1.1920928955078125e-06,
+      "passed": true
+    },
+    "seed1212_step0": {
+      "ticks": 24,
+      "max_abs_belief_difference": 1.1920928955078125e-06,
+      "passed": true
+    },
+    "seed1212_step1000": {
+      "ticks": 24,
+      "max_abs_belief_difference": 1.430511474609375e-06,
+      "passed": true
+    }
+  },
+  "pairs": [
+    {
+      "index": 0,
+      "seed": 7000,
+      "start_state": [
+        82.39996392624485,
+        234.45590621628037,
+        327.4564676902461,
+        157.52791280335637,
+        3.821359667971317,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        82.39996392624485,
+        234.45590621628037,
+        334.10334932769695,
+        186.78229648337464,
+        3.821359667971317,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 1,
+      "seed": 7001,
+      "start_state": [
+        330.59121596959534,
+        299.2275868625984,
+        176.41129001340482,
+        283.7511764392234,
+        2.980370148457588,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        330.59121596959534,
+        299.2275868625984,
+        158.27875527694567,
+        307.65120120973575,
+        2.980370148457588,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 2,
+      "seed": 7002,
+      "start_state": [
+        194.50344413807164,
+        434.18532752273376,
+        280.62320809982634,
+        388.4995729212537,
+        2.1413148016330625,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        194.50344413807164,
+        434.18532752273376,
+        251.8536531364736,
+        379.9958850618232,
+        2.1413148016330625,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 3,
+      "seed": 7003,
+      "start_state": [
+        290.9366020950496,
+        294.9770081769142,
+        103.44818769041389,
+        160.3382999894394,
+        1.4062967818863585,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        290.9366020950496,
+        294.9770081769142,
+        112.58191128439468,
+        188.9140780769869,
+        1.4062967818863585,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 4,
+      "seed": 7004,
+      "start_state": [
+        356.759335749209,
+        308.9011916914251,
+        290.93606124600956,
+        167.52320779530612,
+        3.7092832450527915,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        356.759335749209,
+        308.9011916914251,
+        266.04735753942794,
+        150.7735084605124,
+        3.7092832450527915,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 5,
+      "seed": 7005,
+      "start_state": [
+        287.2932447927842,
+        321.16311165460814,
+        226.6161239411565,
+        171.8431842236368,
+        4.0808463064173734,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        287.2932447927842,
+        321.16311165460814,
+        253.78645458747215,
+        159.1241774790093,
+        4.0808463064173734,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 6,
+      "seed": 7006,
+      "start_state": [
+        284.33240777568614,
+        328.7017964793388,
+        141.6730428668732,
+        356.5961423999387,
+        3.2295088650350676,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        284.33240777568614,
+        328.7017964793388,
+        136.8416345847008,
+        386.20454482240916,
+        3.2295088650350676,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 7,
+      "seed": 7007,
+      "start_state": [
+        324.98554594404146,
+        186.6887011924103,
+        278.9772762273092,
+        326.97081778476735,
+        6.125332106203588,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        324.98554594404146,
+        186.6887011924103,
+        249.7625006961877,
+        320.15195492750263,
+        6.125332106203588,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 8,
+      "seed": 7008,
+      "start_state": [
+        246.29685401594878,
+        62.06518287268317,
+        155.33691484395027,
+        322.71515062120034,
+        2.389761232452894,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        246.29685401594878,
+        62.06518287268317,
+        142.5450295804663,
+        349.8512459815476,
+        2.389761232452894,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 9,
+      "seed": 7009,
+      "start_state": [
+        166.03840102012492,
+        177.4733139021059,
+        353.8307037345668,
+        272.14221625150424,
+        1.802424731762402,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        166.03840102012492,
+        177.4733139021059,
+        342.53441662417634,
+        244.35024083557477,
+        1.802424731762402,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 10,
+      "seed": 7010,
+      "start_state": [
+        202.7561525088975,
+        308.93938488537344,
+        360.81523164435487,
+        168.47249231580804,
+        4.060534334542113,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        202.7561525088975,
+        308.93938488537344,
+        389.5767402312754,
+        177.0033553322031,
+        4.060534334542113,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 11,
+      "seed": 7011,
+      "start_state": [
+        401.04850755394324,
+        238.18306410597754,
+        333.90037002782844,
+        366.07996374883487,
+        4.005765492304739,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        401.04850755394324,
+        238.18306410597754,
+        305.2735994726785,
+        357.1073382923255,
+        4.005765492304739,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 12,
+      "seed": 7013,
+      "start_state": [
+        372.6194564013254,
+        146.65045510935428,
+        130.45319604009822,
+        358.7104229020286,
+        0.3361829688761837,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        372.6194564013254,
+        146.65045510935428,
+        123.79240486710992,
+        329.4592030821674,
+        0.3361829688761837,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 13,
+      "seed": 7014,
+      "start_state": [
+        283.11111995606103,
+        424.8620016083135,
+        137.16263093561992,
+        291.9624277212765,
+        0.2090643921826576,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        283.11111995606103,
+        424.8620016083135,
+        113.43092369971178,
+        273.61015070535433,
+        0.2090643921826576,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 14,
+      "seed": 7015,
+      "start_state": [
+        203.2867625567148,
+        336.80210202073806,
+        332.05863490645015,
+        218.3147395332468,
+        2.6378592451852034,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        203.2867625567148,
+        336.80210202073806,
+        316.8026491571287,
+        192.48346200354453,
+        2.6378592451852034,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 15,
+      "seed": 7016,
+      "start_state": [
+        427.27459733623516,
+        412.5475536608661,
+        149.16196695542118,
+        301.4568468022302,
+        0.41999416543934043,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        427.27459733623516,
+        412.5475536608661,
+        121.11915164995166,
+        312.1152007906903,
+        0.41999416543934043,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 16,
+      "seed": 7017,
+      "start_state": [
+        112.94383779622109,
+        338.1636945916212,
+        188.39977224445903,
+        133.89553296670962,
+        4.424900889335314,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        112.94383779622109,
+        338.1636945916212,
+        162.74296090026024,
+        149.44313830155758,
+        4.424900889335314,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 17,
+      "seed": 7018,
+      "start_state": [
+        316.46450637848733,
+        448.7159680125059,
+        179.11422081058328,
+        297.662609608027,
+        4.564192637325391,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        316.46450637848733,
+        448.7159680125059,
+        155.74834852012884,
+        316.4784543168402,
+        4.564192637325391,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 18,
+      "seed": 7019,
+      "start_state": [
+        270.21864312000923,
+        57.75481409844527,
+        163.69989863330264,
+        211.22049693428266,
+        2.593538691165521,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        270.21864312000923,
+        57.75481409844527,
+        134.6958158520845,
+        203.5547822239477,
+        2.593538691165521,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 19,
+      "seed": 7020,
+      "start_state": [
+        151.04068472750504,
+        221.17938227824507,
+        236.76826764698413,
+        375.88054525772407,
+        2.996966196817296,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        151.04068472750504,
+        221.17938227824507,
+        255.84999201821935,
+        352.7312948374576,
+        2.996966196817296,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 20,
+      "seed": 7021,
+      "start_state": [
+        174.98599836274303,
+        195.0959283616103,
+        398.46230149665,
+        217.30831325092723,
+        2.439146071610619,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        174.98599836274303,
+        195.0959283616103,
+        372.42826110580523,
+        232.21565174335643,
+        2.439146071610619,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 21,
+      "seed": 7022,
+      "start_state": [
+        126.81092181835582,
+        109.42922206943071,
+        183.18376933752504,
+        297.0185002070654,
+        3.210691426903135,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        126.81092181835582,
+        109.42922206943071,
+        180.60119683987347,
+        326.9071321478949,
+        3.210691426903135,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 22,
+      "seed": 7023,
+      "start_state": [
+        57.86758671085561,
+        177.25505214537733,
+        193.03563775020064,
+        312.9140658518933,
+        1.9929092577578587,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        57.86758671085561,
+        177.25505214537733,
+        195.97819075717624,
+        342.7694067777836,
+        1.9929092577578587,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 23,
+      "seed": 7024,
+      "start_state": [
+        163.24801693407997,
+        417.0865769035439,
+        270.8141661644177,
+        243.8473292969544,
+        3.399382358631131,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        163.24801693407997,
+        417.0865769035439,
+        244.13357390678493,
+        257.56396141937955,
+        3.399382358631131,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 24,
+      "seed": 7025,
+      "start_state": [
+        145.28140768256236,
+        131.81759396534284,
+        272.50976798024783,
+        293.14526269152407,
+        1.0830995307156268,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        145.28140768256236,
+        131.81759396534284,
+        259.0793178369009,
+        319.97105268822446,
+        1.0830995307156268,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 25,
+      "seed": 7026,
+      "start_state": [
+        72.96033568111606,
+        271.11993697021364,
+        329.9855155722008,
+        386.5122554211879,
+        1.6856281692481314,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        72.96033568111606,
+        271.11993697021364,
+        331.22256579850125,
+        356.5377711597763,
+        1.6856281692481314,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 26,
+      "seed": 7027,
+      "start_state": [
+        150.66731279274705,
+        61.322876309768716,
+        158.47729606080202,
+        163.28088491541862,
+        2.189077996006594,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        150.66731279274705,
+        61.322876309768716,
+        187.44080110536615,
+        155.46325256709807,
+        2.189077996006594,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 27,
+      "seed": 7028,
+      "start_state": [
+        69.99407941975626,
+        223.5309926847234,
+        270.0927973352836,
+        219.16695531097514,
+        3.653369449282326,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        69.99407941975626,
+        223.5309926847234,
+        298.9847197509047,
+        227.2451246041833,
+        3.653369449282326,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 28,
+      "seed": 7029,
+      "start_state": [
+        437.34854381155463,
+        419.1552719038318,
+        258.8232900016933,
+        347.4317360150752,
+        3.587477155837958,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        437.34854381155463,
+        419.1552719038318,
+        242.24838659225742,
+        322.42628506997386,
+        3.587477155837958,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 29,
+      "seed": 7030,
+      "start_state": [
+        57.91799627810681,
+        261.60046075104907,
+        332.73898894137966,
+        179.27925959029602,
+        1.4993868933673602,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        57.91799627810681,
+        261.60046075104907,
+        345.1555555908786,
+        206.58912726918732,
+        1.4993868933673602,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 30,
+      "seed": 7031,
+      "start_state": [
+        156.13779315298547,
+        374.86089000462687,
+        243.96802003777682,
+        136.23116250446378,
+        3.3275856588149004,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        156.13779315298547,
+        374.86089000462687,
+        218.5516720169693,
+        120.2934947552229,
+        3.3275856588149004,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 31,
+      "seed": 7032,
+      "start_state": [
+        425.5097748358165,
+        331.62650342857063,
+        319.5998972182091,
+        116.21114710145369,
+        0.028014427526823482,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        425.5097748358165,
+        331.62650342857063,
+        299.9186649145137,
+        138.85290266518984,
+        0.028014427526823482,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "interpretation": {
+    "schema_version": 1,
+    "date": "2026-09-12",
+    "run_id": "control-eval-latent-mpc-block-v1",
+    "decision_key": "trained_latent_goal_does_not_move_block_toward_goal",
+    "extends": "control-eval-latent-mpc-v1",
+    "primary_reading": {
+      "seed1211": {
+        "final_distance_mean": 30.048466234286426,
+        "final_distance_median": 29.999999999999993,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "min_distance_mean": 29.951652780062282,
+        "block_angle_error_final_mean": 0.0008694448523988915,
+        "agent_distance_to_start_final_mean": 23.312156751154824,
+        "vs_hold": {
+          "arm": "latent_mpc_seed1211_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        "vs_random": {
+          "arm": "latent_mpc_seed1211_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        "vs_untrained_step0": {
+          "arm": "latent_mpc_seed1211_step1000",
+          "control": "latent_mpc_seed1211_step0",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        "vs_scripted_pusher": {
+          "arm": "latent_mpc_seed1211_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": 0.18993506818881434,
+          "bootstrap_95ci": [
+            -6.573132715181316,
+            6.421002106213157
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 0.0
+        }
+      },
+      "seed1212": {
+        "final_distance_mean": 30.048466234286426,
+        "final_distance_median": 29.999999999999993,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "min_distance_mean": 29.951652780062282,
+        "block_angle_error_final_mean": 0.0008694448523988915,
+        "agent_distance_to_start_final_mean": 26.05221820624511,
+        "vs_hold": {
+          "arm": "latent_mpc_seed1212_step1000",
+          "control": "hold",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        "vs_random": {
+          "arm": "latent_mpc_seed1212_step1000",
+          "control": "random",
+          "n": 32,
+          "mean_difference_canvas": 0.0,
+          "bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0,
+          "median_difference": 0.0
+        },
+        "vs_untrained_step0": {
+          "arm": "latent_mpc_seed1212_step1000",
+          "control": "latent_mpc_seed1212_step0",
+          "n": 32,
+          "mean_difference_canvas": -0.1893355980993331,
+          "bootstrap_95ci": [
+            -0.5002535456527456,
+            0.0
+          ],
+          "arm_lower_fraction": 0.0625,
+          "median_difference": 0.0
+        },
+        "vs_scripted_pusher": {
+          "arm": "latent_mpc_seed1212_step1000",
+          "control": "oracle_push",
+          "n": 32,
+          "mean_difference_canvas": 0.18993506818881434,
+          "bootstrap_95ci": [
+            -6.573132715181316,
+            6.421002106213157
+          ],
+          "arm_lower_fraction": 0.25,
+          "median_difference": 0.0
+        }
+      }
+    },
+    "controls": {
+      "hold": {
+        "final_distance_mean": 30.048466234286426,
+        "final_distance_median": 29.999999999999993,
+        "min_distance_mean": 29.951652780062282,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "agent_distance_to_start_final_mean": 0.0
+      },
+      "random": {
+        "final_distance_mean": 30.048466234286426,
+        "final_distance_median": 29.999999999999993,
+        "min_distance_mean": 29.951652780062282,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "agent_distance_to_start_final_mean": 52.74203834579814
+      },
+      "oracle_push": {
+        "final_distance_mean": 29.858531166097613,
+        "final_distance_median": 29.999999999999993,
+        "min_distance_mean": 23.092207286036675,
+        "block_within_20_at_end_rate": 0.3125,
+        "block_within_20_and_angle_at_end_rate": 0.3125,
+        "agent_distance_to_start_final_mean": 222.2127291100614
+      },
+      "latent_mpc_seed1211_step0": {
+        "final_distance_mean": 30.048466234286426,
+        "final_distance_median": 29.999999999999993,
+        "min_distance_mean": 29.951652780062282,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "agent_distance_to_start_final_mean": 63.9179766216213
+      },
+      "latent_mpc_seed1212_step0": {
+        "final_distance_mean": 30.237801832385763,
+        "final_distance_median": 29.999999999999996,
+        "min_distance_mean": 29.95092575395106,
+        "block_within_20_at_end_rate": 0.0,
+        "block_within_20_and_angle_at_end_rate": 0.0,
+        "agent_distance_to_start_final_mean": 136.3174351763418
+      }
+    },
+    "diagnostics": {
+      "native_readout": {
+        "seed1211_step0": {
+          "frames": 300,
+          "agent_heldout_rms_canvas": 225.73829154394846,
+          "agent_mean_predictor_rms_canvas": 161.56208217011036,
+          "block_heldout_rms_canvas": 68.5246119662815,
+          "block_mean_predictor_rms_canvas": 116.0267759824488
+        },
+        "seed1211_step1000": {
+          "frames": 300,
+          "agent_heldout_rms_canvas": 16.608824354223856,
+          "agent_mean_predictor_rms_canvas": 161.56208217011036,
+          "block_heldout_rms_canvas": 100.56635208954627,
+          "block_mean_predictor_rms_canvas": 116.0267759824488
+        },
+        "seed1212_step0": {
+          "frames": 300,
+          "agent_heldout_rms_canvas": 219.3038884130961,
+          "agent_mean_predictor_rms_canvas": 161.56208217011036,
+          "block_heldout_rms_canvas": 78.67206046379657,
+          "block_mean_predictor_rms_canvas": 116.0267759824488
+        },
+        "seed1212_step1000": {
+          "frames": 300,
+          "agent_heldout_rms_canvas": 17.57480293738193,
+          "agent_mean_predictor_rms_canvas": 161.56208217011036,
+          "block_heldout_rms_canvas": 69.943876660818,
+          "block_mean_predictor_rms_canvas": 116.0267759824488
+        }
+      },
+      "domain_check": {
+        "seed1211_step0": {
+          "corpus_frames": 917,
+          "corpus_heldout_rms_canvas": 90.25938013134552,
+          "native_frames": 64,
+          "native_rms_canvas": 214.24461270804073,
+          "corpus_mean_predictor_rms_canvas": 136.83883666992188,
+          "embedding_std_corpus": 0.014306627839761442,
+          "embedding_std_native": 0.015375203877947413,
+          "corpus_native_centroid_distance_over_corpus_spread": 0.31617539777789005
+        },
+        "seed1211_step1000": {
+          "corpus_frames": 917,
+          "corpus_heldout_rms_canvas": 13.956410477848278,
+          "native_frames": 64,
+          "native_rms_canvas": 15.959100349406652,
+          "corpus_mean_predictor_rms_canvas": 136.83883666992188,
+          "embedding_std_corpus": 1.0386108625668973,
+          "embedding_std_native": 1.1307550346668442,
+          "corpus_native_centroid_distance_over_corpus_spread": 0.214035227092781
+        },
+        "seed1212_step0": {
+          "corpus_frames": 917,
+          "corpus_heldout_rms_canvas": 92.05841164770685,
+          "native_frames": 64,
+          "native_rms_canvas": 208.01047065935828,
+          "corpus_mean_predictor_rms_canvas": 136.83883666992188,
+          "embedding_std_corpus": 0.01606351063546981,
+          "embedding_std_native": 0.017141454852044397,
+          "corpus_native_centroid_distance_over_corpus_spread": 0.35034054711504903
+        },
+        "seed1212_step1000": {
+          "corpus_frames": 917,
+          "corpus_heldout_rms_canvas": 15.144489474504622,
+          "native_frames": 64,
+          "native_rms_canvas": 17.014377415998343,
+          "corpus_mean_predictor_rms_canvas": 136.83883666992188,
+          "embedding_std_corpus": 1.0273675098788895,
+          "embedding_std_native": 1.0980396892562043,
+          "corpus_native_centroid_distance_over_corpus_spread": 0.2085501389954879
+        }
+      },
+      "streaming_check": {
+        "seed1211_step0": {
+          "ticks": 24,
+          "max_abs_belief_difference": 1.430511474609375e-06,
+          "passed": true
+        },
+        "seed1211_step1000": {
+          "ticks": 24,
+          "max_abs_belief_difference": 1.1920928955078125e-06,
+          "passed": true
+        },
+        "seed1212_step0": {
+          "ticks": 24,
+          "max_abs_belief_difference": 1.1920928955078125e-06,
+          "passed": true
+        },
+        "seed1212_step1000": {
+          "ticks": 24,
+          "max_abs_belief_difference": 1.430511474609375e-06,
+          "passed": true
+        }
+      },
+      "max_reset_state_deviation_canvas": 0.9321171343824375
+    },
+    "reading": [
+      "The predeclared not-carrying outcome holds on both seeds: the trained planner never moves the block (final block distance 30.0 in every episode, block displacement equal to the settling value of holding still, one episode with any contact per seed), so the paired differences against hold and against the untrained planner are exactly zero. The scripted pusher, crude as it is, brings the block within 20 units in 10 of 32 episodes and moves it in 19, so the task is feasible within the budget.",
+      "The trained planner does what the position-goal evaluation showed and nothing more: with the goal image showing the agent at its start position, it keeps the agent within about 16 canvas units of its start (median) while the untrained planners drift 70 and 136 units away; its goal cost rises from 0.03 to 0.16 to 0.20 as the agent wanders, which is the position content of the latent goal acting alone.",
+      "The native readout explains it: from 300 native reset renders the trained embeddings locate the agent at 17 to 18 canvas units (mean predictor 162) but the block only at 70 to 101 units against a mean-predictor residual of 116, no better than the untrained embeddings (69 and 79). The effective-rank-5 embedding trained with the agent-position target carries essentially no block position, so a latent goal cannot ask for block motion.",
+      "Together with the position-goal evaluation this places the checkpoint precisely: a usable action-conditioned model of the agent's own motion, blind to the object it is supposed to manipulate; the next lever is representation content, not the planner."
+    ],
+    "limits": [
+      "Developer-scale block-goal task designed here (30-unit block displacement with angle kept, agent kept, 24 ticks); not the native block-pushing benchmark and not the original LeWM evaluator.",
+      "The scripted pusher is a crude feasibility reference tuned on non-registered pairs; it bounds feasibility from below.",
+      "Episodes run 24 ticks against a 16-tick training context; the streaming belief is exact (1.4e-6) but the attention history is longer than in training, and the trained planner's goal cost drifts upward over the episode.",
+      "Two seeds, one planner configuration; the readout is a linear probe on 300 native renders (held-out third), which bounds linearly decodable block information only."
+    ],
+    "next_step_candidates": [
+      {
+        "id": "T22",
+        "recommended": true,
+        "summary": "single-treatment pilot: the explicit-position-target pipeline with the SIGReg weight raised to 0.9 (the rank lever that gave effective rank 16 to 23 in the eleventh pilot), one G4 session, seed 1211; predeclared primary readings are the native block-position readout from the step-1,000 embedding and the position/latent criteria of the position-target pilot; if the block readout improves, rerun this block-goal evaluation on the checkpoint"
+      },
+      {
+        "id": "T22-alt",
+        "recommended": false,
+        "summary": "a block-pose auxiliary target is not available from the corpus (proprioception is agent-only), so the alternative is a token-level visual target (patch-level prediction) as a separate registered pilot"
+      }
+    ]
+  },
+  "provenance": {
+    "registration_sha256": "84c47bc1f1401d43fe41637120504a4a513874d75cea7555894b6d3940e38c13",
+    "registration_preceded_outcomes": true,
+    "result_sha256": "7dd0279bbeef641d87fd950516047efb64da1d118e55b220cb100f3111a02f35",
+    "script_sha256": "6fe3a5d314ffa5430da19f50cf817b09364df0b2fd909c46ab6d069cd74587e0",
+    "project_source_sha256": {
+      "src/sensorimotor_lab/control/latent_mpc.py": "2022a0790a14ed0934fe350e6923660c50bb112fb7746b6b1b590d80d367a486",
+      "src/sensorimotor_lab/environments/pusht.py": "34fa7803ebdbbec11c696e8ffe7bc956423b12d6602e8bb53688d1692f333308",
+      "src/sensorimotor_lab/models/sensorimotor.py": "bdec3d6991d042b90f346fb85c881990bfeb24f009a9d30bf39afc4ddf456761"
+    },
+    "weights_downloaded_to_workstation": true,
+    "infrastructure_failures_before_outcomes": [
+      "the pair sampler raised on a native start state whose agent was already within 60 units of the block (seed 7012), before any arm ran; the sampler now skips such seeds and records them",
+      "episode-id collision in the native readout diagnostic across the four snapshots, before any arm ran"
+    ],
+    "gpu_sessions": 0
+  },
+  "boundaries": [
+    "Developer-scale block-goal task designed here (block moved 30 units with its angle kept, agent kept); not the native block-pushing benchmark and not the original LeWM evaluator.",
+    "Episodes run 24 ticks, beyond the 16-tick training context; the streaming belief is exact but the attention history is longer than in training.",
+    "The scripted reference is crude and reaches the goal in a minority of tuning pairs; it bounds feasibility from below, not from above.",
+    "Two seeds, one planner configuration, the same relative-target parameterisation as the position-goal evaluation.",
+    "Every earlier learning result and the two pilots whose checkpoints are evaluated keep their results; this evaluation does not relabel them."
+  ]
+}

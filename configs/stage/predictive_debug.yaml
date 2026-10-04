@@ -1,0 +1,5 @@
+name: predictive_debug
+description: Engineering one-step reconstruction, not LeWM/JEPA reproduction.
+prediction_weight: 1.0
+policy_weight: 0.0
+

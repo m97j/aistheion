@@ -1,0 +1,18 @@
+# Developer variance-floor ablation; not full VICReg or a LeWM reproduction.
+# Sample variance across B at each common valid observation time; loss-only.
+name: latent_sigreg
+sigreg_weight: 0.09
+sigreg_knots: 17
+sigreg_projections: 1024
+action_conditioning: true
+variance_weight: 1.0
+variance_target_std: 1.0
+variance_epsilon: 0.0001
+# Weight of the first free decision of every window in the behavior-cloning term (1.0 = the plain masked mean).
+decision_tick_weight: 1.0
+# Weight of the cue-retention term (a linear readout of the cue index from the belief between the first cue frame's successor and the decision tick; 0 = off).
+cue_retention_weight: 0.0
+# Its target: label (the cue index, cross-entropy) or panel_feature (the standardized panel content of the first cue frame, regression; cue_classes = width).
+cue_retention_target: label
+cue_blank_tick: 2
+cue_target_momentum: 0.3

@@ -1,0 +1,74 @@
+{
+  "schema": "aistheion.block-dynamics-pair.v1",
+  "id": "t42-frozen-block-dynamics-pair-v1",
+  "status": "registered_recipe_pending_cuda_preflight",
+  "parent": {
+    "run": "public-latent-embpos10-v1",
+    "step": 1000
+  },
+  "readout": {
+    "source": "T41 T36 MLP update 1000",
+    "frozen": true
+  },
+  "arms": {
+    "control": {
+      "block_weight": 0
+    },
+    "treatment": {
+      "block_weight": 1.9375441136403302
+    }
+  },
+  "common": {
+    "trainable_prefixes": [
+      "transition.",
+      "latent_predictor."
+    ],
+    "coordinate_mode": "eval including frozen standardization buffers",
+    "objective": "unchanged parent latent_sigreg and auxiliary proprio/reconstruction/embedding-position terms",
+    "target": "qualified image centroid at t+4",
+    "auxiliary_precision": "fp32",
+    "target_normalizer": 256,
+    "context": 16,
+    "stride": 8,
+    "batch_size": 32,
+    "precision": "bf16",
+    "device": "cuda",
+    "additional_updates": 200,
+    "checkpoint_every": 100,
+    "scheduler": "constant",
+    "lr": 0.00003,
+    "weight_decay": 0.01,
+    "clip_norm": 1,
+    "sampler": "parent permutation and cursor, same in both arms",
+    "optimizer": "preserve parent moments and original parameter-group slots"
+  },
+  "preflight_required": [
+    "Exact readout recovery from pinned T41 features and recipe",
+    "Same GPU/runtime, seeds, starting state, sampler and minibatch exposure across arms",
+    "CUDA finite-gradient and FP32/BF16 parity checks on fixed train windows",
+    "Same-branch checkpoint and next-update recovery on CUDA",
+    "HF sync and immutable recovery receipt before the paired run"
+  ],
+  "evaluation": {
+    "selection": "fixed final endpoint; no developer hyperparameter selection",
+    "diagnostics": [
+      "T41 actual and predicted readout scores with original controls",
+      "persistence and future-action zero/shuffle with observation history fixed",
+      "physical-contact/motion and remaining strata reported separately",
+      "original latent-target error and representation/readout identity checks"
+    ],
+    "closed_loop": "not promoted automatically by lower auxiliary loss"
+  },
+  "storage": {
+    "weights": "remote spool then private HF checkpoint repo; no workstation tensor sync",
+    "metadata": "local JSON/log receipts",
+    "create_or_publish_repo": false
+  },
+  "not_established": [
+    "CUDA qualification",
+    "paired 200-update training effect",
+    "control utility",
+    "PO memory benefit",
+    "main protocol or shared-budget scale freeze"
+  ]
+}
