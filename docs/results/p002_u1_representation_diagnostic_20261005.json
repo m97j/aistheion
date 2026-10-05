@@ -1,0 +1,1228 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-05",
+  "protocol": "aistheion-p002",
+  "unit_label": "P002-U1",
+  "scope": "representation_diagnostic_of_the_p001_checkpoints_on_the_developer_episodes_cpu",
+  "question": "Q1 of P002: whether a pretrained run that loses the first choice lacks cue information at the encoder (absent), at the belief at the decision (lost), or at the policy (unused), against the matched scratch run of the same memory form, seed and matrix version",
+  "pre_declared": {
+    "hypotheses": [
+      "absent",
+      "lost",
+      "unused",
+      "none"
+    ],
+    "rule": "absent: encoder cue separation < scratch/3; lost: belief separation at the decision < scratch/3; unused: first-command pair-difference ratio < scratch/3; none otherwise; arm label = class shared by >= 2 of 3 seeds, else split",
+    "declared_before_outcomes": true
+  },
+  "inputs": {
+    "models": [
+      {
+        "key": "v3_A00_s1211",
+        "snapshot_manifest_sha256": "e27992eff03c12c1362c40aaec59ec967409ae8a3c6523ab23e0f131ef078958",
+        "config_sha256": "14a568023e472f820fbcb3b4b4e16ebd5d9a9b96247476b16c43189bbc837d1e",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A10_s1211",
+        "snapshot_manifest_sha256": "87158d0118b9cbfc0089eaf01ae54e4166bddbd1534b800d83acb422fe6c8ba1",
+        "config_sha256": "d559665c25406c66906dbb00a16cd73c72e98e5b1b7022af5b1b42ba51ff5b67",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A01_s1211",
+        "snapshot_manifest_sha256": "97e2f49b3a4fb4900d76789eb7ff63cf053c769bf8750ea7da186f852ebbad64",
+        "config_sha256": "0e808f1f74a3bcaa5219cd4dc6b8a504b47f39743d78f6dccec073d7054fea13",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A11_s1211",
+        "snapshot_manifest_sha256": "bcfb1272b07f8aadac31e1ddaa29c74e9c7dc34cd56b350c67370c38701f2a9b",
+        "config_sha256": "24c2c42a273f892aa771908711161672c247039e38f4fc2e2cc5d409f0f20f9f",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_reactive_s1211",
+        "snapshot_manifest_sha256": "411e72460537f754565b8c3fa1f52c8c8da004eaec35b95788a33abfbbe98bc9",
+        "config_sha256": "4dbab5df1b1947068a0bd9475e9fc1b1303a48d6a79b802933837e5cfc83bbc7",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A00_s1212",
+        "snapshot_manifest_sha256": "f9be112788c715ce9e4de7b99389fae94998b96f0ec11caf45da2c344730a30e",
+        "config_sha256": "6dad982e39eb94c910e6567e256282fa173eaf46153c1f35f965672f7f109663",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A10_s1212",
+        "snapshot_manifest_sha256": "77e1ff8d7187669b53e8e1c435416f114527cd564e9cc13b3ef86d8d3cbab806",
+        "config_sha256": "3c5961f2d14dd92d2512d3bb137951f1af634e293c87860e1ab67fc59bf696fe",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A01_s1212",
+        "snapshot_manifest_sha256": "7dd7bb476044cb8a9ef22e42666d8fbe259f4ceafed4d51ebfe5f6c9d38daa8c",
+        "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A11_s1212",
+        "snapshot_manifest_sha256": "97629064554d4956859381b5965b5f4a8c0e5cb9f4fd644ca6aeb6b24ad38dd5",
+        "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_reactive_s1212",
+        "snapshot_manifest_sha256": "8e89c14a3cee6b2137ce508873eb78768a12ba9aa36e99e5da05e62f596e3fe8",
+        "config_sha256": "02b3fb5e102435072adf35bce6550571b9691b874b88b51be3d64efb25589555",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A00_s1213",
+        "snapshot_manifest_sha256": "f792c66b2993765bf0e93810020af7a1477209e5e8f1494654340f194049798c",
+        "config_sha256": "c525a3d9453492270bcbf6b2eabfced77145ec6a86317a79d540c123459e8fe7",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A10_s1213",
+        "snapshot_manifest_sha256": "29a78556bfcfcb11bb5bf9ab90f5c167882dd6a3f5c5861f6ff8a614cd17f8a3",
+        "config_sha256": "c525a3d9453492270bcbf6b2eabfced77145ec6a86317a79d540c123459e8fe7",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A01_s1213",
+        "snapshot_manifest_sha256": "78b861b910c59d396ea041d1050bd7148147ba0f9f0334c0449f533145d8ea9c",
+        "config_sha256": "1e46a5d500bf75aa506d735ac2660337e2bbf7937029d06a4d7c5b707d5ae7f9",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_A11_s1213",
+        "snapshot_manifest_sha256": "88f767bc47f5567e842c6cbcf046b2518ae87b91edc5bc4a2d8e700a3e044d40",
+        "config_sha256": "1e46a5d500bf75aa506d735ac2660337e2bbf7937029d06a4d7c5b707d5ae7f9",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v3_reactive_s1213",
+        "snapshot_manifest_sha256": "1278b27af7db530f425c3a332538321c1a464437762b6e6e807337cb8b5163c4",
+        "config_sha256": "6642b8d02aa570b7c19de78960424a8eb3cffa873f4b18f0108ce1801a04cb73",
+        "bound": "receipt+payload"
+      },
+      {
+        "key": "v2_A00_s1211",
+        "snapshot_manifest_sha256": "23b88c25211565261ca604d54234e76ea00048769136d25c3fe5be286e373856",
+        "config_sha256": "b03e18bfcb66678af5aee11c6ad587d49ad21d0c1e936b7703007a8a2d5a54bb",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A10_s1211",
+        "snapshot_manifest_sha256": "ee2622fb48ed1072214a7332d2f70fa55e319c1dc90c3bc03a2934e7da9924f3",
+        "config_sha256": "b03e18bfcb66678af5aee11c6ad587d49ad21d0c1e936b7703007a8a2d5a54bb",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A01_s1211",
+        "snapshot_manifest_sha256": "90c0c08cbbc620e7e371d922c07db04019a31c71ce7304a8a6cedcb3f358aebf",
+        "config_sha256": "8a461885c58460b39db7c9fb20c36de9eae2a3fabf838092464e076c41bedb0b",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A11_s1211",
+        "snapshot_manifest_sha256": "00028bf95e6fcc141b5368d7b585f0c2ce8e06f2fe7c47f744965ddaccc30ab4",
+        "config_sha256": "8a461885c58460b39db7c9fb20c36de9eae2a3fabf838092464e076c41bedb0b",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_reactive_s1211",
+        "snapshot_manifest_sha256": "18ffa6ec7ae3945fdbe2641ca7d105efccb57e811e67962d0aace4b9efbf2e13",
+        "config_sha256": "b01a4dc3a5a6d2dafc84264abad6a6d7a99832f21cd989be5a754edce72dd1f0",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A00_s1212",
+        "snapshot_manifest_sha256": "b0e2780dc4741799e433b02ba81b136795e6ae158259007edda124eabeb2a559",
+        "config_sha256": "8c2b02c4ca27962890e982d8033309e535dc3850b64841378e47007147ca90ae",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A10_s1212",
+        "snapshot_manifest_sha256": "dbe1c3109fcec66df607a0374ba39488dc581414a46bed81792a798692be44db",
+        "config_sha256": "8c2b02c4ca27962890e982d8033309e535dc3850b64841378e47007147ca90ae",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A01_s1212",
+        "snapshot_manifest_sha256": "acd5ea4a756972a126aba2b9d6100c91dc2e60fcbefaa292d816530af77cdeb1",
+        "config_sha256": "233a227ea5ca3fa015bf970b31d627ced684eb4650f62f885ccf88063ba94f05",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A11_s1212",
+        "snapshot_manifest_sha256": "a27688a41b29c0a16dccf5c1aeb68bade181074efb489283a03c83e1dffad55b",
+        "config_sha256": "233a227ea5ca3fa015bf970b31d627ced684eb4650f62f885ccf88063ba94f05",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_reactive_s1212",
+        "snapshot_manifest_sha256": "7dc6dd5154880b58f9fb91562dff51eac556f8bd2e04f95961fe49f701c4e9c8",
+        "config_sha256": "c93a7aab5b083e96fc9d3b72f6e6b336a9554bb10c0e505f63b65208e3b19113",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A00_s1213",
+        "snapshot_manifest_sha256": "9d2874c405368eda12e654abdb73d28100ab898bf1839765c5831d749b034e2f",
+        "config_sha256": "a9d0b155ad5cdfdd10f54556b6faaefa9a2492d5d6a3a35ac35169b2cecc9756",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A10_s1213",
+        "snapshot_manifest_sha256": "951799f44f2cd69e9d2c1f5ca34d9170830e58be53f0f60b1ea89574aa7982c7",
+        "config_sha256": "a9d0b155ad5cdfdd10f54556b6faaefa9a2492d5d6a3a35ac35169b2cecc9756",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A01_s1213",
+        "snapshot_manifest_sha256": "6ebd9233e7faa408a9d9bc04624270e3e224cc45c347b10354bd66bed1e53f16",
+        "config_sha256": "7c3f4eb8d7dc335297c41db9f9c60784d33e7e4902c6f930eaaf1ba15195d3d4",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_A11_s1213",
+        "snapshot_manifest_sha256": "a2c181a9cb57e1e80fc4b6fcea3b3c053aa1ba7aa35c764c659106048e9b4c01",
+        "config_sha256": "7c3f4eb8d7dc335297c41db9f9c60784d33e7e4902c6f930eaaf1ba15195d3d4",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "v2_reactive_s1213",
+        "snapshot_manifest_sha256": "e9fbb421bd7b83a1cca18d5a8ec1a365dd77c010db496fa0c7f37fa771261073",
+        "config_sha256": "f700c4e781d40306421ef3341e0d5b7981cf8f7907d4c4d4cc9ae13ba79014b4",
+        "bound": "payload (hub manifest)"
+      },
+      {
+        "key": "init_A00_s1211",
+        "kind": "random initialization of the version-3 A00 configuration"
+      },
+      {
+        "key": "init_A00_s1212",
+        "kind": "random initialization of the version-3 A00 configuration"
+      },
+      {
+        "key": "init_A00_s1213",
+        "kind": "random initialization of the version-3 A00 configuration"
+      },
+      {
+        "key": "init_A01_s1211",
+        "kind": "random initialization of the version-3 A01 configuration"
+      },
+      {
+        "key": "init_A01_s1212",
+        "kind": "random initialization of the version-3 A01 configuration"
+      },
+      {
+        "key": "init_A01_s1213",
+        "kind": "random initialization of the version-3 A01 configuration"
+      }
+    ],
+    "episodes": {
+      "split": "dev",
+      "count": 192,
+      "pairs": 96,
+      "families": 48,
+      "episode_manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+      "label_field": "first_cue_value",
+      "decision_tick": 18
+    },
+    "probes": {
+      "cue_availability": {
+        "script": "scripts/probe_cue_availability.py",
+        "sha256": "97572848c4e652ce020efb3eb5cf685b7ff8d8b7cb92f920c014f27b3b35e9ac",
+        "features": [
+          "pixels_panel_tick0",
+          "encoder_ticks_0_1",
+          "encoder_tick_blank",
+          "belief_tick_1",
+          "belief_tick_5",
+          "belief_tick_decision"
+        ],
+        "folds": 8,
+        "fold_seed": 1211
+      },
+      "first_command": {
+        "script": "scripts/probe_first_command.py",
+        "sha256": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "teacher_forced_prefix_to_the_decision_tick": true
+      }
+    }
+  },
+  "readings": {
+    "per_model": {
+      "v3_A00_s1211": {
+        "kind": "trained",
+        "panel_response": 1.032932,
+        "encoder_cue_sep": 0.419669,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.422239,
+        "belief_t5_sep": 0.478659,
+        "belief_dec_sep": 1.446737,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999957,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.707076
+      },
+      "v3_A10_s1211": {
+        "kind": "trained",
+        "panel_response": 1.004397,
+        "encoder_cue_sep": 1.744475,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 1.480001,
+        "belief_t5_sep": 1.314217,
+        "belief_dec_sep": 1.317817,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.991297,
+        "fc_alignment": 0.999979,
+        "fc_pair_diff": 0.700953
+      },
+      "v3_A01_s1211": {
+        "kind": "trained",
+        "panel_response": 1.03278,
+        "encoder_cue_sep": 0.418744,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.427273,
+        "belief_t5_sep": 0.45047,
+        "belief_dec_sep": 0.929193,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999885,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.707025
+      },
+      "v3_A11_s1211": {
+        "kind": "trained",
+        "panel_response": 1.024535,
+        "encoder_cue_sep": 0.575985,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.606911,
+        "belief_t5_sep": 0.617413,
+        "belief_dec_sep": 0.757942,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.999999,
+        "fc_pair_ratio": 0.991801,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.701309
+      },
+      "v3_reactive_s1211": {
+        "kind": "trained",
+        "panel_response": 1.010829,
+        "encoder_cue_sep": 0.833935,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.753216,
+        "belief_t5_sep": 0.352512,
+        "belief_dec_sep": 0.0,
+        "belief_dec_acc": 0.5,
+        "fc_cosine_median": 0.678783,
+        "fc_pair_ratio": 0.0,
+        "fc_alignment": 0.0,
+        "fc_pair_diff": 0.0
+      },
+      "init_A00_s1211": {
+        "kind": "random_init",
+        "panel_response": 1.126682,
+        "encoder_cue_sep": 0.440247,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.408603,
+        "belief_t5_sep": 0.402583,
+        "belief_dec_sep": 0.360631,
+        "belief_dec_acc": 1.0
+      },
+      "init_A00_s1212": {
+        "kind": "random_init",
+        "panel_response": 1.083873,
+        "encoder_cue_sep": 0.452461,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.431211,
+        "belief_t5_sep": 0.407695,
+        "belief_dec_sep": 0.354953,
+        "belief_dec_acc": 1.0
+      },
+      "init_A00_s1213": {
+        "kind": "random_init",
+        "panel_response": 1.154304,
+        "encoder_cue_sep": 0.493314,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.488103,
+        "belief_t5_sep": 0.416064,
+        "belief_dec_sep": 0.342514,
+        "belief_dec_acc": 1.0
+      },
+      "init_A01_s1211": {
+        "kind": "random_init",
+        "panel_response": 1.126682,
+        "encoder_cue_sep": 0.440247,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.460528,
+        "belief_t5_sep": 0.42737,
+        "belief_dec_sep": 0.41874,
+        "belief_dec_acc": 1.0
+      },
+      "init_A01_s1212": {
+        "kind": "random_init",
+        "panel_response": 1.083873,
+        "encoder_cue_sep": 0.452461,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.481644,
+        "belief_t5_sep": 0.46564,
+        "belief_dec_sep": 0.397323,
+        "belief_dec_acc": 1.0
+      },
+      "init_A01_s1213": {
+        "kind": "random_init",
+        "panel_response": 1.154304,
+        "encoder_cue_sep": 0.493314,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.427936,
+        "belief_t5_sep": 0.548646,
+        "belief_dec_sep": 0.541774,
+        "belief_dec_acc": 1.0
+      },
+      "v3_A00_s1212": {
+        "kind": "trained",
+        "panel_response": 1.009218,
+        "encoder_cue_sep": 0.619383,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.619001,
+        "belief_t5_sep": 0.648615,
+        "belief_dec_sep": 1.490944,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999932,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.707059
+      },
+      "v3_A10_s1212": {
+        "kind": "trained",
+        "panel_response": 0.994054,
+        "encoder_cue_sep": 0.001304,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.002727,
+        "belief_t5_sep": 0.007724,
+        "belief_dec_sep": 0.01208,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.6962,
+        "fc_pair_ratio": 0.007971,
+        "fc_alignment": -0.101171,
+        "fc_pair_diff": 0.005636
+      },
+      "v3_A01_s1212": {
+        "kind": "trained",
+        "panel_response": 1.051353,
+        "encoder_cue_sep": 0.474917,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.493511,
+        "belief_t5_sep": 0.440106,
+        "belief_dec_sep": 1.131286,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999967,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.707084
+      },
+      "v3_A11_s1212": {
+        "kind": "trained",
+        "panel_response": 1.018352,
+        "encoder_cue_sep": 0.047033,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.05303,
+        "belief_t5_sep": 0.164703,
+        "belief_dec_sep": 0.702302,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.002527,
+        "fc_pair_ratio": 1.002747,
+        "fc_alignment": -0.705236,
+        "fc_pair_diff": 0.709049
+      },
+      "v3_reactive_s1212": {
+        "kind": "trained",
+        "panel_response": 1.076811,
+        "encoder_cue_sep": 1.16685,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 1.198561,
+        "belief_t5_sep": 0.573695,
+        "belief_dec_sep": 0.0,
+        "belief_dec_acc": 0.5,
+        "fc_cosine_median": 0.080356,
+        "fc_pair_ratio": 0.0,
+        "fc_alignment": 0.0,
+        "fc_pair_diff": 0.0
+      },
+      "v3_A00_s1213": {
+        "kind": "trained",
+        "panel_response": 1.022663,
+        "encoder_cue_sep": 0.525961,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.611775,
+        "belief_t5_sep": 0.611997,
+        "belief_dec_sep": 1.501616,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999995,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.707104
+      },
+      "v3_A10_s1213": {
+        "kind": "trained",
+        "panel_response": 1.022807,
+        "encoder_cue_sep": 0.656287,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.562973,
+        "belief_t5_sep": 0.354666,
+        "belief_dec_sep": 0.992732,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999457,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.706723
+      },
+      "v3_A01_s1213": {
+        "kind": "trained",
+        "panel_response": 1.018782,
+        "encoder_cue_sep": 0.761729,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.712779,
+        "belief_t5_sep": 0.481883,
+        "belief_dec_sep": 1.197329,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999888,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.707027
+      },
+      "v3_A11_s1213": {
+        "kind": "trained",
+        "panel_response": 0.713376,
+        "encoder_cue_sep": 0.004522,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.005408,
+        "belief_t5_sep": 0.005231,
+        "belief_dec_sep": 0.002793,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.656307,
+        "fc_pair_ratio": 0.001909,
+        "fc_alignment": 0.010944,
+        "fc_pair_diff": 0.00135
+      },
+      "v3_reactive_s1213": {
+        "kind": "trained",
+        "panel_response": 0.975684,
+        "encoder_cue_sep": 0.886595,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.853694,
+        "belief_t5_sep": 0.415321,
+        "belief_dec_sep": 0.0,
+        "belief_dec_acc": 0.5,
+        "fc_cosine_median": 0.497871,
+        "fc_pair_ratio": 0.0,
+        "fc_alignment": 0.0,
+        "fc_pair_diff": 0.0
+      },
+      "v2_A00_s1211": {
+        "kind": "trained",
+        "panel_response": 1.03194,
+        "encoder_cue_sep": 0.384555,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.400398,
+        "belief_t5_sep": 0.374052,
+        "belief_dec_sep": 1.444642,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999991,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.7071
+      },
+      "v2_A10_s1211": {
+        "kind": "trained",
+        "panel_response": 1.017568,
+        "encoder_cue_sep": 0.001102,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.004012,
+        "belief_t5_sep": 0.009514,
+        "belief_dec_sep": 0.015685,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.52394,
+        "fc_pair_ratio": 0.004596,
+        "fc_alignment": 0.01233,
+        "fc_pair_diff": 0.00325
+      },
+      "v2_A01_s1211": {
+        "kind": "trained",
+        "panel_response": 1.014941,
+        "encoder_cue_sep": 0.792823,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.782339,
+        "belief_t5_sep": 0.708838,
+        "belief_dec_sep": 1.171733,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.999918,
+        "fc_alignment": 1.0,
+        "fc_pair_diff": 0.707049
+      },
+      "v2_A11_s1211": {
+        "kind": "trained",
+        "panel_response": 1.013872,
+        "encoder_cue_sep": 1.528417,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 1.434595,
+        "belief_t5_sep": 1.179273,
+        "belief_dec_sep": 0.843005,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.999979,
+        "fc_pair_ratio": 0.979906,
+        "fc_alignment": 0.999991,
+        "fc_pair_diff": 0.692898
+      },
+      "v2_reactive_s1211": {
+        "kind": "trained",
+        "panel_response": 0.935616,
+        "encoder_cue_sep": 0.653066,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.558903,
+        "belief_t5_sep": 0.267479,
+        "belief_dec_sep": 0.0,
+        "belief_dec_acc": 0.5,
+        "fc_cosine_median": 0.499462,
+        "fc_pair_ratio": 0.0,
+        "fc_alignment": 0.0,
+        "fc_pair_diff": 0.0
+      },
+      "v2_A00_s1212": {
+        "kind": "trained",
+        "panel_response": 1.01537,
+        "encoder_cue_sep": 0.536633,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.497453,
+        "belief_t5_sep": 0.663118,
+        "belief_dec_sep": 1.188664,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.981723,
+        "fc_alignment": 0.999812,
+        "fc_pair_diff": 0.694183
+      },
+      "v2_A10_s1212": {
+        "kind": "trained",
+        "panel_response": 0.168844,
+        "encoder_cue_sep": 0.00583,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.003781,
+        "belief_t5_sep": 0.00599,
+        "belief_dec_sep": 0.00361,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.707308,
+        "fc_pair_ratio": 0.00445,
+        "fc_alignment": -0.000338,
+        "fc_pair_diff": 0.003147
+      },
+      "v2_A01_s1212": {
+        "kind": "trained",
+        "panel_response": 0.959623,
+        "encoder_cue_sep": 0.545003,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.544972,
+        "belief_t5_sep": 0.303768,
+        "belief_dec_sep": 0.114617,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.503268,
+        "fc_pair_ratio": 0.034324,
+        "fc_alignment": 0.709787,
+        "fc_pair_diff": 0.024271
+      },
+      "v2_A11_s1212": {
+        "kind": "trained",
+        "panel_response": 1.019435,
+        "encoder_cue_sep": 0.000478,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.003547,
+        "belief_t5_sep": 0.005941,
+        "belief_dec_sep": 0.008976,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": -0.404574,
+        "fc_pair_ratio": 0.000808,
+        "fc_alignment": 0.074864,
+        "fc_pair_diff": 0.000571
+      },
+      "v2_reactive_s1212": {
+        "kind": "trained",
+        "panel_response": 0.815977,
+        "encoder_cue_sep": 0.806997,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.804401,
+        "belief_t5_sep": 0.381032,
+        "belief_dec_sep": 0.0,
+        "belief_dec_acc": 0.5,
+        "fc_cosine_median": 0.531999,
+        "fc_pair_ratio": 0.0,
+        "fc_alignment": 0.0,
+        "fc_pair_diff": 0.0
+      },
+      "v2_A00_s1213": {
+        "kind": "trained",
+        "panel_response": 1.018928,
+        "encoder_cue_sep": 0.570577,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.524497,
+        "belief_t5_sep": 0.505497,
+        "belief_dec_sep": 0.834024,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 1.0,
+        "fc_pair_ratio": 0.995706,
+        "fc_alignment": 0.999999,
+        "fc_pair_diff": 0.70407
+      },
+      "v2_A10_s1213": {
+        "kind": "trained",
+        "panel_response": 0.998161,
+        "encoder_cue_sep": 1.884315,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 1.465675,
+        "belief_t5_sep": 0.992316,
+        "belief_dec_sep": 0.363951,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": 0.962859,
+        "fc_pair_ratio": 0.487378,
+        "fc_alignment": 0.99956,
+        "fc_pair_diff": 0.344628
+      },
+      "v2_A01_s1213": {
+        "kind": "trained",
+        "panel_response": 0.869354,
+        "encoder_cue_sep": 0.749767,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.704108,
+        "belief_t5_sep": 0.492888,
+        "belief_dec_sep": 0.105028,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": -0.623049,
+        "fc_pair_ratio": 0.032416,
+        "fc_alignment": 0.713916,
+        "fc_pair_diff": 0.022922
+      },
+      "v2_A11_s1213": {
+        "kind": "trained",
+        "panel_response": 0.968593,
+        "encoder_cue_sep": 0.034945,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.02335,
+        "belief_t5_sep": 0.050097,
+        "belief_dec_sep": 0.097217,
+        "belief_dec_acc": 1.0,
+        "fc_cosine_median": -0.972319,
+        "fc_pair_ratio": 0.034102,
+        "fc_alignment": 0.004585,
+        "fc_pair_diff": 0.024114
+      },
+      "v2_reactive_s1213": {
+        "kind": "trained",
+        "panel_response": 0.815888,
+        "encoder_cue_sep": 0.514517,
+        "encoder_cue_acc": 1.0,
+        "belief_t1_sep": 0.504468,
+        "belief_t5_sep": 0.244008,
+        "belief_dec_sep": 0.0,
+        "belief_dec_acc": 0.5,
+        "fc_cosine_median": -0.704939,
+        "fc_pair_ratio": 0.0,
+        "fc_alignment": 0.0,
+        "fc_pair_diff": 0.0
+      }
+    },
+    "arm_medians": {
+      "v3_A00": {
+        "encoder_cue_sep": 0.525961,
+        "belief_dec_sep": 1.490944,
+        "fc_pair_ratio": 0.999957,
+        "fc_alignment": 1.0,
+        "fc_cosine_median": 1.0,
+        "panel_response": 1.022663
+      },
+      "v3_A10": {
+        "encoder_cue_sep": 0.656287,
+        "belief_dec_sep": 0.992732,
+        "fc_pair_ratio": 0.991297,
+        "fc_alignment": 0.999979,
+        "fc_cosine_median": 1.0,
+        "panel_response": 1.004397
+      },
+      "v3_A01": {
+        "encoder_cue_sep": 0.474917,
+        "belief_dec_sep": 1.131286,
+        "fc_pair_ratio": 0.999888,
+        "fc_alignment": 1.0,
+        "fc_cosine_median": 1.0,
+        "panel_response": 1.03278
+      },
+      "v3_A11": {
+        "encoder_cue_sep": 0.047033,
+        "belief_dec_sep": 0.702302,
+        "fc_pair_ratio": 0.991801,
+        "fc_alignment": 0.010944,
+        "fc_cosine_median": 0.656307,
+        "panel_response": 1.018352
+      },
+      "v3_reactive": {
+        "encoder_cue_sep": 0.886595,
+        "belief_dec_sep": 0.0,
+        "fc_pair_ratio": 0.0,
+        "fc_alignment": 0.0,
+        "fc_cosine_median": 0.497871,
+        "panel_response": 1.010829
+      },
+      "init_init_A00": {
+        "encoder_cue_sep": 0.452461,
+        "belief_dec_sep": 0.354953,
+        "panel_response": 1.126682
+      },
+      "init_init_A01": {
+        "encoder_cue_sep": 0.452461,
+        "belief_dec_sep": 0.41874,
+        "panel_response": 1.126682
+      },
+      "v2_A00": {
+        "encoder_cue_sep": 0.536633,
+        "belief_dec_sep": 1.188664,
+        "fc_pair_ratio": 0.995706,
+        "fc_alignment": 0.999999,
+        "fc_cosine_median": 1.0,
+        "panel_response": 1.018928
+      },
+      "v2_A10": {
+        "encoder_cue_sep": 0.00583,
+        "belief_dec_sep": 0.015685,
+        "fc_pair_ratio": 0.004596,
+        "fc_alignment": 0.01233,
+        "fc_cosine_median": 0.707308,
+        "panel_response": 0.998161
+      },
+      "v2_A01": {
+        "encoder_cue_sep": 0.749767,
+        "belief_dec_sep": 0.114617,
+        "fc_pair_ratio": 0.034324,
+        "fc_alignment": 0.713916,
+        "fc_cosine_median": 0.503268,
+        "panel_response": 0.959623
+      },
+      "v2_A11": {
+        "encoder_cue_sep": 0.034945,
+        "belief_dec_sep": 0.097217,
+        "fc_pair_ratio": 0.034102,
+        "fc_alignment": 0.074864,
+        "fc_cosine_median": -0.404574,
+        "panel_response": 1.013872
+      },
+      "v2_reactive": {
+        "encoder_cue_sep": 0.653066,
+        "belief_dec_sep": 0.0,
+        "fc_pair_ratio": 0.0,
+        "fc_alignment": 0.0,
+        "fc_cosine_median": 0.499462,
+        "panel_response": 0.815977
+      }
+    },
+    "pretrained_runs": {
+      "v3_A10_s1211": {
+        "class": "none",
+        "pretrained": {
+          "panel_response": 1.004397,
+          "encoder_cue_sep": 1.744475,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 1.480001,
+          "belief_t5_sep": 1.314217,
+          "belief_dec_sep": 1.317817,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.991297,
+          "fc_alignment": 0.999979,
+          "fc_pair_diff": 0.700953
+        },
+        "scratch_reference": {
+          "panel_response": 1.032932,
+          "encoder_cue_sep": 0.419669,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.422239,
+          "belief_t5_sep": 0.478659,
+          "belief_dec_sep": 1.446737,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999957,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.707076
+        }
+      },
+      "v3_A10_s1212": {
+        "class": "absent",
+        "pretrained": {
+          "panel_response": 0.994054,
+          "encoder_cue_sep": 0.001304,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.002727,
+          "belief_t5_sep": 0.007724,
+          "belief_dec_sep": 0.01208,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.6962,
+          "fc_pair_ratio": 0.007971,
+          "fc_alignment": -0.101171,
+          "fc_pair_diff": 0.005636
+        },
+        "scratch_reference": {
+          "panel_response": 1.009218,
+          "encoder_cue_sep": 0.619383,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.619001,
+          "belief_t5_sep": 0.648615,
+          "belief_dec_sep": 1.490944,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999932,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.707059
+        }
+      },
+      "v3_A10_s1213": {
+        "class": "none",
+        "pretrained": {
+          "panel_response": 1.022807,
+          "encoder_cue_sep": 0.656287,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.562973,
+          "belief_t5_sep": 0.354666,
+          "belief_dec_sep": 0.992732,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999457,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.706723
+        },
+        "scratch_reference": {
+          "panel_response": 1.022663,
+          "encoder_cue_sep": 0.525961,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.611775,
+          "belief_t5_sep": 0.611997,
+          "belief_dec_sep": 1.501616,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999995,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.707104
+        }
+      },
+      "v3_A11_s1211": {
+        "class": "none",
+        "pretrained": {
+          "panel_response": 1.024535,
+          "encoder_cue_sep": 0.575985,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.606911,
+          "belief_t5_sep": 0.617413,
+          "belief_dec_sep": 0.757942,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.999999,
+          "fc_pair_ratio": 0.991801,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.701309
+        },
+        "scratch_reference": {
+          "panel_response": 1.03278,
+          "encoder_cue_sep": 0.418744,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.427273,
+          "belief_t5_sep": 0.45047,
+          "belief_dec_sep": 0.929193,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999885,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.707025
+        }
+      },
+      "v3_A11_s1212": {
+        "class": "absent",
+        "pretrained": {
+          "panel_response": 1.018352,
+          "encoder_cue_sep": 0.047033,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.05303,
+          "belief_t5_sep": 0.164703,
+          "belief_dec_sep": 0.702302,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.002527,
+          "fc_pair_ratio": 1.002747,
+          "fc_alignment": -0.705236,
+          "fc_pair_diff": 0.709049
+        },
+        "scratch_reference": {
+          "panel_response": 1.051353,
+          "encoder_cue_sep": 0.474917,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.493511,
+          "belief_t5_sep": 0.440106,
+          "belief_dec_sep": 1.131286,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999967,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.707084
+        }
+      },
+      "v3_A11_s1213": {
+        "class": "absent",
+        "pretrained": {
+          "panel_response": 0.713376,
+          "encoder_cue_sep": 0.004522,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.005408,
+          "belief_t5_sep": 0.005231,
+          "belief_dec_sep": 0.002793,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.656307,
+          "fc_pair_ratio": 0.001909,
+          "fc_alignment": 0.010944,
+          "fc_pair_diff": 0.00135
+        },
+        "scratch_reference": {
+          "panel_response": 1.018782,
+          "encoder_cue_sep": 0.761729,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.712779,
+          "belief_t5_sep": 0.481883,
+          "belief_dec_sep": 1.197329,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999888,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.707027
+        }
+      },
+      "v2_A10_s1211": {
+        "class": "absent",
+        "pretrained": {
+          "panel_response": 1.017568,
+          "encoder_cue_sep": 0.001102,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.004012,
+          "belief_t5_sep": 0.009514,
+          "belief_dec_sep": 0.015685,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.52394,
+          "fc_pair_ratio": 0.004596,
+          "fc_alignment": 0.01233,
+          "fc_pair_diff": 0.00325
+        },
+        "scratch_reference": {
+          "panel_response": 1.03194,
+          "encoder_cue_sep": 0.384555,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.400398,
+          "belief_t5_sep": 0.374052,
+          "belief_dec_sep": 1.444642,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999991,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.7071
+        }
+      },
+      "v2_A10_s1212": {
+        "class": "absent",
+        "pretrained": {
+          "panel_response": 0.168844,
+          "encoder_cue_sep": 0.00583,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.003781,
+          "belief_t5_sep": 0.00599,
+          "belief_dec_sep": 0.00361,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.707308,
+          "fc_pair_ratio": 0.00445,
+          "fc_alignment": -0.000338,
+          "fc_pair_diff": 0.003147
+        },
+        "scratch_reference": {
+          "panel_response": 1.01537,
+          "encoder_cue_sep": 0.536633,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.497453,
+          "belief_t5_sep": 0.663118,
+          "belief_dec_sep": 1.188664,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.981723,
+          "fc_alignment": 0.999812,
+          "fc_pair_diff": 0.694183
+        }
+      },
+      "v2_A10_s1213": {
+        "class": "none",
+        "pretrained": {
+          "panel_response": 0.998161,
+          "encoder_cue_sep": 1.884315,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 1.465675,
+          "belief_t5_sep": 0.992316,
+          "belief_dec_sep": 0.363951,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.962859,
+          "fc_pair_ratio": 0.487378,
+          "fc_alignment": 0.99956,
+          "fc_pair_diff": 0.344628
+        },
+        "scratch_reference": {
+          "panel_response": 1.018928,
+          "encoder_cue_sep": 0.570577,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.524497,
+          "belief_t5_sep": 0.505497,
+          "belief_dec_sep": 0.834024,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.995706,
+          "fc_alignment": 0.999999,
+          "fc_pair_diff": 0.70407
+        }
+      },
+      "v2_A11_s1211": {
+        "class": "none",
+        "pretrained": {
+          "panel_response": 1.013872,
+          "encoder_cue_sep": 1.528417,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 1.434595,
+          "belief_t5_sep": 1.179273,
+          "belief_dec_sep": 0.843005,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.999979,
+          "fc_pair_ratio": 0.979906,
+          "fc_alignment": 0.999991,
+          "fc_pair_diff": 0.692898
+        },
+        "scratch_reference": {
+          "panel_response": 1.014941,
+          "encoder_cue_sep": 0.792823,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.782339,
+          "belief_t5_sep": 0.708838,
+          "belief_dec_sep": 1.171733,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 1.0,
+          "fc_pair_ratio": 0.999918,
+          "fc_alignment": 1.0,
+          "fc_pair_diff": 0.707049
+        }
+      },
+      "v2_A11_s1212": {
+        "class": "absent",
+        "pretrained": {
+          "panel_response": 1.019435,
+          "encoder_cue_sep": 0.000478,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.003547,
+          "belief_t5_sep": 0.005941,
+          "belief_dec_sep": 0.008976,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": -0.404574,
+          "fc_pair_ratio": 0.000808,
+          "fc_alignment": 0.074864,
+          "fc_pair_diff": 0.000571
+        },
+        "scratch_reference": {
+          "panel_response": 0.959623,
+          "encoder_cue_sep": 0.545003,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.544972,
+          "belief_t5_sep": 0.303768,
+          "belief_dec_sep": 0.114617,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": 0.503268,
+          "fc_pair_ratio": 0.034324,
+          "fc_alignment": 0.709787,
+          "fc_pair_diff": 0.024271
+        }
+      },
+      "v2_A11_s1213": {
+        "class": "absent",
+        "pretrained": {
+          "panel_response": 0.968593,
+          "encoder_cue_sep": 0.034945,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.02335,
+          "belief_t5_sep": 0.050097,
+          "belief_dec_sep": 0.097217,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": -0.972319,
+          "fc_pair_ratio": 0.034102,
+          "fc_alignment": 0.004585,
+          "fc_pair_diff": 0.024114
+        },
+        "scratch_reference": {
+          "panel_response": 0.869354,
+          "encoder_cue_sep": 0.749767,
+          "encoder_cue_acc": 1.0,
+          "belief_t1_sep": 0.704108,
+          "belief_t5_sep": 0.492888,
+          "belief_dec_sep": 0.105028,
+          "belief_dec_acc": 1.0,
+          "fc_cosine_median": -0.623049,
+          "fc_pair_ratio": 0.032416,
+          "fc_alignment": 0.713916,
+          "fc_pair_diff": 0.022922
+        }
+      }
+    },
+    "arm_labels": {
+      "v3_A10": {
+        "per_seed": {
+          "1211": "none",
+          "1212": "absent",
+          "1213": "none"
+        },
+        "label": "none"
+      },
+      "v3_A11": {
+        "per_seed": {
+          "1211": "none",
+          "1212": "absent",
+          "1213": "absent"
+        },
+        "label": "absent"
+      },
+      "v2_A10": {
+        "per_seed": {
+          "1211": "absent",
+          "1212": "absent",
+          "1213": "none"
+        },
+        "label": "absent"
+      },
+      "v2_A11": {
+        "per_seed": {
+          "1211": "none",
+          "1212": "absent",
+          "1213": "absent"
+        },
+        "label": "absent"
+      }
+    }
+  },
+  "note": "separations are the probe's within-pair relative medians (cue-side difference relative to feature magnitude); fc_pair_ratio = the policy's pair command difference over the teachers' pair difference; seed 1212's pretrained collapse is read in its own rows",
+  "boundaries": [
+    "Descriptive diagnostic on existing checkpoints; no training; no gate; pretraining-end snapshots of P001 were not retained, so the state before behavior cloning is not read here (U2 saves it).",
+    "Separation is a within-pair relative magnitude (the cue-side difference relative to the feature norm) from the P001 probe; probe accuracies sit at the ceiling for every trained model and do not discriminate, the magnitudes do."
+  ],
+  "reference_results": [
+    "final_access_20261004.json",
+    "matrix_v3_20261003.json",
+    "matrix_20261001.json",
+    "cue_availability_probe_20260930.json",
+    "po_cue_index_symbol_corpus_20260930.json"
+  ]
+}
