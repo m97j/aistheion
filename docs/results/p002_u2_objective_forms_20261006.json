@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-06",
+  "protocol": "aistheion-p002",
+  "unit_label": "P002-U2",
+  "scope": "cue_preserving_predictive_objective_forms_on_the_attention_arm_three_seeds_developer_set",
+  "question": "Q1/Q2 of P002: does a grounded predictive objective that gives the cue panel a registered share of a pixel term keep cue information in the encoder at the pretraining end (U1 class none instead of absent) and, after the same behavior cloning, restore the first choice on the seeds that collapsed under the P001 latent-prediction objective?",
+  "registration": {
+    "id": "aistheion-p002-u2-v1",
+    "sha256": "3b77c8ca1984d62142011824611464937e44c7f6449917c431b2cd0e5d480b2d",
+    "registered_utc": "2026-10-05T09:09:29Z",
+    "declared_before_outcomes": true
+  },
+  "design": {
+    "arm": "attention, predictive (the P001 A10 recipe: latent_pretrain + latent_sigreg with SIGReg 0.09, action conditioning, 4,000 updates at lr 1e-3; then three behavior-cloning cycles of 1,000 updates, A at 1e-3, B and C at 3e-4, optimizer reset and cosine restart, weights_from strict; discretized head, standardized cue register, running vision standardization, fp32_pool_path, fp32, batch 8, context 224, prefix 18, the 20 GB uint8 loader cache)",
+    "single_change_per_form": "only the registered objective overrides of the form differ from the P001 A10 stage-1 configuration; stages 2-4 are identical to P001",
+    "forms": [
+      {
+        "name": "R16",
+        "form": "cue-region-weighted reconstruction from the pooled feature",
+        "objective_overrides": [
+          "objective.reconstruction_weight=1.0",
+          "objective.reconstruction_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16"
+        ]
+      },
+      {
+        "name": "RU",
+        "form": "uniform reconstruction from the pooled feature (control for the region weighting)",
+        "objective_overrides": [
+          "objective.reconstruction_weight=1.0",
+          "objective.reconstruction_weighting=uniform"
+        ]
+      },
+      {
+        "name": "P16",
+        "form": "cue-region-weighted next-frame prediction through the rolled belief",
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16"
+        ]
+      }
+    ],
+    "seeds": [
+      1211,
+      1212,
+      1213
+    ],
+    "sessions": "one G4 session per seed (three forms per session), after a smoke session (one form, 20 + 10 x 3 updates) that validates the renamed remote tooling",
+    "reference": "P001 version-3 A10 (latent prediction, no grounding) and A00 (scratch) of the same seed; the random initialization's encoder cue separation (about 0.45) and the U1 scratch values",
+    "pretraining_end_kept": "stage-1 end snapshot (step 4,000) uploaded with a receipt and probed before behavior cloning",
+    "cue_region": {
+      "rectangle": [
+        0,
+        64,
+        0,
+        64
+      ],
+      "basis": "the cue panel ROI of the registered treatments (family manifest cue_roi), 64 x 64 of the 288 x 224 frame",
+      "weight": 16,
+      "share": "the panel's share of the weighted term rises from about 6 percent to about half; the map is normalized to a mean of one"
+    }
+  },
+  "readings_registered": {
+    "E_pre": "encoder cue separation (probe_cue_availability, encoder_ticks_0_1 within-pair relative median) of the stage-1 end snapshot, per form and seed; class absent if below a third of the same-seed v3 A00 value, else none",
+    "E_bc": "the same at the selected behavior-cloning checkpoint",
+    "S": "developer first-choice rate S (selection pass: full intervention, 192 developer episodes, free horizon 200) at the selected checkpoint, per form and seed, against v3 A10 and A00 of the same seed",
+    "FC": "first-command pair-difference ratio and alignment at the selected checkpoint (probe_first_command)",
+    "cost": "mean step seconds of stage 1 per form against the P001 A10 stage 1 (0.172 s)"
+  },
+  "decision_rule": {
+    "preserves": "a form preserves cue information when no seed reads absent at the pretraining end (E_pre >= v3 A00 / 3 on all three seeds)",
+    "rescues": "a form rescues the first choice when S >= v3 A00 of the same seed - 0.10 on at least two seeds, and on every seed where v3 A10 read 0.00 S >= 0.50",
+    "keys": [
+      "preserves_and_rescues",
+      "preserves_not_rescues",
+      "neither",
+      "split (forms disagree across seeds)"
+    ],
+    "note": "the readings are applied as declared; a failed or timed-out run is recorded and excluded, never rerun; no developer S is read before the probes are written"
+  },
+  "code": {
+    "objectives_sha256": "eb28ef839491409cf367d4a52d355d8c26ea1e34bad42292c8d3cfb728b9fc07",
+    "latent_sigreg_config_sha256": "ea3286baf8bad76504ba24cdd5c24e78a99b5469d4f260c4aa7aee0ac60fbd8c",
+    "tests": "tests/test_cue_region_weighting.py (3 passed) + objective tests (29 passed)",
+    "probe_sha256": "97572848c4e652ce020efb3eb5cf685b7ff8d8b7cb92f920c014f27b3b35e9ac",
+    "first_command_probe_sha256": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95"
+  },
+  "readings": {
+    "runs": {
+      "R16_s1211": {
+        "form": "R16",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 3,
+        "E_pre": 0.1086,
+        "E_bc": 0.5337,
+        "E_ref_A00": 0.4197,
+        "E_ref_A10": 1.7445,
+        "class_pre": "absent",
+        "class_bc": "none",
+        "S": 0.8438,
+        "S_by_treatment": {
+          "conflict": 0.8125,
+          "retained": 0.875
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 30,
+        "S_ref_A10": 0.875,
+        "S_ref_A00": 0.9375,
+        "FC_ratio": 0.9982,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.1455,
+          "latent_prediction": 0.0015,
+          "sigreg": 1.3361,
+          "reconstruction": 0.0238,
+          "step_seconds": 0.2067,
+          "dev/latent_prediction": 0.0195
+        }
+      },
+      "RU_s1211": {
+        "form": "RU",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 3,
+        "E_pre": 0.1463,
+        "E_bc": 0.5526,
+        "E_ref_A00": 0.4197,
+        "E_ref_A10": 1.7445,
+        "class_pre": "none",
+        "class_bc": "none",
+        "S": 0.7917,
+        "S_by_treatment": {
+          "conflict": 0.7708,
+          "retained": 0.8125
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 40,
+        "S_ref_A10": 0.875,
+        "S_ref_A00": 0.9375,
+        "FC_ratio": 0.9984,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.1439,
+          "latent_prediction": 0.0015,
+          "sigreg": 1.239,
+          "reconstruction": 0.0308,
+          "step_seconds": 0.2041,
+          "dev/latent_prediction": 0.0167
+        }
+      },
+      "P16_s1211": {
+        "form": "P16",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 4,
+        "E_pre": 1.6234,
+        "E_bc": 1.8565,
+        "E_ref_A00": 0.4197,
+        "E_ref_A10": 1.7445,
+        "class_pre": "none",
+        "class_bc": "none",
+        "S": 0.9062,
+        "S_by_treatment": {
+          "conflict": 0.9167,
+          "retained": 0.8958
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 18,
+        "S_ref_A10": 0.875,
+        "S_ref_A00": 0.9375,
+        "FC_ratio": 0.9997,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.1113,
+          "latent_prediction": 0.0023,
+          "sigreg": 1.1903,
+          "pixel_prediction": 0.002,
+          "step_seconds": 0.2042,
+          "dev/latent_prediction": 0.0091
+        }
+      },
+      "R16_s1212": {
+        "form": "R16",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 3,
+        "E_pre": 0.1473,
+        "E_bc": 0.6803,
+        "E_ref_A00": 0.6194,
+        "E_ref_A10": 0.0013,
+        "class_pre": "absent",
+        "class_bc": "none",
+        "S": 0.8229,
+        "S_by_treatment": {
+          "conflict": 0.8646,
+          "retained": 0.7812
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 34,
+        "S_ref_A10": 0.0,
+        "S_ref_A00": 0.7135,
+        "FC_ratio": 0.9905,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.1173,
+          "latent_prediction": 0.0018,
+          "sigreg": 1.0964,
+          "reconstruction": 0.0169,
+          "step_seconds": 0.2386,
+          "dev/latent_prediction": 0.0397
+        }
+      },
+      "RU_s1212": {
+        "form": "RU",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 2,
+        "E_pre": 0.1328,
+        "E_bc": 0.2014,
+        "E_ref_A00": 0.6194,
+        "E_ref_A10": 0.0013,
+        "class_pre": "absent",
+        "class_bc": "absent",
+        "S": 0.0365,
+        "S_by_treatment": {
+          "conflict": 0.0208,
+          "retained": 0.0521
+        },
+        "wrong_first_choices": 10,
+        "deadlines": 175,
+        "S_ref_A10": 0.0,
+        "S_ref_A00": 0.7135,
+        "FC_ratio": 0.0205,
+        "FC_alignment": -0.0439,
+        "FC_cosine": 0.7065,
+        "stage1_final_metrics": {
+          "total": 0.1084,
+          "latent_prediction": 0.0017,
+          "sigreg": 0.9328,
+          "reconstruction": 0.0227,
+          "step_seconds": 0.2308,
+          "dev/latent_prediction": 0.0074
+        }
+      },
+      "P16_s1212": {
+        "form": "P16",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 3,
+        "E_pre": 1.0644,
+        "E_bc": 1.5223,
+        "E_ref_A00": 0.6194,
+        "E_ref_A10": 0.0013,
+        "class_pre": "none",
+        "class_bc": "none",
+        "S": 0.776,
+        "S_by_treatment": {
+          "conflict": 0.8333,
+          "retained": 0.7188
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 43,
+        "S_ref_A10": 0.0,
+        "S_ref_A00": 0.7135,
+        "FC_ratio": 0.9967,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.0785,
+          "latent_prediction": 0.001,
+          "sigreg": 0.8405,
+          "pixel_prediction": 0.0018,
+          "step_seconds": 0.2347,
+          "dev/latent_prediction": 0.0098
+        }
+      },
+      "R16_s1213": {
+        "form": "R16",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 4,
+        "E_pre": 0.0009,
+        "E_bc": 0.0035,
+        "E_ref_A00": 0.526,
+        "E_ref_A10": 0.6563,
+        "class_pre": "absent",
+        "class_bc": "absent",
+        "S": 0.0,
+        "S_by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "S_ref_A10": 0.5521,
+        "S_ref_A00": 1.0,
+        "FC_ratio": 0.0338,
+        "FC_alignment": -0.0018,
+        "FC_cosine": -0.0142,
+        "stage1_final_metrics": {
+          "total": 0.0989,
+          "latent_prediction": 0.0011,
+          "sigreg": 0.828,
+          "reconstruction": 0.0233,
+          "step_seconds": 0.2016,
+          "dev/latent_prediction": 0.0583
+        }
+      },
+      "RU_s1213": {
+        "form": "RU",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 2,
+        "E_pre": 0.0009,
+        "E_bc": 0.0005,
+        "E_ref_A00": 0.526,
+        "E_ref_A10": 0.6563,
+        "class_pre": "absent",
+        "class_bc": "absent",
+        "S": 0.0,
+        "S_by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "S_ref_A10": 0.5521,
+        "S_ref_A00": 1.0,
+        "FC_ratio": 0.0013,
+        "FC_alignment": 0.1143,
+        "FC_cosine": -0.5415,
+        "stage1_final_metrics": {
+          "total": 0.1114,
+          "latent_prediction": 0.0013,
+          "sigreg": 0.8894,
+          "reconstruction": 0.0301,
+          "step_seconds": 0.2035,
+          "dev/latent_prediction": 0.0094
+        }
+      },
+      "P16_s1213": {
+        "form": "P16",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 4,
+        "E_pre": 1.482,
+        "E_bc": 1.5482,
+        "E_ref_A00": 0.526,
+        "E_ref_A10": 0.6563,
+        "class_pre": "none",
+        "class_bc": "none",
+        "S": 0.7969,
+        "S_by_treatment": {
+          "conflict": 0.8333,
+          "retained": 0.7604
+        },
+        "wrong_first_choices": 1,
+        "deadlines": 38,
+        "S_ref_A10": 0.5521,
+        "S_ref_A00": 1.0,
+        "FC_ratio": 0.9976,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.0775,
+          "latent_prediction": 0.0012,
+          "sigreg": 0.8263,
+          "pixel_prediction": 0.0019,
+          "step_seconds": 0.2041,
+          "dev/latent_prediction": 0.0705
+        }
+      }
+    },
+    "forms": {
+      "R16": {
+        "runs": 3,
+        "preserves": false,
+        "rescues": true,
+        "key": "rescues_without_preserving",
+        "E_pre_by_seed": {
+          "1211": 0.1086,
+          "1212": 0.1473,
+          "1213": 0.0009
+        },
+        "S_by_seed": {
+          "1211": 0.8438,
+          "1212": 0.8229,
+          "1213": 0.0
+        },
+        "S_mean": 0.5556,
+        "stage1_step_seconds_median": 0.2067
+      },
+      "RU": {
+        "runs": 3,
+        "preserves": false,
+        "rescues": false,
+        "key": "neither",
+        "E_pre_by_seed": {
+          "1211": 0.1463,
+          "1212": 0.1328,
+          "1213": 0.0009
+        },
+        "S_by_seed": {
+          "1211": 0.7917,
+          "1212": 0.0365,
+          "1213": 0.0
+        },
+        "S_mean": 0.2761,
+        "stage1_step_seconds_median": 0.2041
+      },
+      "P16": {
+        "runs": 3,
+        "preserves": true,
+        "rescues": true,
+        "key": "preserves_and_rescues",
+        "E_pre_by_seed": {
+          "1211": 1.6234,
+          "1212": 1.0644,
+          "1213": 1.482
+        },
+        "S_by_seed": {
+          "1211": 0.9062,
+          "1212": 0.776,
+          "1213": 0.7969
+        },
+        "S_mean": 0.8264,
+        "stage1_step_seconds_median": 0.2042
+      }
+    }
+  },
+  "note": "E = encoder cue separation (probe_cue_availability, ticks 0-1, within-pair relative median) at the pretraining end (pre) and the selected BC checkpoint (bc), against the P001 version-3 A00 and A10 checkpoints of the same seed probed in the same process; S = developer selection-pass first-choice rate (macro over treatments) at the selected checkpoint; FC = first-command pair-difference ratio and alignment",
+  "sessions": [
+    {
+      "label": "smoke",
+      "seed": 1211,
+      "accelerator": "G4",
+      "exposure": {
+        "N_pre": 20,
+        "N_adapt": 10,
+        "cycles": 3
+      },
+      "hours": 0.199,
+      "compute_units_at_8_9": 1.8,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "R16",
+          "status": "completed",
+          "selected_stage": 2
+        }
+      ],
+      "registration_sha256": "99a906f7584da20422cf37710971e9acc35f4e8c018d703bf9bdf77a5f69af09",
+      "pipeline_sha256": "2ed57a978b6dc6fc6ff6f6a203f7eda74e65de137fdbef65a850a359fe6e9169",
+      "store_prefix": "runs/p002/public-p002u2-smoke-v1"
+    },
+    {
+      "label": "s1211",
+      "seed": 1211,
+      "accelerator": "G4",
+      "exposure": {
+        "N_pre": 4000,
+        "N_adapt": 1000,
+        "cycles": 3
+      },
+      "hours": 1.358,
+      "compute_units_at_8_9": 12.1,
+      "status": "lost before any checkpoint (no outcome)",
+      "runs": [],
+      "registration_sha256": "5aa092366166d3367d103ead03f0e1b853390a495cabcb2ed4c7c78420ebe564",
+      "pipeline_sha256": "178befaefbd0340077600dd6b9c9456fee1d271f31fd87bab0a194f6ce5e3cf3",
+      "store_prefix": "runs/p002/public-p002u2-s1211-v1"
+    },
+    {
+      "label": "s1211b",
+      "seed": 1211,
+      "accelerator": "G4",
+      "exposure": {
+        "N_pre": 4000,
+        "N_adapt": 1000,
+        "cycles": 3
+      },
+      "hours": 1.641,
+      "compute_units_at_8_9": 14.6,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "R16",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "RU",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "P16",
+          "status": "completed",
+          "selected_stage": 4
+        }
+      ],
+      "registration_sha256": "f5a2f64b38bce0fd1669eb06288d005b8655d7c63894699a74bba829e46ba0e4",
+      "pipeline_sha256": "7c81faf68f51eb1cc287ce3e907d06991c4c1c7861b9809ec2f6617400c93767",
+      "store_prefix": "runs/p002/public-p002u2-s1211b-v1"
+    },
+    {
+      "label": "s1212",
+      "seed": 1212,
+      "accelerator": "G4",
+      "exposure": {
+        "N_pre": 4000,
+        "N_adapt": 1000,
+        "cycles": 3
+      },
+      "hours": 1.657,
+      "compute_units_at_8_9": 14.7,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "R16",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "RU",
+          "status": "completed",
+          "selected_stage": 2
+        },
+        {
+          "arm": "P16",
+          "status": "completed",
+          "selected_stage": 3
+        }
+      ],
+      "registration_sha256": "e9affe48a7b74beadc6e6d3513fd4d2f45cd9c175dc72889d6c221bebb8f2d40",
+      "pipeline_sha256": "7a6cb031b32865742d7b5403ac7fe6a91551606101d3be455985e278a9048015",
+      "store_prefix": "runs/p002/public-p002u2-s1212-v1"
+    },
+    {
+      "label": "s1213",
+      "seed": 1213,
+      "accelerator": "G4",
+      "exposure": {
+        "N_pre": 4000,
+        "N_adapt": 1000,
+        "cycles": 3
+      },
+      "hours": 1.651,
+      "compute_units_at_8_9": 14.7,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "R16",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "RU",
+          "status": "completed",
+          "selected_stage": 2
+        },
+        {
+          "arm": "P16",
+          "status": "completed",
+          "selected_stage": 4
+        }
+      ],
+      "registration_sha256": "d4e247459eb185989c6c095427ce6b16244c7a12ab538b267c79eb438aebc062",
+      "pipeline_sha256": "e99368b21720f2ce633dbbdd624fe11663f3d129c871ca47e45722ac9edd2a0f",
+      "store_prefix": "runs/p002/public-p002u2-s1213-v1"
+    }
+  ],
+  "deviations": [
+    "The first seed-1211 session was lost at the provider during the first run's pretraining (before any checkpoint); it produced no outcome and was replaced by an identical session (s1211b).",
+    "The local evaluator needs the native CPU overlay; the first evaluation attempt without it failed on a missing package and its failed reports were discarded before the rerun (no reading was taken from them)."
+  ],
+  "boundaries": [
+    "One arm (attention), three seeds, the developer set; a pilot of objective forms, not a matrix; the memory question (Q2) is not read here.",
+    "The pretraining end is compared with the P001 pretraining end only through its behavior-cloning outcome, because P001's pretraining-end snapshots were not retained.",
+    "Pre-declared classes use the same-seed version-3 A00 encoder separation divided by three; on the collapsed seeds a form can read absent at the pretraining end by that letter and still restore the first choice after behavior cloning, so the pretraining-end class and the rescue are reported separately."
+  ],
+  "reference_results": [
+    "p002_u1_representation_diagnostic_20261005.json",
+    "matrix_v3_20261003.json",
+    "final_access_20261004.json"
+  ]
+}

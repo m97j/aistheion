@@ -31,7 +31,7 @@ Final means A00 0.921, A10 0.512, A01 0.692, A11 0.345, reactive 0.000. Predicti
 
 ## Interpretation and failure analysis
 
-Within this freeze, pixel-objective predictive pretraining lowers the first-choice rate on both memory forms; the persistent hybrid belief does not improve over attention history; no interaction. In the protocol's failure table: a prediction failure (inspect alignment and objective before scaling) and a null memory effect against the tuned control. Seed 1212 collapses both pretrained arms to 0.00 in every matrix; all other failures are deadlines, not wrong choices. The task family separates a cue-reading policy from the reactive control (0.00) but did not separate the two memory forms by design.
+Within this freeze, predictive pretraining under the latent-prediction objective lowers the first-choice rate on both memory forms; the persistent hybrid belief does not improve over attention history; no interaction. In the protocol's failure table: a prediction failure (inspect alignment and objective before scaling) and a null memory effect against the tuned control. Seed 1212 collapses both pretrained arms to 0.00 in every matrix; all other failures are deadlines, not wrong choices. The task family separates a cue-reading policy from the reactive control (0.00) but did not separate the two memory forms by design.
 
 ## Decision
 
@@ -39,4 +39,6 @@ Within this freeze, pixel-objective predictive pretraining lowers the first-choi
 
 ## Next protocol
 
-`P002` ([scope](../v2/README.md)): first a pre-registered CPU diagnostic on the existing checkpoints of why the pixel predictive objective hurts the first choice (what the pretrained encoder and belief carry at the decision versus the scratch arms), then a task or evaluation redesign that can separate the two memory forms by design, with the minimal effect size frozen from developer variance.
+`P002` ([scope](../v2/README.md)): first a pre-registered CPU diagnostic on the existing checkpoints of why the latent-prediction objective hurts the first choice (what the pretrained encoder and belief carry at the decision versus the scratch arms), then a task or evaluation redesign that can separate the two memory forms by design, with the minimal effect size frozen from developer variance.
+
+Correction (2026-10-05): earlier wording on this page called the P001 pretraining objective a pixel objective; the registered objective is latent prediction (`latent_sigreg`: action-conditioned next-embedding prediction with SIGReg, no pixel or proprioception target), and the configuration group named `pixel` governs only the behavior-cloning stage. The records were never affected.

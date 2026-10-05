@@ -24,6 +24,12 @@ class ObjectiveConfig:
     pixel_weight: float = 0.
     reconstruction_weight: float = 0.
     reconstruction_weighting: str = "uniform"
+    # Cue-region weighting (P002 U2): the frame rectangle [y0, y1, x0, x1] of the cue panel and the per-pixel weight it
+    # receives inside the reconstruction or next-frame term (the map is normalized to a mean of one over the frame, so
+    # the term's scale is unchanged and only the share of the panel in the loss grows).
+    cue_region: tuple = ()
+    cue_region_weight: float = 1.
+    pixel_weighting: str = "uniform"
     embedding_proprio_weight: float = 0.
     block_weight: float = 0.
     embedding_block_weight: float = 0.
@@ -85,8 +91,18 @@ class ObjectiveConfig:
             raise ValueError("reconstruction_weight must be finite and nonnegative")
         if self.reconstruction_weight and self.name != "latent_sigreg":
             raise ValueError("the reconstruction term requires latent_sigreg objective")
-        if self.reconstruction_weighting not in {"uniform", "foreground"}:
-            raise ValueError("reconstruction_weighting must be uniform/foreground")
+        if self.reconstruction_weighting not in {"uniform", "foreground", "cue_region"}:
+            raise ValueError("reconstruction_weighting must be uniform/foreground/cue_region")
+        if self.pixel_weighting not in {"uniform", "cue_region"}:
+            raise ValueError("pixel_weighting must be uniform/cue_region")
+        region = tuple(self.cue_region) if self.cue_region is not None else ()
+        if region and (len(region) != 4 or any(type(v) is not int or v < 0 for v in region) or region[0] >= region[1] or region[2] >= region[3]):
+            raise ValueError("cue_region must be four nonnegative integers [y0, y1, x0, x1] with y0 < y1 and x0 < x1")
+        object.__setattr__(self, "cue_region", region)
+        if type(self.cue_region_weight) not in (int, float) or not math.isfinite(self.cue_region_weight) or self.cue_region_weight <= 0:
+            raise ValueError("cue_region_weight must be finite and positive")
+        if (self.reconstruction_weighting == "cue_region" or self.pixel_weighting == "cue_region") and not region:
+            raise ValueError("cue_region weighting requires cue_region")
         if (type(self.embedding_proprio_weight) not in (int, float) or not math.isfinite(self.embedding_proprio_weight)
                 or self.embedding_proprio_weight < 0):
             raise ValueError("embedding_proprio_weight must be finite and nonnegative")
@@ -165,6 +181,21 @@ def foreground_weights(target, mask):
     deviation = (frames - mean_frame).abs().mean(dim=1, keepdim=True)
     weights = deviation / deviation.mean().clamp_min(1e-8)
     return weights.detach()
+
+
+def cue_region_weights(target, region, weight):
+    """Per-pixel weight map [1, 1, H, W] that gives the cue rectangle ``region`` = (y0, y1, x0, x1) the weight
+    ``weight`` and every other pixel one, normalized to a mean of one over the frame so the loss keeps its scale.
+
+    With the P001 panel (64 x 64 of 288 x 224) a weight of 16 raises the panel's share of the loss from about 6
+    percent to about half; the map is a constant of the frame geometry, not of the batch."""
+    height, width = target.shape[-2], target.shape[-1]
+    y0, y1, x0, x1 = region
+    if y1 > height or x1 > width:
+        raise ValueError("cue_region lies outside the frame")
+    weights = torch.ones(1, 1, height, width, dtype=torch.float32, device=target.device)
+    weights[:, :, y0:y1, x0:x1] = float(weight)
+    return (weights / weights.mean()).detach()
 
 
 # Object colours of the pinned PushT renderer (stable-worldmodel 0.0.6 and the LeRobot
@@ -653,7 +684,11 @@ def latent_loss_terms(model, batch, prediction_weight, policy_weight, objective,
         # not only the quantity the proprioception target names.
         rolled = out["rolled"]
         pixels = model.pixel_head(rolled).sigmoid().reshape(*rolled.shape[:2], *model.config.image_shape)
-        pixel = _masked_mse(pixels, batch["rgb"][:, horizon:], prediction_mask)
+        if objective.pixel_weighting == "cue_region":
+            # The cue panel's pixels carry a registered share of the next-frame error (P002 U2).
+            pixel = _weighted_mse(pixels, batch["rgb"][:, horizon:], prediction_mask, cue_region_weights(batch["rgb"], objective.cue_region, objective.cue_region_weight))
+        else:
+            pixel = _masked_mse(pixels, batch["rgb"][:, horizon:], prediction_mask)
         predictive = predictive + objective.pixel_weight * pixel
     reconstruction = None
     if objective.reconstruction_weight:
@@ -665,6 +700,9 @@ def latent_loss_terms(model, batch, prediction_weight, policy_weight, objective,
         if objective.reconstruction_weighting == "foreground":
             # Objects, not the background or its static texture, carry the loss.
             reconstruction = _weighted_mse(rendered, batch["rgb"], observations, foreground_weights(batch["rgb"], observations))
+        elif objective.reconstruction_weighting == "cue_region":
+            # The cue panel's pixels carry a registered share of the reconstruction error (P002 U2).
+            reconstruction = _weighted_mse(rendered, batch["rgb"], observations, cue_region_weights(batch["rgb"], objective.cue_region, objective.cue_region_weight))
         else:
             reconstruction = _masked_mse(rendered, batch["rgb"], observations)
         predictive = predictive + objective.reconstruction_weight * reconstruction

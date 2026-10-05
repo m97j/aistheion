@@ -8,6 +8,12 @@ proprio_weight: 0.0
 pixel_weight: 0.0
 reconstruction_weight: 0.0
 reconstruction_weighting: uniform
+# Cue-region weighting (P002 U2): the frame rectangle [y0, y1, x0, x1] of the cue panel and its per-pixel weight inside
+# the reconstruction term (reconstruction_weighting: cue_region) or the next-frame term (pixel_weighting: cue_region);
+# the map is normalized to a mean of one, so only the panel's share of the term changes. Empty = off.
+cue_region: []
+cue_region_weight: 1.0
+pixel_weighting: uniform
 embedding_proprio_weight: 0.0
 block_weight: 0.0
 embedding_block_weight: 0.0
