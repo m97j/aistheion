@@ -5,7 +5,9 @@ Public scientific contracts for the Aistheion scratch model family. Model code, 
 | Protocol | Status | Question | Result |
 |---|---|---|---|
 | [v1](v1/experimental_protocol.md) (`sensorimotor-v1`, draft-2026-09-11.8; freeze [v3](v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml)) | Closed 2026-10-04 | Predictive learning x persistent belief and closed-loop control under partial observation | `main_effects_only`: [report](../results/sensorimotor_v1_main_stage_report.md), [record](../results/final_access_20261004.json) |
-| [v2](v2/README.md) | To be registered under the Aistheion name | Open: the v1 result and its boundaries set the candidates | none yet |
+| [P002](v2/README.md) | To be registered under the Aistheion name | Open: the P001 result and its boundaries set the candidates | none yet |
+
+Protocols are numbered `P001`, `P002`, ... (v1 = `P001`); public releases (`Aistheion v1`, ...) are milestones of accumulated protocols and are numbered independently; every protocol ends with a closure record ([lifecycle](LIFECYCLE.md); [P001 closure](v1/CLOSURE.md)). No release has been cut yet.
 
 Protocol v1 was conducted under the project's earlier working name; its identifier, frozen artifacts and records keep that name because they are hashed or cited by hash. The [revision record](v1/revisions.md) lists every draft revision, the three freeze versions and the main-stage result.
 

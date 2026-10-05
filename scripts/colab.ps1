@@ -7,7 +7,7 @@ to the repository, or must be Linux /mnt/... paths when passed to Linux tools.
 param(
     [ValidateSet('Install','Setup','Status','Login','HfLogin','HfStatus','Cli','Remote')]
     [string]$Mode = 'Status',
-    [string]$Distro = 'sensorimotor-colab',
+    [string]$Distro = 'aistheion-colab',
     [string[]]$Arguments = @()
 )
 $ErrorActionPreference = 'Stop'

@@ -22,7 +22,7 @@ Run from the repository in PowerShell:
 .\scripts\colab.ps1 -Mode HfLogin
 ```
 
-Install creates the dedicated `sensorimotor-colab` distribution (Ubuntu 24.04,
+Install creates the dedicated `aistheion-colab` distribution (Ubuntu 24.04,
 WSL2). It does not replace an existing distribution, change Docker or the default
 distribution, or restart Windows. Setup creates a non-sudo Linux user and its
 isolated client environment. Linux client
