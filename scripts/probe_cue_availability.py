@@ -202,9 +202,10 @@ def calibrate_initial_standardization(model, frames_batches, passes=250):
 
 
 @torch.inference_mode()
-def episode_features(model, config, rgb, proprio, actions, *, decision_tick, panel_rows, blank_tick=2):
-    """Feature vectors of one episode along the model's path (teacher forcing over the recorded prefix)."""
-    T = decision_tick + 1
+def episode_features(model, config, rgb, proprio, actions, *, decision_tick, panel_rows, blank_tick=2, extra_ticks=()):
+    """Feature vectors of one episode along the model's path (teacher forcing over the recorded prefix; with
+    ``extra_ticks`` the recorded route is teacher-forced further and the belief is read at those ticks too)."""
+    T = max((decision_tick, *extra_ticks)) + 1
     frames = torch.from_numpy(rgb[:T].astype(np.float32) / 255.0).unsqueeze(0)
     prop = proprio[:T].astype(np.float32).copy()
     contract = config.get("sequence_contract", {})
@@ -218,10 +219,13 @@ def episode_features(model, config, rgb, proprio, actions, *, decision_tick, pan
     encoded = model.encode(frames)[0].float()
     belief, _, _ = model.observe(frames, torch.from_numpy(prop).unsqueeze(0), torch.from_numpy(previous).unsqueeze(0))
     belief = belief[0].float()
-    return {"pixels_panel_tick0": (rgb[0, :, :panel_rows].astype(np.float32) / 255.0).reshape(-1),
-            "encoder_ticks_0_1": torch.cat((encoded[0], encoded[1])).numpy(), "encoder_tick_blank": encoded[blank_tick].numpy(),
-            "belief_tick_1": belief[1].numpy(), "belief_tick_5": belief[5].numpy(), "belief_tick_decision": belief[decision_tick].numpy(),
-            "_encoder_tick0": encoded[0].numpy()}
+    vectors = {"pixels_panel_tick0": (rgb[0, :, :panel_rows].astype(np.float32) / 255.0).reshape(-1),
+               "encoder_ticks_0_1": torch.cat((encoded[0], encoded[1])).numpy(), "encoder_tick_blank": encoded[blank_tick].numpy(),
+               "belief_tick_1": belief[1].numpy(), "belief_tick_5": belief[5].numpy(), "belief_tick_decision": belief[decision_tick].numpy(),
+               "_encoder_tick0": encoded[0].numpy()}
+    for tick in extra_ticks:
+        vectors[f"belief_tick_{tick}"] = belief[tick].numpy()
+    return vectors
 
 
 def main():
@@ -232,6 +236,7 @@ def main():
     parser.add_argument("--output", required=True); parser.add_argument("--threads", type=int, default=4); parser.add_argument("--folds", type=int, default=8); parser.add_argument("--fold-seed", type=int, default=1211)
     parser.add_argument("--label-field", default="required_target", help="pair label: a descriptor field, or first_cue_value / last_cue_value derived from the treatment's cue values"); parser.add_argument("--blank-tick", type=int, default=2)
     parser.add_argument("--calibration-episodes", type=int, default=8, help="episodes whose prefix frames fold the initial pooled-feature standardization of random-init variants that request it")
+    parser.add_argument("--belief-ticks", default="", help="comma-separated absolute ticks after the decision at which the belief is also read under teacher forcing of the recorded route (every episode must be that long)")
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
     out = Path(args.output)
@@ -268,15 +273,19 @@ def main():
             model, _, meta = models[name]
             meta["calibrated"] = calibrate_initial_standardization(model, calibration); meta["calibration_episodes"] = [e["episode_id"] for e in episodes[:args.calibration_episodes]]
             print("calibrated", name, meta["calibrated"], flush=True)
-    features = {name: {f: [] for f in FEATURES + ("_encoder_tick0",)} for name in models}; labels = []; families = []; strata = []; index_of = {}
+    extra_ticks = tuple(int(v) for v in args.belief_ticks.split(",") if v.strip())
+    if any(t <= decision_tick for t in extra_ticks):
+        raise ValueError("--belief-ticks must lie after the decision tick")
+    feature_names = FEATURES + tuple(f"belief_tick_{t}" for t in extra_ticks)
+    features = {name: {f: [] for f in feature_names + ("_encoder_tick0",)} for name in models}; labels = []; families = []; strata = []; index_of = {}
     started = time.time()
     for index, e in enumerate(episodes):
         record = records[e["episode_id"]]
         arrays = load_episode(Path(args.episode_manifest).parent / record["path"], record["length"])
         labels.append(label_of(e, args.label_field)); families.append(e["family_id"]); strata.append(e["treatment"]); index_of[e["episode_id"]] = index
         for name, (model, config, _) in models.items():
-            vectors = episode_features(model, config, arrays["rgb"], arrays["proprio"], arrays["actions"], decision_tick=decision_tick, panel_rows=panel_rows, blank_tick=args.blank_tick)
-            for f in FEATURES + ("_encoder_tick0",):
+            vectors = episode_features(model, config, arrays["rgb"], arrays["proprio"], arrays["actions"], decision_tick=decision_tick, panel_rows=panel_rows, blank_tick=args.blank_tick, extra_ticks=extra_ticks)
+            for f in feature_names + ("_encoder_tick0",):
                 features[name][f].append(vectors[f])
         if (index + 1) % 16 == 0:
             print(f"episodes {index + 1}/{len(episodes)} {time.time() - started:.0f}s", flush=True)
@@ -298,7 +307,7 @@ def main():
         X0 = np.stack(features[name]["_encoder_tick0"]); Xb = np.stack(features[name]["encoder_tick_blank"])
         panel_response = np.linalg.norm(X0 - Xb, axis=1) / np.maximum(np.linalg.norm(X0, axis=1), 1e-12)
         results[name]["encoder_panel_response_relative_median"] = round(float(np.median(panel_response)), 8)
-        for f in FEATURES:
+        for f in feature_names:
             X = np.stack(features[name][f])
             entry = {"dims": int(X.shape[1]), "separation": separation_statistics(X, pairs, families, seed=args.fold_seed), "pair_contrast_probe": pair_contrast_probe(X, pairs, folds=args.folds, seed=args.fold_seed, strata=True)}
             if f == "pixels_panel_tick0":
@@ -308,7 +317,7 @@ def main():
             results[name]["features"][f] = entry
         print(name, json.dumps({f: (v["separation"]["within_pair_relative_median"], v["pair_contrast_probe"]["accuracy"]) for f, v in results[name]["features"].items()}), "panel response", results[name]["encoder_panel_response_relative_median"], flush=True)
     report = {"schema_version": 1, "kind": "cue_availability_probes", "split": args.split, "episodes": len(episodes), "pairs": len(pairs), "label_field": args.label_field, "decision_tick": decision_tick, "panel_rows": panel_rows, "blank_tick": args.blank_tick,
-              "families": len(set(families)), "folds": args.folds, "fold_seed": args.fold_seed, "lambdas": list(LAMBDAS), "features": list(FEATURES),
+              "families": len(set(families)), "folds": args.folds, "fold_seed": args.fold_seed, "lambdas": list(LAMBDAS), "features": list(feature_names), "belief_ticks": list(extra_ticks),
               "episode_manifest_sha256": manifest["manifest_sha256"], "family_manifest_file_sha256": sha256_file(args.family_manifest), "script_sha256": sha256_file(__file__),
               "pixels_panel_tick0": pixel, "models": results, "elapsed_seconds": round(time.time() - started, 1)}
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

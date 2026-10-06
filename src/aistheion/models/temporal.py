@@ -16,8 +16,9 @@ class TemporalBackbone(nn.Module):
             self.pattern = c.temporal_pattern or tuple(
                 "delta" if c.temporal == "hybrid" and i % 2 == 0 else "attention"
                 for i in range(c.temporal_layers))
+            # attention_window limits the attention mixers only; a delta mixer keeps its recurrent state across the window
             self.temporal = nn.ModuleList([
-                Block(c.width, c.heads, c.mlp_ratio, kind=kind) for kind in self.pattern])
+                Block(c.width, c.heads, c.mlp_ratio, kind=kind, window=getattr(c, "attention_window", 0)) for kind in self.pattern])
 
     def forward(self, x, caches=None):
         if self.gru is not None:

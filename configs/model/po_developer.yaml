@@ -9,6 +9,8 @@ heads: 4
 spatial_layers: 2
 temporal_layers: 2
 temporal: attention
+# Causal attention window in ticks for the attention mixers (0 = unlimited); a hybrid backbone keeps its delta state across it.
+attention_window: 0
 mlp_ratio: 4
 max_parameters: 1000000000
 vision_pool: attention

@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-06",
+  "protocol": "aistheion-p002",
+  "unit_label": "P002-U3",
+  "scope": "memory_separation_by_construction_attention_window_no_register_four_arms_two_seeds_developer_set",
+  "question": "Q2 of P002: when the attention mixers cannot reach the cue frames at the decision (attention window 8 ticks against a cue-to-decision gap of 12-18) and no register carries the first observation, does a hybrid backbone's recurrent state carry the cue to the first choice, and does P16 pretraining help or hurt it?",
+  "registration": {
+    "id": "aistheion-p002-u3-v1",
+    "sha256": "a4b64f4b747966be7470afdb498ad8eb18f0b5dcc606ceec5c2f962c90da6912",
+    "registered_utc": "2026-10-05T22:56:49Z",
+    "declared_before_outcomes": true
+  },
+  "design": {
+    "contract_change": {
+      "model.attention_window": 8,
+      "model.cue_register": false,
+      "model.cue_register_standardize": false,
+      "basis": "the window is shorter than the gap from the last cue frame (tick 6 conflict, tick 2 retained) to the decision (tick 18); the register was a hand-designed memory of tick 0 that bypasses any gap"
+    },
+    "unchanged": "the P001 index-symbol corpus (600 train / 192 developer episodes), split, failure rules, evaluator (streaming policy with the same windowed attention), the freeze-v3 training recipe (4,000 stage-1 updates; three behavior-cloning cycles of 1,000 at 1e-3 / 3e-4 / 3e-4 with optimizer reset and strict weights_from; dev-loss checkpoint rule), discretized head, running vision standardization, fp32_pool_path, fp32, batch 8, context 224, prefix 18, uint8 loader cache",
+    "arms": [
+      {
+        "name": "WA00",
+        "temporal": "attention",
+        "predictive": false,
+        "model_overrides": [
+          "model.attention_window=8",
+          "model.cue_register=false",
+          "model.cue_register_standardize=false",
+          "model.temporal=attention"
+        ],
+        "objective_overrides": [],
+        "role": "design control: attention-only backbone with the cue outside its window"
+      },
+      {
+        "name": "WA10",
+        "temporal": "attention",
+        "predictive": true,
+        "model_overrides": [
+          "model.attention_window=8",
+          "model.cue_register=false",
+          "model.cue_register_standardize=false",
+          "model.temporal=attention"
+        ],
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16"
+        ],
+        "role": "design control under P16 pretraining"
+      },
+      {
+        "name": "WA01",
+        "temporal": "hybrid",
+        "predictive": false,
+        "model_overrides": [
+          "model.attention_window=8",
+          "model.cue_register=false",
+          "model.cue_register_standardize=false",
+          "model.temporal=hybrid"
+        ],
+        "objective_overrides": [],
+        "role": "hybrid scratch: recurrent carry of the cue across the window without the register"
+      },
+      {
+        "name": "WA11",
+        "temporal": "hybrid",
+        "predictive": true,
+        "model_overrides": [
+          "model.attention_window=8",
+          "model.cue_register=false",
+          "model.cue_register_standardize=false",
+          "model.temporal=hybrid"
+        ],
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16"
+        ],
+        "role": "hybrid with P16 pretraining: the two-seed check of the objective of record on the hybrid arm"
+      }
+    ],
+    "pretraining_objective": "latent_sigreg + P16 (U2 objective of record): objective.pixel_weight=1.0, objective.pixel_weighting=cue_region, objective.cue_region=[0,64,0,64], objective.cue_region_weight=16",
+    "seeds": [
+      1211,
+      1212
+    ],
+    "sessions": "one G4 session per seed, the four arms in order WA00, WA10, WA01, WA11",
+    "expected_parameters": {
+      "WA00": 13011950,
+      "WA10": 13011950,
+      "WA01": 13012534,
+      "WA11": 13012534
+    }
+  },
+  "readings_registered": {
+    "S": "developer first-choice rate (selection pass, full intervention, 192 developer episodes, free horizon 200) at the selected checkpoint, per arm and seed, with the retained / conflict split",
+    "B": "belief cue separation at the decision tick (probe_cue_availability belief_tick_decision within-pair relative median) at the selected checkpoint, per arm and seed; reference = the P001 version-3 scratch A00 / A01 of the seed",
+    "E": "encoder cue separation (ticks 0-1) at the pretraining end for the P = 1 arms (P16 check on the hybrid)",
+    "FC": "first-command pair-difference ratio and alignment"
+  },
+  "decision_rule": {
+    "design_valid": "WA00 and WA10 read S <= 0.60 on both seeds (the reactive no-shortcut level); otherwise design_invalid (the window leaks or the task has another route to the cue)",
+    "hybrid_learns": "WA01 reads retained S >= 0.75 on at least one seed (the P001 equal-history viability rule)",
+    "hybrid_carries": "WA01's belief cue separation at the decision >= a third of the same-seed P001 A01 value",
+    "pretraining_effect": "WA11 - WA01 per seed: helps if >= +0.10 on both seeds, hurts if <= -0.10 on both, within otherwise",
+    "keys": [
+      "design_valid / design_invalid",
+      "hybrid_learns / hybrid_not_learnable",
+      "hybrid_carries / hybrid_loses",
+      "pretraining helps / hurts / within"
+    ],
+    "note": "readings applied as declared; a failed or timed-out run is recorded and excluded, never rerun; the hybrid's learnability is a pilot reading, not a gate"
+  },
+  "code": {
+    "attention_window": {
+      "files": [
+        "src/aistheion/layers/attention.py",
+        "src/aistheion/layers/block.py",
+        "src/aistheion/models/temporal.py",
+        "src/aistheion/models/configuration.py"
+      ],
+      "tests": "tests/test_attention_window.py (3 passed) + model / streaming / policy tests (77 passed)"
+    },
+    "objectives_sha256": "eb28ef839491409cf367d4a52d355d8c26ea1e34bad42292c8d3cfb728b9fc07",
+    "attention_sha256": "e874ec3a2383535fecab0d580cd4fad70ec9bc3a22f040530a21cb9033450d88",
+    "configuration_sha256": "d1e3f9e1e7e991a398edaa86d460f86d01c964c923c4f1e79c5f7ec90c433b88"
+  },
+  "readings": {
+    "runs": {
+      "WA00_s1211": {
+        "arm": "WA00",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": 0.3542,
+        "S_by_treatment": {
+          "conflict": 0.6042,
+          "retained": 0.1042
+        },
+        "wrong_first_choices": 10,
+        "deadlines": 114,
+        "E_bc": 1.2297,
+        "B_bc": 0.3213,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.2146,
+        "FC_alignment": 0.356,
+        "FC_cosine": 0.9876,
+        "stage1_final_metrics": {
+          "total": 0.0077,
+          "bc": 0.0077,
+          "step_seconds": 0.1624,
+          "dev/bc": 1.7977
+        }
+      },
+      "WA10_s1211": {
+        "arm": "WA10",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": 0.0,
+        "S_by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "E_bc": 0.8906,
+        "B_bc": 0.0664,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.0245,
+        "FC_alignment": -0.3535,
+        "FC_cosine": -0.5004,
+        "stage1_final_metrics": {
+          "total": 0.1035,
+          "bc": 2.9804,
+          "latent_prediction": 0.0011,
+          "sigreg": 1.116,
+          "pixel_prediction": 0.0019,
+          "step_seconds": 0.2055,
+          "dev/bc": 3.0302
+        },
+        "E_pre": 1.3876,
+        "B_pre": 0.0001
+      },
+      "WA01_s1211": {
+        "arm": "WA01",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": 0.0,
+        "S_by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "E_bc": 0.6598,
+        "B_bc": 0.2556,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.0791,
+        "FC_alignment": 0.9675,
+        "FC_cosine": 0.8149,
+        "stage1_final_metrics": {
+          "total": 0.0132,
+          "bc": 0.0132,
+          "step_seconds": 0.2813,
+          "dev/bc": 2.036
+        }
+      },
+      "WA11_s1211": {
+        "arm": "WA11",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 2,
+        "S": 0.1042,
+        "S_by_treatment": {
+          "conflict": 0.0833,
+          "retained": 0.125
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 172,
+        "E_bc": 1.6786,
+        "B_bc": 1.1026,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.9944,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.0905,
+          "bc": 3.1622,
+          "latent_prediction": 0.0018,
+          "sigreg": 0.964,
+          "pixel_prediction": 0.0019,
+          "step_seconds": 0.321,
+          "dev/bc": 2.9695
+        },
+        "E_pre": 1.3355,
+        "B_pre": 0.0001
+      },
+      "WA00_s1212": {
+        "arm": "WA00",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": 0.4115,
+        "S_by_treatment": {
+          "conflict": 0.5938,
+          "retained": 0.2292
+        },
+        "wrong_first_choices": 22,
+        "deadlines": 91,
+        "E_bc": 1.2853,
+        "B_bc": 0.5209,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.4949,
+        "FC_alignment": 0.5,
+        "FC_cosine": 0.9991,
+        "stage1_final_metrics": {
+          "total": 0.0106,
+          "bc": 0.0106,
+          "step_seconds": 0.1861,
+          "dev/bc": 1.844
+        }
+      },
+      "WA10_s1212": {
+        "arm": "WA10",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 2,
+        "S": 0.0,
+        "S_by_treatment": {
+          "conflict": 0.0,
+          "retained": 0.0
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 192,
+        "E_bc": 1.3289,
+        "B_bc": 0.1661,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.0576,
+        "FC_alignment": 0.3621,
+        "FC_cosine": 0.9882,
+        "stage1_final_metrics": {
+          "total": 0.0769,
+          "bc": 3.0188,
+          "latent_prediction": 0.0013,
+          "sigreg": 0.8193,
+          "pixel_prediction": 0.0018,
+          "step_seconds": 0.2374,
+          "dev/bc": 2.906
+        },
+        "E_pre": 0.3065,
+        "B_pre": 0.0
+      },
+      "WA01_s1212": {
+        "arm": "WA01",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": 0.1979,
+        "S_by_treatment": {
+          "conflict": 0.2396,
+          "retained": 0.1562
+        },
+        "wrong_first_choices": 2,
+        "deadlines": 152,
+        "E_bc": 1.0746,
+        "B_bc": 0.6735,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.9273,
+        "FC_alignment": 0.9993,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.0262,
+          "bc": 0.0262,
+          "step_seconds": 0.2905,
+          "dev/bc": 2.3164
+        }
+      },
+      "WA11_s1212": {
+        "arm": "WA11",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": 0.1198,
+        "S_by_treatment": {
+          "conflict": 0.0729,
+          "retained": 0.1667
+        },
+        "wrong_first_choices": 0,
+        "deadlines": 169,
+        "E_bc": 1.7024,
+        "B_bc": 1.1542,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.9846,
+        "FC_alignment": 0.9999,
+        "FC_cosine": 1.0,
+        "stage1_final_metrics": {
+          "total": 0.0809,
+          "bc": 2.9154,
+          "latent_prediction": 0.0012,
+          "sigreg": 0.8655,
+          "pixel_prediction": 0.0018,
+          "step_seconds": 0.3556,
+          "dev/bc": 2.8549
+        },
+        "E_pre": 1.4928,
+        "B_pre": 0.0
+      }
+    },
+    "arms": {
+      "WA00": {
+        "S_by_seed": {
+          "1211": 0.3542,
+          "1212": 0.4115
+        },
+        "S_mean": 0.3829,
+        "B_by_seed": {
+          "1211": 0.3213,
+          "1212": 0.5209
+        },
+        "E_pre_by_seed": {
+          "1211": null,
+          "1212": null
+        }
+      },
+      "WA10": {
+        "S_by_seed": {
+          "1211": 0.0,
+          "1212": 0.0
+        },
+        "S_mean": 0.0,
+        "B_by_seed": {
+          "1211": 0.0664,
+          "1212": 0.1661
+        },
+        "E_pre_by_seed": {
+          "1211": 1.3876,
+          "1212": 0.3065
+        }
+      },
+      "WA01": {
+        "S_by_seed": {
+          "1211": 0.0,
+          "1212": 0.1979
+        },
+        "S_mean": 0.0989,
+        "B_by_seed": {
+          "1211": 0.2556,
+          "1212": 0.6735
+        },
+        "E_pre_by_seed": {
+          "1211": null,
+          "1212": null
+        }
+      },
+      "WA11": {
+        "S_by_seed": {
+          "1211": 0.1042,
+          "1212": 0.1198
+        },
+        "S_mean": 0.112,
+        "B_by_seed": {
+          "1211": 1.1026,
+          "1212": 1.1542
+        },
+        "E_pre_by_seed": {
+          "1211": 1.3355,
+          "1212": 1.4928
+        }
+      }
+    },
+    "keys": {
+      "design": "design_valid",
+      "hybrid_learns": "hybrid_not_learnable",
+      "hybrid_carries": "hybrid_loses",
+      "pretraining_effect": "within",
+      "pretraining_deltas": {
+        "1211": 0.1042,
+        "1212": -0.0781
+      }
+    }
+  },
+  "note": "S = developer selection-pass first-choice rate (macro over treatments) at the selected checkpoint; B = belief cue separation at the decision tick (probe within-pair relative median); E_pre = encoder cue separation at the pretraining end (P = 1 arms); refs = the P001 version-3 scratch A00 (attention) / A01 (hybrid) checkpoints of the same seed probed in the same process",
+  "sessions": [
+    {
+      "label": "s1211",
+      "seed": 1211,
+      "accelerator": "G4",
+      "hours": 0.514,
+      "compute_units_at_8_9": 4.6,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "89820f690c76fbe0d6e758d8411520131937560d86879a678945c242323e9de2",
+      "pipeline_sha256": "1882225ac673b8fdbccfb8266c1d93ca773a902bfb0706ae2d10668a8a0a110c",
+      "store_prefix": "runs/p002/public-p002u3-s1211-v1"
+    },
+    {
+      "label": "s1211b",
+      "seed": 1211,
+      "accelerator": "G4",
+      "hours": 2.53,
+      "compute_units_at_8_9": 22.5,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "WA00",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "WA10",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "WA01",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "WA11",
+          "status": "completed",
+          "selected_stage": 2
+        }
+      ],
+      "registration_sha256": "2fb50f05cc358ca33319f6d27cafbcced871a78c96ca6a38d66ace00d8305ad2",
+      "pipeline_sha256": "5dac7067c53625d1ad10c3fdc8db0911a2958d57f09d4f09f5d9451c0e0fa380",
+      "store_prefix": "runs/p002/public-p002u3-s1211b-v1"
+    },
+    {
+      "label": "s1212",
+      "seed": 1212,
+      "accelerator": "G4",
+      "hours": 2.545,
+      "compute_units_at_8_9": 22.7,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "WA00",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "WA10",
+          "status": "completed",
+          "selected_stage": 2
+        },
+        {
+          "arm": "WA01",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "WA11",
+          "status": "completed",
+          "selected_stage": 3
+        }
+      ],
+      "registration_sha256": "505ec7257d7da5902b4e783c1d0aebbe935c5086667a9b3f0064b221abae5644",
+      "pipeline_sha256": "2a8dc77bc05bfeca696512731b7e6c317fb7caa8067f7c3ca8be01357a4e8c84",
+      "store_prefix": "runs/p002/public-p002u3-s1212-v1"
+    }
+  ],
+  "deviations": [
+    "The first seed-1211 session's pipeline exited at import: the arm specifications carry booleans and the session generator wrote them as JSON into Python source; no outcome; replaced by an identical session after the generator fix.",
+    "Design note found on the first seed's attention arms, before the hybrid readings: two stacked attention layers compound the window to an effective receptive field of L (W - 1) + 1 = 15 ticks, so at the decision (tick 18) the conflict treatment's second cue (ticks 4-6) remains reachable while the retained treatment's cue (ticks 0-2) is not; the retained treatment is the clean separation under W = 8, and a confirmatory contract needs W <= 6 with two layers (or a window defined on the total receptive field). The registered rule (macro S) is applied as written.",
+    "The probe was extended with --belief-ticks to read the belief after the decision under teacher forcing of the recorded route; after the decision the two sides of a pair follow different routes and the frames diverge, so that reading measures scene divergence, not memory, and is not used as a reading here."
+  ],
+  "boundaries": [
+    "Two seeds, the developer set, the P001 corpus with a short gap (12-18 ticks); the window is a model contract, not a new task family; a longer-gap / repeated-decision family is the follow-on once the hybrid is shown to carry the cue.",
+    "The reactive control is unchanged and not rerun here."
+  ],
+  "reference_results": [
+    "p002_u2_objective_forms_20261006.json",
+    "p002_u1_representation_diagnostic_20261005.json",
+    "matrix_v3_20261003.json"
+  ]
+}

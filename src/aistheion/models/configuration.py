@@ -14,6 +14,10 @@ class ModelConfig:
     spatial_layers: int = 1
     temporal_layers: int = 2
     temporal: str = "attention"
+    # P002 U3: a causal attention window in ticks for the attention mixers (0 = unlimited). With a window shorter than the
+    # cue-to-decision gap, an attention-only backbone cannot reach the cue frames at the decision; a hybrid backbone's
+    # delta mixers keep their recurrent state across the window, so persistent memory is separated by construction.
+    attention_window: int = 0
     mlp_ratio: int = 3
     max_parameters: int = 1_000_000_000
     vision_pool: str = "flatten"
@@ -92,6 +96,10 @@ class ModelConfig:
             raise ValueError("RoPE head dimension must be even")
         if self.temporal not in {"attention", "gru", "hybrid"}:
             raise ValueError("unknown temporal backbone")
+        if not isinstance(self.attention_window, int) or isinstance(self.attention_window, bool) or self.attention_window < 0:
+            raise ValueError("attention_window must be a nonnegative integer (0 = unlimited)")
+        if self.attention_window and self.temporal == "gru":
+            raise ValueError("attention_window applies to attention mixers only")
         if self.vision_pool not in {"flatten", "mean", "attention"}:
             raise ValueError("unknown vision pooling")
         if self.fusion not in {"sum", "gated", "cross_attention"}:
