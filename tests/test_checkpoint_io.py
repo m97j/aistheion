@@ -301,3 +301,57 @@ def test_download_requires_pinned_commit_then_checks_hashes(saved, tmp_path):
     with pytest.raises(ValueError, match="integrity mismatch"):
         download_snapshot(repo_id="example/research", commit_oid="a" * 40, remote_path=path.name,
                           cache_dir=tmp_path, download=fake_download)
+
+
+class HeadMovedApi(FakeApi):
+    """A repository shared with other writers: the first ``conflicts`` commits fail with 412 (head moved) or 409
+    (another commit in progress), alternating."""
+    def __init__(self, conflicts, statuses=(412, 409)):
+        super().__init__()
+        self.conflicts = conflicts
+        self.statuses = statuses
+        self.heads = iter("abcdefgh")
+    def repo_info(self, **kwargs):
+        self.calls.append(("repo_info", kwargs))
+        return SimpleNamespace(private=True, sha=next(self.heads) * 40)
+    def create_commit(self, **kwargs):
+        self.calls.append(("create_commit", kwargs))
+        if self.conflicts:
+            status = self.statuses[self.conflicts % len(self.statuses)]
+            self.conflicts -= 1
+            error = RuntimeError(f"{status} Client Error")
+            error.response = SimpleNamespace(status_code=status)
+            raise error
+        return SimpleNamespace(oid="9" * 40)
+
+
+def test_hub_commit_retries_once_per_moved_head_with_a_fresh_parent(saved, monkeypatch):
+    path, _, _ = saved
+    monkeypatch.setenv("TEST_HF_TOKEN", "dummy")
+    monkeypatch.setattr("aistheion.training.checkpoints.time.sleep", lambda seconds: None)
+    api = HeadMovedApi(conflicts=2)
+    cfg = HubSyncConfig(enabled=True, repo_id="example/research", token_env="TEST_HF_TOKEN", path_prefix="runs/ab")
+    receipt = sync_snapshot(path, cfg, api=api)
+    commits = [args for name, args in api.calls if name == "create_commit"]
+    assert [args["parent_commit"] for args in commits] == ["a" * 40, "b" * 40, "c" * 40]
+    assert receipt["commit_oid"] == "9" * 40 and (path / f"hub_receipt_{'9' * 40}.json").is_file()
+
+
+def test_hub_commit_gives_up_after_bounded_conflicts_and_other_errors_are_not_retried(saved, monkeypatch):
+    path, _, _ = saved
+    monkeypatch.setenv("TEST_HF_TOKEN", "dummy")
+    monkeypatch.setattr("aistheion.training.checkpoints.time.sleep", lambda seconds: None)
+    cfg = HubSyncConfig(enabled=True, repo_id="example/research", token_env="TEST_HF_TOKEN", path_prefix="runs/ab")
+    api = HeadMovedApi(conflicts=99)
+    with pytest.raises(RuntimeError, match="409|412"):
+        sync_snapshot(path, cfg, api=api)
+    assert sum(name == "create_commit" for name, _ in api.calls) == 6
+    api = HeadMovedApi(conflicts=1, statuses=(500,))
+    with pytest.raises(RuntimeError, match="500"):
+        sync_snapshot(path, cfg, api=api)
+    assert sum(name == "create_commit" for name, _ in api.calls) == 1
+    assert not list(path.glob("hub_receipt*"))
+    api = FakeApi(failure=True)
+    with pytest.raises(ConnectionError):
+        sync_snapshot(path, cfg, api=api)
+    assert sum(name == "create_commit" for name, _ in api.calls) == 1

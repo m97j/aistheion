@@ -9,6 +9,7 @@ import json
 import math
 import os
 from pathlib import Path, PurePosixPath
+import random
 import re
 import time
 import uuid
@@ -22,6 +23,12 @@ _SECRET_KEYS = {"token", "password", "secret", "api_key", "access_token",
 _PATH_KEYS = {"path", "local_path", "manifest_path", "dataset_path", "output_dir",
               "cache_dir", "local_dir", "resume_path", "data_dir", "spool_dir"}
 _COMMIT = re.compile(r"[0-9a-f]{40}")
+_COMMIT_ATTEMPTS = 6  # concurrent-writer (HTTP 409 / 412) retries when parallel sessions share one repository
+
+
+def _http_status(error):
+    """The HTTP status carried by a Hub client error, or None."""
+    return getattr(getattr(error, "response", None), "status_code", None)
 _TRAIN_STATE_KEYS = {"schema_version", "step", "contract", "optimizer", "scaler", "sampler",
                      "rng", "scheduler", "tracking"}
 
@@ -309,41 +316,56 @@ Failures leave the completed local spool intact for a deliberate retry.
     if config.create_repo:
         api.create_repo(repo_id=config.repo_id, repo_type="model", private=config.private_required,
                         exist_ok=True, token=token)
-    info = api.repo_info(repo_id=config.repo_id, repo_type="model", revision=config.revision, token=token)
-    if config.private_required and not info.private:
-        raise ValueError("Hub sync requires a private repository")
-    parent_commit = info.sha
     remote = f"{prefix}/{snapshot.name}"
-    # An immutable run/step path cannot silently replace somebody else's result.
-    existing = set(api.list_repo_files(repo_id=config.repo_id, repo_type="model",
-                                       revision=parent_commit, token=token))
-    if any(name.startswith(remote + "/") for name in existing):
-        raise FileExistsError(f"remote snapshot already exists: {remote}")
     contract_path = f"{prefix}/run_contract.json"
     contract_sha256 = _sha256(snapshot / "config.json")
-    owned_namespace = {name for name in existing if name.startswith(prefix + "/")}
-    if owned_namespace:
-        if contract_path not in existing:
-            raise ValueError("existing Hub run namespace has no verified contract; choose a new path_prefix")
-        if download_file is None:
-            download_file = hf_hub_download
-        prior_path = Path(download_file(repo_id=config.repo_id, repo_type="model", filename=contract_path,
-                                        revision=parent_commit, token=token))
-        prior = json.loads(prior_path.read_text(encoding="utf-8"))
-        if prior.get("schema_version") != 1 or prior.get("config_sha256") != contract_sha256:
-            raise ValueError("Hub run namespace belongs to a different training contract; choose a new path_prefix")
-    operations = [CommitOperationAdd(path_in_repo=f"{remote}/{name}", path_or_fileobj=str(snapshot / name))
-                  for name in sorted(set(manifest["files"]) | {"manifest.json"})]
-    if not owned_namespace:
-        operations.append(CommitOperationAdd(path_in_repo=contract_path, path_or_fileobj=_json_bytes(
-            {"schema_version": 1, "config_sha256": contract_sha256})))
-    ref = {"schema_version": 1, "snapshot": remote, "step": manifest["step"],
-           "manifest_sha256": _sha256(snapshot / "manifest.json"), "config_sha256": contract_sha256}
-    operations += [CommitOperationAdd(path_in_repo=f"{prefix}/refs/{name}.json", path_or_fileobj=_json_bytes(ref))
-                   for name in sorted(set(refs))]
-    result = api.create_commit(repo_id=config.repo_id, repo_type="model", revision=config.revision,
-                               operations=operations, commit_message=f"Checkpoint step {manifest['step']}",
-                               parent_commit=parent_commit, token=token, run_as_future=False)
+    attempt = 0
+    while True:
+        attempt += 1
+        # The commit is pinned to the branch head read here. Sessions that share the repository (one per
+        # seed, in parallel) can move the head while this snapshot uploads; the Hub then rejects the commit
+        # with 412 and the head is re-read and the whole check repeated, a bounded number of times.
+        info = api.repo_info(repo_id=config.repo_id, repo_type="model", revision=config.revision, token=token)
+        if config.private_required and not info.private:
+            raise ValueError("Hub sync requires a private repository")
+        parent_commit = info.sha
+        # An immutable run/step path cannot silently replace somebody else's result.
+        existing = set(api.list_repo_files(repo_id=config.repo_id, repo_type="model",
+                                           revision=parent_commit, token=token))
+        if any(name.startswith(remote + "/") for name in existing):
+            raise FileExistsError(f"remote snapshot already exists: {remote}")
+        owned_namespace = {name for name in existing if name.startswith(prefix + "/")}
+        if owned_namespace:
+            if contract_path not in existing:
+                raise ValueError("existing Hub run namespace has no verified contract; choose a new path_prefix")
+            if download_file is None:
+                download_file = hf_hub_download
+            prior_path = Path(download_file(repo_id=config.repo_id, repo_type="model", filename=contract_path,
+                                            revision=parent_commit, token=token))
+            prior = json.loads(prior_path.read_text(encoding="utf-8"))
+            if prior.get("schema_version") != 1 or prior.get("config_sha256") != contract_sha256:
+                raise ValueError("Hub run namespace belongs to a different training contract; choose a new path_prefix")
+        operations = [CommitOperationAdd(path_in_repo=f"{remote}/{name}", path_or_fileobj=str(snapshot / name))
+                      for name in sorted(set(manifest["files"]) | {"manifest.json"})]
+        if not owned_namespace:
+            operations.append(CommitOperationAdd(path_in_repo=contract_path, path_or_fileobj=_json_bytes(
+                {"schema_version": 1, "config_sha256": contract_sha256})))
+        ref = {"schema_version": 1, "snapshot": remote, "step": manifest["step"],
+               "manifest_sha256": _sha256(snapshot / "manifest.json"), "config_sha256": contract_sha256}
+        operations += [CommitOperationAdd(path_in_repo=f"{prefix}/refs/{name}.json", path_or_fileobj=_json_bytes(ref))
+                       for name in sorted(set(refs))]
+        try:
+            result = api.create_commit(repo_id=config.repo_id, repo_type="model", revision=config.revision,
+                                       operations=operations, commit_message=f"Checkpoint step {manifest['step']}",
+                                       parent_commit=parent_commit, token=token, run_as_future=False)
+            break
+        except Exception as error:  # noqa: BLE001 - only the two concurrent-writer conflicts are retried
+            # 412: the branch head moved under this commit. 409: the Hub is still applying another
+            # writer's commit ("another commit operation is in progress"). Both are transient when
+            # parallel sessions share one repository; everything else is raised unchanged.
+            if _http_status(error) not in (409, 412) or attempt >= _COMMIT_ATTEMPTS:
+                raise
+            time.sleep(min(30., 2. ** attempt + random.uniform(0., 1.)))
     oid = result.oid
     if not isinstance(oid, str) or not _COMMIT.fullmatch(oid):
         raise RuntimeError("Hub upload did not return an immutable commit receipt")

@@ -1,0 +1,1985 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-07",
+  "protocol": "aistheion-p002",
+  "unit_label": "P002-U4",
+  "scope": "data_scale_four_times_training_episodes_under_the_u3b_contract_four_arms_three_seeds_developer_set",
+  "question": "Under the U3b contract (cue register on, attention window 6, P16 pretraining for the P = 1 arms, freeze-v3 recipe), does training data at about four times the P001 corpus make the hybrid complete the conflict routes it already chooses correctly (U3b: route completion on one seed of two), let the scratch hybrid and the windowed attention adapter learn the task at all, and change the pretraining effect on the memory reading?",
+  "registration": {
+    "id": "aistheion-p002-u4-v1",
+    "sha256": "f7959a5252169a3684049e8086f6c113aa66f4c3a3f54b4f020a0ebc2f19a9c3",
+    "registered_utc": "2026-10-06T14:17:01Z",
+    "declared_before_outcomes": true
+  },
+  "design": {
+    "inherited_from_U3b": {
+      "registration_sha256": "c775333b9448c2208d9582a2042aefd46e285b0344e9cc02d91e6c402be42351",
+      "arms": [
+        {
+          "name": "RA00",
+          "temporal": "attention",
+          "predictive": false,
+          "model_overrides": [
+            "model.attention_window=6",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.temporal=attention"
+          ],
+          "objective_overrides": [],
+          "role": "attention scratch: can follow the register's first cue only (retained correct, conflict wrong by construction)"
+        },
+        {
+          "name": "RA10",
+          "temporal": "attention",
+          "predictive": true,
+          "model_overrides": [
+            "model.attention_window=6",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.temporal=attention"
+          ],
+          "objective_overrides": [
+            "objective.pixel_weight=1.0",
+            "objective.pixel_weighting=cue_region",
+            "objective.cue_region=[0,64,0,64]",
+            "objective.cue_region_weight=16"
+          ],
+          "role": "attention + P16 pretraining (same construction)"
+        },
+        {
+          "name": "RA01",
+          "temporal": "hybrid",
+          "predictive": false,
+          "model_overrides": [
+            "model.attention_window=6",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.temporal=hybrid"
+          ],
+          "objective_overrides": [],
+          "role": "hybrid scratch: can overwrite the register's cue with the last cue only through its recurrent state"
+        },
+        {
+          "name": "RA11",
+          "temporal": "hybrid",
+          "predictive": true,
+          "model_overrides": [
+            "model.attention_window=6",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.temporal=hybrid"
+          ],
+          "objective_overrides": [
+            "objective.pixel_weight=1.0",
+            "objective.pixel_weighting=cue_region",
+            "objective.cue_region=[0,64,0,64]",
+            "objective.cue_region_weight=16"
+          ],
+          "role": "hybrid + P16 pretraining"
+        }
+      ],
+      "expected_parameters": {
+        "RA00": 13016110,
+        "RA10": 13016110,
+        "RA01": 13016694,
+        "RA11": 13016694
+      },
+      "contract": "the P001 index-symbol corpus, split, failure rules, evaluator (streaming policy with the same windowed attention), the freeze-v3 recipe (4,000 stage-1 updates; three cycles of 1,000 at 1e-3 / 3e-4 / 3e-4; dev-loss checkpoint rule), discretized head, running vision standardization, fp32_pool_path, fp32, batch 8, context 224, prefix 18, uint8 loader cache",
+      "attention_window": 6,
+      "cue_register": true,
+      "pretraining_objective": "latent_sigreg + P16: objective.pixel_weight=1.0, objective.pixel_weighting=cue_region, objective.cue_region=[0,64,0,64], objective.cue_region_weight=16"
+    },
+    "seeds": [
+      1211,
+      1212,
+      1213
+    ],
+    "sessions": "one G4 session per seed, arms in order RA00, RA10, RA01, RA11; sessions run in parallel when the provider allocates them (see allocation_rule)",
+    "allocation_rule": "allocate the seed-1211 session first; request the seed-1212 session once the first is bootstrapped; if the second allocation is refused or fails after the usual G4 retries, the remaining seeds run sequentially and the refusal text is recorded; if it succeeds, the seed-1213 session is requested the same way; allocations are never concurrent (the CLI session store is one file)",
+    "corpus": {
+      "name": "po_cue_index_symbol_x4_20261007_v1",
+      "base": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "role": "all 600 training and 192 developer episodes, unchanged files and splits"
+      },
+      "extension": {
+        "centers_file": "centers_u4_v1.json",
+        "centers_sha256": "fabc0f89b5e310aec4b93eee75295ae23da33c191c988de802d3bba15a865a69",
+        "center_root": 261006,
+        "centers": 560,
+        "shards": {
+          "shard0": {
+            "file": "centers_u4_shard0_v1.json",
+            "sha256": "05cabe8d5dcf018cd4e2c1179bf53dc2ac34792c6f9c9b1c7ead9bfdf54e3d61",
+            "centers": 140,
+            "family_root": 261101
+          },
+          "shard1": {
+            "file": "centers_u4_shard1_v1.json",
+            "sha256": "d382bdd59cd58435ce978b6c7b1b59f136434705c649eca4dca22a2e193e276f",
+            "centers": 140,
+            "family_root": 261102
+          },
+          "shard2": {
+            "file": "centers_u4_shard2_v1.json",
+            "sha256": "093383ec20418506a3fc8dfcfa4cc2a24ed621b27fce795a61fab3fd5e6f7bf6",
+            "centers": 140,
+            "family_root": 261103
+          },
+          "shard3": {
+            "file": "centers_u4_shard3_v1.json",
+            "sha256": "14cd3cb5b19cd93d765ab4f5bb6edb777766244b46df1b26df88c56227d5105b",
+            "centers": 140,
+            "family_root": 261104
+          }
+        },
+        "generator": "the T106 / T116 pipeline (validate_po_reachability construct, validate A, validate B fresh-process replay with comparison; collect_po_developer with the scripted teacher), cue code index_symbol, cue root 260902, split seed 260903, one family root per shard, every passed physical component a training component (developer count 0)",
+        "placement": "one Colab CPU runtime per shard, in parallel; each shard corpus is zipped and uploaded to the private store before collection",
+        "expected": "about 82.5 % of centers pass construction and validation (T106 / T116), so about 462 families and 1,848 training episodes; a shortfall is recorded, never extended by resampling"
+      },
+      "merge": "scripts/merge_po_corpora.py (public, tested): the base corpus episodes keep their split; shard episodes are train; a shard family whose physical alias (initial state, prefix, target pair) matches a base family is dropped; proprioception normalization is refit on all training episodes; the episode audit (file and content hashes, split leakage) must pass; the family manifests of the base and every shard are kept beside the merged episode manifest",
+      "developer_set": "the P001 developer set (192 episodes, 48 components) evaluated with the P001 family manifest, so every reading is comparable with U3b and P001"
+    },
+    "exposure": "unchanged: 4,000 stage-1 updates, three behavior-cloning cycles of 1,000 (1e-3, 3e-4, 3e-4), dev-loss checkpoint rule, fp32, batch 8, context 224, prefix 18, uint8 loader cache (20 GB)"
+  },
+  "readings_registered": {
+    "S": "developer first-choice rate per treatment (retained, conflict), wrong first choices, deadlines, per arm and seed, selection pass on the P001 developer set at the selected checkpoint",
+    "route_completion": "1 - deadlines / 96 per treatment",
+    "choice_given_contact": "successes / (successes + wrong first choices) per treatment, reported when at least 10 contacts",
+    "B": "belief cue separation at the decision tick (probe)",
+    "E": "encoder cue separation at the pretraining end (P = 1 arms)",
+    "FC": "first-command pair-difference ratio, alignment and cosine",
+    "placement": "probes and selection evaluations on one Colab CPU runtime per seed, in parallel; the evaluator and probes are the P001 / U3b scripts"
+  },
+  "decision_rule": {
+    "data_effect_on_route": "RA11 conflict route completion >= 0.75 on at least 2 of 3 seeds (U3b: 0.68 / 0.05) -> route_completed; <= 0.25 on at least 2 seeds -> route_not_completed; otherwise route_mixed",
+    "choice_given_contact": "RA11 choice-given-contact >= 0.90 on every seed with at least 10 contacts per treatment -> choice_correct; otherwise choice_degraded (reported, not a gate)",
+    "scratch_hybrid_learns": "RA01 retained S >= 0.50 on at least 2 seeds -> learns (U3b: 0.00 / 0.00); otherwise not",
+    "windowed_attention_learns": "RA00 retained S >= 0.50 on at least 2 seeds -> learns (U3b: 0.14 / 0.13); otherwise not; construction_holds requires RA00 and RA10 conflict S <= 0.25 on every seed",
+    "pretraining_effect_on_memory": "RA11 - RA01 conflict S per seed: helps if >= +0.10 on at least 2 of 3 seeds and never <= -0.10; hurts symmetric; within otherwise",
+    "note": "readings applied as declared; a failed or timed-out run is recorded and excluded, never rerun; a shard that fails is recorded and the corpus is merged from the shards that passed"
+  },
+  "code": {
+    "checkpoints_sha256": "c069579b56cf7a2f5d06bac7afb7a5bcbed4e09df31aa29bedc800b8f5a63667",
+    "checkpoints_change": "head-moved (HTTP 412) retry with a fresh parent commit, bounded to 6 attempts, for sessions that share the store (tests/test_checkpoint_io.py: 2 new cases, 35 passed)",
+    "attention_sha256": "e874ec3a2383535fecab0d580cd4fad70ec9bc3a22f040530a21cb9033450d88",
+    "objectives_sha256": "eb28ef839491409cf367d4a52d355d8c26ea1e34bad42292c8d3cfb728b9fc07",
+    "validate_po_reachability_sha256": "67abd91889acf7fe38821cdc7a2a96984927728ce180da2b8fc1ac8f69a01c69",
+    "collect_po_developer_sha256": "44f88752bcfb6dd4871944cd41d87a4989fbfb8b44c532fb500d3bf29694537a",
+    "merge_script": "scripts/merge_po_corpora.py is written after this registration and before the merge; its sha256 and tests are recorded in the session registrations of the training runs"
+  },
+  "readings": {
+    "runs": {
+      "RA00_s1211": {
+        "arm": "RA00",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.1094,
+          "conflict": {
+            "S": 0.1354,
+            "wrong_first_choices": 8,
+            "deadlines": 75,
+            "episodes": 96,
+            "route_completion": 0.2188,
+            "contacts": 21,
+            "choice_given_contact": 0.619
+          },
+          "retained": {
+            "S": 0.0833,
+            "wrong_first_choices": 13,
+            "deadlines": 75,
+            "episodes": 96,
+            "route_completion": 0.2188,
+            "contacts": 21,
+            "choice_given_contact": 0.381
+          }
+        },
+        "E_bc": 0.0028,
+        "B_bc": 0.0114,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.0087,
+        "FC_alignment": 0.0,
+        "FC_cosine": 0.7069,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.714123635285058
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.6992505475927014
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0479,
+          "bc": 0.0479,
+          "step_seconds": 0.1737,
+          "dev/bc": 0.7511
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.0893532447425612,
+          "3": 0.05835603620838739,
+          "4": 0.08524420937322372
+        }
+      },
+      "RA10_s1211": {
+        "arm": "RA10",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "E_bc": 0.0847,
+        "B_bc": 0.0687,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.0075,
+        "FC_alignment": 0.0,
+        "FC_cosine": -0.1347,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": -0.13470227486877356
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": -0.19824460727713758
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.087,
+          "bc": 3.0179,
+          "latent_prediction": 0.0013,
+          "sigreg": 0.9311,
+          "pixel_prediction": 0.0019,
+          "step_seconds": 0.2152,
+          "dev/bc": 2.9646
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.6752330265647056,
+          "3": 0.8364015118602444,
+          "4": 0.20774701095240958
+        },
+        "E_pre": 0.0205,
+        "B_pre": 0.0099
+      },
+      "RA01_s1211": {
+        "arm": "RA01",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.3802,
+          "conflict": {
+            "S": 0.3333,
+            "wrong_first_choices": 0,
+            "deadlines": 64,
+            "episodes": 96,
+            "route_completion": 0.3333,
+            "contacts": 32,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4271,
+            "wrong_first_choices": 0,
+            "deadlines": 55,
+            "episodes": 96,
+            "route_completion": 0.4271,
+            "contacts": 41,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.8717,
+        "B_bc": 0.9841,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.9999,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999959994286
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999959986006
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0349,
+          "bc": 0.0349,
+          "step_seconds": 0.2851,
+          "dev/bc": 0.6287
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.17452759236352994,
+          "3": 0.06376857717758884,
+          "4": 0.029747966656406576
+        }
+      },
+      "RA11_s1211": {
+        "arm": "RA11",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.0312,
+          "conflict": {
+            "S": 0.0208,
+            "wrong_first_choices": 0,
+            "deadlines": 94,
+            "episodes": 96,
+            "route_completion": 0.0208,
+            "contacts": 2,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.0417,
+            "wrong_first_choices": 0,
+            "deadlines": 92,
+            "episodes": 96,
+            "route_completion": 0.0417,
+            "contacts": 4,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 1.6555,
+        "B_bc": 1.032,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.9935,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.999999979511065
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999648327417
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.093,
+          "bc": 3.0677,
+          "latent_prediction": 0.001,
+          "sigreg": 0.9998,
+          "pixel_prediction": 0.0019,
+          "step_seconds": 0.3244,
+          "dev/bc": 3.043
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.061906084778956046,
+          "3": 0.055092193944124034,
+          "4": 0.06065130412268142
+        },
+        "E_pre": 0.1662,
+        "B_pre": 0.1467
+      },
+      "RA00_s1212": {
+        "arm": "RA00",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.0469,
+          "conflict": {
+            "S": 0.0521,
+            "wrong_first_choices": 4,
+            "deadlines": 87,
+            "episodes": 96,
+            "route_completion": 0.0938,
+            "contacts": 9,
+            "choice_given_contact": 0.5556
+          },
+          "retained": {
+            "S": 0.0417,
+            "wrong_first_choices": 5,
+            "deadlines": 87,
+            "episodes": 96,
+            "route_completion": 0.0938,
+            "contacts": 9,
+            "choice_given_contact": 0.4444
+          }
+        },
+        "E_bc": 0.0005,
+        "B_bc": 0.0054,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.0034,
+        "FC_alignment": 0.0,
+        "FC_cosine": 0.7071,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.7041432997100054
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.7099694985593947
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0446,
+          "bc": 0.0446,
+          "step_seconds": 0.1834,
+          "dev/bc": 0.1692
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.157071015761033,
+          "3": 0.058757658700878714,
+          "4": 0.0664043260016935
+        }
+      },
+      "RA10_s1212": {
+        "arm": "RA10",
+        "seed": 1212,
+        "status": "failed"
+      },
+      "RA01_s1212": {
+        "arm": "RA01",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "E_bc": 0.5838,
+        "B_bc": 0.1598,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.0256,
+        "FC_alignment": -0.7507,
+        "FC_cosine": -0.9336,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": -0.9725134445396777
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": -0.7862048828153437
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0383,
+          "bc": 0.0383,
+          "step_seconds": 0.3046,
+          "dev/bc": 0.544
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.6907959952950478,
+          "3": 0.8021227876637497,
+          "4": 0.36324131017660394
+        }
+      },
+      "RA11_s1212": {
+        "arm": "RA11",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "E_bc": 0.0005,
+        "B_bc": 0.0109,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.0013,
+        "FC_alignment": 0.6991,
+        "FC_cosine": -0.4998,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": -0.49978812299498043
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": -0.4998572603222366
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0789,
+          "bc": 2.9003,
+          "latent_prediction": 0.0014,
+          "sigreg": 0.8411,
+          "pixel_prediction": 0.0018,
+          "step_seconds": 0.3518,
+          "dev/bc": 2.9744
+        },
+        "cycle_end_dev_bc": {
+          "2": 1.431031892989196,
+          "3": 0.5052909368977827,
+          "4": 0.6048368378451058
+        },
+        "E_pre": 0.1031,
+        "B_pre": 0.0783
+      },
+      "RA00_s1213": {
+        "arm": "RA00",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.151,
+          "conflict": {
+            "S": 0.1146,
+            "wrong_first_choices": 18,
+            "deadlines": 67,
+            "episodes": 96,
+            "route_completion": 0.3021,
+            "contacts": 29,
+            "choice_given_contact": 0.3793
+          },
+          "retained": {
+            "S": 0.1875,
+            "wrong_first_choices": 11,
+            "deadlines": 67,
+            "episodes": 96,
+            "route_completion": 0.3021,
+            "contacts": 29,
+            "choice_given_contact": 0.6207
+          }
+        },
+        "E_bc": 0.0221,
+        "B_bc": 0.0386,
+        "refs": {
+          "A00": {
+            "E": 0.526,
+            "B": 1.5016
+          },
+          "A01": {
+            "E": 0.7617,
+            "B": 1.1973
+          }
+        },
+        "FC_ratio": 0.0106,
+        "FC_alignment": 0.0,
+        "FC_cosine": 0.704,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.6823656969367604
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.720851769324308
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0471,
+          "bc": 0.0471,
+          "step_seconds": 0.1778,
+          "dev/bc": 0.5182
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.08602992998545661,
+          "3": 0.05660220043843284,
+          "4": 0.051556043778820074
+        }
+      },
+      "RA10_s1213": {
+        "arm": "RA10",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.0156,
+          "conflict": {
+            "S": 0.0208,
+            "wrong_first_choices": 1,
+            "deadlines": 93,
+            "episodes": 96,
+            "route_completion": 0.0312,
+            "contacts": 3,
+            "choice_given_contact": 0.6667
+          },
+          "retained": {
+            "S": 0.0104,
+            "wrong_first_choices": 2,
+            "deadlines": 93,
+            "episodes": 96,
+            "route_completion": 0.0312,
+            "contacts": 3,
+            "choice_given_contact": 0.3333
+          }
+        },
+        "E_bc": 1.6349,
+        "B_bc": 0.1009,
+        "refs": {
+          "A00": {
+            "E": 0.526,
+            "B": 1.5016
+          },
+          "A01": {
+            "E": 0.7617,
+            "B": 1.1973
+          }
+        },
+        "FC_ratio": 0.0404,
+        "FC_alignment": 0.0,
+        "FC_cosine": 0.7071,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.7168394806762157
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.6971662719391161
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0954,
+          "bc": 3.1484,
+          "latent_prediction": 0.0016,
+          "sigreg": 1.0206,
+          "pixel_prediction": 0.0019,
+          "step_seconds": 0.2262,
+          "dev/bc": 3.0074
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.0975539042504833,
+          "3": 0.07507742237409248,
+          "4": 0.06680041176778283
+        },
+        "E_pre": 1.4248,
+        "B_pre": 0.8373
+      },
+      "RA01_s1213": {
+        "arm": "RA01",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.25,
+          "conflict": {
+            "S": 0.1875,
+            "wrong_first_choices": 0,
+            "deadlines": 78,
+            "episodes": 96,
+            "route_completion": 0.1875,
+            "contacts": 18,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.3125,
+            "wrong_first_choices": 0,
+            "deadlines": 66,
+            "episodes": 96,
+            "route_completion": 0.3125,
+            "contacts": 30,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.6455,
+        "B_bc": 0.6223,
+        "refs": {
+          "A00": {
+            "E": 0.526,
+            "B": 1.5016
+          },
+          "A01": {
+            "E": 0.7617,
+            "B": 1.1973
+          }
+        },
+        "FC_ratio": 0.9387,
+        "FC_alignment": 0.9999,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999998711546103
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999997354900676
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0425,
+          "bc": 0.0425,
+          "step_seconds": 0.2849,
+          "dev/bc": 0.4641
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.6834568637697136,
+          "3": 0.1390174749928216,
+          "4": 0.08853078134102273
+        }
+      },
+      "RA11_s1213": {
+        "arm": "RA11",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "E_bc": 0.0002,
+        "B_bc": 0.0052,
+        "refs": {
+          "A00": {
+            "E": 0.526,
+            "B": 1.5016
+          },
+          "A01": {
+            "E": 0.7617,
+            "B": 1.1973
+          }
+        },
+        "FC_ratio": 0.0032,
+        "FC_alignment": 0.0918,
+        "FC_cosine": 0.7074,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.7068496236094602
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.7074038748398866
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0743,
+          "bc": 3.0651,
+          "latent_prediction": 0.0014,
+          "sigreg": 0.7883,
+          "pixel_prediction": 0.0019,
+          "step_seconds": 0.3418,
+          "dev/bc": 3.0555
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.5000358117269534,
+          "3": 0.2370252675175959,
+          "4": 0.45411851253433555
+        },
+        "E_pre": 0.0569,
+        "B_pre": 0.0485
+      }
+    },
+    "arms": {
+      "RA00": {
+        "retained": {
+          "1211": 0.0833,
+          "1212": 0.0417,
+          "1213": 0.1875
+        },
+        "conflict": {
+          "1211": 0.1354,
+          "1212": 0.0521,
+          "1213": 0.1146
+        },
+        "macro": {
+          "1211": 0.1094,
+          "1212": 0.0469,
+          "1213": 0.151
+        },
+        "route_completion_conflict": {
+          "1211": 0.2188,
+          "1212": 0.0938,
+          "1213": 0.3021
+        },
+        "B_by_seed": {
+          "1211": 0.0114,
+          "1212": 0.0054,
+          "1213": 0.0386
+        },
+        "E_pre_by_seed": {
+          "1211": null,
+          "1212": null,
+          "1213": null
+        }
+      },
+      "RA10": {
+        "retained": {
+          "1211": 0.0,
+          "1212": null,
+          "1213": 0.0104
+        },
+        "conflict": {
+          "1211": 0.0,
+          "1212": null,
+          "1213": 0.0208
+        },
+        "macro": {
+          "1211": 0.0,
+          "1212": null,
+          "1213": 0.0156
+        },
+        "route_completion_conflict": {
+          "1211": 0.0,
+          "1212": null,
+          "1213": 0.0312
+        },
+        "B_by_seed": {
+          "1211": 0.0687,
+          "1212": null,
+          "1213": 0.1009
+        },
+        "E_pre_by_seed": {
+          "1211": 0.0205,
+          "1212": null,
+          "1213": 1.4248
+        }
+      },
+      "RA01": {
+        "retained": {
+          "1211": 0.4271,
+          "1212": 0.0,
+          "1213": 0.3125
+        },
+        "conflict": {
+          "1211": 0.3333,
+          "1212": 0.0,
+          "1213": 0.1875
+        },
+        "macro": {
+          "1211": 0.3802,
+          "1212": 0.0,
+          "1213": 0.25
+        },
+        "route_completion_conflict": {
+          "1211": 0.3333,
+          "1212": 0.0,
+          "1213": 0.1875
+        },
+        "B_by_seed": {
+          "1211": 0.9841,
+          "1212": 0.1598,
+          "1213": 0.6223
+        },
+        "E_pre_by_seed": {
+          "1211": null,
+          "1212": null,
+          "1213": null
+        }
+      },
+      "RA11": {
+        "retained": {
+          "1211": 0.0417,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "conflict": {
+          "1211": 0.0208,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "macro": {
+          "1211": 0.0312,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "route_completion_conflict": {
+          "1211": 0.0208,
+          "1212": 0.0,
+          "1213": 0.0
+        },
+        "B_by_seed": {
+          "1211": 1.032,
+          "1212": 0.0109,
+          "1213": 0.0052
+        },
+        "E_pre_by_seed": {
+          "1211": 0.1662,
+          "1212": 0.1031,
+          "1213": 0.0569
+        }
+      }
+    },
+    "keys": {
+      "seeds_complete": [
+        1211,
+        1212,
+        1213
+      ],
+      "missing_runs": [
+        "RA10_s1212"
+      ],
+      "data_effect_on_route": "route_not_completed",
+      "choice_given_contact": "no_contacts",
+      "scratch_hybrid_learns": "not",
+      "windowed_attention_learns": "not",
+      "construction": "construction_holds",
+      "construction_runs_read": 5,
+      "pretraining_effect_on_memory": "hurts",
+      "pretraining_deltas_conflict": {
+        "1211": -0.3125,
+        "1212": 0.0,
+        "1213": -0.1875
+      },
+      "RA11_conflict_route_completion": {
+        "1211": 0.0208,
+        "1212": 0.0,
+        "1213": 0.0
+      },
+      "RA11_choice_given_contact": {
+        "1211": {
+          "retained": [
+            1.0,
+            4
+          ],
+          "conflict": [
+            1.0,
+            2
+          ]
+        },
+        "1212": {
+          "retained": [
+            null,
+            0
+          ],
+          "conflict": [
+            null,
+            0
+          ]
+        },
+        "1213": {
+          "retained": [
+            null,
+            0
+          ],
+          "conflict": [
+            null,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "note": "S per treatment = developer selection-pass first-choice rate (full intervention) at the selected checkpoint on the P001 developer set; route completion = 1 - deadlines / 96; choice-given-contact = successes / (successes + wrong first choices); B = belief cue separation at the decision tick (probe within-pair relative median); E_pre = encoder cue separation at the pretraining end (P = 1 arms); refs = the P001 version-3 scratch A00 / A01 checkpoints of the same seed probed in the same process",
+  "sessions": [
+    {
+      "label": "s1211",
+      "seed": 1211,
+      "accelerator": "G4",
+      "hours": 0.946,
+      "compute_units_at_8_9": 8.4,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "7b04d11f8ae810cc19a0df1bf1594fd8c754d4c47bac6a28fba93078f06b43b1",
+      "pipeline_sha256": "0dbe7982efb10da57e3c79a00b8c8e5097fc21dcdf424456315bd9a4a2bf93d3",
+      "store_prefix": "runs/p002/public-p002u4-s1211-v1"
+    },
+    {
+      "label": "s1211b",
+      "seed": 1211,
+      "accelerator": "G4",
+      "hours": 1.852,
+      "compute_units_at_8_9": 16.5,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "9e6b55ff2c58bdf40f11c71ff5638c0b28abb43cff8ae7aaeaf2421fb5e6858a",
+      "pipeline_sha256": "a29176771e4af79f1f65448bc1b37eb59b1fc91485f8f091a7bec92aac5c7512",
+      "store_prefix": "runs/p002/public-p002u4-s1211b-v1"
+    },
+    {
+      "label": "s1211c",
+      "seed": 1211,
+      "accelerator": "G4",
+      "hours": 4.002,
+      "compute_units_at_8_9": 35.6,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "RA00",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "RA10",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "RA01",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "RA11",
+          "status": "completed",
+          "selected_stage": 3
+        }
+      ],
+      "registration_sha256": "26573bf2da42031e9a91751e1e4d328a31cbb49ca632c4ae42957d40ac4ad025",
+      "pipeline_sha256": "c1afb9fafba2aa3f4334c9704d0d57ef135879a9871393c58ab8ba2fc9343866",
+      "store_prefix": "runs/p002/public-p002u4-s1211c-v1"
+    },
+    {
+      "label": "s1212",
+      "seed": 1212,
+      "accelerator": "G4",
+      "hours": 0.05,
+      "compute_units_at_8_9": 0.4,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "7f7f43dc3666753cd81a84e1b1080837338166a58f786d3ef58a0ff8af2c7fc9",
+      "pipeline_sha256": "4b84d378c43a56c3d51a74fc943b246d9799e455e8ae54ef48c0292efbcd5716",
+      "store_prefix": "runs/p002/public-p002u4-s1212-v1"
+    },
+    {
+      "label": "s1212b",
+      "seed": 1212,
+      "accelerator": "G4",
+      "hours": 0.06,
+      "compute_units_at_8_9": 0.5,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "03a971fdf1112c17fb795658e6cf34cfbe54949872a11a2f64dec482f7c63d87",
+      "pipeline_sha256": "eaf719d187c6d455fdcab4d79072d430b5ba3125911a15565ddf18bbb6331800",
+      "store_prefix": "runs/p002/public-p002u4-s1212b-v1"
+    },
+    {
+      "label": "s1212c",
+      "seed": 1212,
+      "accelerator": "G4",
+      "hours": 1.826,
+      "compute_units_at_8_9": 16.3,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "26b9e783db9deefab4be0b43f5d8374661744b05c3474cfbd42521432ed7f2fb",
+      "pipeline_sha256": "d861e2a3c47ab3bdd018766afc03e1b7946595cb1a2883084ded46dcafd5cc44",
+      "store_prefix": "runs/p002/public-p002u4-s1212c-v1"
+    },
+    {
+      "label": "s1212d",
+      "seed": 1212,
+      "accelerator": "G4",
+      "hours": 3.916,
+      "compute_units_at_8_9": 34.9,
+      "status": "completed-with-failed-runs",
+      "runs": [
+        {
+          "arm": "RA00",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "RA10",
+          "status": "failed",
+          "selected_stage": null
+        },
+        {
+          "arm": "RA01",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "RA11",
+          "status": "completed",
+          "selected_stage": 3
+        }
+      ],
+      "registration_sha256": "10278ae8cdb650b36be8312bb92178db3450f8786c6b990c1e383d40310ae900",
+      "pipeline_sha256": "566853a86c0e24168a841ecacebde21690b03a95487f86f71849f39ec0c5711d",
+      "store_prefix": "runs/p002/public-p002u4-s1212d-v1"
+    },
+    {
+      "label": "s1213",
+      "seed": 1213,
+      "accelerator": "G4",
+      "hours": 0.025,
+      "compute_units_at_8_9": 0.2,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "65b14f1933b05c226370645c50a38089b4cae9c511e36d08b3361d8054deec70",
+      "pipeline_sha256": "e59c5d9a9f18560b4fe41a1278b835dd9b08cc2bf7c0c78ab9b9ec3a6c01d37c",
+      "store_prefix": "runs/p002/public-p002u4-s1213-v1"
+    },
+    {
+      "label": "s1213b",
+      "seed": 1213,
+      "accelerator": "G4",
+      "hours": 0.095,
+      "compute_units_at_8_9": 0.8,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "18e173748c14b8e2585d3c7058ca1e7151420b1ca8ba4bda03ff192e51143444",
+      "pipeline_sha256": "3102dfb0b7dca08d3e84d8493e397801dd5984c99fedd92a57cdee47123cdbcc",
+      "store_prefix": "runs/p002/public-p002u4-s1213b-v1"
+    },
+    {
+      "label": "s1213c",
+      "seed": 1213,
+      "accelerator": "G4",
+      "hours": 0.043,
+      "compute_units_at_8_9": 0.4,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "c078c682bf03f67efd7a8178e02cb3bd46883bd7b7fc5cb0e46ab37326559ec0",
+      "pipeline_sha256": "5e6f8c5bb39ed60f67f8833e34862755f6888806e9594897f6edc889057a3e94",
+      "store_prefix": "runs/p002/public-p002u4-s1213c-v1"
+    },
+    {
+      "label": "s1213d",
+      "seed": 1213,
+      "accelerator": "G4",
+      "hours": 1.718,
+      "compute_units_at_8_9": 15.3,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "70f684e92a91d89391578dd85424bfda1b94d10f62ce5175e4fec00cf91c68d9",
+      "pipeline_sha256": "dc49439537b95158e8386387070cb98f7da3c0edd0295209a1a537e7d36dbb8e",
+      "store_prefix": "runs/p002/public-p002u4-s1213d-v1"
+    },
+    {
+      "label": "s1213e",
+      "seed": 1213,
+      "accelerator": "G4",
+      "hours": 3.923,
+      "compute_units_at_8_9": 34.9,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "RA00",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "RA10",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "RA01",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "RA11",
+          "status": "completed",
+          "selected_stage": 3
+        }
+      ],
+      "registration_sha256": "830c8e6b41a84d8c54e5a51871460aaafa1f25388ac757f0219df814fcabe26c",
+      "pipeline_sha256": "cbb943551e229d8a75ac37fcd6bfc65485a3b854b03e6325e8f64abff1cf73b4",
+      "store_prefix": "runs/p002/public-p002u4-s1213e-v1"
+    }
+  ],
+  "deviations": [
+    "Corpus generation: the first launch of every shard pipeline exited at once at the registered-centers hash check (the launcher transported the centers file through a text read that folded its CRLF line endings, so the sha256 differed); the same pipeline was launched a second time on the same runtimes with the exact bytes. No stage had run, so no outcome is affected; the first exit is recorded per shard.",
+    "Corpus generation pass rate: 470 of 560 new centers passed construction and replay validation (84 percent; 121 / 116 / 114 / 119 per shard), in line with the 82.5 percent of the P001 generation; the shortfall against the planned 462 is positive, nothing was resampled.",
+    "Merge: no extension family shared a physical alias with the base corpus (0 dropped); the merged training split is 2,480 episodes (4.13 times the P001 600), the developer split is the P001 one unchanged (192 episodes).",
+    "Training, first round (registration v1 walls): the 20 GB loader cache held about 40 percent of the merged training split, updates ran at 0.39 s against 0.19 s in U3b and the 12,000 s wall would have expired inside the last arm; the round was stopped unread and registration v2 (64 GB cache, 18,000 s wall, 4,500 s stage wall; loader transport only) was written before the second round; one first-round session had also vanished at the provider during its first arm.",
+    "Training, second round: three parallel sessions shared one store; the seed-1212 attention + P16 arm (RA10) completed its training but its final checkpoint commit was rejected with HTTP 409 (another commit operation in progress) and the run is recorded failed and excluded as the rule requires; the checkpoint writer retried head-moved (412) conflicts only and now retries 409 as well (change recorded, not applied to the pinned session bundles). Keys are read over the seeds whose RA00 / RA01 / RA11 runs completed; the construction check reads the completed attention runs.",
+    "Launch-gate failures before any training (chain script defects, a transient client network error, and one session released by its idle guard while waiting): about 1.2 GPU hours, no outcome affected."
+  ],
+  "cpu_sessions": [
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4gen-g0-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_corpus_shard_session",
+      "label": "g0",
+      "shard": 0,
+      "registered_utc": "2026-10-06T14:17:39Z",
+      "registered_unix": 1791296259.8587549,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4gen-g0-20261006",
+      "accelerator": "CPU",
+      "centers": {
+        "file": "centers_u4_shard0_v1.json",
+        "sha256": "05cabe8d5dcf018cd4e2c1179bf53dc2ac34792c6f9c9b1c7ead9bfdf54e3d61",
+        "count": 140,
+        "center_root": 261006
+      },
+      "roots": {
+        "family_root": 261101,
+        "cue_root": 260902,
+        "split_seed": 260903,
+        "cue_code": "index_symbol"
+      },
+      "corpus_name": "po_cue_index_symbol_x4_shard0_20261007_v1",
+      "pipeline_sha256": "fed4ca0a093a124ccb7952af1c53a206a9e8406a69cd60ce612cc362e951d4b1",
+      "budget": {
+        "wall_seconds": 14400,
+        "compute_units": "CPU runtime",
+        "estimate": "about 1.5-2 h per shard on two vCPUs (local reference: 81 min for 240 centers)"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4gen-g1-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_corpus_shard_session",
+      "label": "g1",
+      "shard": 1,
+      "registered_utc": "2026-10-06T14:17:44Z",
+      "registered_unix": 1791296264.2458732,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4gen-g1-20261006",
+      "accelerator": "CPU",
+      "centers": {
+        "file": "centers_u4_shard1_v1.json",
+        "sha256": "d382bdd59cd58435ce978b6c7b1b59f136434705c649eca4dca22a2e193e276f",
+        "count": 140,
+        "center_root": 261006
+      },
+      "roots": {
+        "family_root": 261102,
+        "cue_root": 260902,
+        "split_seed": 260903,
+        "cue_code": "index_symbol"
+      },
+      "corpus_name": "po_cue_index_symbol_x4_shard1_20261007_v1",
+      "pipeline_sha256": "8f43b3459e7002459b2e882c85278c9ff431415b3e1910727db8a6f871af6d4f",
+      "budget": {
+        "wall_seconds": 14400,
+        "compute_units": "CPU runtime",
+        "estimate": "about 1.5-2 h per shard on two vCPUs (local reference: 81 min for 240 centers)"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4gen-g2-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_corpus_shard_session",
+      "label": "g2",
+      "shard": 2,
+      "registered_utc": "2026-10-06T14:17:48Z",
+      "registered_unix": 1791296268.4305656,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4gen-g2-20261006",
+      "accelerator": "CPU",
+      "centers": {
+        "file": "centers_u4_shard2_v1.json",
+        "sha256": "093383ec20418506a3fc8dfcfa4cc2a24ed621b27fce795a61fab3fd5e6f7bf6",
+        "count": 140,
+        "center_root": 261006
+      },
+      "roots": {
+        "family_root": 261103,
+        "cue_root": 260902,
+        "split_seed": 260903,
+        "cue_code": "index_symbol"
+      },
+      "corpus_name": "po_cue_index_symbol_x4_shard2_20261007_v1",
+      "pipeline_sha256": "958a3f2813480a8963ec6e1e330eb06106b4364ae0a90b6ee8178ed151f5a01a",
+      "budget": {
+        "wall_seconds": 14400,
+        "compute_units": "CPU runtime",
+        "estimate": "about 1.5-2 h per shard on two vCPUs (local reference: 81 min for 240 centers)"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4gen-g3-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_corpus_shard_session",
+      "label": "g3",
+      "shard": 3,
+      "registered_utc": "2026-10-06T14:17:52Z",
+      "registered_unix": 1791296272.7694716,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4gen-g3-20261006",
+      "accelerator": "CPU",
+      "centers": {
+        "file": "centers_u4_shard3_v1.json",
+        "sha256": "14cd3cb5b19cd93d765ab4f5bb6edb777766244b46df1b26df88c56227d5105b",
+        "count": 140,
+        "center_root": 261006
+      },
+      "roots": {
+        "family_root": 261104,
+        "cue_root": 260902,
+        "split_seed": 260903,
+        "cue_code": "index_symbol"
+      },
+      "corpus_name": "po_cue_index_symbol_x4_shard3_20261007_v1",
+      "pipeline_sha256": "20992ef1e881ccf3f1ccf164dc1844d00613f34a85e694f99518616595f8efc1",
+      "budget": {
+        "wall_seconds": 14400,
+        "compute_units": "CPU runtime",
+        "estimate": "about 1.5-2 h per shard on two vCPUs (local reference: 81 min for 240 centers)"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4read-s1211c-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_readings_session",
+      "label": "rs1211c",
+      "seed": 1211,
+      "training_session": "s1211c",
+      "registered_utc": "2026-10-06T22:23:41Z",
+      "registered_unix": 1791325421.0195591,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4read-s1211c-20261006",
+      "accelerator": "CPU",
+      "targets": [
+        {
+          "key": "RA00_bc",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA00/stage3/step_00001000",
+          "manifest_sha256": "4393a2eacfbb2a85a881dac8b53dce70d9f5a04519852b3c07d8e1e3f150c08c",
+          "config_sha256": "e4002f4a17fc598c9a30c702d975a4edd0d301e457395a1ced38a60122320d9d",
+          "role": "selected_bc",
+          "arm": "RA00",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA10_bc",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA10/stage4/step_00001000",
+          "manifest_sha256": "523226c2c29660a23350438c849c96a3c039a90d0d4c69b707c37319d0ef7f39",
+          "config_sha256": "e4002f4a17fc598c9a30c702d975a4edd0d301e457395a1ced38a60122320d9d",
+          "role": "selected_bc",
+          "arm": "RA10",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA10_pre",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA10/stage1/step_00004000",
+          "manifest_sha256": "0657e61458aead18b378286bd8308a2d6d09e27cabe30f54960b7012a4aa52ab",
+          "config_sha256": "0d4047ab96667fd3b9ace5cf6141e13ab1a375d544e2348e662ef436cba763db",
+          "role": "pretrain_end",
+          "arm": "RA10"
+        },
+        {
+          "key": "RA01_bc",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA01/stage4/step_00001000",
+          "manifest_sha256": "26f991fe4ef41e1dd18f66236ef1ad255b7ca0dd29a171370d8cc2b1313d2431",
+          "config_sha256": "e4bbfbdabd5fb43a168030d99d1df9aa2a1d5115532ebddf924a3ec8f193cc69",
+          "role": "selected_bc",
+          "arm": "RA01",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA11_bc",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA11/stage3/step_00001000",
+          "manifest_sha256": "b2ff5431c14209c45ed3299252985c75ccac71bc72158ac7a1b4748059748990",
+          "config_sha256": "e4bbfbdabd5fb43a168030d99d1df9aa2a1d5115532ebddf924a3ec8f193cc69",
+          "role": "selected_bc",
+          "arm": "RA11",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA11_pre",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA11/stage1/step_00004000",
+          "manifest_sha256": "ce969f992fc9523e68904d05deb29ba356187ce5cb91299324f1bbff51fb51db",
+          "config_sha256": "93a6f9cc92adb7b2a8c2b49c69f45cb8df5e65afd89709eab6d2b2af95b57804",
+          "role": "pretrain_end",
+          "arm": "RA11"
+        },
+        {
+          "key": "ref_A00",
+          "path": "runs/learning-20260911/public-matrix3-s1211-v1/A00/stage4/step_00001000",
+          "manifest_sha256": "e27992eff03c12c1362c40aaec59ec967409ae8a3c6523ab23e0f131ef078958",
+          "config_sha256": "14a568023e472f820fbcb3b4b4e16ebd5d9a9b96247476b16c43189bbc837d1e",
+          "role": "p001_reference",
+          "arm": "A00"
+        },
+        {
+          "key": "ref_A01",
+          "path": "runs/learning-20260911/public-matrix3-s1211-v1/A01/stage3/step_00001000",
+          "manifest_sha256": "97e2f49b3a4fb4900d76789eb7ff63cf053c769bf8750ea7da186f852ebbad64",
+          "config_sha256": "0e808f1f74a3bcaa5219cd4dc6b8a504b47f39743d78f6dccec073d7054fea13",
+          "role": "p001_reference",
+          "arm": "A01"
+        }
+      ],
+      "corpus": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a"
+      },
+      "scripts": {
+        "probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+        "probe_first_command.py": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "pipeline_sha256": "75fafa5911d30d09ba5ba23961882b1403f944e8834aa2293941a9bda133e089",
+      "budget": {
+        "wall_seconds": 18000,
+        "compute_units": "CPU runtime",
+        "estimate": "local reference 50-95 min per seed; about 2-3 h on two vCPUs"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4read-s1211cb-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_readings_session",
+      "label": "rs1211cb",
+      "seed": 1211,
+      "training_session": "s1211c",
+      "registered_utc": "2026-10-06T22:30:57Z",
+      "registered_unix": 1791325857.6318839,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4read-s1211cb-20261006",
+      "accelerator": "CPU",
+      "targets": [
+        {
+          "key": "RA00_bc",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA00/stage3/step_00001000",
+          "manifest_sha256": "4393a2eacfbb2a85a881dac8b53dce70d9f5a04519852b3c07d8e1e3f150c08c",
+          "config_sha256": "e4002f4a17fc598c9a30c702d975a4edd0d301e457395a1ced38a60122320d9d",
+          "role": "selected_bc",
+          "arm": "RA00",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA10_bc",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA10/stage4/step_00001000",
+          "manifest_sha256": "523226c2c29660a23350438c849c96a3c039a90d0d4c69b707c37319d0ef7f39",
+          "config_sha256": "e4002f4a17fc598c9a30c702d975a4edd0d301e457395a1ced38a60122320d9d",
+          "role": "selected_bc",
+          "arm": "RA10",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA10_pre",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA10/stage1/step_00004000",
+          "manifest_sha256": "0657e61458aead18b378286bd8308a2d6d09e27cabe30f54960b7012a4aa52ab",
+          "config_sha256": "0d4047ab96667fd3b9ace5cf6141e13ab1a375d544e2348e662ef436cba763db",
+          "role": "pretrain_end",
+          "arm": "RA10"
+        },
+        {
+          "key": "RA01_bc",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA01/stage4/step_00001000",
+          "manifest_sha256": "26f991fe4ef41e1dd18f66236ef1ad255b7ca0dd29a171370d8cc2b1313d2431",
+          "config_sha256": "e4bbfbdabd5fb43a168030d99d1df9aa2a1d5115532ebddf924a3ec8f193cc69",
+          "role": "selected_bc",
+          "arm": "RA01",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA11_bc",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA11/stage3/step_00001000",
+          "manifest_sha256": "b2ff5431c14209c45ed3299252985c75ccac71bc72158ac7a1b4748059748990",
+          "config_sha256": "e4bbfbdabd5fb43a168030d99d1df9aa2a1d5115532ebddf924a3ec8f193cc69",
+          "role": "selected_bc",
+          "arm": "RA11",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA11_pre",
+          "path": "runs/p002/public-p002u4-s1211c-v1/RA11/stage1/step_00004000",
+          "manifest_sha256": "ce969f992fc9523e68904d05deb29ba356187ce5cb91299324f1bbff51fb51db",
+          "config_sha256": "93a6f9cc92adb7b2a8c2b49c69f45cb8df5e65afd89709eab6d2b2af95b57804",
+          "role": "pretrain_end",
+          "arm": "RA11"
+        },
+        {
+          "key": "ref_A00",
+          "path": "runs/learning-20260911/public-matrix3-s1211-v1/A00/stage4/step_00001000",
+          "manifest_sha256": "e27992eff03c12c1362c40aaec59ec967409ae8a3c6523ab23e0f131ef078958",
+          "config_sha256": "14a568023e472f820fbcb3b4b4e16ebd5d9a9b96247476b16c43189bbc837d1e",
+          "role": "p001_reference",
+          "arm": "A00"
+        },
+        {
+          "key": "ref_A01",
+          "path": "runs/learning-20260911/public-matrix3-s1211-v1/A01/stage3/step_00001000",
+          "manifest_sha256": "97e2f49b3a4fb4900d76789eb7ff63cf053c769bf8750ea7da186f852ebbad64",
+          "config_sha256": "0e808f1f74a3bcaa5219cd4dc6b8a504b47f39743d78f6dccec073d7054fea13",
+          "role": "p001_reference",
+          "arm": "A01"
+        }
+      ],
+      "corpus": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a"
+      },
+      "scripts": {
+        "probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+        "probe_first_command.py": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "pipeline_sha256": "756648a33bd4382048e4f981885ff53e962cc314a0c6fed2a7a66dbbc6a50d19",
+      "budget": {
+        "wall_seconds": 18000,
+        "compute_units": "CPU runtime",
+        "estimate": "local reference 50-95 min per seed; about 2-3 h on two vCPUs"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4read-s1212d-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_readings_session",
+      "label": "rs1212d",
+      "seed": 1212,
+      "training_session": "s1212d",
+      "registered_utc": "2026-10-06T22:23:45Z",
+      "registered_unix": 1791325425.7137704,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4read-s1212d-20261006",
+      "accelerator": "CPU",
+      "targets": [
+        {
+          "key": "RA00_bc",
+          "path": "runs/p002/public-p002u4-s1212d-v1/RA00/stage3/step_00001000",
+          "manifest_sha256": "933d021fa534da54ebc4665462ca8cdeb8df48e6cf8e1535387ab108e5ae4373",
+          "config_sha256": "a22a95160cde1491dcf4f1d4029fd60ca3e4d00fd1f63449de05e3bb6ba2cb85",
+          "role": "selected_bc",
+          "arm": "RA00",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA01_bc",
+          "path": "runs/p002/public-p002u4-s1212d-v1/RA01/stage4/step_00001000",
+          "manifest_sha256": "c9df76468d6a6243a4c17e513eebc960933527d2c5fce1262d9c3b0464e3bf02",
+          "config_sha256": "1b41eceb2751494c981a5e8e9533113108b4b7bcd90f83d9805f6bd5123c0429",
+          "role": "selected_bc",
+          "arm": "RA01",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA11_bc",
+          "path": "runs/p002/public-p002u4-s1212d-v1/RA11/stage3/step_00001000",
+          "manifest_sha256": "1b73cc357657bfbd102ce647798a1d651c733fe3b50367af6a20cacc070c29b2",
+          "config_sha256": "1b41eceb2751494c981a5e8e9533113108b4b7bcd90f83d9805f6bd5123c0429",
+          "role": "selected_bc",
+          "arm": "RA11",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA11_pre",
+          "path": "runs/p002/public-p002u4-s1212d-v1/RA11/stage1/step_00004000",
+          "manifest_sha256": "84ee325840fb5dfa88192dfd1101795efe1556a1c4cb8db2da0f94e10d7aeb7b",
+          "config_sha256": "984327978fc804869777193afa16e101556d4e8418661729b5131a85302d52ac",
+          "role": "pretrain_end",
+          "arm": "RA11"
+        },
+        {
+          "key": "ref_A00",
+          "path": "runs/learning-20260911/public-matrix3-s1212-v1/A00/stage2/step_00001000",
+          "manifest_sha256": "f9be112788c715ce9e4de7b99389fae94998b96f0ec11caf45da2c344730a30e",
+          "config_sha256": "6dad982e39eb94c910e6567e256282fa173eaf46153c1f35f965672f7f109663",
+          "role": "p001_reference",
+          "arm": "A00"
+        },
+        {
+          "key": "ref_A01",
+          "path": "runs/learning-20260911/public-matrix3-s1212-v1/A01/stage4/step_00001000",
+          "manifest_sha256": "7dd7bb476044cb8a9ef22e42666d8fbe259f4ceafed4d51ebfe5f6c9d38daa8c",
+          "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb",
+          "role": "p001_reference",
+          "arm": "A01"
+        }
+      ],
+      "corpus": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a"
+      },
+      "scripts": {
+        "probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+        "probe_first_command.py": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "pipeline_sha256": "cf0717b86c17a2612530b498bead9640c3a0d29c53a6f70b51c96d46318dd164",
+      "budget": {
+        "wall_seconds": 18000,
+        "compute_units": "CPU runtime",
+        "estimate": "local reference 50-95 min per seed; about 2-3 h on two vCPUs"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4read-s1212db-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_readings_session",
+      "label": "rs1212db",
+      "seed": 1212,
+      "training_session": "s1212d",
+      "registered_utc": "2026-10-06T22:31:01Z",
+      "registered_unix": 1791325861.7878025,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4read-s1212db-20261006",
+      "accelerator": "CPU",
+      "targets": [
+        {
+          "key": "RA00_bc",
+          "path": "runs/p002/public-p002u4-s1212d-v1/RA00/stage3/step_00001000",
+          "manifest_sha256": "933d021fa534da54ebc4665462ca8cdeb8df48e6cf8e1535387ab108e5ae4373",
+          "config_sha256": "a22a95160cde1491dcf4f1d4029fd60ca3e4d00fd1f63449de05e3bb6ba2cb85",
+          "role": "selected_bc",
+          "arm": "RA00",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA01_bc",
+          "path": "runs/p002/public-p002u4-s1212d-v1/RA01/stage4/step_00001000",
+          "manifest_sha256": "c9df76468d6a6243a4c17e513eebc960933527d2c5fce1262d9c3b0464e3bf02",
+          "config_sha256": "1b41eceb2751494c981a5e8e9533113108b4b7bcd90f83d9805f6bd5123c0429",
+          "role": "selected_bc",
+          "arm": "RA01",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA11_bc",
+          "path": "runs/p002/public-p002u4-s1212d-v1/RA11/stage3/step_00001000",
+          "manifest_sha256": "1b73cc357657bfbd102ce647798a1d651c733fe3b50367af6a20cacc070c29b2",
+          "config_sha256": "1b41eceb2751494c981a5e8e9533113108b4b7bcd90f83d9805f6bd5123c0429",
+          "role": "selected_bc",
+          "arm": "RA11",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA11_pre",
+          "path": "runs/p002/public-p002u4-s1212d-v1/RA11/stage1/step_00004000",
+          "manifest_sha256": "84ee325840fb5dfa88192dfd1101795efe1556a1c4cb8db2da0f94e10d7aeb7b",
+          "config_sha256": "984327978fc804869777193afa16e101556d4e8418661729b5131a85302d52ac",
+          "role": "pretrain_end",
+          "arm": "RA11"
+        },
+        {
+          "key": "ref_A00",
+          "path": "runs/learning-20260911/public-matrix3-s1212-v1/A00/stage2/step_00001000",
+          "manifest_sha256": "f9be112788c715ce9e4de7b99389fae94998b96f0ec11caf45da2c344730a30e",
+          "config_sha256": "6dad982e39eb94c910e6567e256282fa173eaf46153c1f35f965672f7f109663",
+          "role": "p001_reference",
+          "arm": "A00"
+        },
+        {
+          "key": "ref_A01",
+          "path": "runs/learning-20260911/public-matrix3-s1212-v1/A01/stage4/step_00001000",
+          "manifest_sha256": "7dd7bb476044cb8a9ef22e42666d8fbe259f4ceafed4d51ebfe5f6c9d38daa8c",
+          "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb",
+          "role": "p001_reference",
+          "arm": "A01"
+        }
+      ],
+      "corpus": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a"
+      },
+      "scripts": {
+        "probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+        "probe_first_command.py": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "pipeline_sha256": "50c86f5ab01d9ff8e0f413b9b5a36db0f7d20f31ea8dbe6cff3aa69e15deee6e",
+      "budget": {
+        "wall_seconds": 18000,
+        "compute_units": "CPU runtime",
+        "estimate": "local reference 50-95 min per seed; about 2-3 h on two vCPUs"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4read-s1213e-v1",
+      "unit_label": "P002-U4",
+      "kind": "u4_readings_session",
+      "label": "rs1213e",
+      "seed": 1213,
+      "training_session": "s1213e",
+      "registered_utc": "2026-10-06T22:23:49Z",
+      "registered_unix": 1791325429.8706849,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4read-s1213e-20261006",
+      "accelerator": "CPU",
+      "targets": [
+        {
+          "key": "RA00_bc",
+          "path": "runs/p002/public-p002u4-s1213e-v1/RA00/stage4/step_00001000",
+          "manifest_sha256": "315ce534b6ad2fda44153520429b9ee96cbd643a6325d3f364370e348d3e7f7a",
+          "config_sha256": "1e0060fc36d0b491020df67c724dcc46fd3119886a578c9189fce29941435180",
+          "role": "selected_bc",
+          "arm": "RA00",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA10_bc",
+          "path": "runs/p002/public-p002u4-s1213e-v1/RA10/stage4/step_00001000",
+          "manifest_sha256": "f1faea85894b5d9ce9e6acc08e8c9066b142c6db52c10bdab1e91b64f7a81720",
+          "config_sha256": "1e0060fc36d0b491020df67c724dcc46fd3119886a578c9189fce29941435180",
+          "role": "selected_bc",
+          "arm": "RA10",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA10_pre",
+          "path": "runs/p002/public-p002u4-s1213e-v1/RA10/stage1/step_00004000",
+          "manifest_sha256": "324fba737d8b80670c3cc97a8ac26f4cc4e0799b91cffe8ec7bc6caa45428457",
+          "config_sha256": "e69bfb3e251ffae4e92d32e8a9c10323ae018d05e62c6f0bd4c9865ef6ae295a",
+          "role": "pretrain_end",
+          "arm": "RA10"
+        },
+        {
+          "key": "RA01_bc",
+          "path": "runs/p002/public-p002u4-s1213e-v1/RA01/stage4/step_00001000",
+          "manifest_sha256": "21d6257a247d09fea433b7e6a5d2ccce89acb11cd9d5f1da2304e1c6023fbf82",
+          "config_sha256": "e1fe68a93c9ce83025bb3595771436dee39f4bacaf2c1ab7552c139b9d46491d",
+          "role": "selected_bc",
+          "arm": "RA01",
+          "selected_stage": 4
+        },
+        {
+          "key": "RA11_bc",
+          "path": "runs/p002/public-p002u4-s1213e-v1/RA11/stage3/step_00001000",
+          "manifest_sha256": "783a8363b981a6084ea80a63a0972cabfeeadd1deb5e3dfc7d3661b24b15bd62",
+          "config_sha256": "e1fe68a93c9ce83025bb3595771436dee39f4bacaf2c1ab7552c139b9d46491d",
+          "role": "selected_bc",
+          "arm": "RA11",
+          "selected_stage": 3
+        },
+        {
+          "key": "RA11_pre",
+          "path": "runs/p002/public-p002u4-s1213e-v1/RA11/stage1/step_00004000",
+          "manifest_sha256": "97ab235fe78c7f0b81662fa6e10fe8d3e4229feeedc8b84a005bd9b5ed060fc6",
+          "config_sha256": "becfe426b904cc32ed2f876c02555f5fb39776e90cdfc6c123c5850bc1dcc7d8",
+          "role": "pretrain_end",
+          "arm": "RA11"
+        },
+        {
+          "key": "ref_A00",
+          "path": "runs/learning-20260911/public-matrix3-s1213-v1/A00/stage4/step_00001000",
+          "manifest_sha256": "f792c66b2993765bf0e93810020af7a1477209e5e8f1494654340f194049798c",
+          "config_sha256": "c525a3d9453492270bcbf6b2eabfced77145ec6a86317a79d540c123459e8fe7",
+          "role": "p001_reference",
+          "arm": "A00"
+        },
+        {
+          "key": "ref_A01",
+          "path": "runs/learning-20260911/public-matrix3-s1213-v1/A01/stage3/step_00001000",
+          "manifest_sha256": "78b861b910c59d396ea041d1050bd7148147ba0f9f0334c0449f533145d8ea9c",
+          "config_sha256": "1e46a5d500bf75aa506d735ac2660337e2bbf7937029d06a4d7c5b707d5ae7f9",
+          "role": "p001_reference",
+          "arm": "A01"
+        }
+      ],
+      "corpus": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a"
+      },
+      "scripts": {
+        "probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+        "probe_first_command.py": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "pipeline_sha256": "17f921de7cdba1e3007f42742ac2250251f71339be53b930e687eafd661e04e0",
+      "budget": {
+        "wall_seconds": 18000,
+        "compute_units": "CPU runtime",
+        "estimate": "local reference 50-95 min per seed; about 2-3 h on two vCPUs"
+      }
+    }
+  ],
+  "corpus_merge": {
+    "status": "passed",
+    "utc_unix": 1791300672.6681275,
+    "dataset_id": "po-cue-index-symbol-x4-20261007",
+    "manifest_sha256": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+    "manifest_file_sha256": "e355baefbe160718a0007f8fe4520bc2981a1083965d7f6d8ec7c781beae9934",
+    "split_counts": {
+      "dev": 192,
+      "test": 0,
+      "train": 2480
+    },
+    "episodes": 2672,
+    "sources": [
+      {
+        "corpus": "po_cue_index_symbol_20260930_v1",
+        "role": "base",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_sha256": "ee00794a059d16028eff2c0de35bdf5b207f5f95e42f06865e20f30b8e388964",
+        "episodes": 792,
+        "split_counts": {
+          "train": 600,
+          "dev": 192,
+          "test": 0
+        }
+      },
+      {
+        "corpus": "po_cue_index_symbol_x4_shard0_20261007_v1",
+        "role": "extension_train_only",
+        "manifest_sha256": "3350dcc29c813fe44ed31b9116de400351888d5f14cf211a5344e6b55f702de5",
+        "family_manifest_sha256": "158fc7e8a1a021476960c9b29bb20bcd78a1189b9027754ab5b57047ce122679",
+        "episodes": 484,
+        "families_kept": 121,
+        "families_dropped": 0
+      },
+      {
+        "corpus": "po_cue_index_symbol_x4_shard1_20261007_v1",
+        "role": "extension_train_only",
+        "manifest_sha256": "d98e15dff28cc3091012954c4ffda6b06a4791f1496a3fa81fdf0140a45156be",
+        "family_manifest_sha256": "8396585ab235eb2d5c8ee214b02c51a2377f50c1f1dc3c5c1eeea59d62d8ec8e",
+        "episodes": 464,
+        "families_kept": 116,
+        "families_dropped": 0
+      },
+      {
+        "corpus": "po_cue_index_symbol_x4_shard2_20261007_v1",
+        "role": "extension_train_only",
+        "manifest_sha256": "9a3cd1cedaa32a5fa03a4440e0602b4228a6c47b6ee7e95756c8c80ab9063883",
+        "family_manifest_sha256": "fd90ad3f89941e552110a14f1914bb945753766ae4189eb97891cba635779151",
+        "episodes": 456,
+        "families_kept": 114,
+        "families_dropped": 0
+      },
+      {
+        "corpus": "po_cue_index_symbol_x4_shard3_20261007_v1",
+        "role": "extension_train_only",
+        "manifest_sha256": "aa0dcc8e67a42281f53143102dc0ac09ac1879f46a9793f35209464d15a33506",
+        "family_manifest_sha256": "edd55f33d628231e8c80c670bc0de05e3c5173f3f55f2d0b42e48afbc189a0d9",
+        "episodes": 476,
+        "families_kept": 119,
+        "families_dropped": 0
+      }
+    ],
+    "dropped_families": [],
+    "audit_warnings": [
+      "no test episodes; corresponding scientific evaluation unavailable"
+    ],
+    "normalization_counts": {
+      "proprio": 307328,
+      "actions": 304848
+    }
+  },
+  "boundaries": [
+    "Three seeds, the P001 developer set, one data-scale point (about 4x); the step counts are not scaled with the data, so the unit reads more data at the same number of updates, not more compute.",
+    "The developer set stays the P001 set; new families enter training only, so a developer-set overlap with the extension is impossible by construction (dropped at the merge if a physical alias matches).",
+    "Shard generation on Colab CPU runtimes: the physical witness, replay validation and collection all run on the same runtime per shard (the collector requires it)."
+  ],
+  "reference_results": [
+    "p002_u3b_register_window6_20261006.json",
+    "p002_u3_memory_separation_20261006.json",
+    "p002_u2_objective_forms_20261006.json",
+    "p002_u1_representation_diagnostic_20261005.json",
+    "matrix_v3_20261003.json"
+  ]
+}
