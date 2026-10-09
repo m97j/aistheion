@@ -1,0 +1,1302 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-07",
+  "protocol": "aistheion-p002",
+  "unit_label": "P002-U4b",
+  "scope": "pretraining_exposure_scaled_with_the_data_16000_stage1_updates_two_hybrid_arms_three_seeds_developer_set",
+  "question": "On the U4 merged corpus, does P16 pretraining preserve the cue in the encoder when its exposure is scaled with the data (16,000 updates, about 52 epochs, instead of 4,000), and does the pretrained hybrid then reach or exceed the scratch hybrid's last-cue choice and route completion at an equal update count?",
+  "registration": {
+    "id": "aistheion-p002-u4b-v1",
+    "sha256": "a3b78148c10df2ea4e4aae53f08340e621301c2dded8aec3f7ff2771c61fc0c3",
+    "registered_utc": "2026-10-07T02:33:18Z",
+    "declared_before_outcomes": true
+  },
+  "design": {
+    "inherited_from_U4": {
+      "registration_v2_sha256": "d5fd98f3eefa6dbc61071b9ce2ccb0a7b1b1f0a9d51f059a679c83f90acfa3c1",
+      "contract": "the P001 index-symbol corpus, split, failure rules, evaluator (streaming policy with the same windowed attention), the freeze-v3 recipe (4,000 stage-1 updates; three cycles of 1,000 at 1e-3 / 3e-4 / 3e-4; dev-loss checkpoint rule), discretized head, running vision standardization, fp32_pool_path, fp32, batch 8, context 224, prefix 18, uint8 loader cache",
+      "attention_window": 6,
+      "cue_register": true,
+      "pretraining_objective": "latent_sigreg + P16: objective.pixel_weight=1.0, objective.pixel_weighting=cue_region, objective.cue_region=[0,64,0,64], objective.cue_region_weight=16",
+      "cache_max_bytes": 64000000000
+    },
+    "arms": [
+      {
+        "name": "RB01",
+        "temporal": "hybrid",
+        "predictive": false,
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid"
+        ],
+        "objective_overrides": [],
+        "role": "hybrid scratch, matched exposure: 16,000 behavior-cloning updates in stage 1, then the three cycles"
+      },
+      {
+        "name": "RB11",
+        "temporal": "hybrid",
+        "predictive": true,
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid"
+        ],
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16"
+        ],
+        "role": "hybrid + P16 pretraining for 16,000 updates (snapshots every 4,000), then the three cycles"
+      }
+    ],
+    "expected_parameters": {
+      "RB01": 13016694,
+      "RB11": 13016694
+    },
+    "seeds": [
+      1211,
+      1212,
+      1213
+    ],
+    "sessions": "one G4 session per seed, arms in order RB01, RB11; parallel sessions under the U4 allocation rule (three G4 sessions ran at once on 2026-10-07)",
+    "corpus": {
+      "name": "po_cue_index_symbol_x4_20261007_v1",
+      "manifest_sha256": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+      "split_counts": {
+        "dev": 192,
+        "test": 0,
+        "train": 2480
+      },
+      "store": "data/po_cue_index_symbol_x4_20261007_v1.zip",
+      "developer_set": "the P001 developer set, read with the foreign-corpus option (training moments kept)"
+    },
+    "exposure": {
+      "N_pre": 16000,
+      "stage1_checkpoint_every": 4000,
+      "N_adapt": 1000,
+      "cycles": 3,
+      "cycle_lr": [
+        0.001,
+        0.0003,
+        0.0003
+      ],
+      "note": "U4 / U3b / P001 used N_pre 4,000; on the 600-episode P001 corpus that was 53 epochs, on the merged corpus 13; 16,000 updates on the merged corpus is 52 epochs"
+    },
+    "references_from_U4": {
+      "RA01": "0.43 / 0.00 / 0.31 retained S, last cue chosen first on seeds 1211 and 1213 (4,000 + 3,000 updates)",
+      "RA11": "0.04 / 0.00 / 0.00 with pretraining-end encoder cue separation 0.17 / 0.10 / 0.06"
+    }
+  },
+  "readings_registered": {
+    "E_trajectory": "encoder cue separation (probe, dev split, first_cue_value) at the RB11 stage-1 snapshots 4,000 / 8,000 / 12,000 / 16,000 and at the RB01 stage-1 end",
+    "S": "developer first-choice rate per treatment, wrong first choices, deadlines, route completion, choice-given-contact, at the selected checkpoint (U4 definitions)",
+    "B": "belief cue separation at the decision tick at the selected checkpoint",
+    "FC": "first-command pair-difference ratio, alignment and cosine",
+    "placement": "readings on one Colab CPU runtime per seed"
+  },
+  "decision_rule": {
+    "preservation_with_exposure": "RB11 encoder cue separation at 16,000 >= 0.35 (the U2 / U3b preserved level) on at least 2 of 3 seeds -> preserved; <= 0.10 on at least 2 seeds -> lost; otherwise mixed",
+    "exposure_trajectory": "per seed, the sign of (E at 16,000 - E at 4,000): rising if >= +0.10 on at least 2 seeds, falling if <= -0.10 on at least 2 seeds, flat otherwise",
+    "pretrained_hybrid_learns": "RB11 retained S >= 0.50 on at least 2 seeds -> learns; otherwise not",
+    "scratch_hybrid_learns": "RB01 retained S >= 0.50 on at least 2 seeds -> learns; otherwise not",
+    "pretraining_effect": "RB11 - RB01 conflict S per seed: helps if >= +0.10 on at least 2 of 3 seeds and never <= -0.10; hurts symmetric; within otherwise",
+    "note": "readings applied as declared; a failed or timed-out run is recorded and excluded, never rerun"
+  },
+  "code": {
+    "checkpoints_sha256": "a4e60ddc60a7881ab9889321acaca1fd29874567db370db5cb6774793d2e4d2e",
+    "objectives_sha256": "eb28ef839491409cf367d4a52d355d8c26ea1e34bad42292c8d3cfb728b9fc07",
+    "attention_sha256": "e874ec3a2383535fecab0d580cd4fad70ec9bc3a22f040530a21cb9033450d88",
+    "probe_cue_availability_sha256": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+    "evaluate_po_policy_sha256": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+  },
+  "readings": {
+    "runs": {
+      "RB01_s1211": {
+        "arm": "RB01",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.7812,
+          "conflict": {
+            "S": 0.7917,
+            "wrong_first_choices": 0,
+            "deadlines": 20,
+            "episodes": 96,
+            "route_completion": 0.7917,
+            "contacts": 76,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.7708,
+            "wrong_first_choices": 0,
+            "deadlines": 22,
+            "episodes": 96,
+            "route_completion": 0.7708,
+            "contacts": 74,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.6466,
+        "B_bc": 1.3105,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 1.0,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999959999952
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999959999952
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0071,
+          "bc": 0.0071,
+          "step_seconds": 0.2878,
+          "dev/bc": 0.3218
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.20500988456621475,
+          "3": 0.013056839245608916,
+          "4": 0.009299653243300888
+        },
+        "E_trajectory": {
+          "16000_scratch": {
+            "E": 0.6735,
+            "B": 1.2318
+          }
+        }
+      },
+      "RB11_s1211": {
+        "arm": "RB11",
+        "seed": 1211,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.2812,
+          "conflict": {
+            "S": 0.2604,
+            "wrong_first_choices": 0,
+            "deadlines": 71,
+            "episodes": 96,
+            "route_completion": 0.2604,
+            "contacts": 25,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.3021,
+            "wrong_first_choices": 0,
+            "deadlines": 67,
+            "episodes": 96,
+            "route_completion": 0.3021,
+            "contacts": 29,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 1.6367,
+        "B_bc": 0.9921,
+        "refs": {
+          "A00": {
+            "E": 0.4197,
+            "B": 1.4467
+          },
+          "A01": {
+            "E": 0.4187,
+            "B": 0.9292
+          }
+        },
+        "FC_ratio": 0.9985,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.999999994919705
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.999999994739502
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0752,
+          "bc": 3.1071,
+          "latent_prediction": 0.0007,
+          "sigreg": 0.8087,
+          "pixel_prediction": 0.0017,
+          "step_seconds": 0.3349,
+          "dev/bc": 3.0997
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.05645358171222695,
+          "3": 0.05184650621559544,
+          "4": 0.052583377958987564
+        },
+        "E_trajectory": {
+          "4000": {
+            "E": 0.6469,
+            "B": 0.3233
+          },
+          "8000": {
+            "E": 1.9396,
+            "B": 1.6965
+          },
+          "12000": {
+            "E": 1.9464,
+            "B": 1.7891
+          },
+          "16000": {
+            "E": 1.9621,
+            "B": 1.8312
+          }
+        },
+        "E_pre": 1.9621,
+        "B_pre": 1.8312
+      },
+      "RB01_s1212": {
+        "arm": "RB01",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "E_bc": 0.2375,
+        "B_bc": 0.8258,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.9669,
+        "FC_alignment": 0.9994,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999852475401
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999981556680675
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0241,
+          "bc": 0.0241,
+          "step_seconds": 0.3113,
+          "dev/bc": 0.7643
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.5141333865695724,
+          "3": 0.22611146551721237,
+          "4": 0.24500219436252818
+        },
+        "E_trajectory": {
+          "16000_scratch": {
+            "E": 0.3976,
+            "B": 0.1186
+          }
+        }
+      },
+      "RB11_s1212": {
+        "arm": "RB11",
+        "seed": 1212,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.0469,
+          "conflict": {
+            "S": 0.0208,
+            "wrong_first_choices": 6,
+            "deadlines": 88,
+            "episodes": 96,
+            "route_completion": 0.0833,
+            "contacts": 8,
+            "choice_given_contact": 0.25
+          },
+          "retained": {
+            "S": 0.0729,
+            "wrong_first_choices": 5,
+            "deadlines": 84,
+            "episodes": 96,
+            "route_completion": 0.125,
+            "contacts": 12,
+            "choice_given_contact": 0.5833
+          }
+        },
+        "E_bc": 0.0007,
+        "B_bc": 0.0208,
+        "refs": {
+          "A00": {
+            "E": 0.6194,
+            "B": 1.4909
+          },
+          "A01": {
+            "E": 0.4749,
+            "B": 1.1313
+          }
+        },
+        "FC_ratio": 0.0303,
+        "FC_alignment": 0.0181,
+        "FC_cosine": 0.7178,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.7177799289959874
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.6994831063065678
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0592,
+          "bc": 2.9134,
+          "latent_prediction": 0.0018,
+          "sigreg": 0.6189,
+          "pixel_prediction": 0.0018,
+          "step_seconds": 0.3553,
+          "dev/bc": 2.953
+        },
+        "cycle_end_dev_bc": {
+          "2": 1.0945149730233585,
+          "3": 0.2386449769541037,
+          "4": 0.20149916428707393
+        },
+        "E_trajectory": {
+          "4000": {
+            "E": 0.1099,
+            "B": 0.0601
+          },
+          "8000": {
+            "E": 0.0688,
+            "B": 0.0315
+          },
+          "12000": {
+            "E": 0.1357,
+            "B": 0.1028
+          },
+          "16000": {
+            "E": 0.1292,
+            "B": 0.1096
+          }
+        },
+        "E_pre": 0.1292,
+        "B_pre": 0.1096
+      },
+      "RB01_s1213": {
+        "arm": "RB01",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 2,
+        "S": {
+          "macro": 0.4062,
+          "conflict": {
+            "S": 0.3229,
+            "wrong_first_choices": 0,
+            "deadlines": 65,
+            "episodes": 96,
+            "route_completion": 0.3229,
+            "contacts": 31,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4896,
+            "wrong_first_choices": 0,
+            "deadlines": 49,
+            "episodes": 96,
+            "route_completion": 0.4896,
+            "contacts": 47,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.2741,
+        "B_bc": 1.4235,
+        "refs": {
+          "A00": {
+            "E": 0.526,
+            "B": 1.5016
+          },
+          "A01": {
+            "E": 0.7617,
+            "B": 1.1973
+          }
+        },
+        "FC_ratio": 1.0,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999959999539
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999959999621
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0036,
+          "bc": 0.0036,
+          "step_seconds": 0.3029,
+          "dev/bc": 0.1847
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.009073460494583546,
+          "3": 0.014301742237590837,
+          "4": 0.08361493742696065
+        },
+        "E_trajectory": {
+          "16000_scratch": {
+            "E": 0.3374,
+            "B": 0.901
+          }
+        }
+      },
+      "RB11_s1213": {
+        "arm": "RB11",
+        "seed": 1213,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.1094,
+          "conflict": {
+            "S": 0.1146,
+            "wrong_first_choices": 14,
+            "deadlines": 71,
+            "episodes": 96,
+            "route_completion": 0.2604,
+            "contacts": 25,
+            "choice_given_contact": 0.44
+          },
+          "retained": {
+            "S": 0.1042,
+            "wrong_first_choices": 11,
+            "deadlines": 75,
+            "episodes": 96,
+            "route_completion": 0.2188,
+            "contacts": 21,
+            "choice_given_contact": 0.4762
+          }
+        },
+        "E_bc": 0.0025,
+        "B_bc": 0.0157,
+        "refs": {
+          "A00": {
+            "E": 0.526,
+            "B": 1.5016
+          },
+          "A01": {
+            "E": 0.7617,
+            "B": 1.1973
+          }
+        },
+        "FC_ratio": 0.0035,
+        "FC_alignment": 0.0247,
+        "FC_cosine": 0.6476,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.6476605410843392
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.6423090203498072
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0607,
+          "bc": 3.0889,
+          "latent_prediction": 0.0008,
+          "sigreg": 0.6462,
+          "pixel_prediction": 0.0017,
+          "step_seconds": 0.3439,
+          "dev/bc": 3.1137
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.9768033652182888,
+          "3": 0.2905073747696245,
+          "4": 0.15116962218912794
+        },
+        "E_trajectory": {
+          "4000": {
+            "E": 0.0644,
+            "B": 0.0273
+          },
+          "8000": {
+            "E": 0.138,
+            "B": 0.0967
+          },
+          "12000": {
+            "E": 0.1481,
+            "B": 0.0746
+          },
+          "16000": {
+            "E": 0.1824,
+            "B": 0.1176
+          }
+        },
+        "E_pre": 0.1824,
+        "B_pre": 0.1176
+      }
+    },
+    "arms": {
+      "RB01": {
+        "retained": {
+          "1211": 0.7708,
+          "1212": 0.0,
+          "1213": 0.4896
+        },
+        "conflict": {
+          "1211": 0.7917,
+          "1212": 0.0,
+          "1213": 0.3229
+        },
+        "macro": {
+          "1211": 0.7812,
+          "1212": 0.0,
+          "1213": 0.4062
+        },
+        "route_completion_conflict": {
+          "1211": 0.7917,
+          "1212": 0.0,
+          "1213": 0.3229
+        },
+        "B_by_seed": {
+          "1211": 1.3105,
+          "1212": 0.8258,
+          "1213": 1.4235
+        },
+        "E_trajectory_by_seed": {
+          "1211": {
+            "16000_scratch": {
+              "E": 0.6735,
+              "B": 1.2318
+            }
+          },
+          "1212": {
+            "16000_scratch": {
+              "E": 0.3976,
+              "B": 0.1186
+            }
+          },
+          "1213": {
+            "16000_scratch": {
+              "E": 0.3374,
+              "B": 0.901
+            }
+          }
+        }
+      },
+      "RB11": {
+        "retained": {
+          "1211": 0.3021,
+          "1212": 0.0729,
+          "1213": 0.1042
+        },
+        "conflict": {
+          "1211": 0.2604,
+          "1212": 0.0208,
+          "1213": 0.1146
+        },
+        "macro": {
+          "1211": 0.2812,
+          "1212": 0.0469,
+          "1213": 0.1094
+        },
+        "route_completion_conflict": {
+          "1211": 0.2604,
+          "1212": 0.0833,
+          "1213": 0.2604
+        },
+        "B_by_seed": {
+          "1211": 0.9921,
+          "1212": 0.0208,
+          "1213": 0.0157
+        },
+        "E_trajectory_by_seed": {
+          "1211": {
+            "4000": {
+              "E": 0.6469,
+              "B": 0.3233
+            },
+            "8000": {
+              "E": 1.9396,
+              "B": 1.6965
+            },
+            "12000": {
+              "E": 1.9464,
+              "B": 1.7891
+            },
+            "16000": {
+              "E": 1.9621,
+              "B": 1.8312
+            }
+          },
+          "1212": {
+            "4000": {
+              "E": 0.1099,
+              "B": 0.0601
+            },
+            "8000": {
+              "E": 0.0688,
+              "B": 0.0315
+            },
+            "12000": {
+              "E": 0.1357,
+              "B": 0.1028
+            },
+            "16000": {
+              "E": 0.1292,
+              "B": 0.1096
+            }
+          },
+          "1213": {
+            "4000": {
+              "E": 0.0644,
+              "B": 0.0273
+            },
+            "8000": {
+              "E": 0.138,
+              "B": 0.0967
+            },
+            "12000": {
+              "E": 0.1481,
+              "B": 0.0746
+            },
+            "16000": {
+              "E": 0.1824,
+              "B": 0.1176
+            }
+          }
+        }
+      }
+    },
+    "keys": {
+      "seeds_complete": [
+        1211,
+        1212,
+        1213
+      ],
+      "missing_runs": [],
+      "preservation_with_exposure": "mixed",
+      "exposure_trajectory": "rising",
+      "pretrained_hybrid_learns": "not",
+      "scratch_hybrid_learns": "not",
+      "pretraining_effect": "hurts",
+      "E_at_16000": {
+        "1211": 1.9621,
+        "1212": 0.1292,
+        "1213": 0.1824
+      },
+      "E_at_4000": {
+        "1211": 0.6469,
+        "1212": 0.1099,
+        "1213": 0.0644
+      },
+      "E_deltas_16000_minus_4000": {
+        "1211": 1.3152,
+        "1212": 0.0193,
+        "1213": 0.118
+      },
+      "pretraining_deltas_conflict": {
+        "1211": -0.5313,
+        "1212": 0.0208,
+        "1213": -0.2083
+      }
+    }
+  },
+  "note": "S per treatment = developer selection-pass first-choice rate (full intervention) at the selected checkpoint on the P001 developer set (foreign-corpus option: the checkpoint's training moments); route completion = 1 - deadlines / 96; choice-given-contact = successes / (successes + wrong first choices); E = encoder cue separation (probe within-pair relative median) at the stage-1 snapshots; B = belief cue separation at the decision tick; refs = the P001 version-3 scratch A00 / A01 checkpoints of the seed",
+  "sessions": [
+    {
+      "label": "s1211",
+      "seed": 1211,
+      "accelerator": "G4",
+      "hours": 5.188,
+      "compute_units_at_8_9": 46.2,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "RB01",
+          "status": "completed",
+          "selected_stage": 4
+        },
+        {
+          "arm": "RB11",
+          "status": "completed",
+          "selected_stage": 3
+        }
+      ],
+      "registration_sha256": "4418a17970ad5935a51a103165d8634ef951a96a257b67cd2a746656abc82ed0",
+      "pipeline_sha256": "630e73ed9f044816ef56575d9f2c3b4e332d79af7b2a12418b183e3d88f29a00",
+      "store_prefix": "runs/p002/public-p002u4b-s1211-v1"
+    },
+    {
+      "label": "s1212",
+      "seed": 1212,
+      "accelerator": "G4",
+      "hours": 5.162,
+      "compute_units_at_8_9": 45.9,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "RB01",
+          "status": "completed",
+          "selected_stage": 3
+        },
+        {
+          "arm": "RB11",
+          "status": "completed",
+          "selected_stage": 4
+        }
+      ],
+      "registration_sha256": "c403bcd884d18c7c1fe56209ec3b7bd8be40a1dcac0e1601ed2fd4b63679a165",
+      "pipeline_sha256": "089f4c9f9635d8a8205a17f0a0235f5ea6c77fcc6f158877913176996c5b9236",
+      "store_prefix": "runs/p002/public-p002u4b-s1212-v1"
+    },
+    {
+      "label": "s1213",
+      "seed": 1213,
+      "accelerator": "G4",
+      "hours": null,
+      "compute_units_at_8_9": null,
+      "status": "no outcome (pipeline exited at import; see deviations)",
+      "runs": [],
+      "registration_sha256": "5ec4a089648a88d433281c3509600c6cff1a7ad3e1436571ca099664b75ba9e5",
+      "pipeline_sha256": "3146127ba52832587f683d55637e83b905d168d6bdac299a9d5abb1089547e1c",
+      "store_prefix": "runs/p002/public-p002u4b-s1213-v1"
+    },
+    {
+      "label": "s1213b",
+      "seed": 1213,
+      "accelerator": "G4",
+      "hours": 4.35,
+      "compute_units_at_8_9": 38.7,
+      "status": "completed-runs-awaiting-readings",
+      "runs": [
+        {
+          "arm": "RB01",
+          "status": "completed",
+          "selected_stage": 2
+        },
+        {
+          "arm": "RB11",
+          "status": "completed",
+          "selected_stage": 4
+        }
+      ],
+      "registration_sha256": "5914c3b3fd8fda8023fd19fd39c9dd36c752c4d76c193f1c38ac642ca061e7ba",
+      "pipeline_sha256": "82e613fcc7422f574ca09c0e3de3272170e7e8297fe62e6014b2ddb0dc20d624",
+      "store_prefix": "runs/p002/public-p002u4b-s1213b-v1"
+    }
+  ],
+  "deviations": [
+    "Collection: the 16,000-row stage-1 training ledgers exceed the metadata collector's 8 MB per-file budget, so the first staging aborted on both finished sessions; a second staging recorded the two ledgers per session as skipped and a separate plain tar carried them, checked line by line as JSON on extraction (stored gzipped). No training outcome affected.",
+    "Seed 1213: the first session vanished at the provider during the P16 arm's stage 1 (its store holds the scratch arm's four stages and the P16 snapshots up to 12,000); a replacement session with the same registration was run, as the protocol did for a vanished session in U2. The lost session's partial snapshots are not read.",
+    "Readings, seed 1212: every step completed on the runtime, but the runtime's upload of the last full evaluation report was rejected by the store with a transient LFS-pointer error; the bundle was rebuilt and collected, accepted on the step outputs, and the full report was uploaded from the collector.",
+    "Stage-1 snapshots: besides the registered 4,000-update cadence, the trainer's best-loss saves added snapshots at other evaluation points (every 1,000 updates); the encoder cue trajectory reads every stage-1 snapshot present, the registered rule uses the 4,000 and 16,000 points."
+  ],
+  "cpu_sessions": [
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4bread-s1211-v1",
+      "unit_label": "P002-U4b",
+      "kind": "u4b_readings_session",
+      "label": "rs1211",
+      "seed": 1211,
+      "training_session": "s1211",
+      "registered_utc": "2026-10-07T07:46:29Z",
+      "registered_unix": 1791359189.567359,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4bread-s1211-20261007",
+      "accelerator": "CPU",
+      "targets": [
+        {
+          "key": "RB01_bc",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB01/stage4/step_00001000",
+          "manifest_sha256": "98397c35392eee629fbedab5605fbc4928cccd0e20b424922e09e17b179286ff",
+          "config_sha256": "e00f142952c0bda630990fc3bbb7e4e6828edaee23da7d42863ca468f48456f9",
+          "role": "selected_bc",
+          "arm": "RB01",
+          "selected_stage": 4
+        },
+        {
+          "key": "RB01_s1end",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB01/stage1/step_00016000",
+          "manifest_sha256": "23bef3ae9539573e88891a0fab0a1b5fb1a3465372f4fb6f0bf6e272c6668078",
+          "config_sha256": "a80ae43ef134f3f490b9ea387353534dff19034d499475038d6efcbabd94a1b5",
+          "role": "stage1_end_scratch",
+          "arm": "RB01"
+        },
+        {
+          "key": "RB11_bc",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage3/step_00001000",
+          "manifest_sha256": "a96cdee6441d492c18505549096fcafab48c27ccf485d8bd7db25c82d4fd7c89",
+          "config_sha256": "e00f142952c0bda630990fc3bbb7e4e6828edaee23da7d42863ca468f48456f9",
+          "role": "selected_bc",
+          "arm": "RB11",
+          "selected_stage": 3
+        },
+        {
+          "key": "RB11_pre",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00016000",
+          "manifest_sha256": "1b7ee417bd64434cf3c662f62bbff97f3c5ff679e456646b3439d24bf02a88e0",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_end",
+          "arm": "RB11"
+        },
+        {
+          "key": "RB11_pre1000",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00001000",
+          "manifest_sha256": "2a1404b98274817a57449912dfb2f33e4efd0bc407d4c8ab0148741fc1cf91af",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 1000
+        },
+        {
+          "key": "RB11_pre2000",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00002000",
+          "manifest_sha256": "abe5b2fe289c100ff1a614ae030a21d9122b16360cde9e86c2b19ff67a64408b",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 2000
+        },
+        {
+          "key": "RB11_pre4000",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00004000",
+          "manifest_sha256": "0a8b5263b5d99b5d916bd5f33bec690248bcb9b7f41d247076c5744f398ce0e4",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 4000
+        },
+        {
+          "key": "RB11_pre6000",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00006000",
+          "manifest_sha256": "be476a08765bd87a0e38eb2313719266358fdf07cd0f974904ea2405cdb4da67",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 6000
+        },
+        {
+          "key": "RB11_pre8000",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00008000",
+          "manifest_sha256": "5c05aa12bc00339c5691fafe363d065267c3c0cd9f8e45984882a28b104e6065",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 8000
+        },
+        {
+          "key": "RB11_pre11000",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00011000",
+          "manifest_sha256": "aeff072697e179205212298bcff726ec2e5f3e046acf8926a515b141ade1e83e",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 11000
+        },
+        {
+          "key": "RB11_pre12000",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00012000",
+          "manifest_sha256": "b56209a3a55fa8af944d1099e714f512c4376483326415147f97c36a3d31072f",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 12000
+        },
+        {
+          "key": "RB11_pre14000",
+          "path": "runs/p002/public-p002u4b-s1211-v1/RB11/stage1/step_00014000",
+          "manifest_sha256": "ac6ad278771c11df91775add4c0fcfc81a04fbd8e2b364d99b15dc6c734c218b",
+          "config_sha256": "2b51319f8168916031a7beed28ea01d1d035656ac34df4d43bc4235f9ac59f50",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 14000
+        },
+        {
+          "key": "ref_A00",
+          "path": "runs/learning-20260911/public-matrix3-s1211-v1/A00/stage4/step_00001000",
+          "manifest_sha256": "e27992eff03c12c1362c40aaec59ec967409ae8a3c6523ab23e0f131ef078958",
+          "config_sha256": "14a568023e472f820fbcb3b4b4e16ebd5d9a9b96247476b16c43189bbc837d1e",
+          "role": "p001_reference",
+          "arm": "A00"
+        },
+        {
+          "key": "ref_A01",
+          "path": "runs/learning-20260911/public-matrix3-s1211-v1/A01/stage3/step_00001000",
+          "manifest_sha256": "97e2f49b3a4fb4900d76789eb7ff63cf053c769bf8750ea7da186f852ebbad64",
+          "config_sha256": "0e808f1f74a3bcaa5219cd4dc6b8a504b47f39743d78f6dccec073d7054fea13",
+          "role": "p001_reference",
+          "arm": "A01"
+        }
+      ],
+      "corpus": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a"
+      },
+      "scripts": {
+        "probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+        "probe_first_command.py": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "pipeline_sha256": "b592c228ea0cbd39467d56cce7c427bf9a67a7a9a8374240e39f7e044e7ecec1",
+      "budget": {
+        "wall_seconds": 18000,
+        "compute_units": "CPU runtime",
+        "estimate": "local reference 50-95 min per seed; about 2-3 h on two vCPUs"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4bread-s1212-v1",
+      "unit_label": "P002-U4b",
+      "kind": "u4b_readings_session",
+      "label": "rs1212",
+      "seed": 1212,
+      "training_session": "s1212",
+      "registered_utc": "2026-10-07T07:46:32Z",
+      "registered_unix": 1791359192.7610571,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4bread-s1212-20261007",
+      "accelerator": "CPU",
+      "targets": [
+        {
+          "key": "RB01_bc",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB01/stage3/step_00001000",
+          "manifest_sha256": "50f0c882f99b1685a52bfd89d34077d0dca0d73cc3434a5586b8fc2a1052a75b",
+          "config_sha256": "e3c0ebb33ccfaae137f94ca74ba88c41002be3f98cd6fe3e188891954e6b043e",
+          "role": "selected_bc",
+          "arm": "RB01",
+          "selected_stage": 3
+        },
+        {
+          "key": "RB01_s1end",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB01/stage1/step_00016000",
+          "manifest_sha256": "703f28909c0d1581b185d7d6361a8ee15b662144322829f81089acef0534c861",
+          "config_sha256": "ffb9d83f7500e19837160ddb3d6dd7bd1f241a93b4f8c7bad95b401839cd9d27",
+          "role": "stage1_end_scratch",
+          "arm": "RB01"
+        },
+        {
+          "key": "RB11_bc",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage4/step_00001000",
+          "manifest_sha256": "3c1da875940fe36278c926bf98b8860d085bc828acbc64e556b553fb8a694f03",
+          "config_sha256": "e3c0ebb33ccfaae137f94ca74ba88c41002be3f98cd6fe3e188891954e6b043e",
+          "role": "selected_bc",
+          "arm": "RB11",
+          "selected_stage": 4
+        },
+        {
+          "key": "RB11_pre",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00016000",
+          "manifest_sha256": "88f143e515b31bbd9eb5703f931630b5e3022ff789f6abbc4cacf5dd8d8b7394",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_end",
+          "arm": "RB11"
+        },
+        {
+          "key": "RB11_pre1000",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00001000",
+          "manifest_sha256": "c63e08791e781e49f6f9b533049b0c68860d9e0c83f606d6ed0c1234818dc535",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 1000
+        },
+        {
+          "key": "RB11_pre2000",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00002000",
+          "manifest_sha256": "8f72c8c1d62e924db21fddb58bb9a0bf22f1906f0341f1da4a6633b298af4a68",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 2000
+        },
+        {
+          "key": "RB11_pre4000",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00004000",
+          "manifest_sha256": "b8bc70ee3a9a4e738401032ccab614e25df059ec7e26b149d822d78a7b4c1415",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 4000
+        },
+        {
+          "key": "RB11_pre8000",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00008000",
+          "manifest_sha256": "b698b8249311ec11691a76c971f64f5bc1c63d698e0784943243413779454717",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 8000
+        },
+        {
+          "key": "RB11_pre9000",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00009000",
+          "manifest_sha256": "e6891fd7fd90c66e237903e1af7b7f130e9d110a0a19ec48501430400720634d",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 9000
+        },
+        {
+          "key": "RB11_pre11000",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00011000",
+          "manifest_sha256": "14dfde204c6d336ca033f37b77a5394f42e77e7b1214f82cb1e622c520437ca1",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 11000
+        },
+        {
+          "key": "RB11_pre12000",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00012000",
+          "manifest_sha256": "ec0b4cceb88087fde47fa9007e54e552ea22749b2c8be919856bccf0c86c8700",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 12000
+        },
+        {
+          "key": "RB11_pre14000",
+          "path": "runs/p002/public-p002u4b-s1212-v1/RB11/stage1/step_00014000",
+          "manifest_sha256": "c01d4251b96cea660cc9093f0bcf01fd40cebae225ca65faebaa176df919fec6",
+          "config_sha256": "89e014cc45484de991340c5b5c6ec6f5ff1445816ef39cfdf846e6ac6feed2bf",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 14000
+        },
+        {
+          "key": "ref_A00",
+          "path": "runs/learning-20260911/public-matrix3-s1212-v1/A00/stage2/step_00001000",
+          "manifest_sha256": "f9be112788c715ce9e4de7b99389fae94998b96f0ec11caf45da2c344730a30e",
+          "config_sha256": "6dad982e39eb94c910e6567e256282fa173eaf46153c1f35f965672f7f109663",
+          "role": "p001_reference",
+          "arm": "A00"
+        },
+        {
+          "key": "ref_A01",
+          "path": "runs/learning-20260911/public-matrix3-s1212-v1/A01/stage4/step_00001000",
+          "manifest_sha256": "7dd7bb476044cb8a9ef22e42666d8fbe259f4ceafed4d51ebfe5f6c9d38daa8c",
+          "config_sha256": "ec878dd48cacfd9593248561799028dd7940170384a2e02ff941a64939dee5cb",
+          "role": "p001_reference",
+          "arm": "A01"
+        }
+      ],
+      "corpus": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a"
+      },
+      "scripts": {
+        "probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+        "probe_first_command.py": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "pipeline_sha256": "c008bf0a41e5f707985357ac1052d6e6fe68abcaca04f1ae6e78e786caf7af2b",
+      "budget": {
+        "wall_seconds": 18000,
+        "compute_units": "CPU runtime",
+        "estimate": "local reference 50-95 min per seed; about 2-3 h on two vCPUs"
+      }
+    },
+    {
+      "schema_version": 1,
+      "registration_id": "public-p002u4bread-s1213b-v1",
+      "unit_label": "P002-U4b",
+      "kind": "u4b_readings_session",
+      "label": "rs1213b",
+      "seed": 1213,
+      "training_session": "s1213b",
+      "registered_utc": "2026-10-07T12:08:27Z",
+      "registered_unix": 1791374907.0546799,
+      "status": "registered-before-outcomes",
+      "session": "aistheion-cpu-p002u4bread-s1213b-20261007",
+      "accelerator": "CPU",
+      "targets": [
+        {
+          "key": "RB01_bc",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB01/stage2/step_00001000",
+          "manifest_sha256": "ed1daaa7c99aad9e0ba391435d176502ad834b9d5d3775886510c0a945a3062d",
+          "config_sha256": "c0088fe30198c3d91317dd6881bb3f174639106eafc1554bb0b2ba614cc6d8ae",
+          "role": "selected_bc",
+          "arm": "RB01",
+          "selected_stage": 2
+        },
+        {
+          "key": "RB01_s1end",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB01/stage1/step_00016000",
+          "manifest_sha256": "b12ee7b4c41f23b26a28effde15eeafeeae5aa12944e493ecb8e5e97e7fc0642",
+          "config_sha256": "3af3a75a9950f0871a9b569728306190ea4df145d965b59e4f5e362ff211c29b",
+          "role": "stage1_end_scratch",
+          "arm": "RB01"
+        },
+        {
+          "key": "RB11_bc",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB11/stage4/step_00001000",
+          "manifest_sha256": "1a41c3d34eb8b0e38b0207bd9a23373c87df75cee35382c9aadf1e822a4825a3",
+          "config_sha256": "535531d0bd5e1d67359923f535f59e124522a3041516ba2e89aaede68540dd17",
+          "role": "selected_bc",
+          "arm": "RB11",
+          "selected_stage": 4
+        },
+        {
+          "key": "RB11_pre",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB11/stage1/step_00016000",
+          "manifest_sha256": "de14c303756c513a63648f7c5e16fa17ea647432ee6f1dd68a0d797314fb3e8c",
+          "config_sha256": "c27c1313cba8833b9ebb8b293d75abaa13b498362120154e6fc857b2efd1e3d3",
+          "role": "pretrain_end",
+          "arm": "RB11"
+        },
+        {
+          "key": "RB11_pre1000",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB11/stage1/step_00001000",
+          "manifest_sha256": "71796ecba8e20bba6eb3fb9b617d9e2c70019fb2d050eb6f32d963d7808b4e3a",
+          "config_sha256": "c27c1313cba8833b9ebb8b293d75abaa13b498362120154e6fc857b2efd1e3d3",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 1000
+        },
+        {
+          "key": "RB11_pre4000",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB11/stage1/step_00004000",
+          "manifest_sha256": "01b1011871a1b6e57bddc7c2c01889d89e68e7ea715786be891071045ce13ed3",
+          "config_sha256": "c27c1313cba8833b9ebb8b293d75abaa13b498362120154e6fc857b2efd1e3d3",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 4000
+        },
+        {
+          "key": "RB11_pre8000",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB11/stage1/step_00008000",
+          "manifest_sha256": "0e089645ba64a6667b546cb4d4164c2ce310ab4a5ddf33c9fdc63ba7bd595e3c",
+          "config_sha256": "c27c1313cba8833b9ebb8b293d75abaa13b498362120154e6fc857b2efd1e3d3",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 8000
+        },
+        {
+          "key": "RB11_pre9000",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB11/stage1/step_00009000",
+          "manifest_sha256": "5dbd956c788b210e69c50e9495d0feda9635deb105695a7f6ea64d8f844ed3f6",
+          "config_sha256": "c27c1313cba8833b9ebb8b293d75abaa13b498362120154e6fc857b2efd1e3d3",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 9000
+        },
+        {
+          "key": "RB11_pre12000",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB11/stage1/step_00012000",
+          "manifest_sha256": "ba39c23cffdfc6073310e1ded1e3e645748f2dba9e0783e790075acf1df0179a",
+          "config_sha256": "c27c1313cba8833b9ebb8b293d75abaa13b498362120154e6fc857b2efd1e3d3",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 12000
+        },
+        {
+          "key": "RB11_pre14000",
+          "path": "runs/p002/public-p002u4b-s1213b-v1/RB11/stage1/step_00014000",
+          "manifest_sha256": "49f180653d7cb562f94ea5c23e135173bd99119c503bbbe6978d60d9f267e956",
+          "config_sha256": "c27c1313cba8833b9ebb8b293d75abaa13b498362120154e6fc857b2efd1e3d3",
+          "role": "pretrain_mid",
+          "arm": "RB11",
+          "step": 14000
+        },
+        {
+          "key": "ref_A00",
+          "path": "runs/learning-20260911/public-matrix3-s1213-v1/A00/stage4/step_00001000",
+          "manifest_sha256": "f792c66b2993765bf0e93810020af7a1477209e5e8f1494654340f194049798c",
+          "config_sha256": "c525a3d9453492270bcbf6b2eabfced77145ec6a86317a79d540c123459e8fe7",
+          "role": "p001_reference",
+          "arm": "A00"
+        },
+        {
+          "key": "ref_A01",
+          "path": "runs/learning-20260911/public-matrix3-s1213-v1/A01/stage3/step_00001000",
+          "manifest_sha256": "78b861b910c59d396ea041d1050bd7148147ba0f9f0334c0449f533145d8ea9c",
+          "config_sha256": "1e46a5d500bf75aa506d735ac2660337e2bbf7937029d06a4d7c5b707d5ae7f9",
+          "role": "p001_reference",
+          "arm": "A01"
+        }
+      ],
+      "corpus": {
+        "path": "data/po_cue_index_symbol_20260930_v1",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a"
+      },
+      "scripts": {
+        "probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+        "probe_first_command.py": "fa4d42301fd3f472f2471e7391b752127f83674da4ef552a75f4f054b5480a95",
+        "evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "pipeline_sha256": "a3b6366fe2acb9ff40e66df9f60228edd584ce00240690c3be8a018bdc8cf142",
+      "budget": {
+        "wall_seconds": 18000,
+        "compute_units": "CPU runtime",
+        "estimate": "local reference 50-95 min per seed; about 2-3 h on two vCPUs"
+      }
+    }
+  ],
+  "corpus": {
+    "name": "po_cue_index_symbol_x4_20261007_v1",
+    "record": "p002_u4_data_scale_20261007.json (corpus_merge)"
+  },
+  "boundaries": [
+    "One exposure point (16,000); the cycles keep 1,000 updates each; the attention arms are not rerun (construction controls already read at 4x in U4).",
+    "The matched scratch control clones for 16,000 updates, so U4b reads the pretraining effect at equal updates, not at equal wall time."
+  ],
+  "reference_results": [
+    "p002_u4_data_scale_20261007.json",
+    "p002_u3b_register_window6_20261006.json",
+    "p002_u3_memory_separation_20261006.json",
+    "p002_u2_objective_forms_20261006.json",
+    "p002_u1_representation_diagnostic_20261005.json",
+    "matrix_v3_20261003.json"
+  ]
+}
