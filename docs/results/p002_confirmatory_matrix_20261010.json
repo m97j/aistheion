@@ -1,0 +1,1143 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-10",
+  "protocol": "aistheion-p002",
+  "unit_label": "P002-confirmatory-matrix",
+  "scope": "confirmatory_matrix_developer_readings_five_seeds_two_arms",
+  "registration": {
+    "id": "aistheion-p002-confirmatory-matrix-v1",
+    "sha256": "ecfc46b1f9621f2350f2d35c8a4545aa9f2c0c1733de26c3a2a5d8d49aab683c",
+    "registered_utc": "2026-10-09T05:37:34Z",
+    "declared_before_outcomes": true,
+    "freeze_identity_sha256": "e16529a372f77adf2c9223a765fff518c5054db62c599a533e014c2e63f192b0"
+  },
+  "design": {
+    "arms": [
+      {
+        "name": "C0",
+        "temporal": "hybrid",
+        "predictive": false,
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid"
+        ],
+        "objective_overrides": [],
+        "role": "scratch hybrid: 16,000 behavior-cloning updates in stage 1, then the three cycles"
+      },
+      {
+        "name": "C1",
+        "temporal": "hybrid",
+        "predictive": true,
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid"
+        ],
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16"
+        ],
+        "role": "hybrid + P16 pretraining for 16,000 updates (snapshots every 4,000), then the three cycles"
+      }
+    ],
+    "expected_parameters": {
+      "C0": 13016694,
+      "C1": 13016694
+    },
+    "seeds": [
+      1214,
+      1215,
+      1216,
+      1217,
+      1218
+    ],
+    "exposure": {
+      "N_pre": 16000,
+      "stage1_checkpoint_every": 4000,
+      "N_adapt": 1000,
+      "cycles": 3
+    },
+    "corpus": {
+      "training": {
+        "name": "po_cue_index_symbol_x4_20261007_v1",
+        "manifest_sha256": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+        "split_counts": {
+          "dev": 192,
+          "test": 0,
+          "train": 2480
+        }
+      },
+      "selection": {
+        "name": "po_cue_index_symbol_20260930_v1 developer split",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "episodes": 192,
+        "foreign_corpus_option": true
+      }
+    }
+  },
+  "readings": {
+    "runs": {
+      "C0_s1214": {
+        "arm": "C0",
+        "seed": 1214,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 1.0,
+          "conflict": {
+            "S": 1.0,
+            "wrong_first_choices": 0,
+            "deadlines": 0,
+            "episodes": 96,
+            "route_completion": 1.0,
+            "contacts": 96,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 1.0,
+            "wrong_first_choices": 0,
+            "deadlines": 0,
+            "episodes": 96,
+            "route_completion": 1.0,
+            "contacts": 96,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.4878,
+        "B_bc": 1.2732,
+        "refs": {},
+        "FC_ratio": 1.0,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999959999164
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.999999995998984
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0056,
+          "bc": 0.0056,
+          "step_seconds": 0.2967,
+          "dev/bc": 0.2356
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.014587264872948164,
+          "3": 0.006194623211437526,
+          "4": 0.0067548208122995375
+        },
+        "E_trajectory": {
+          "16000_scratch": {
+            "E": 0.4919,
+            "B": 1.3647
+          }
+        }
+      },
+      "C1_s1214": {
+        "arm": "C1",
+        "seed": 1214,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.0104,
+          "conflict": {
+            "S": 0.0104,
+            "wrong_first_choices": 1,
+            "deadlines": 94,
+            "episodes": 96,
+            "route_completion": 0.0208,
+            "contacts": 2,
+            "choice_given_contact": 0.5
+          },
+          "retained": {
+            "S": 0.0104,
+            "wrong_first_choices": 0,
+            "deadlines": 95,
+            "episodes": 96,
+            "route_completion": 0.0104,
+            "contacts": 1,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.0016,
+        "B_bc": 0.0104,
+        "refs": {},
+        "FC_ratio": 0.0106,
+        "FC_alignment": -0.0153,
+        "FC_cosine": 0.7021,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.7233536777424567
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.6905677071488059
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0636,
+          "bc": 2.9716,
+          "latent_prediction": 0.0036,
+          "sigreg": 0.6459,
+          "pixel_prediction": 0.0019,
+          "step_seconds": 0.3318,
+          "dev/bc": 2.9614
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.24375476885367842,
+          "3": 0.15886139120979637,
+          "4": 0.15108529922972416
+        },
+        "E_trajectory": {
+          "4000": {
+            "E": 0.0888,
+            "B": 0.0571
+          },
+          "8000": {
+            "E": 0.1202,
+            "B": 0.0898
+          },
+          "12000": {
+            "E": 0.1253,
+            "B": 0.0682
+          },
+          "16000": {
+            "E": 0.1153,
+            "B": 0.0773
+          }
+        },
+        "E_pre": 0.1153,
+        "B_pre": 0.0773
+      },
+      "C0_s1215": {
+        "arm": "C0",
+        "seed": 1215,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.7552,
+          "conflict": {
+            "S": 0.8229,
+            "wrong_first_choices": 0,
+            "deadlines": 17,
+            "episodes": 96,
+            "route_completion": 0.8229,
+            "contacts": 79,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.6875,
+            "wrong_first_choices": 0,
+            "deadlines": 30,
+            "episodes": 96,
+            "route_completion": 0.6875,
+            "contacts": 66,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.5716,
+        "B_bc": 0.976,
+        "refs": {},
+        "FC_ratio": 1.0,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999959999587
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999959999595
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0094,
+          "bc": 0.0094,
+          "step_seconds": 0.2672,
+          "dev/bc": 0.0086
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.005637056863633916,
+          "3": 0.005364075090790934,
+          "4": 0.005341298439923455
+        },
+        "E_trajectory": {
+          "16000_scratch": {
+            "E": 0.5764,
+            "B": 1.0725
+          }
+        }
+      },
+      "C1_s1215": {
+        "arm": "C1",
+        "seed": 1215,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.4635,
+          "conflict": {
+            "S": 0.4896,
+            "wrong_first_choices": 0,
+            "deadlines": 49,
+            "episodes": 96,
+            "route_completion": 0.4896,
+            "contacts": 47,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4375,
+            "wrong_first_choices": 0,
+            "deadlines": 54,
+            "episodes": 96,
+            "route_completion": 0.4375,
+            "contacts": 42,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 1.5288,
+        "B_bc": 1.0509,
+        "refs": {},
+        "FC_ratio": 0.9987,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999624408993
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999884001534
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0746,
+          "bc": 3.1183,
+          "latent_prediction": 0.0011,
+          "sigreg": 0.7973,
+          "pixel_prediction": 0.0017,
+          "step_seconds": 0.3084,
+          "dev/bc": 3.142
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.058589264969615376,
+          "3": 0.05168488091679618,
+          "4": 0.051728382775121755
+        },
+        "E_trajectory": {
+          "4000": {
+            "E": 1.4198,
+            "B": 0.7169
+          },
+          "8000": {
+            "E": 1.8222,
+            "B": 1.3709
+          },
+          "12000": {
+            "E": 1.9766,
+            "B": 1.7911
+          },
+          "16000": {
+            "E": 1.9594,
+            "B": 1.8458
+          }
+        },
+        "E_pre": 1.9594,
+        "B_pre": 1.8458
+      },
+      "C0_s1216": {
+        "arm": "C0",
+        "seed": 1216,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.6042,
+          "conflict": {
+            "S": 0.6354,
+            "wrong_first_choices": 0,
+            "deadlines": 35,
+            "episodes": 96,
+            "route_completion": 0.6354,
+            "contacts": 61,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.5729,
+            "wrong_first_choices": 0,
+            "deadlines": 41,
+            "episodes": 96,
+            "route_completion": 0.5729,
+            "contacts": 55,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.2726,
+        "B_bc": 1.5094,
+        "refs": {},
+        "FC_ratio": 1.0012,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999950128599
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999998595189397
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.013,
+          "bc": 0.013,
+          "step_seconds": 0.2865,
+          "dev/bc": 0.1302
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.20266984556527698,
+          "3": 0.047529798530055865,
+          "4": 0.05398262793759761
+        },
+        "E_trajectory": {
+          "16000_scratch": {
+            "E": 0.3197,
+            "B": 1.3044
+          }
+        }
+      },
+      "C1_s1216": {
+        "arm": "C1",
+        "seed": 1216,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "E_bc": 1.6122,
+        "B_bc": 1.2581,
+        "refs": {},
+        "FC_ratio": 0.9997,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999951040274
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999954383854
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0764,
+          "bc": 3.1306,
+          "latent_prediction": 0.0015,
+          "sigreg": 0.8135,
+          "pixel_prediction": 0.0017,
+          "step_seconds": 0.3292,
+          "dev/bc": 3.104
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.053039583569283,
+          "3": 0.05076395178341544,
+          "4": 0.04920515196178766
+        },
+        "E_trajectory": {
+          "4000": {
+            "E": 1.2966,
+            "B": 0.7228
+          },
+          "8000": {
+            "E": 1.2498,
+            "B": 0.6725
+          },
+          "12000": {
+            "E": 1.9692,
+            "B": 1.8165
+          },
+          "16000": {
+            "E": 1.9831,
+            "B": 1.8978
+          }
+        },
+        "E_pre": 1.9831,
+        "B_pre": 1.8978
+      },
+      "C0_s1217": {
+        "arm": "C0",
+        "seed": 1217,
+        "status": "completed",
+        "selected_stage": 2,
+        "S": {
+          "macro": 0.349,
+          "conflict": {
+            "S": 0.3333,
+            "wrong_first_choices": 13,
+            "deadlines": 51,
+            "episodes": 96,
+            "route_completion": 0.4688,
+            "contacts": 45,
+            "choice_given_contact": 0.7111
+          },
+          "retained": {
+            "S": 0.3646,
+            "wrong_first_choices": 14,
+            "deadlines": 47,
+            "episodes": 96,
+            "route_completion": 0.5104,
+            "contacts": 49,
+            "choice_given_contact": 0.7143
+          }
+        },
+        "E_bc": 0.4338,
+        "B_bc": 1.2216,
+        "refs": {},
+        "FC_ratio": 1.0,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999959999815
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999959999475
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0102,
+          "bc": 0.0102,
+          "step_seconds": 0.2904,
+          "dev/bc": 0.3275
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.005337141394300167,
+          "3": 0.005339824123760028,
+          "4": 0.005435053869744069
+        },
+        "E_trajectory": {
+          "16000_scratch": {
+            "E": 0.5076,
+            "B": 1.178
+          }
+        }
+      },
+      "C1_s1217": {
+        "arm": "C1",
+        "seed": 1217,
+        "status": "completed",
+        "selected_stage": 3,
+        "S": {
+          "macro": 0.1927,
+          "conflict": {
+            "S": 0.1979,
+            "wrong_first_choices": 15,
+            "deadlines": 62,
+            "episodes": 96,
+            "route_completion": 0.3542,
+            "contacts": 34,
+            "choice_given_contact": 0.5588
+          },
+          "retained": {
+            "S": 0.1875,
+            "wrong_first_choices": 20,
+            "deadlines": 58,
+            "episodes": 96,
+            "route_completion": 0.3958,
+            "contacts": 38,
+            "choice_given_contact": 0.4737
+          }
+        },
+        "E_bc": 0.003,
+        "B_bc": 0.0124,
+        "refs": {},
+        "FC_ratio": 0.0101,
+        "FC_alignment": 0.375,
+        "FC_cosine": 0.6217,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.5946000747827621
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.6260721089401207
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0659,
+          "bc": 3.0922,
+          "latent_prediction": 0.0019,
+          "sigreg": 0.6913,
+          "pixel_prediction": 0.0018,
+          "step_seconds": 0.3315,
+          "dev/bc": 3.1405
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.2860089592343452,
+          "3": 0.11898489490918376,
+          "4": 0.3595400765246036
+        },
+        "E_trajectory": {
+          "4000": {
+            "E": 0.0662,
+            "B": 0.0281
+          },
+          "8000": {
+            "E": 0.0902,
+            "B": 0.0454
+          },
+          "12000": {
+            "E": 0.0965,
+            "B": 0.0606
+          },
+          "16000": {
+            "E": 0.0776,
+            "B": 0.0481
+          }
+        },
+        "E_pre": 0.0776,
+        "B_pre": 0.0481
+      },
+      "C0_s1218": {
+        "arm": "C0",
+        "seed": 1218,
+        "status": "completed",
+        "selected_stage": 2,
+        "S": {
+          "macro": 0.875,
+          "conflict": {
+            "S": 0.8958,
+            "wrong_first_choices": 0,
+            "deadlines": 10,
+            "episodes": 96,
+            "route_completion": 0.8958,
+            "contacts": 86,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.8542,
+            "wrong_first_choices": 0,
+            "deadlines": 14,
+            "episodes": 96,
+            "route_completion": 0.8542,
+            "contacts": 82,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 0.896,
+        "B_bc": 1.339,
+        "refs": {},
+        "FC_ratio": 1.0,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999959992454
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999959994756
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0058,
+          "bc": 0.0058,
+          "step_seconds": 0.2821,
+          "dev/bc": 0.0055
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.0053839306780776265,
+          "3": 0.00545373248100719,
+          "4": 0.0054958520951343005
+        },
+        "E_trajectory": {
+          "16000_scratch": {
+            "E": 0.8764,
+            "B": 1.2082
+          }
+        }
+      },
+      "C1_s1218": {
+        "arm": "C1",
+        "seed": 1218,
+        "status": "completed",
+        "selected_stage": 4,
+        "S": {
+          "macro": 0.4167,
+          "conflict": {
+            "S": 0.3958,
+            "wrong_first_choices": 0,
+            "deadlines": 58,
+            "episodes": 96,
+            "route_completion": 0.3958,
+            "contacts": 38,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4375,
+            "wrong_first_choices": 0,
+            "deadlines": 54,
+            "episodes": 96,
+            "route_completion": 0.4375,
+            "contacts": 42,
+            "choice_given_contact": 1.0
+          }
+        },
+        "E_bc": 1.6965,
+        "B_bc": 0.846,
+        "refs": {},
+        "FC_ratio": 0.9969,
+        "FC_alignment": 1.0,
+        "FC_cosine": 1.0,
+        "FC_by_treatment": {
+          "conflict": {
+            "n": 96,
+            "cosine_median": 0.9999999029766586
+          },
+          "retained": {
+            "n": 96,
+            "cosine_median": 0.9999999627832872
+          }
+        },
+        "stage1_final_metrics": {
+          "total": 0.0621,
+          "bc": 2.9901,
+          "latent_prediction": 0.0022,
+          "sigreg": 0.6464,
+          "pixel_prediction": 0.0017,
+          "step_seconds": 0.3229,
+          "dev/bc": 2.9909
+        },
+        "cycle_end_dev_bc": {
+          "2": 0.05743705436550811,
+          "3": 0.053326981361298,
+          "4": 0.04464147870848868
+        },
+        "E_trajectory": {
+          "4000": {
+            "E": 1.2496,
+            "B": 0.6416
+          },
+          "8000": {
+            "E": 1.5795,
+            "B": 0.7954
+          },
+          "12000": {
+            "E": 1.912,
+            "B": 1.501
+          },
+          "16000": {
+            "E": 1.9246,
+            "B": 1.6576
+          }
+        },
+        "E_pre": 1.9246,
+        "B_pre": 1.6576
+      }
+    },
+    "arms": {
+      "C0": {
+        "retained": {
+          "1214": 1.0,
+          "1215": 0.6875,
+          "1216": 0.5729,
+          "1217": 0.3646,
+          "1218": 0.8542
+        },
+        "conflict": {
+          "1214": 1.0,
+          "1215": 0.8229,
+          "1216": 0.6354,
+          "1217": 0.3333,
+          "1218": 0.8958
+        },
+        "macro": {
+          "1214": 1.0,
+          "1215": 0.7552,
+          "1216": 0.6042,
+          "1217": 0.349,
+          "1218": 0.875
+        },
+        "route_completion_conflict": {
+          "1214": 1.0,
+          "1215": 0.8229,
+          "1216": 0.6354,
+          "1217": 0.4688,
+          "1218": 0.8958
+        },
+        "B_by_seed": {
+          "1214": 1.2732,
+          "1215": 0.976,
+          "1216": 1.5094,
+          "1217": 1.2216,
+          "1218": 1.339
+        },
+        "E_trajectory_by_seed": {
+          "1214": {
+            "16000_scratch": {
+              "E": 0.4919,
+              "B": 1.3647
+            }
+          },
+          "1215": {
+            "16000_scratch": {
+              "E": 0.5764,
+              "B": 1.0725
+            }
+          },
+          "1216": {
+            "16000_scratch": {
+              "E": 0.3197,
+              "B": 1.3044
+            }
+          },
+          "1217": {
+            "16000_scratch": {
+              "E": 0.5076,
+              "B": 1.178
+            }
+          },
+          "1218": {
+            "16000_scratch": {
+              "E": 0.8764,
+              "B": 1.2082
+            }
+          }
+        }
+      },
+      "C1": {
+        "retained": {
+          "1214": 0.0104,
+          "1215": 0.4375,
+          "1216": 0.0,
+          "1217": 0.1875,
+          "1218": 0.4375
+        },
+        "conflict": {
+          "1214": 0.0104,
+          "1215": 0.4896,
+          "1216": 0.0,
+          "1217": 0.1979,
+          "1218": 0.3958
+        },
+        "macro": {
+          "1214": 0.0104,
+          "1215": 0.4635,
+          "1216": 0.0,
+          "1217": 0.1927,
+          "1218": 0.4167
+        },
+        "route_completion_conflict": {
+          "1214": 0.0208,
+          "1215": 0.4896,
+          "1216": 0.0,
+          "1217": 0.3542,
+          "1218": 0.3958
+        },
+        "B_by_seed": {
+          "1214": 0.0104,
+          "1215": 1.0509,
+          "1216": 1.2581,
+          "1217": 0.0124,
+          "1218": 0.846
+        },
+        "E_trajectory_by_seed": {
+          "1214": {
+            "4000": {
+              "E": 0.0888,
+              "B": 0.0571
+            },
+            "8000": {
+              "E": 0.1202,
+              "B": 0.0898
+            },
+            "12000": {
+              "E": 0.1253,
+              "B": 0.0682
+            },
+            "16000": {
+              "E": 0.1153,
+              "B": 0.0773
+            }
+          },
+          "1215": {
+            "4000": {
+              "E": 1.4198,
+              "B": 0.7169
+            },
+            "8000": {
+              "E": 1.8222,
+              "B": 1.3709
+            },
+            "12000": {
+              "E": 1.9766,
+              "B": 1.7911
+            },
+            "16000": {
+              "E": 1.9594,
+              "B": 1.8458
+            }
+          },
+          "1216": {
+            "4000": {
+              "E": 1.2966,
+              "B": 0.7228
+            },
+            "8000": {
+              "E": 1.2498,
+              "B": 0.6725
+            },
+            "12000": {
+              "E": 1.9692,
+              "B": 1.8165
+            },
+            "16000": {
+              "E": 1.9831,
+              "B": 1.8978
+            }
+          },
+          "1217": {
+            "4000": {
+              "E": 0.0662,
+              "B": 0.0281
+            },
+            "8000": {
+              "E": 0.0902,
+              "B": 0.0454
+            },
+            "12000": {
+              "E": 0.0965,
+              "B": 0.0606
+            },
+            "16000": {
+              "E": 0.0776,
+              "B": 0.0481
+            }
+          },
+          "1218": {
+            "4000": {
+              "E": 1.2496,
+              "B": 0.6416
+            },
+            "8000": {
+              "E": 1.5795,
+              "B": 0.7954
+            },
+            "12000": {
+              "E": 1.912,
+              "B": 1.501
+            },
+            "16000": {
+              "E": 1.9246,
+              "B": 1.6576
+            }
+          }
+        }
+      }
+    },
+    "keys": {
+      "seeds_complete": [
+        1214,
+        1215,
+        1216,
+        1217,
+        1218
+      ],
+      "missing_runs": [],
+      "note": "developer readings only; the frozen decision keys are read on the sealed final set at the final access",
+      "arrival_developer": {
+        "C0": 1.0,
+        "C1": 0.6
+      },
+      "seeds_both_arriving": [
+        1215,
+        1217,
+        1218
+      ],
+      "pretraining_effect_on_choice_developer": "within",
+      "choice_deltas_conflict": {
+        "1215": 0.0,
+        "1217": -0.1523,
+        "1218": 0.0
+      },
+      "choice_delta_mean": -0.0508,
+      "cue_retention_developer": 0.6,
+      "E_at_16000": {
+        "1214": 0.1153,
+        "1215": 1.9594,
+        "1216": 1.9831,
+        "1217": 0.0776,
+        "1218": 1.9246
+      },
+      "route_completion_conflict": {
+        "C0": {
+          "1214": 1.0,
+          "1215": 0.8229,
+          "1216": 0.6354,
+          "1217": 0.4688,
+          "1218": 0.8958
+        },
+        "C1": {
+          "1214": 0.0208,
+          "1215": 0.4896,
+          "1216": 0.0,
+          "1217": 0.3542,
+          "1218": 0.3958
+        }
+      },
+      "S_macro": {
+        "C0": {
+          "1214": 1.0,
+          "1215": 0.7552,
+          "1216": 0.6042,
+          "1217": 0.349,
+          "1218": 0.875
+        },
+        "C1": {
+          "1214": 0.0104,
+          "1215": 0.4635,
+          "1216": 0.0,
+          "1217": 0.1927,
+          "1218": 0.4167
+        }
+      }
+    }
+  },
+  "note": "S per treatment = developer selection-pass first-choice rate (full intervention) at the selected checkpoint on the P001 developer set (foreign-corpus option: the checkpoint's training moments); route completion = 1 - deadlines / 96; choice-given-contact = successes / (successes + wrong first choices); E = encoder cue separation (probe within-pair relative median) at the stage-1 snapshots; B = belief cue separation at the decision tick; refs = the P001 version-3 scratch A00 / A01 checkpoints of the seed",
+  "sessions": [
+    {
+      "label": "rs1214",
+      "kind": "developer_readings",
+      "hours": 0.81,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1215b",
+      "kind": "developer_readings",
+      "hours": 0.899,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1216b",
+      "kind": "developer_readings",
+      "hours": 0.836,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1217c",
+      "kind": "developer_readings",
+      "hours": 0.929,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1218b",
+      "kind": "developer_readings",
+      "hours": 0.157,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1218bc",
+      "kind": "developer_readings",
+      "hours": 0.507,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1214",
+      "kind": "training",
+      "hours": 4.329,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1215",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1215b",
+      "kind": "training",
+      "hours": 4.397,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1216b",
+      "kind": "training",
+      "hours": 4.313,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1217b",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1217c",
+      "kind": "training",
+      "hours": 4.382,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1218b",
+      "kind": "training",
+      "hours": 4.324,
+      "released": true,
+      "note": null
+    }
+  ],
+  "deviations": [
+    "Allocation: the account's concurrent G4 cap (three sessions) was shared with a live session of another project, so only two of the five sessions could be allocated at first; the remaining seeds ran in a second batch under the registered allocation rule (fresh labels for the refused allocations, no cost).",
+    "Two sessions vanished at the provider before completing (seed 1215 after the P16 stage 1, seed 1217 during the P16 cycles) and were replaced by new sessions under the same registration, as the protocol did in U2 and U4b; their partial snapshots on the store are not read.",
+    "Collection: the 16,000-row stage-1 ledgers exceed the metadata collector's per-file budget; every session was collected with the budget-aware staging (files outside the budget recorded as skipped) and a separate ledgers tar checked line by line on extraction.",
+    "Readings: one readings session for seed 1218 lost its corpus transport at the launch gate and was released by the chain; a replacement session read the seed. The checkpoints were trained on the merged corpus and read on the P001 developer corpus with the evaluator's foreign-corpus option (training moments kept)."
+  ],
+  "reference_results": [
+    "p002_final_access_20261010.json",
+    "p002_freeze_20261009.json"
+  ]
+}

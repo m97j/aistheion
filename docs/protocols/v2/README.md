@@ -1,4 +1,6 @@
-# Protocol P002 (not yet registered)
+# Protocol P002 (`aistheion-p002`, closed 2026-10-10)
+
+Closure record: [CLOSURE.md](CLOSURE.md). Living protocol: [experimental_protocol.md](experimental_protocol.md); confirmatory design: [confirmatory_design.md](confirmatory_design.md). The scoping text below is kept as written at the opening of P002.
 
 P002 is the first protocol registered under the Aistheion name and the second research cycle after P001 (protocol v1, [closure](../v1/CLOSURE.md)). Nothing is frozen here; this page records what P001 hands over and what a P002 registration must settle before its first run. Protocol numbers are independent of release numbers ([lifecycle](../LIFECYCLE.md)); P002 does not imply a release.
 

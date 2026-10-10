@@ -1,0 +1,1152 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-10",
+  "protocol": "aistheion-p002",
+  "unit_label": "P002-final-access",
+  "scope": "confirmatory_final_access_sealed_set_once_per_checkpoint",
+  "registration": {
+    "id": "aistheion-p002-final-access-v1",
+    "sha256": "1cb448f988e04a9e8c021259c1bb84506e7a3d72fe3ada6af65dd1b41f7f4a8b",
+    "registered_utc": "2026-10-09T20:38:25Z",
+    "declared_before_outcomes": true,
+    "freeze_identity_sha256": "e16529a372f77adf2c9223a765fff518c5054db62c599a533e014c2e63f192b0"
+  },
+  "final_set": {
+    "center_count": 48,
+    "centers": [
+      [
+        257.9,
+        165.7,
+        28
+      ],
+      [
+        211.5,
+        264.7,
+        24
+      ],
+      [
+        248.4,
+        108.1,
+        28
+      ],
+      [
+        281.2,
+        91.8,
+        20
+      ],
+      [
+        260.5,
+        291.8,
+        28
+      ],
+      [
+        306.9,
+        199.0,
+        24
+      ],
+      [
+        199.8,
+        93.2,
+        28
+      ],
+      [
+        324.6,
+        229.6,
+        28
+      ],
+      [
+        295.5,
+        140.4,
+        24
+      ],
+      [
+        241.9,
+        307.8,
+        24
+      ],
+      [
+        201.6,
+        146.2,
+        28
+      ],
+      [
+        196.4,
+        85.7,
+        24
+      ],
+      [
+        233.5,
+        162.3,
+        28
+      ],
+      [
+        310.0,
+        214.2,
+        20
+      ],
+      [
+        290.3,
+        88.6,
+        20
+      ],
+      [
+        262.6,
+        96.8,
+        24
+      ],
+      [
+        189.6,
+        85.7,
+        28
+      ],
+      [
+        339.5,
+        272.4,
+        28
+      ],
+      [
+        193.2,
+        303.8,
+        24
+      ],
+      [
+        235.8,
+        200.4,
+        28
+      ],
+      [
+        282.1,
+        116.5,
+        20
+      ],
+      [
+        246.1,
+        220.0,
+        20
+      ],
+      [
+        257.2,
+        275.3,
+        28
+      ],
+      [
+        172.6,
+        85.9,
+        24
+      ],
+      [
+        282.3,
+        90.4,
+        20
+      ],
+      [
+        187.1,
+        117.1,
+        28
+      ],
+      [
+        250.5,
+        129.3,
+        28
+      ],
+      [
+        183.9,
+        166.2,
+        20
+      ],
+      [
+        195.2,
+        309.4,
+        24
+      ],
+      [
+        301.0,
+        125.3,
+        24
+      ],
+      [
+        194.5,
+        141.8,
+        28
+      ],
+      [
+        331.5,
+        229.9,
+        20
+      ],
+      [
+        194.5,
+        275.2,
+        24
+      ],
+      [
+        167.3,
+        122.8,
+        24
+      ],
+      [
+        315.7,
+        96.3,
+        20
+      ],
+      [
+        303.9,
+        242.8,
+        24
+      ],
+      [
+        336.3,
+        90.1,
+        20
+      ],
+      [
+        241.4,
+        223.8,
+        28
+      ],
+      [
+        253.5,
+        243.7,
+        20
+      ],
+      [
+        233.0,
+        245.8,
+        20
+      ],
+      [
+        340.1,
+        281.8,
+        24
+      ],
+      [
+        224.6,
+        124.4,
+        20
+      ],
+      [
+        294.6,
+        267.4,
+        24
+      ],
+      [
+        224.5,
+        228.9,
+        28
+      ],
+      [
+        339.2,
+        233.9,
+        28
+      ],
+      [
+        240.7,
+        106.9,
+        20
+      ],
+      [
+        278.5,
+        306.1,
+        24
+      ],
+      [
+        256.1,
+        115.2,
+        24
+      ]
+    ],
+    "roots": {
+      "center_root": 460928,
+      "family_root": 460901,
+      "cue_root": 460902,
+      "split_seed": 460903,
+      "derivation": "the P001 final-reserved roots (360928 / 360901 / 360902 / 360903) plus 100,000; distinct from every earlier root (P001 developer 260928 / 260901 / 260902 / 260903; P002 extension center root 261006, family roots 261101 to 261104, cue root 260902, split seed 260903)"
+    },
+    "cue_code": "index_symbol",
+    "treatments": "retained and conflict (the registered contracts of the developer corpus builder)",
+    "generator": "the U4 shard pipeline (scripts/validate_po_reachability.py construct -> validate A -> validate B fresh-process compared -> the frozen manifest builder's binding with the mechanical train label -> scripts/collect_po_developer.py), identical to the P001 final-access procedure except the roots and the corpus name",
+    "replication": "three CPU runtimes build the final corpus independently from the same centers and roots (builds f0, f1, f2); their family-manifest hashes must agree before any evaluation; the first build's archive is the store copy",
+    "failure_rule": "a center whose family fails construction or validation is recorded and excluded, never resampled; the final count is the passed count",
+    "constructed": {
+      "builds": {
+        "f0": {
+          "families": 35,
+          "episodes": 140,
+          "family_manifest_sha256": "49cd7a3014240aacd133ac1f98e0591ac17644767e2d510e0ba16b3fd15c4ad2",
+          "episode_manifest_sha256": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "zip_sha256": "af2b1a98f18fb656c600a85fc52a9a34101a40f0da6bbc3d8e83ccba78827c29",
+          "hub": {
+            "path": "final/p002-final-0/po_cue_index_symbol_final_p002_20261010_v1.zip",
+            "commit_oid": "0728573c6edee90c5bbbdacb3de8186f170f6789"
+          },
+          "stages": [
+            [
+              "construct",
+              "completed",
+              39.0
+            ],
+            [
+              "validate_a",
+              "completed",
+              152.8
+            ],
+            [
+              "validate_b",
+              "completed",
+              151.1
+            ],
+            [
+              "bind",
+              "completed",
+              2.3
+            ],
+            [
+              "collect",
+              "completed",
+              124.0
+            ],
+            [
+              "package",
+              "completed",
+              6.4
+            ]
+          ]
+        },
+        "f1": {
+          "families": 35,
+          "episodes": 140,
+          "family_manifest_sha256": "49cd7a3014240aacd133ac1f98e0591ac17644767e2d510e0ba16b3fd15c4ad2",
+          "episode_manifest_sha256": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "zip_sha256": "7a861d3074b6c8c2fd8af583457ef725e302f0339576deed5a2bacbe868351d2",
+          "hub": {
+            "path": "final/p002-final-1/po_cue_index_symbol_final_p002_20261010_v1.zip",
+            "commit_oid": "7e9727a40c453dd090cc8310a55aa3a143b28f17"
+          },
+          "stages": [
+            [
+              "construct",
+              "completed",
+              64.8
+            ],
+            [
+              "validate_a",
+              "completed",
+              272.0
+            ],
+            [
+              "validate_b",
+              "completed",
+              275.2
+            ],
+            [
+              "bind",
+              "completed",
+              4.8
+            ],
+            [
+              "collect",
+              "completed",
+              218.8
+            ],
+            [
+              "package",
+              "completed",
+              9.7
+            ]
+          ]
+        },
+        "f2": {
+          "families": 35,
+          "episodes": 140,
+          "family_manifest_sha256": "49cd7a3014240aacd133ac1f98e0591ac17644767e2d510e0ba16b3fd15c4ad2",
+          "episode_manifest_sha256": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "zip_sha256": "f1cfef42419450a29cd23c1450073d1918c45b05b6bcff18faa0cb7139142b5e",
+          "hub": {
+            "path": "final/p002-final-2/po_cue_index_symbol_final_p002_20261010_v1.zip",
+            "commit_oid": "8c82971eef9099e21cb32cefb590d80dab640790"
+          },
+          "stages": [
+            [
+              "construct",
+              "completed",
+              66.4
+            ],
+            [
+              "validate_a",
+              "completed",
+              285.1
+            ],
+            [
+              "validate_b",
+              "completed",
+              287.7
+            ],
+            [
+              "bind",
+              "completed",
+              4.1
+            ],
+            [
+              "collect",
+              "completed",
+              231.6
+            ],
+            [
+              "package",
+              "completed",
+              4.9
+            ]
+          ]
+        }
+      },
+      "family_manifest_agreement": true,
+      "episode_manifest_agreement": true,
+      "store_copy": {
+        "path": "final/p002-final-0/po_cue_index_symbol_final_p002_20261010_v1.zip",
+        "commit_oid": "0728573c6edee90c5bbbdacb3de8186f170f6789"
+      },
+      "rule": "three independent CPU builds from the same centers and roots must agree on the family-manifest hash before any evaluation"
+    }
+  },
+  "checkpoints": [
+    {
+      "arm": "C0",
+      "seed": 1214,
+      "selected_stage": 3,
+      "hub_snapshot": "runs/p002/public-p002conf-s1214-v1/C0/stage3/step_00001000",
+      "commit_oid": "dbd7cdfa3a121136346d57620d675a96aeb0c68f",
+      "manifest_sha256": "7bd8e43c8e94a92ec72ac132c4be3f4c148c433de6cd4027f7e2d7fec3260aaf",
+      "config_sha256": "dbbd7d9cd99d909750b2c6adbaf95ae7b00ab937c67f9c6691303994e47ee471",
+      "cycle_end_dev_bc": {
+        "2": 0.014587264872948164,
+        "3": 0.006194623211437526,
+        "4": 0.0067548208122995375
+      }
+    },
+    {
+      "arm": "C1",
+      "seed": 1214,
+      "selected_stage": 4,
+      "hub_snapshot": "runs/p002/public-p002conf-s1214-v1/C1/stage4/step_00001000",
+      "commit_oid": "4e6001718e1f4f9a91354a88df1e6680eba85611",
+      "manifest_sha256": "b68d791a936a1c5e97699273c98e90397fbfd01d881930f95b3ad255f1d5b6e1",
+      "config_sha256": "dbbd7d9cd99d909750b2c6adbaf95ae7b00ab937c67f9c6691303994e47ee471",
+      "cycle_end_dev_bc": {
+        "2": 0.24375476885367842,
+        "3": 0.15886139120979637,
+        "4": 0.15108529922972416
+      }
+    },
+    {
+      "arm": "C0",
+      "seed": 1215,
+      "selected_stage": 4,
+      "hub_snapshot": "runs/p002/public-p002conf-s1215b-v1/C0/stage4/step_00001000",
+      "commit_oid": "0fe69c186cca2169000eeecbc8e4deb4a9ea65b4",
+      "manifest_sha256": "57a0b10c742528e44e04905a0965fdab05b6abac1983ab9ad23341423cbec5f1",
+      "config_sha256": "cbfccdb1d1ea0886d68a26f3f5011c46050157ff2cb50928247908110a689a62",
+      "cycle_end_dev_bc": {
+        "2": 0.005637056863633916,
+        "3": 0.005364075090790934,
+        "4": 0.005341298439923455
+      }
+    },
+    {
+      "arm": "C1",
+      "seed": 1215,
+      "selected_stage": 3,
+      "hub_snapshot": "runs/p002/public-p002conf-s1215b-v1/C1/stage3/step_00001000",
+      "commit_oid": "490921187f568068e5363a5caf81efe64fd443a7",
+      "manifest_sha256": "b6e6a6698582fbbda5f98e59456728fa233987486df9a0688e5619f5ef950e01",
+      "config_sha256": "cbfccdb1d1ea0886d68a26f3f5011c46050157ff2cb50928247908110a689a62",
+      "cycle_end_dev_bc": {
+        "2": 0.058589264969615376,
+        "3": 0.05168488091679618,
+        "4": 0.051728382775121755
+      }
+    },
+    {
+      "arm": "C0",
+      "seed": 1216,
+      "selected_stage": 3,
+      "hub_snapshot": "runs/p002/public-p002conf-s1216b-v1/C0/stage3/step_00001000",
+      "commit_oid": "7fe9af1a1727db87cd65b7f07e1f5119d53d12c4",
+      "manifest_sha256": "4541f513eb8bdfab162cee55f35d456566126e08540ce01ccdc205eb1882b86c",
+      "config_sha256": "0d5a5c9eebaa4a74675927ea77adc284f671a89c9fd0deb6352a43eec283b3af",
+      "cycle_end_dev_bc": {
+        "2": 0.20266984556527698,
+        "3": 0.047529798530055865,
+        "4": 0.05398262793759761
+      }
+    },
+    {
+      "arm": "C1",
+      "seed": 1216,
+      "selected_stage": 4,
+      "hub_snapshot": "runs/p002/public-p002conf-s1216b-v1/C1/stage4/step_00001000",
+      "commit_oid": "16c21b7e27a530fecbc539662db81b4ec48c2782",
+      "manifest_sha256": "dae051e3b20b46f34a1091b8b1e833a6656a5e70146bc548c20cba247de24160",
+      "config_sha256": "0d5a5c9eebaa4a74675927ea77adc284f671a89c9fd0deb6352a43eec283b3af",
+      "cycle_end_dev_bc": {
+        "2": 0.053039583569283,
+        "3": 0.05076395178341544,
+        "4": 0.04920515196178766
+      }
+    },
+    {
+      "arm": "C0",
+      "seed": 1217,
+      "selected_stage": 2,
+      "hub_snapshot": "runs/p002/public-p002conf-s1217c-v1/C0/stage2/step_00001000",
+      "commit_oid": "5bdd86ffd3815507cefed3a6264bef05565fb9b6",
+      "manifest_sha256": "410c69804c166af097979c8cf0f5362a56b86617bb7a789a431411c86989c3d2",
+      "config_sha256": "f9658e418e64e392495294952a5eaa2a072d52c2e1b7d0251f26b1622bbc8b07",
+      "cycle_end_dev_bc": {
+        "2": 0.005337141394300167,
+        "3": 0.005339824123760028,
+        "4": 0.005435053869744069
+      }
+    },
+    {
+      "arm": "C1",
+      "seed": 1217,
+      "selected_stage": 3,
+      "hub_snapshot": "runs/p002/public-p002conf-s1217c-v1/C1/stage3/step_00001000",
+      "commit_oid": "343e6712540ad401860708f4e226cd24bbdcba75",
+      "manifest_sha256": "0fd33779553fc74a55711ab7405c7c56c5aecfd83f682c870392e052b8bab404",
+      "config_sha256": "782ecb2857204e9490013f29247f5978f46a7e90c0c38068bc3a33d76bd895bd",
+      "cycle_end_dev_bc": {
+        "2": 0.2860089592343452,
+        "3": 0.11898489490918376,
+        "4": 0.3595400765246036
+      }
+    },
+    {
+      "arm": "C0",
+      "seed": 1218,
+      "selected_stage": 2,
+      "hub_snapshot": "runs/p002/public-p002conf-s1218b-v1/C0/stage2/step_00001000",
+      "commit_oid": "ebdff51a12100964b00dcca1af91732eb4177520",
+      "manifest_sha256": "b4e2f8c02b356bfa2e3b37b8b1f0728e08e71ab46358880ae620ccead39bf119",
+      "config_sha256": "e98125153818b2d3eed927e695372ff6d663cfc3aa86267901a46668f97a1947",
+      "cycle_end_dev_bc": {
+        "2": 0.0053839306780776265,
+        "3": 0.00545373248100719,
+        "4": 0.0054958520951343005
+      }
+    },
+    {
+      "arm": "C1",
+      "seed": 1218,
+      "selected_stage": 4,
+      "hub_snapshot": "runs/p002/public-p002conf-s1218b-v1/C1/stage4/step_00001000",
+      "commit_oid": "e9eb6f6f8173cb0f6df528ac72d29f4327c2a283",
+      "manifest_sha256": "abe4486b924ea0c686e61d93a36e35fb2b42f0b69a10937f051c80b8e4b1b9be",
+      "config_sha256": "7865c0007cbe5f33b0a27d1aefbef0406f268f5495e2cd86d5747199e6fd3fa2",
+      "cycle_end_dev_bc": {
+        "2": 0.05743705436550811,
+        "3": 0.053326981361298,
+        "4": 0.04464147870848868
+      }
+    }
+  ],
+  "evaluation": {
+    "script": "scripts/evaluate_po_policy.py",
+    "script_sha256": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4",
+    "interventions": [
+      "full"
+    ],
+    "free_horizon": 200,
+    "device": "cpu",
+    "flags": [
+      "--split train",
+      "--allow-foreign-corpus"
+    ],
+    "once": "every checkpoint is evaluated exactly once on the final set; no tuning, no rerun on the final set",
+    "placement": "one CPU runtime per seed (both arms)"
+  },
+  "readings_registered": {
+    "primary": "choice-given-contact under the conflict treatment per arm and seed (defined with at least 10 contacts), the paired difference C1 - C0 over seeds where both arms arrive",
+    "secondary": [
+      "route completion per treatment",
+      "macro first-choice rate S",
+      "retained-treatment choice-given-contact"
+    ],
+    "developer_agreement": "sign agreement between the developer and final readings of the paired differences"
+  },
+  "thresholds": {
+    "primary_percentage_points": 15.0,
+    "primary_basis": {
+      "developer_choice_given_contact_conflict": {
+        "C0_U4b": {
+          "1211": 1.0,
+          "1212": null,
+          "1213": 1.0
+        },
+        "C1_U4b": {
+          "1211": 1.0,
+          "1212": 0.25,
+          "1213": 0.44
+        }
+      },
+      "p001_rule_value": 0.05,
+      "note": "the P001 rule (larger of 5 points and twice the best arm's seed spread) gives the floor because the arriving scratch readings do not vary; 15 points is fixed a priori as the margin between choosing the last cue and choosing at chance"
+    },
+    "route_completion_percentage_points": 65.0,
+    "route_completion_basis": {
+      "C0_U4b_conflict": {
+        "1211": 0.7917,
+        "1212": 0.0,
+        "1213": 0.3229
+      },
+      "C1_U4b_conflict": {
+        "1211": 0.2604,
+        "1212": 0.0833,
+        "1213": 0.2604
+      },
+      "best_arm_sd": 0.325,
+      "note": "unreachable at this seed count; secondary, reported with the arrival fraction"
+    }
+  },
+  "decision_keys": {
+    "pretraining_effect_on_choice": "hurts if mean(C1 - C0) over seeds with both arms arriving <= -15 points with sign agreement on >= 2/3 of them; helps symmetric; within otherwise; underpowered if fewer than 3 such seeds",
+    "arrival": "fraction of seeds arriving per arm with the paired sign rule",
+    "cue_retention": "fraction of C1 seeds with encoder cue separation >= 0.35 at 16,000",
+    "shortcut": "the reactive control at or below 0.60 on the final set keeps the no-shortcut reading (if run)"
+  },
+  "non_arrival_rule": "a seed with fewer than 10 contacts on an arm is non-arriving on that arm: recorded, never rerun; the primary decision uses the seeds where both arms arrive and reads underpowered below three such seeds",
+  "readings": {
+    "runs": {
+      "C0_s1214": {
+        "arm": "C0",
+        "seed": 1214,
+        "status": "read",
+        "S": {
+          "macro": 0.9929,
+          "conflict": {
+            "S": 0.9857,
+            "wrong_first_choices": 0,
+            "deadlines": 1,
+            "episodes": 70,
+            "route_completion": 0.9857,
+            "contacts": 69,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 1.0,
+            "wrong_first_choices": 0,
+            "deadlines": 0,
+            "episodes": 70,
+            "route_completion": 1.0,
+            "contacts": 70,
+            "choice_given_contact": 1.0
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C1_s1214": {
+        "arm": "C1",
+        "seed": 1214,
+        "status": "read",
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 70,
+            "episodes": 70,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 70,
+            "episodes": 70,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C0_s1215": {
+        "arm": "C0",
+        "seed": 1215,
+        "status": "read",
+        "S": {
+          "macro": 0.8357,
+          "conflict": {
+            "S": 0.8857,
+            "wrong_first_choices": 0,
+            "deadlines": 8,
+            "episodes": 70,
+            "route_completion": 0.8857,
+            "contacts": 62,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.7857,
+            "wrong_first_choices": 0,
+            "deadlines": 15,
+            "episodes": 70,
+            "route_completion": 0.7857,
+            "contacts": 55,
+            "choice_given_contact": 1.0
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C1_s1215": {
+        "arm": "C1",
+        "seed": 1215,
+        "status": "read",
+        "S": {
+          "macro": 0.4,
+          "conflict": {
+            "S": 0.4,
+            "wrong_first_choices": 0,
+            "deadlines": 42,
+            "episodes": 70,
+            "route_completion": 0.4,
+            "contacts": 28,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4,
+            "wrong_first_choices": 0,
+            "deadlines": 42,
+            "episodes": 70,
+            "route_completion": 0.4,
+            "contacts": 28,
+            "choice_given_contact": 1.0
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C0_s1216": {
+        "arm": "C0",
+        "seed": 1216,
+        "status": "read",
+        "S": {
+          "macro": 0.6071,
+          "conflict": {
+            "S": 0.6143,
+            "wrong_first_choices": 0,
+            "deadlines": 27,
+            "episodes": 70,
+            "route_completion": 0.6143,
+            "contacts": 43,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.6,
+            "wrong_first_choices": 0,
+            "deadlines": 28,
+            "episodes": 70,
+            "route_completion": 0.6,
+            "contacts": 42,
+            "choice_given_contact": 1.0
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C1_s1216": {
+        "arm": "C1",
+        "seed": 1216,
+        "status": "read",
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 70,
+            "episodes": 70,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 70,
+            "episodes": 70,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C0_s1217": {
+        "arm": "C0",
+        "seed": 1217,
+        "status": "read",
+        "S": {
+          "macro": 0.3643,
+          "conflict": {
+            "S": 0.4,
+            "wrong_first_choices": 12,
+            "deadlines": 30,
+            "episodes": 70,
+            "route_completion": 0.5714,
+            "contacts": 40,
+            "choice_given_contact": 0.7
+          },
+          "retained": {
+            "S": 0.3286,
+            "wrong_first_choices": 9,
+            "deadlines": 38,
+            "episodes": 70,
+            "route_completion": 0.4571,
+            "contacts": 32,
+            "choice_given_contact": 0.7188
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C1_s1217": {
+        "arm": "C1",
+        "seed": 1217,
+        "status": "read",
+        "S": {
+          "macro": 0.2643,
+          "conflict": {
+            "S": 0.2571,
+            "wrong_first_choices": 16,
+            "deadlines": 36,
+            "episodes": 70,
+            "route_completion": 0.4857,
+            "contacts": 34,
+            "choice_given_contact": 0.5294
+          },
+          "retained": {
+            "S": 0.2714,
+            "wrong_first_choices": 19,
+            "deadlines": 32,
+            "episodes": 70,
+            "route_completion": 0.5429,
+            "contacts": 38,
+            "choice_given_contact": 0.5
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C0_s1218": {
+        "arm": "C0",
+        "seed": 1218,
+        "status": "read",
+        "S": {
+          "macro": 0.8357,
+          "conflict": {
+            "S": 0.8429,
+            "wrong_first_choices": 0,
+            "deadlines": 11,
+            "episodes": 70,
+            "route_completion": 0.8429,
+            "contacts": 59,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.8286,
+            "wrong_first_choices": 0,
+            "deadlines": 12,
+            "episodes": 70,
+            "route_completion": 0.8286,
+            "contacts": 58,
+            "choice_given_contact": 1.0
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      },
+      "C1_s1218": {
+        "arm": "C1",
+        "seed": 1218,
+        "status": "read",
+        "S": {
+          "macro": 0.3571,
+          "conflict": {
+            "S": 0.3,
+            "wrong_first_choices": 0,
+            "deadlines": 49,
+            "episodes": 70,
+            "route_completion": 0.3,
+            "contacts": 21,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4143,
+            "wrong_first_choices": 0,
+            "deadlines": 41,
+            "episodes": 70,
+            "route_completion": 0.4143,
+            "contacts": 29,
+            "choice_given_contact": 1.0
+          }
+        },
+        "foreign_corpus": {
+          "training_dataset_hash": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+          "evaluation_dataset_hash": "dff0a806eb8761c7e84cda755a8dd753ff16b47e479e2e73d56c4866acd84e7e",
+          "normalization": "the checkpoint's training moments (no recomputation on the foreign corpus)",
+          "requested": true
+        }
+      }
+    },
+    "keys": {
+      "seeds_read": [
+        1214,
+        1215,
+        1216,
+        1217,
+        1218
+      ],
+      "seeds_both_arriving": [
+        1215,
+        1217,
+        1218
+      ],
+      "arrival": {
+        "C0": 1.0,
+        "C1": 0.6
+      },
+      "arrival_paired": {
+        "1214": {
+          "C0": true,
+          "C1": false
+        },
+        "1215": {
+          "C0": true,
+          "C1": true
+        },
+        "1216": {
+          "C0": true,
+          "C1": false
+        },
+        "1217": {
+          "C0": true,
+          "C1": true
+        },
+        "1218": {
+          "C0": true,
+          "C1": true
+        }
+      },
+      "pretraining_effect_on_choice": "within",
+      "choice_deltas_conflict": {
+        "1215": 0.0,
+        "1217": -0.1706,
+        "1218": 0.0
+      },
+      "choice_delta_mean": -0.0569,
+      "cue_retention": 0.6,
+      "E_at_16000_developer": {
+        "1214": 0.1153,
+        "1215": 1.9594,
+        "1216": 1.9831,
+        "1217": 0.0776,
+        "1218": 1.9246
+      },
+      "developer_agreement": {
+        "1214": {
+          "final_delta": null,
+          "developer_C1_cgc": 0.5,
+          "developer_C0_cgc": 1.0
+        },
+        "1215": {
+          "final_delta": 0.0,
+          "developer_C1_cgc": 1.0,
+          "developer_C0_cgc": 1.0
+        },
+        "1216": {
+          "final_delta": null,
+          "developer_C1_cgc": null,
+          "developer_C0_cgc": 1.0
+        },
+        "1217": {
+          "final_delta": -0.1706,
+          "developer_C1_cgc": 0.5588,
+          "developer_C0_cgc": 0.7111
+        },
+        "1218": {
+          "final_delta": 0.0,
+          "developer_C1_cgc": 1.0,
+          "developer_C0_cgc": 1.0
+        }
+      },
+      "route_completion_conflict": {
+        "C0": {
+          "1214": 0.9857,
+          "1215": 0.8857,
+          "1216": 0.6143,
+          "1217": 0.5714,
+          "1218": 0.8429
+        },
+        "C1": {
+          "1214": 0.0,
+          "1215": 0.4,
+          "1216": 0.0,
+          "1217": 0.4857,
+          "1218": 0.3
+        }
+      },
+      "route_completion_mean": {
+        "C0": 0.78,
+        "C1": 0.2371
+      },
+      "S_macro": {
+        "C0": {
+          "1214": 0.9929,
+          "1215": 0.8357,
+          "1216": 0.6071,
+          "1217": 0.3643,
+          "1218": 0.8357
+        },
+        "C1": {
+          "1214": 0.0,
+          "1215": 0.4,
+          "1216": 0.0,
+          "1217": 0.2643,
+          "1218": 0.3571
+        }
+      },
+      "S_macro_mean": {
+        "C0": 0.7271,
+        "C1": 0.2043
+      },
+      "choice_given_contact_retained": {
+        "C0": {
+          "1214": 1.0,
+          "1215": 1.0,
+          "1216": 1.0,
+          "1217": 0.7188,
+          "1218": 1.0
+        },
+        "C1": {
+          "1214": null,
+          "1215": 1.0,
+          "1216": null,
+          "1217": 0.5,
+          "1218": 1.0
+        }
+      }
+    }
+  },
+  "note": "one evaluation per checkpoint on the sealed final set (mechanical train label, foreign-corpus option: the checkpoint's training moments); choice-given-contact = successes / (successes + wrong first choices); route completion = 1 - deadlines / episodes; S = first-choice rate under the full intervention, macro over treatments",
+  "sessions": [
+    {
+      "label": "es1214",
+      "kind": "final_evaluation",
+      "hours": 0.216,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "es1215b",
+      "kind": "final_evaluation",
+      "hours": 0.363,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "es1216b",
+      "kind": "final_evaluation",
+      "hours": 0.29,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "es1217c",
+      "kind": "final_evaluation",
+      "hours": 0.185,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "es1218b",
+      "kind": "final_evaluation",
+      "hours": 0.254,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "f0",
+      "kind": "final_set_build",
+      "hours": 0.167,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "f1",
+      "kind": "final_set_build",
+      "hours": 0.281,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "f2",
+      "kind": "final_set_build",
+      "hours": 0.278,
+      "released": true,
+      "note": null
+    }
+  ],
+  "deviations": [
+    "Final set: 35 of the 48 reserved centers passed construction and replay validation (140 episodes), in line with the P001 final set (36 of 48); the failing centers are recorded and excluded, never resampled; the three independent builds agree on the family-manifest hash.",
+    "Final evaluations ran one per checkpoint on CPU runtimes with the evaluator's foreign-corpus option (the checkpoints were trained on the merged corpus; the final corpus carries the mechanical train label); the full reports are on the private store."
+  ],
+  "boundaries": [
+    "The final set is generated and scored once; its episodes are never used for training or selection.",
+    "Compact reports through the collector; full reports and the corpus archive on the private store."
+  ],
+  "reference_results": [
+    "p002_confirmatory_matrix_20261010.json",
+    "p002_freeze_20261009.json",
+    "p002_u4b_pretraining_exposure_20261007.json"
+  ]
+}

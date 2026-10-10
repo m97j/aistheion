@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-09",
+  "unit_label": "P002-confirmatory",
+  "scope": "freeze_artifact_identity_and_fields",
+  "version": 1,
+  "artifact": "../protocols/v2/freeze/aistheion-p002_freeze_20261009.yaml",
+  "freeze_identity_sha256": "e16529a372f77adf2c9223a765fff518c5054db62c599a533e014c2e63f192b0",
+  "fields": {
+    "protocol_id": "aistheion-p002",
+    "stage": "confirmatory",
+    "status": "frozen_for_the_confirmatory_matrix",
+    "frozen_utc": "2026-10-09T05:37:34Z",
+    "freeze_kind": "a pre-specified analysis plan with a sealed final set; amendments allowed with a recorded reason and a new identity",
+    "design_page": {
+      "path": "docs/protocols/v2/confirmatory_design.md",
+      "sha256": "e3fc3835fb0e49ceb6c052fb9181eb7048a9f5b01367c03dc6b3ba8ceb2aa360"
+    },
+    "claim": "on the index-symbol cue first-choice family under the memory-separating contract (register on, window 6), with the merged corpus (4.13x the P001 training episodes) and 16,000 stage-1 updates, P16 pretraining does not improve the hybrid policy's cue-conditioned first choice or route completion relative to scratch cloning at matched exposure, and its encoder cue retention is seed-dependent",
+    "contract": {
+      "inherited_from": {
+        "u4b_record": {
+          "path": "docs/results/p002_u4b_pretraining_exposure_20261007.json",
+          "sha256": "0d43154577ffafe56f9390f5be4b747fb480c8695b14ed5696d2cc3fe442c5b6"
+        },
+        "u4_record": {
+          "path": "docs/results/p002_u4_data_scale_20261007.json",
+          "sha256": "898741a342682b97435c743e2b36a6be44a300c981e62f19093f9822bf8c0f44"
+        }
+      },
+      "model": "hybrid backbone, discretized head (21 bins), cue register with standardization, attention window 6, running vision standardization, fp32 pool path; 13,016,694 unique parameters",
+      "precision": "fp32",
+      "batch": 8,
+      "context_length": 224,
+      "prefix_steps": 18,
+      "loader": "64 GB host episode cache, uint8 transport",
+      "stage1": {
+        "updates": 16000,
+        "snapshots_every": 4000,
+        "C0": "behavior cloning",
+        "C1": "latent prediction + SIGReg 0.09 + cue-region-weighted next-frame term (pixel_weight 1.0, cue region [0, 64, 0, 64], weight 16)"
+      },
+      "cycles": "three behavior-cloning cycles of 1,000 updates (peak lr 1e-3, 3e-4, 3e-4), optimizer reset, strict weights from the previous stage end",
+      "checkpoint_rule": "the cycle end with the lowest logged developer behavior-cloning loss"
+    },
+    "arms": {
+      "C0": {
+        "role": "scratch hybrid: 16,000 behavior-cloning updates in stage 1, then the three cycles",
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid"
+        ],
+        "objective_overrides": [],
+        "expected_unique_parameters": 13016694
+      },
+      "C1": {
+        "role": "hybrid + P16 pretraining for 16,000 updates (snapshots every 4,000), then the three cycles",
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid"
+        ],
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16"
+        ],
+        "expected_unique_parameters": 13016694
+      }
+    },
+    "seeds": [
+      1214,
+      1215,
+      1216,
+      1217,
+      1218
+    ],
+    "budget_option": "A",
+    "sessions": "one G4 session per seed, parallel allocation one at a time, collection and release in the chain",
+    "corpus": {
+      "training": {
+        "name": "po_cue_index_symbol_x4_20261007_v1",
+        "manifest_sha256": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+        "split_counts": {
+          "dev": 192,
+          "test": 0,
+          "train": 2480
+        },
+        "store": "data/po_cue_index_symbol_x4_20261007_v1.zip"
+      },
+      "selection": {
+        "name": "po_cue_index_symbol_20260930_v1 developer split",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "episodes": 192,
+        "foreign_corpus_option": true
+      }
+    },
+    "final_set": {
+      "center_count": 48,
+      "centers_sha256": "23966cbb2a46c2aeb852a4065b778ffbdc4d6069030b5a33e202ca9d3c25e208",
+      "roots": {
+        "center_root": 460928,
+        "family_root": 460901,
+        "cue_root": 460902,
+        "split_seed": 460903,
+        "derivation": "the P001 final-reserved roots (360928 / 360901 / 360902 / 360903) plus 100,000; distinct from every earlier root (P001 developer 260928 / 260901 / 260902 / 260903; P002 extension center root 261006, family roots 261101 to 261104, cue root 260902, split seed 260903)"
+      },
+      "status": "physically ungenerated until the final access",
+      "procedure": "the P001 final-access procedure: three independent CPU builds must agree, failing centers excluded never resampled, every checkpoint evaluated once with --allow-foreign-corpus",
+      "centers_published": "with the final access record"
+    },
+    "endpoints": {
+      "primary": "choice-given-contact under the conflict treatment on the final set; defined per arm and seed with at least 10 contacts, otherwise non-arriving",
+      "secondary": [
+        "route completion per treatment",
+        "macro first-choice rate S"
+      ],
+      "encoder": "cue separation at the C1 stage-1 snapshots and the C0 stage-1 end"
+    },
+    "thresholds": {
+      "primary_percentage_points": 15.0,
+      "primary_basis": {
+        "developer_choice_given_contact_conflict": {
+          "C0_U4b": {
+            "1211": 1.0,
+            "1212": null,
+            "1213": 1.0
+          },
+          "C1_U4b": {
+            "1211": 1.0,
+            "1212": 0.25,
+            "1213": 0.44
+          }
+        },
+        "p001_rule_value": 0.05,
+        "note": "the P001 rule (larger of 5 points and twice the best arm's seed spread) gives the floor because the arriving scratch readings do not vary; 15 points is fixed a priori as the margin between choosing the last cue and choosing at chance"
+      },
+      "route_completion_percentage_points": 65.0,
+      "route_completion_basis": {
+        "C0_U4b_conflict": {
+          "1211": 0.7917,
+          "1212": 0.0,
+          "1213": 0.3229
+        },
+        "C1_U4b_conflict": {
+          "1211": 0.2604,
+          "1212": 0.0833,
+          "1213": 0.2604
+        },
+        "best_arm_sd": 0.325,
+        "note": "unreachable at this seed count; secondary, reported with the arrival fraction"
+      }
+    },
+    "decision_keys": {
+      "pretraining_effect_on_choice": "hurts if mean(C1 - C0) over seeds with both arms arriving <= -15 points with sign agreement on >= 2/3 of them; helps symmetric; within otherwise; underpowered if fewer than 3 such seeds",
+      "arrival": "fraction of seeds arriving per arm with the paired sign rule",
+      "cue_retention": "fraction of C1 seeds with encoder cue separation >= 0.35 at 16,000",
+      "shortcut": "the reactive control at or below 0.60 on the final set keeps the no-shortcut reading (if run)"
+    },
+    "non_arrival_rule": "a seed with fewer than 10 contacts on an arm is non-arriving on that arm: recorded, never rerun; the primary decision uses the seeds where both arms arrive and reads underpowered below three such seeds",
+    "readings_placement": "developer readings (probes, first-command probe, selection evaluations) and the final evaluations on CPU runtimes with the evaluator's foreign-corpus option; training ledgers collected with every session",
+    "budget": {
+      "rate_cu_per_hour": 8.9,
+      "estimate": {
+        "sessions": 5,
+        "gpu_hours": 26,
+        "compute_units": 230
+      },
+      "loss_allowance": "about 10 percent",
+      "p002_spent_before": "about 490 compute units"
+    },
+    "code": {
+      "checkpoints": {
+        "path": "src/aistheion/training/checkpoints.py",
+        "sha256": "a4e60ddc60a7881ab9889321acaca1fd29874567db370db5cb6774793d2e4d2e"
+      },
+      "objectives": {
+        "path": "src/aistheion/models/objectives.py",
+        "sha256": "eb28ef839491409cf367d4a52d355d8c26ea1e34bad42292c8d3cfb728b9fc07"
+      },
+      "attention": {
+        "path": "src/aistheion/layers/attention.py",
+        "sha256": "e874ec3a2383535fecab0d580cd4fad70ec9bc3a22f040530a21cb9033450d88"
+      },
+      "evaluate_po_policy": {
+        "path": "scripts/evaluate_po_policy.py",
+        "sha256": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4"
+      },
+      "probe_cue_availability": {
+        "path": "scripts/probe_cue_availability.py",
+        "sha256": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95"
+      },
+      "merge_po_corpora": {
+        "path": "scripts/merge_po_corpora.py",
+        "sha256": "7703853e9b4ba112aaa2e75fb46c9655fcf2d2dacc84a5098e3a9bfad36c68d4"
+      }
+    },
+    "boundaries": [
+      "one task structure, one data and exposure point",
+      "the three U4b runs are the exploratory replication reference outside the confirmatory set (unless option C)",
+      "a second task structure is a question for the next protocol"
+    ]
+  }
+}
