@@ -6,6 +6,7 @@ Public scientific contracts for the Aistheion scratch model family. Model code, 
 |---|---|---|---|
 | [v1](v1/experimental_protocol.md) (`sensorimotor-v1`, draft-2026-09-11.8; freeze [v3](v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml)) | Closed 2026-10-04 | Predictive learning x persistent belief and closed-loop control under partial observation | `main_effects_only`: [report](../results/sensorimotor_v1_main_stage_report.md), [record](../results/final_access_20261004.json) |
 | [P002](v2/README.md) | `aistheion-p002`, closed 2026-10-10 ([closure](v2/CLOSURE.md)) | Claim confirmed on a sealed final set: P16 pretraining does not improve the cue-conditioned first choice over scratch cloning at matched exposure (primary key `within`) and costs arrival and route completion; memory emerges from cloning given data | none (not a release milestone) |
+| [P003](v3/README.md) | `aistheion-p003`, open since 2026-10-10 ([protocol](v3/experimental_protocol.md)) | Is the single-query visual pool the locus of the seed-bimodal cue retention and of the route deficit under predictive pretraining, and does a pooling change reverse the pretraining effect | none yet |
 
 Protocols are numbered `P001`, `P002`, ... (v1 = `P001`); public releases (`Aistheion v1`, ...) are milestones of accumulated protocols and are numbered independently; every protocol ends with a closure record ([lifecycle](LIFECYCLE.md); [P001 closure](v1/CLOSURE.md)). No release has been cut yet.
 
