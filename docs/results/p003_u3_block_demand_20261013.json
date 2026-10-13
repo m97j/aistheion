@@ -1,0 +1,935 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-13",
+  "protocol": "aistheion-p003",
+  "unit_label": "P003-U3",
+  "scope": "exploratory_objective_demand_block_centroid_targets_three_seeds_one_arm",
+  "question": "Does a predictive objective that demands the block's position (the explicit block-centroid targets on the rolled belief and on the projected embedding, added to P16) give the pretrained encoder a block code at the scratch level, keep the cue, and remove the pretrained policy's route deficit under the unchanged P002 contract?",
+  "registration": {
+    "id": "p003-u3-block-demand-v1",
+    "sha256": "08039cf44048a32dd717b34ed938508d9e308bcb00120d1e18a45c64a9c16080",
+    "registered_utc": "2026-10-13T06:57:49Z",
+    "declared_before_outcomes": true
+  },
+  "single_change": {
+    "what": "objective.block_weight=1.0 and objective.embedding_block_weight=1.0 with model.block_head=true on the P16 arm; everything else the P002 confirmatory contract (sum fusion, hybrid, attention window 6, cue register standardized, discretized head, running standardization, fp32 pool path, fp32, batch 8, context 224, prefix 18, merged corpus, 16,000 stage-1 updates with snapshots every 4,000, three cycles with the dev-loss checkpoint rule, 64 GB uint8 cache); no code change",
+    "weight_reason": "parity with the other unit-weight terms of the P16 objective (latent prediction 1, pixel 1); the earlier bracket of these targets (weights 14 / 27 and 1 / 10, 2026-09-17) read the rolled head action-conditioned and the embedding reading the block at either weight while the whole-latent prediction's rank fell, so weight 1 is inside the range where the heads learn and is the least intrusive registered point",
+    "target_frame": "the centroid is read on the full 288-row frame as the objective implements it (the cue panel is black and white and does not enter the block's colour mask; the y coordinate is on the 288-row scale, a fixed affine map the linear heads absorb); the probe's decodability target is the native 224-row crop, so decodability is read in the same units as U1 and U2",
+    "parameters": {
+      "expected_unique_total": 13016954,
+      "p002": 13016694,
+      "added_by_block_heads": 260
+    }
+  },
+  "design": {
+    "arms": [
+      {
+        "name": "B1",
+        "temporal": "hybrid",
+        "predictive": true,
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid",
+          "model.block_head=true"
+        ],
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16",
+          "objective.block_weight=1.0",
+          "objective.embedding_block_weight=1.0"
+        ],
+        "role": "hybrid + P16 pretraining with the explicit block-centroid targets on the rolled belief and on the projected embedding (weight 1 each) for 16,000 updates (snapshots every 4,000), then the three cycles"
+      }
+    ],
+    "expected_parameters": {
+      "B1": 13016954
+    },
+    "seeds": [
+      1212,
+      1214,
+      1216
+    ],
+    "seed_roles": {
+      "1212": "lost the cue under P16 and the scratch arm completed no route (U4b)",
+      "1214": "lost the cue under P16; the scratch arm completed every route",
+      "1216": "kept the cue under P16 (1.98) yet completed no route; the scratch arm completed 0.60"
+    },
+    "exposure": {
+      "N_pre": 16000,
+      "stage1_checkpoint_every": 4000,
+      "N_adapt": 1000,
+      "cycles": 3
+    },
+    "cache_max_bytes": 64000000000,
+    "sessions": "one G4 session per seed (labels s1212, s1214, s1216; one arm each), allocations one at a time, chains in parallel with bootstrap and launch gates; a session lost before completion is replaced; a run that fails after training is excluded, never rerun",
+    "corpus": {
+      "training": {
+        "name": "po_cue_index_symbol_x4_20261007_v1",
+        "manifest_sha256": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+        "manifest_file_sha256": "e355baefbe160718a0007f8fe4520bc2981a1083965d7f6d8ec7c781beae9934"
+      },
+      "developer": "the P001 developer set of 192 episodes"
+    },
+    "readings_placement": "CPU runtimes: the pool / render / position probe on the B1 stage-1 trajectory and selected checkpoint; the P002 developer readings on the selected checkpoint",
+    "controls": "the P002 readings of the same seeds (scratch and P16 under the sum fusion; developer set) and the U1 block-code readings of their snapshots; no new scratch arm (the contract is unchanged from P002)"
+  },
+  "probe": {
+    "path": "scripts/probe_pool_attention.py",
+    "sha256": "34825bc774642327a046c692a3a78e0123ea4fc69a2fbb964d0e80bb03bed15b"
+  },
+  "controls_on_record": {
+    "p002": {
+      "1212": {
+        "scratch": {
+          "route_completion": [
+            0.0,
+            0.0
+          ],
+          "cgc_conflict": null,
+          "S_macro": 0.0,
+          "E_bc": 0.2375
+        },
+        "P16": {
+          "route_completion": [
+            0.125,
+            0.0833
+          ],
+          "cgc_conflict": 0.25,
+          "S_macro": 0.0469,
+          "E_bc": 0.0007,
+          "E_16000": 0.1292
+        }
+      },
+      "1214": {
+        "scratch": {
+          "route_completion": [
+            1.0,
+            1.0
+          ],
+          "cgc_conflict": 1.0,
+          "S_macro": 1.0,
+          "E_bc": 0.4878
+        },
+        "P16": {
+          "route_completion": [
+            0.0104,
+            0.0208
+          ],
+          "cgc_conflict": 0.5,
+          "S_macro": 0.0104,
+          "E_bc": 0.0016,
+          "E_16000": 0.1153
+        }
+      },
+      "1216": {
+        "scratch": {
+          "route_completion": [
+            0.5729,
+            0.6354
+          ],
+          "cgc_conflict": 1.0,
+          "S_macro": 0.6042,
+          "E_bc": 0.2726
+        },
+        "P16": {
+          "route_completion": [
+            0.0,
+            0.0
+          ],
+          "cgc_conflict": null,
+          "S_macro": 0.0,
+          "E_bc": 1.6122,
+          "E_16000": 1.9831
+        }
+      }
+    },
+    "u1_block_rmse_pooled": {
+      "scratch_16000": {
+        "1212": 11.8,
+        "1214": 19.8,
+        "1216": 12.42
+      },
+      "p16_16000": {
+        "1212": 53.07,
+        "1214": 60.35,
+        "1216": 42.52
+      },
+      "scratch_bc": {
+        "1212": 11.54,
+        "1214": 20.94,
+        "1216": 10.39
+      },
+      "p16_bc": {
+        "1212": 30.59,
+        "1214": 19.17,
+        "1216": 62.76
+      },
+      "init": {
+        "1212": 70.77,
+        "1214": 69.93,
+        "1216": 70.18
+      }
+    },
+    "u1_ratios": {
+      "1212": {
+        "group": "losing",
+        "p16_16000": 53.07,
+        "scratch_16000": 11.8,
+        "init": 70.77,
+        "ratio_over_scratch": 4.497,
+        "ratio_over_init": 0.75,
+        "agent_p16_16000": 105.49,
+        "agent_scratch_16000": 89.79
+      },
+      "1214": {
+        "group": "losing",
+        "p16_16000": 60.35,
+        "scratch_16000": 19.8,
+        "init": 69.93,
+        "ratio_over_scratch": 3.048,
+        "ratio_over_init": 0.863,
+        "agent_p16_16000": 105.99,
+        "agent_scratch_16000": 99.34
+      },
+      "1216": {
+        "group": "retaining",
+        "p16_16000": 42.52,
+        "scratch_16000": 12.42,
+        "init": 70.18,
+        "ratio_over_scratch": 3.424,
+        "ratio_over_init": 0.606,
+        "agent_p16_16000": 107.11,
+        "agent_scratch_16000": 99.23
+      }
+    }
+  },
+  "readings_registered": [
+    "per stage-1 snapshot and the selected checkpoint: pooled block decodability (rmse, canvas units; the fused reading alongside), pooled cue separation at the cue tick, pool attention readings (reference)",
+    "selected checkpoint: developer S (retained / conflict / macro), route completion and choice-given-contact per treatment, arrival (>= 10 contacts under conflict), first-command cosine / pair difference, encoder and belief cue separations",
+    "training ledgers: the block and embedding-block terms, the block-valid fraction, the latent prediction term (whether the block demand costs the latent prediction)"
+  ],
+  "decision_keys": {
+    "K1_block_code_demand": "ratio = pooled block rmse of B1 at 16,000 over the U1 scratch stage-1 rmse at 16,000 of the same seed; restored if <= 1.5 on at least two of three seeds; partial if B1 <= 0.5 x the U1 P16 value at 16,000 on at least two seeds but not restored; unchanged otherwise; the selected-checkpoint rmse against the U1 scratch and P16 checkpoints reported alongside",
+    "K2_cue_retention": "pooled cue separation of B1 at 16,000 per seed: retained >= 1.0, lost <= 0.2; summarized as the count retained of three against the P002 count (one of three: 1216)",
+    "K3_pretraining_effect_route": "conflict route completion of B1 minus the P002 scratch of the same seed (0.0 / 1.0 / 0.6354), P002 rule: mean beyond 15 points with two-thirds sign agreement -> helps / hurts; within otherwise; arrival and choice-given-contact reported with the non-arrival rule",
+    "K4_repair_vs_p16": "conflict route completion of B1 minus the P002 P16 of the same seed (0.0833 / 0.0208 / 0.0): repaired if >= +15 points on at least two seeds; not_repaired otherwise",
+    "next_rule": "restored + K3 in {within, helps} -> a claim candidate: the block demand removes the deficit; the next step is the confirmatory design (fresh seeds, sealed set) of P003; restored + hurts -> the route deficit is not the block code: the next unit reads the belief / policy side (first command, route execution) with no objective change; partial or unchanged -> the demand did not reach the encoder at weight 1: one registered weight step (10) before any other change; cue lost on a seed that kept it under P16 -> reported as a cost of the demand"
+  },
+  "thresholds": {
+    "restored_ratio": 1.5,
+    "partial_fraction": 0.5,
+    "retained": 1.0,
+    "lost": 0.2,
+    "route_points": 15,
+    "sign_agreement": "two of three",
+    "arrival_contacts": 10
+  },
+  "boundaries": [
+    "three seeds chosen for their P002 roles; exploratory, not a claim",
+    "no new scratch control: the contract equals P002's, whose scratch readings of the same seeds are reused; a drift of the developer evaluation between dates is bounded by the P002 and U1 records being recent and the evaluator unchanged",
+    "the block demand is a change of the predictive objective, so the pretraining itself is no longer P16; the claim, if any, is about the objective family (cue-preserving next-frame prediction plus an object-position demand)"
+  ],
+  "budget": {
+    "gpu": "3 sessions x about 2.4 h (one P16 arm: 16,000 updates at about 0.35 s plus three cycles and the cache fill) = about 65 compute units",
+    "cpu": "3 readings runtimes",
+    "p003_spent_before": "about 122 compute units",
+    "cap": 250
+  },
+  "checkpoints": [
+    {
+      "arm": "B1",
+      "seed": 1212,
+      "selected_stage": 3,
+      "snapshot": "runs/p003/public-p003u3-s1212-v1/B1/stage3/step_00001000",
+      "manifest_sha256": "64d225a68cc6f2f55fac0e8ee823baba6f10a446558f4a33d1fc56acb3e75347",
+      "config_sha256": "de9a0349fe9b4a0494f16f406dc4c12d44efe62befd98f5b0343612fc362a837",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u3-s1212-v1/B1/stage1/step_00001000",
+        "runs/p003/public-p003u3-s1212-v1/B1/stage1/step_00002000",
+        "runs/p003/public-p003u3-s1212-v1/B1/stage1/step_00004000",
+        "runs/p003/public-p003u3-s1212-v1/B1/stage1/step_00008000",
+        "runs/p003/public-p003u3-s1212-v1/B1/stage1/step_00012000",
+        "runs/p003/public-p003u3-s1212-v1/B1/stage1/step_00016000"
+      ]
+    },
+    {
+      "arm": "B1",
+      "seed": 1214,
+      "selected_stage": 4,
+      "snapshot": "runs/p003/public-p003u3-s1214-v1/B1/stage4/step_00001000",
+      "manifest_sha256": "fdbae1201b5126ade221679584b7b03ae5d6b340fec4361faa877044fc1edce0",
+      "config_sha256": "e917019f150a3891802b195ce824307d1ca640fe315235b3a3fe20dfae051f9d",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00001000",
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00004000",
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00006000",
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00008000",
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00011000",
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00012000",
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00013000",
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00014000",
+        "runs/p003/public-p003u3-s1214-v1/B1/stage1/step_00016000"
+      ]
+    },
+    {
+      "arm": "B1",
+      "seed": 1216,
+      "selected_stage": 2,
+      "snapshot": "runs/p003/public-p003u3-s1216-v1/B1/stage2/step_00001000",
+      "manifest_sha256": "1f9c3715d33d5a54b4c522d4d1acb68bc8371e850d3de9008bf013e78f885d70",
+      "config_sha256": "9e49e603416f2c6a8e5ef49a2b781a3d2d1a9b120f7870ae67196fb3e43d681f",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u3-s1216-v1/B1/stage1/step_00001000",
+        "runs/p003/public-p003u3-s1216-v1/B1/stage1/step_00004000",
+        "runs/p003/public-p003u3-s1216-v1/B1/stage1/step_00006000",
+        "runs/p003/public-p003u3-s1216-v1/B1/stage1/step_00008000",
+        "runs/p003/public-p003u3-s1216-v1/B1/stage1/step_00009000",
+        "runs/p003/public-p003u3-s1216-v1/B1/stage1/step_00010000",
+        "runs/p003/public-p003u3-s1216-v1/B1/stage1/step_00012000",
+        "runs/p003/public-p003u3-s1216-v1/B1/stage1/step_00016000"
+      ]
+    }
+  ],
+  "readings": {
+    "runs": {
+      "1212": {
+        "seed": 1212,
+        "status": "read",
+        "S": {
+          "macro": 0.8125,
+          "conflict": {
+            "S": 0.8333,
+            "wrong_first_choices": 0,
+            "deadlines": 16,
+            "episodes": 96,
+            "route_completion": 0.8333,
+            "contacts": 80,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.7917,
+            "wrong_first_choices": 0,
+            "deadlines": 20,
+            "episodes": 96,
+            "route_completion": 0.7917,
+            "contacts": 76,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9985,
+          "alignment": 1.0
+        }
+      },
+      "1214": {
+        "seed": 1214,
+        "status": "read",
+        "S": {
+          "macro": 0.5469,
+          "conflict": {
+            "S": 0.5521,
+            "wrong_first_choices": 0,
+            "deadlines": 43,
+            "episodes": 96,
+            "route_completion": 0.5521,
+            "contacts": 53,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.5417,
+            "wrong_first_choices": 0,
+            "deadlines": 44,
+            "episodes": 96,
+            "route_completion": 0.5417,
+            "contacts": 52,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9995,
+          "alignment": 1.0
+        }
+      },
+      "1216": {
+        "seed": 1216,
+        "status": "read",
+        "S": {
+          "macro": 0.6771,
+          "conflict": {
+            "S": 0.6979,
+            "wrong_first_choices": 0,
+            "deadlines": 29,
+            "episodes": 96,
+            "route_completion": 0.6979,
+            "contacts": 67,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.6562,
+            "wrong_first_choices": 0,
+            "deadlines": 33,
+            "episodes": 96,
+            "route_completion": 0.6562,
+            "contacts": 63,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.997,
+          "alignment": 1.0
+        }
+      }
+    },
+    "pool": {
+      "B1_bc_s1212": {
+        "seed": 1212,
+        "key": "B1_bc",
+        "pooled_block_rmse": 10.74,
+        "pooled_block_r2": 0.9756,
+        "fused_block_rmse": 11.24,
+        "pooled_sep": 1.7188,
+        "cue_mass_max_cue": 0.106,
+        "render_ratio": 0.9233
+      },
+      "B1_pre_s1212": {
+        "seed": 1212,
+        "key": "B1_pre",
+        "pooled_block_rmse": 6.73,
+        "pooled_block_r2": 0.9904,
+        "fused_block_rmse": 8.83,
+        "pooled_sep": 1.6566,
+        "cue_mass_max_cue": 0.0562,
+        "render_ratio": 0.9709
+      },
+      "B1_pre1000_s1212": {
+        "seed": 1212,
+        "key": "B1_pre1000",
+        "pooled_block_rmse": 11.04,
+        "pooled_block_r2": 0.9742,
+        "fused_block_rmse": 11.69,
+        "pooled_sep": 0.0398,
+        "cue_mass_max_cue": 0.0546,
+        "render_ratio": 0.0044
+      },
+      "B1_pre2000_s1212": {
+        "seed": 1212,
+        "key": "B1_pre2000",
+        "pooled_block_rmse": 10.68,
+        "pooled_block_r2": 0.9758,
+        "fused_block_rmse": 12.72,
+        "pooled_sep": 1.4481,
+        "cue_mass_max_cue": 0.0558,
+        "render_ratio": 0.2656
+      },
+      "B1_pre4000_s1212": {
+        "seed": 1212,
+        "key": "B1_pre4000",
+        "pooled_block_rmse": 9.21,
+        "pooled_block_r2": 0.982,
+        "fused_block_rmse": 10.89,
+        "pooled_sep": 1.2863,
+        "cue_mass_max_cue": 0.0537,
+        "render_ratio": 0.6118
+      },
+      "B1_pre8000_s1212": {
+        "seed": 1212,
+        "key": "B1_pre8000",
+        "pooled_block_rmse": 8.85,
+        "pooled_block_r2": 0.9834,
+        "fused_block_rmse": 10.25,
+        "pooled_sep": 1.4163,
+        "cue_mass_max_cue": 0.0565,
+        "render_ratio": 0.9419
+      },
+      "B1_pre12000_s1212": {
+        "seed": 1212,
+        "key": "B1_pre12000",
+        "pooled_block_rmse": 6.97,
+        "pooled_block_r2": 0.9897,
+        "fused_block_rmse": 9.0,
+        "pooled_sep": 1.6454,
+        "cue_mass_max_cue": 0.0552,
+        "render_ratio": 0.9493
+      },
+      "B1_bc_s1214": {
+        "seed": 1214,
+        "key": "B1_bc",
+        "pooled_block_rmse": 8.46,
+        "pooled_block_r2": 0.9848,
+        "fused_block_rmse": 10.39,
+        "pooled_sep": 0.2496,
+        "cue_mass_max_cue": 0.0731,
+        "render_ratio": 0.019
+      },
+      "B1_pre_s1214": {
+        "seed": 1214,
+        "key": "B1_pre",
+        "pooled_block_rmse": 8.42,
+        "pooled_block_r2": 0.985,
+        "fused_block_rmse": 9.71,
+        "pooled_sep": 0.2993,
+        "cue_mass_max_cue": 0.0463,
+        "render_ratio": 0.0911
+      },
+      "B1_pre1000_s1214": {
+        "seed": 1214,
+        "key": "B1_pre1000",
+        "pooled_block_rmse": 12.9,
+        "pooled_block_r2": 0.9648,
+        "fused_block_rmse": 14.37,
+        "pooled_sep": 0.1247,
+        "cue_mass_max_cue": 0.0529,
+        "render_ratio": 0.0187
+      },
+      "B1_pre4000_s1214": {
+        "seed": 1214,
+        "key": "B1_pre4000",
+        "pooled_block_rmse": 11.21,
+        "pooled_block_r2": 0.9734,
+        "fused_block_rmse": 11.78,
+        "pooled_sep": 0.5125,
+        "cue_mass_max_cue": 0.0464,
+        "render_ratio": 0.1418
+      },
+      "B1_pre6000_s1214": {
+        "seed": 1214,
+        "key": "B1_pre6000",
+        "pooled_block_rmse": 8.12,
+        "pooled_block_r2": 0.986,
+        "fused_block_rmse": 7.56,
+        "pooled_sep": 0.8487,
+        "cue_mass_max_cue": 0.0496,
+        "render_ratio": 0.1507
+      },
+      "B1_pre8000_s1214": {
+        "seed": 1214,
+        "key": "B1_pre8000",
+        "pooled_block_rmse": 9.22,
+        "pooled_block_r2": 0.982,
+        "fused_block_rmse": 10.91,
+        "pooled_sep": 1.017,
+        "cue_mass_max_cue": 0.0468,
+        "render_ratio": 0.1073
+      },
+      "B1_pre11000_s1214": {
+        "seed": 1214,
+        "key": "B1_pre11000",
+        "pooled_block_rmse": 8.33,
+        "pooled_block_r2": 0.9853,
+        "fused_block_rmse": 10.8,
+        "pooled_sep": 1.0094,
+        "cue_mass_max_cue": 0.0461,
+        "render_ratio": 0.0325
+      },
+      "B1_pre12000_s1214": {
+        "seed": 1214,
+        "key": "B1_pre12000",
+        "pooled_block_rmse": 8.2,
+        "pooled_block_r2": 0.9858,
+        "fused_block_rmse": 9.48,
+        "pooled_sep": 0.8337,
+        "cue_mass_max_cue": 0.047,
+        "render_ratio": 0.2159
+      },
+      "B1_pre13000_s1214": {
+        "seed": 1214,
+        "key": "B1_pre13000",
+        "pooled_block_rmse": 8.45,
+        "pooled_block_r2": 0.9849,
+        "fused_block_rmse": 10.06,
+        "pooled_sep": 0.8774,
+        "cue_mass_max_cue": 0.0462,
+        "render_ratio": 0.1011
+      },
+      "B1_pre14000_s1214": {
+        "seed": 1214,
+        "key": "B1_pre14000",
+        "pooled_block_rmse": 8.05,
+        "pooled_block_r2": 0.9863,
+        "fused_block_rmse": 9.35,
+        "pooled_sep": 0.6246,
+        "cue_mass_max_cue": 0.0468,
+        "render_ratio": 0.1726
+      },
+      "B1_bc_s1216": {
+        "seed": 1216,
+        "key": "B1_bc",
+        "pooled_block_rmse": 9.39,
+        "pooled_block_r2": 0.9813,
+        "fused_block_rmse": 11.62,
+        "pooled_sep": 1.801,
+        "cue_mass_max_cue": 0.0636,
+        "render_ratio": 0.9435
+      },
+      "B1_pre_s1216": {
+        "seed": 1216,
+        "key": "B1_pre",
+        "pooled_block_rmse": 9.23,
+        "pooled_block_r2": 0.9819,
+        "fused_block_rmse": 10.35,
+        "pooled_sep": 1.3792,
+        "cue_mass_max_cue": 0.0471,
+        "render_ratio": 0.9901
+      },
+      "B1_pre1000_s1216": {
+        "seed": 1216,
+        "key": "B1_pre1000",
+        "pooled_block_rmse": 11.13,
+        "pooled_block_r2": 0.9737,
+        "fused_block_rmse": 12.5,
+        "pooled_sep": 0.4684,
+        "cue_mass_max_cue": 0.0602,
+        "render_ratio": 0.0717
+      },
+      "B1_pre4000_s1216": {
+        "seed": 1216,
+        "key": "B1_pre4000",
+        "pooled_block_rmse": 10.96,
+        "pooled_block_r2": 0.9746,
+        "fused_block_rmse": 12.93,
+        "pooled_sep": 0.9662,
+        "cue_mass_max_cue": 0.0456,
+        "render_ratio": 0.6793
+      },
+      "B1_pre6000_s1216": {
+        "seed": 1216,
+        "key": "B1_pre6000",
+        "pooled_block_rmse": 11.29,
+        "pooled_block_r2": 0.973,
+        "fused_block_rmse": 11.84,
+        "pooled_sep": 1.1542,
+        "cue_mass_max_cue": 0.0467,
+        "render_ratio": 0.8963
+      },
+      "B1_pre8000_s1216": {
+        "seed": 1216,
+        "key": "B1_pre8000",
+        "pooled_block_rmse": 10.1,
+        "pooled_block_r2": 0.9784,
+        "fused_block_rmse": 12.16,
+        "pooled_sep": 1.0682,
+        "cue_mass_max_cue": 0.0467,
+        "render_ratio": 0.0099
+      },
+      "B1_pre9000_s1216": {
+        "seed": 1216,
+        "key": "B1_pre9000",
+        "pooled_block_rmse": 10.24,
+        "pooled_block_r2": 0.9778,
+        "fused_block_rmse": 11.11,
+        "pooled_sep": 1.4586,
+        "cue_mass_max_cue": 0.0462,
+        "render_ratio": 0.9868
+      },
+      "B1_pre10000_s1216": {
+        "seed": 1216,
+        "key": "B1_pre10000",
+        "pooled_block_rmse": 8.99,
+        "pooled_block_r2": 0.9829,
+        "fused_block_rmse": 11.27,
+        "pooled_sep": 1.6312,
+        "cue_mass_max_cue": 0.0466,
+        "render_ratio": 0.9966
+      },
+      "B1_pre12000_s1216": {
+        "seed": 1216,
+        "key": "B1_pre12000",
+        "pooled_block_rmse": 9.1,
+        "pooled_block_r2": 0.9824,
+        "fused_block_rmse": 10.49,
+        "pooled_sep": 1.4007,
+        "cue_mass_max_cue": 0.0455,
+        "render_ratio": 0.9671
+      }
+    },
+    "keys": {
+      "seeds_read": [
+        1212,
+        1214,
+        1216
+      ],
+      "K1_block_code_demand": "restored",
+      "K1_rows": {
+        "1212": {
+          "B1_16000": 6.73,
+          "u1_scratch_16000": 11.8,
+          "u1_p16_16000": 53.07,
+          "ratio_over_scratch": 0.57,
+          "fraction_of_p16": 0.127,
+          "B1_bc": 10.74,
+          "u1_scratch_bc": 11.54,
+          "u1_p16_bc": 30.59,
+          "init": 70.77
+        },
+        "1214": {
+          "B1_16000": 8.42,
+          "u1_scratch_16000": 19.8,
+          "u1_p16_16000": 60.35,
+          "ratio_over_scratch": 0.425,
+          "fraction_of_p16": 0.14,
+          "B1_bc": 8.46,
+          "u1_scratch_bc": 20.94,
+          "u1_p16_bc": 19.17,
+          "init": 69.93
+        },
+        "1216": {
+          "B1_16000": 9.23,
+          "u1_scratch_16000": 12.42,
+          "u1_p16_16000": 42.52,
+          "ratio_over_scratch": 0.743,
+          "fraction_of_p16": 0.217,
+          "B1_bc": 9.39,
+          "u1_scratch_bc": 10.39,
+          "u1_p16_bc": 62.76,
+          "init": 70.18
+        }
+      },
+      "K2_cue_retention": {
+        "retained_of_three": 2,
+        "lost_of_three": 0,
+        "p002_retained_of_three": 1,
+        "rows": {
+          "1212": {
+            "B1_16000": 1.6566,
+            "B1_bc": 1.7188,
+            "p002_P16_16000": 0.1292
+          },
+          "1214": {
+            "B1_16000": 0.2993,
+            "B1_bc": 0.2496,
+            "p002_P16_16000": 0.1153
+          },
+          "1216": {
+            "B1_16000": 1.3792,
+            "B1_bc": 1.801,
+            "p002_P16_16000": 1.9831
+          }
+        }
+      },
+      "B1_trajectory": {
+        "1212": {
+          "1000": {
+            "pooled_sep": 0.0398,
+            "pooled_block": 11.04
+          },
+          "2000": {
+            "pooled_sep": 1.4481,
+            "pooled_block": 10.68
+          },
+          "4000": {
+            "pooled_sep": 1.2863,
+            "pooled_block": 9.21
+          },
+          "8000": {
+            "pooled_sep": 1.4163,
+            "pooled_block": 8.85
+          },
+          "12000": {
+            "pooled_sep": 1.6454,
+            "pooled_block": 6.97
+          }
+        },
+        "1214": {
+          "1000": {
+            "pooled_sep": 0.1247,
+            "pooled_block": 12.9
+          },
+          "4000": {
+            "pooled_sep": 0.5125,
+            "pooled_block": 11.21
+          },
+          "6000": {
+            "pooled_sep": 0.8487,
+            "pooled_block": 8.12
+          },
+          "8000": {
+            "pooled_sep": 1.017,
+            "pooled_block": 9.22
+          },
+          "11000": {
+            "pooled_sep": 1.0094,
+            "pooled_block": 8.33
+          },
+          "12000": {
+            "pooled_sep": 0.8337,
+            "pooled_block": 8.2
+          },
+          "13000": {
+            "pooled_sep": 0.8774,
+            "pooled_block": 8.45
+          },
+          "14000": {
+            "pooled_sep": 0.6246,
+            "pooled_block": 8.05
+          }
+        },
+        "1216": {
+          "1000": {
+            "pooled_sep": 0.4684,
+            "pooled_block": 11.13
+          },
+          "4000": {
+            "pooled_sep": 0.9662,
+            "pooled_block": 10.96
+          },
+          "6000": {
+            "pooled_sep": 1.1542,
+            "pooled_block": 11.29
+          },
+          "8000": {
+            "pooled_sep": 1.0682,
+            "pooled_block": 10.1
+          },
+          "9000": {
+            "pooled_sep": 1.4586,
+            "pooled_block": 10.24
+          },
+          "10000": {
+            "pooled_sep": 1.6312,
+            "pooled_block": 8.99
+          },
+          "12000": {
+            "pooled_sep": 1.4007,
+            "pooled_block": 9.1
+          }
+        }
+      },
+      "K3_pretraining_effect_route": "within",
+      "K3_deltas_vs_p002_scratch": {
+        "1212": 0.8333,
+        "1214": -0.4479,
+        "1216": 0.0625
+      },
+      "K3_mean": 0.1493,
+      "K4_repair_vs_p16": "repaired",
+      "K4_deltas_vs_p002_p16": {
+        "1212": 0.75,
+        "1214": 0.5313,
+        "1216": 0.6979
+      },
+      "arrival": {
+        "1212": true,
+        "1214": true,
+        "1216": true
+      },
+      "choice_given_contact_conflict": {
+        "1212": 1.0,
+        "1214": 1.0,
+        "1216": 1.0
+      },
+      "route_completion": {
+        "1212": {
+          "retained": 0.7917,
+          "conflict": 0.8333
+        },
+        "1214": {
+          "retained": 0.5417,
+          "conflict": 0.5521
+        },
+        "1216": {
+          "retained": 0.6562,
+          "conflict": 0.6979
+        }
+      },
+      "S_macro": {
+        "1212": 0.8125,
+        "1214": 0.5469,
+        "1216": 0.6771
+      },
+      "ledgers_stage1_final": {
+        "1212": {
+          "final_step": 16000,
+          "final": {
+            "total": 0.0638,
+            "latent_prediction": 0.0008,
+            "block_prediction": 0.0001,
+            "embedding_block_prediction": 0.0007,
+            "block_valid_fraction": 1.0,
+            "sigreg": 0.6786
+          }
+        },
+        "1214": {
+          "final_step": 16000,
+          "final": {
+            "total": 0.0684,
+            "latent_prediction": 0.0017,
+            "block_prediction": 0.0002,
+            "embedding_block_prediction": 0.0013,
+            "block_valid_fraction": 1.0,
+            "sigreg": 0.7103
+          }
+        },
+        "1216": {
+          "final_step": 16000,
+          "final": {
+            "total": 0.0704,
+            "latent_prediction": 0.0007,
+            "block_prediction": 0.0001,
+            "embedding_block_prediction": 0.0012,
+            "block_valid_fraction": 1.0,
+            "sigreg": 0.7482
+          }
+        }
+      },
+      "next_choice": "claim candidate: the block demand removes the deficit; next = the confirmatory design of P003 (fresh seeds, sealed set)"
+    }
+  },
+  "sessions": [
+    {
+      "label": "rs1212",
+      "kind": "cpu_readings",
+      "hours": 0.972,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1214",
+      "kind": "cpu_readings",
+      "hours": 1.376,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1216",
+      "kind": "cpu_readings",
+      "hours": 1.325,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1212",
+      "kind": "training",
+      "hours": 2.355,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1214",
+      "kind": "training",
+      "hours": 2.409,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1216",
+      "kind": "training",
+      "hours": 2.399,
+      "released": true,
+      "note": null
+    }
+  ],
+  "deviations": [],
+  "reference_results": [
+    "p003_u2_token_fusion_20261012.json",
+    "p003_u1_pool_locus_20261010.json",
+    "p002_confirmatory_matrix_20261010.json",
+    "p002_u4b_pretraining_exposure_20261007.json"
+  ]
+}
