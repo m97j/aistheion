@@ -458,6 +458,28 @@ class AistheionModel(nn.Module):
             standardized = (x - mean) / (var + 1e-8).sqrt()
             return standardized if self.config.fp32_pool_path else standardized.to(register.dtype)
 
+    def fused_inputs(self, rgb, proprio, previous_actions, *, register=None, observation_mask=None):
+        """The frame-local input of the causal backbone, [B,T,W], and the cue register it used (None without the register).
+
+        The pooled visual feature (with the cue register's projection added when the register is on) is fused with the
+        proprioception and the previous action; with the cross-attention fusion the patch tokens also reach the fusion's
+        learned queries, which the pooled feature (register included) conditions. ``register`` is a captured [B,1,W]
+        register of a streaming episode; None captures it from the first observation.
+        """
+        tokens = self.visual_tokens(rgb) if self.config.fusion == "cross_attention" else None
+        visual = self.vision.pool(tokens, valid=observation_mask) if tokens is not None else self.vision(rgb, valid=observation_mask)
+        if self.register_proj is not None:
+            if register is None:
+                register = visual[:, :1]
+                if self.config.cue_register_standardize:
+                    register = self._standardize_register(register)
+            if self.config.fp32_pool_path:
+                with torch.autocast(device_type=visual.device.type, enabled=False):
+                    visual = visual.float() + self.register_proj(register.float())
+            else:
+                visual = visual + self.register_proj(register)
+        return self.fusion(visual, proprio, previous_actions, tokens), register
+
     def observe(self, rgb, proprio, previous_actions, caches=None, *, observation_mask=None):
         """Only observations <=t and actions <t belong in this interface.
 
@@ -477,22 +499,7 @@ class AistheionModel(nn.Module):
             raise ValueError("proprio/action dimensions do not match config")
         backbone_caches = caches.get("backbone") if isinstance(caches, dict) else caches
         register = caches.get("cue_register") if isinstance(caches, dict) else None
-        if self.config.fusion == "cross_attention":
-            tokens = self.visual_tokens(rgb)
-            x = self.fusion(self.vision.pool(tokens), proprio, previous_actions, tokens)
-        else:
-            visual = self.vision(rgb, valid=observation_mask)
-            if self.register_proj is not None:
-                if register is None:
-                    register = visual[:, :1]
-                    if self.config.cue_register_standardize:
-                        register = self._standardize_register(register)
-                if self.config.fp32_pool_path:
-                    with torch.autocast(device_type=visual.device.type, enabled=False):
-                        visual = visual.float() + self.register_proj(register.float())
-                else:
-                    visual = visual + self.register_proj(register)
-            x = self.fusion(visual, proprio, previous_actions)
+        x, register = self.fused_inputs(rgb, proprio, previous_actions, register=register, observation_mask=observation_mask)
         x, next_caches = self.backbone(x, backbone_caches)
         if self.register_proj is not None:
             next_caches = {"backbone": next_caches, "cue_register": register}

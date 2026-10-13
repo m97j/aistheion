@@ -1,0 +1,1238 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-12",
+  "protocol": "aistheion-p003",
+  "unit_label": "P003-U2",
+  "scope": "exploratory_pooling_intervention_cross_attention_fusion_three_seeds_two_arms",
+  "question": "Under a visual channel that lets the belief read the patch tokens directly (cross-attention fusion, four learned queries over the 252 patch tokens, conditioned on the pooled feature and the cue register), does the P16-pretrained encoder's block position code reach the scratch level (capacity reading) or stay displaced (objective-demand reading); do the seeds that lost the cue under the mean pool keep it; and does the pretraining effect on route completion change sign?",
+  "registration": {
+    "id": "p003-u2-token-fusion-v1",
+    "sha256": "fcfa909c85afec533d376ca82ea27b3310572a40456b9cd224d5392e8d4b3705",
+    "registered_utc": "2026-10-11T05:32:01Z",
+    "declared_before_outcomes": true
+  },
+  "single_change": {
+    "what": "model.fusion=cross_attention on both arms, everything else the P002 confirmatory contract (hybrid, attention window 6, cue register standardized, discretized head, running standardization, fp32 pool path, fp32, batch 8, context 224, prefix 18, merged corpus, 16,000 stage-1 updates with snapshots every 4,000, three cycles with the dev-loss checkpoint rule, 64 GB uint8 cache)",
+    "code_change": "the cue register, previously defined only for the sum / gated fusion, now adds its projection to the pooled feature that conditions the cross-attention fusion's queries (the residual query path carries it to the fused output); AistheionModel.fused_inputs exposes the backbone's frame-local input; tests tests/test_cue_register.py (register reaches the fusion, streaming matches the window forward)",
+    "parameters": {
+      "expected_unique_total": 13033654,
+      "p002_sum_fusion": 13016694,
+      "added_by_fusion": 16960
+    }
+  },
+  "design": {
+    "arms": [
+      {
+        "name": "T0",
+        "temporal": "hybrid",
+        "predictive": false,
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid",
+          "model.fusion=cross_attention"
+        ],
+        "objective_overrides": [],
+        "role": "scratch hybrid with the cross-attention fusion: 16,000 behavior-cloning updates in stage 1, then the three cycles"
+      },
+      {
+        "name": "T1",
+        "temporal": "hybrid",
+        "predictive": true,
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid",
+          "model.fusion=cross_attention"
+        ],
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16"
+        ],
+        "role": "hybrid with the cross-attention fusion + P16 pretraining for 16,000 updates (snapshots every 4,000), then the three cycles"
+      }
+    ],
+    "expected_parameters": {
+      "T0": 13033654,
+      "T1": 13033654
+    },
+    "seeds": [
+      1212,
+      1214,
+      1216
+    ],
+    "seed_roles": {
+      "1212": "lost the cue under P16 and the scratch arm completed no route (U4b)",
+      "1214": "lost the cue under P16; the scratch arm completed every route",
+      "1216": "kept the cue under P16 (1.98) yet completed no route; the scratch arm completed 0.60"
+    },
+    "exposure": {
+      "N_pre": 16000,
+      "stage1_checkpoint_every": 4000,
+      "N_adapt": 1000,
+      "cycles": 3
+    },
+    "cache_max_bytes": 64000000000,
+    "sessions": "one G4 session per seed (labels s1212, s1214, s1216; both arms sequentially as in the P002 confirmatory sessions), allocations one at a time, chains in parallel; a session lost before completion is replaced; a run that fails after training is excluded, never rerun",
+    "corpus": {
+      "training": {
+        "name": "po_cue_index_symbol_x4_20261007_v1",
+        "manifest_sha256": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+        "manifest_file_sha256": "e355baefbe160718a0007f8fe4520bc2981a1083965d7f6d8ec7c781beae9934"
+      },
+      "developer": "the P001 developer set of 192 episodes (unchanged in the merged corpus)"
+    },
+    "readings_placement": "CPU runtimes: the pool / render / position probe (scripts/probe_pool_attention.py, now with the fused-feature readings) on the T1 stage-1 trajectory, both selected checkpoints and the scratch stage-1 end; the P002 developer readings (cue-availability probe, first-command probe, full-intervention evaluation at free horizon 200) on both selected checkpoints"
+  },
+  "probe": {
+    "path": "scripts/probe_pool_attention.py",
+    "sha256": "34825bc774642327a046c692a3a78e0123ea4fc69a2fbb964d0e80bb03bed15b",
+    "new_readings": [
+      "cue_tick.fused_pair_separation",
+      "position_code.fused_block_canvas"
+    ]
+  },
+  "p002_baselines_same_seeds": {
+    "1212": {
+      "scratch": {
+        "route_completion": [
+          0.0,
+          0.0
+        ],
+        "cgc_conflict": null,
+        "S_macro": 0.0,
+        "E_bc": 0.2375
+      },
+      "P16": {
+        "route_completion": [
+          0.125,
+          0.0833
+        ],
+        "cgc_conflict": 0.25,
+        "S_macro": 0.0469,
+        "E_bc": 0.0007,
+        "E_16000": 0.1292
+      }
+    },
+    "1214": {
+      "scratch": {
+        "route_completion": [
+          1.0,
+          1.0
+        ],
+        "cgc_conflict": 1.0,
+        "S_macro": 1.0,
+        "E_bc": 0.4878
+      },
+      "P16": {
+        "route_completion": [
+          0.0104,
+          0.0208
+        ],
+        "cgc_conflict": 0.5,
+        "S_macro": 0.0104,
+        "E_bc": 0.0016,
+        "E_16000": 0.1153
+      }
+    },
+    "1216": {
+      "scratch": {
+        "route_completion": [
+          0.5729,
+          0.6354
+        ],
+        "cgc_conflict": 1.0,
+        "S_macro": 0.6042,
+        "E_bc": 0.2726
+      },
+      "P16": {
+        "route_completion": [
+          0.0,
+          0.0
+        ],
+        "cgc_conflict": null,
+        "S_macro": 0.0,
+        "E_bc": 1.6122,
+        "E_16000": 1.9831
+      }
+    }
+  },
+  "u1_block_code_same_seeds": {
+    "1212": {
+      "group": "losing",
+      "p16_16000": 53.07,
+      "scratch_16000": 11.8,
+      "init": 70.77,
+      "ratio_over_scratch": 4.497,
+      "ratio_over_init": 0.75,
+      "agent_p16_16000": 105.49,
+      "agent_scratch_16000": 89.79
+    },
+    "1214": {
+      "group": "losing",
+      "p16_16000": 60.35,
+      "scratch_16000": 19.8,
+      "init": 69.93,
+      "ratio_over_scratch": 3.048,
+      "ratio_over_init": 0.863,
+      "agent_p16_16000": 105.99,
+      "agent_scratch_16000": 99.34
+    },
+    "1216": {
+      "group": "retaining",
+      "p16_16000": 42.52,
+      "scratch_16000": 12.42,
+      "init": 70.18,
+      "ratio_over_scratch": 3.424,
+      "ratio_over_init": 0.606,
+      "agent_p16_16000": 107.11,
+      "agent_scratch_16000": 99.23
+    }
+  },
+  "readings_registered": [
+    "per run and stage-1 snapshot: pooled and fused block-centroid decodability (rmse, canvas units), pooled and fused cue separation at the cue tick, pool attention readings (reference)",
+    "per selected checkpoint: developer S (retained / conflict / macro), route completion per treatment, choice-given-contact per treatment, arrival (>= 10 contacts under conflict), first-command cosine / pair difference, encoder and belief cue separations",
+    "deltas against the P002 sum-fusion readings of the same seeds (baselines above): route completion and S for the scratch arm (the fusion change alone) and for the P16 arm"
+  ],
+  "decision_keys": {
+    "K1_block_code_under_tokens": "ratio = fused block rmse of T1 at 16,000 over fused block rmse of T0 at 16,000, per seed; capacity if the ratio is <= 1.1 on at least two of three seeds; objective_demand if >= 1.5 on at least two of three; mixed otherwise; the pooled-feature ratio and the U1 ratios of the same seeds are reported alongside",
+    "K2_cue_retention_under_tokens": "on seeds 1212 and 1214 (lost under the mean pool): fused cue separation of T1 at 16,000 >= 1.0 on both -> retained; <= 0.2 on both -> lost; mixed otherwise; seed 1216 and the pooled separation reported alongside",
+    "K3_pretraining_effect_route": "conflict route completion T1 - T0 per seed over the three seeds (P002 rule: mean beyond 15 points with two-thirds sign agreement -> helps / hurts; within otherwise); arrival and choice-given-contact reported with the P002 non-arrival rule (a non-arriving seed is reported, never rerun)",
+    "K4_fusion_effect_on_scratch": "conflict route completion of T0 minus the P002 scratch of the same seed, per seed; fusion_helps if >= +15 points on at least two seeds; fusion_hurts if <= -15 on at least two; fusion_neutral otherwise",
+    "U3_rule": "capacity and K3 in {helps, within} -> U3 = the P002 contrast under the cross-attention fusion on three fresh seeds (1219 to 1221) toward a claim; objective_demand -> the next unit changes the predictive objective's demand on the block (an explicit block-centroid target already exists as an option) under the cross-attention fusion; mixed -> read the trajectories and decide with a recorded reason; fusion_hurts on K4 -> the fusion form itself is revised before any U3"
+  },
+  "thresholds": {
+    "capacity_ratio": 1.1,
+    "objective_demand_ratio": 1.5,
+    "retained": 1.0,
+    "lost": 0.2,
+    "route_points": 15,
+    "sign_agreement": "two of three",
+    "arrival_contacts": 10
+  },
+  "boundaries": [
+    "three seeds chosen for their P002 roles, not fresh; this is an exploratory intervention, not a claim",
+    "the fused feature includes the proprioception and previous-action terms; its block decodability is compared between arms under the same fusion, and the pooled feature's decodability is reported for continuity with U1",
+    "the cross-attention fusion changes the parameter count by the fusion module only (above); optimization may differ from the sum fusion, which K4 reads"
+  ],
+  "budget": {
+    "gpu": "3 sessions x about 4.4 h (P002 confirmatory: about 39 compute units per two-arm session) = about 120 compute units; the cross-attention fusion adds one attention over 252 tokens per frame per query, a small fraction of the step",
+    "cpu": "3 readings runtimes",
+    "quoted_estimate": "about 90 to 100 compute units",
+    "exploratory_cap": 150
+  },
+  "checkpoints": [
+    {
+      "arm": "T0",
+      "seed": 1212,
+      "selected_stage": 2,
+      "snapshot": "runs/p003/public-p003u2-s1212b-v1/T0/stage2/step_00001000",
+      "manifest_sha256": "06a0c442f2686f4d8ac4943b7f816439c272ed9645dc4a2167d8c02b968ae706",
+      "config_sha256": "be2d5035422443375124b3f7456d44ae63b744fd3ed4128c04122e3557dc092b",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u2-s1212b-v1/T0/stage1/step_00001000",
+        "runs/p003/public-p003u2-s1212b-v1/T0/stage1/step_00003000",
+        "runs/p003/public-p003u2-s1212b-v1/T0/stage1/step_00004000",
+        "runs/p003/public-p003u2-s1212b-v1/T0/stage1/step_00005000",
+        "runs/p003/public-p003u2-s1212b-v1/T0/stage1/step_00008000",
+        "runs/p003/public-p003u2-s1212b-v1/T0/stage1/step_00012000",
+        "runs/p003/public-p003u2-s1212b-v1/T0/stage1/step_00016000"
+      ]
+    },
+    {
+      "arm": "T1",
+      "seed": 1212,
+      "selected_stage": 3,
+      "snapshot": "runs/p003/public-p003u2-s1212b-v1/T1/stage3/step_00001000",
+      "manifest_sha256": "aacbdfb392600e56a58600328ff9549d0d23ec11b18fe9bd3ab9abb66aa4b31d",
+      "config_sha256": "5ed49378ebd3a0123b29ec83b3e31447d96d8b799614ec1b00b77a39e0340f0f",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00001000",
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00003000",
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00004000",
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00007000",
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00008000",
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00010000",
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00011000",
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00012000",
+        "runs/p003/public-p003u2-s1212b-v1/T1/stage1/step_00016000"
+      ]
+    },
+    {
+      "arm": "T0",
+      "seed": 1214,
+      "selected_stage": 3,
+      "snapshot": "runs/p003/public-p003u2-s1214b-v1/T0/stage3/step_00001000",
+      "manifest_sha256": "92bd62e993f06d6bb1efae102f0862a7fd4e84fc9c03b718fa4ebc3bd029c6e5",
+      "config_sha256": "00a5f62ce0efcf62ced73c90f9196fb3162641c9362bf26e2b9c0b9317e0f471",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u2-s1214b-v1/T0/stage1/step_00001000",
+        "runs/p003/public-p003u2-s1214b-v1/T0/stage1/step_00002000",
+        "runs/p003/public-p003u2-s1214b-v1/T0/stage1/step_00004000",
+        "runs/p003/public-p003u2-s1214b-v1/T0/stage1/step_00008000",
+        "runs/p003/public-p003u2-s1214b-v1/T0/stage1/step_00010000",
+        "runs/p003/public-p003u2-s1214b-v1/T0/stage1/step_00012000",
+        "runs/p003/public-p003u2-s1214b-v1/T0/stage1/step_00016000"
+      ]
+    },
+    {
+      "arm": "T1",
+      "seed": 1214,
+      "selected_stage": 4,
+      "snapshot": "runs/p003/public-p003u2-s1214b-v1/T1/stage4/step_00001000",
+      "manifest_sha256": "0d666af43a6df205e3ac2c805281d54d3d39733563fb28f1e1c0d4725433a010",
+      "config_sha256": "00a5f62ce0efcf62ced73c90f9196fb3162641c9362bf26e2b9c0b9317e0f471",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00001000",
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00002000",
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00003000",
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00004000",
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00008000",
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00011000",
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00012000",
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00013000",
+        "runs/p003/public-p003u2-s1214b-v1/T1/stage1/step_00016000"
+      ]
+    },
+    {
+      "arm": "T0",
+      "seed": 1216,
+      "selected_stage": 4,
+      "snapshot": "runs/p003/public-p003u2-s1216c-v1/T0/stage4/step_00001000",
+      "manifest_sha256": "f7418f77a5a68adf5c2f8840b43da048c62dae5d5ce037fff7259df868bfe3c7",
+      "config_sha256": "dc10f953f64aad64a313fc94b9f02387d6f4e2c188528363858cbcaead0c9150",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00001000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00003000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00004000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00007000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00008000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00010000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00011000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00012000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00014000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00015000",
+        "runs/p003/public-p003u2-s1216c-v1/T0/stage1/step_00016000"
+      ]
+    },
+    {
+      "arm": "T1",
+      "seed": 1216,
+      "selected_stage": 4,
+      "snapshot": "runs/p003/public-p003u2-s1216c-v1/T1/stage4/step_00001000",
+      "manifest_sha256": "f4ce05972ce552551c256c83f6c67c6f5b9f8caaeecaf2e6c9546192548a4425",
+      "config_sha256": "dc10f953f64aad64a313fc94b9f02387d6f4e2c188528363858cbcaead0c9150",
+      "stage1_snapshots": [
+        "runs/p003/public-p003u2-s1216c-v1/T1/stage1/step_00001000",
+        "runs/p003/public-p003u2-s1216c-v1/T1/stage1/step_00004000",
+        "runs/p003/public-p003u2-s1216c-v1/T1/stage1/step_00008000",
+        "runs/p003/public-p003u2-s1216c-v1/T1/stage1/step_00011000",
+        "runs/p003/public-p003u2-s1216c-v1/T1/stage1/step_00012000",
+        "runs/p003/public-p003u2-s1216c-v1/T1/stage1/step_00013000",
+        "runs/p003/public-p003u2-s1216c-v1/T1/stage1/step_00015000",
+        "runs/p003/public-p003u2-s1216c-v1/T1/stage1/step_00016000"
+      ]
+    }
+  ],
+  "readings": {
+    "runs": {
+      "T0_s1212": {
+        "arm": "T0",
+        "seed": 1212,
+        "status": "read",
+        "S": {
+          "macro": 0.1823,
+          "conflict": {
+            "S": 0.1875,
+            "wrong_first_choices": 0,
+            "deadlines": 78,
+            "episodes": 96,
+            "route_completion": 0.1875,
+            "contacts": 18,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.1771,
+            "wrong_first_choices": 0,
+            "deadlines": 79,
+            "episodes": 96,
+            "route_completion": 0.1771,
+            "contacts": 17,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 1.0,
+          "alignment": 1.0
+        },
+        "cue_probe_bc": {}
+      },
+      "T1_s1212": {
+        "arm": "T1",
+        "seed": 1212,
+        "status": "read",
+        "S": {
+          "macro": 0.0,
+          "conflict": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          },
+          "retained": {
+            "S": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "episodes": 96,
+            "route_completion": 0.0,
+            "contacts": 0,
+            "choice_given_contact": null
+          }
+        },
+        "FC": {
+          "cosine": 0.7066,
+          "pair_ratio": 0.0008,
+          "alignment": 0.5311
+        },
+        "cue_probe_bc": {}
+      },
+      "T0_s1214": {
+        "arm": "T0",
+        "seed": 1214,
+        "status": "read",
+        "S": {
+          "macro": 0.2083,
+          "conflict": {
+            "S": 0.2083,
+            "wrong_first_choices": 0,
+            "deadlines": 76,
+            "episodes": 96,
+            "route_completion": 0.2083,
+            "contacts": 20,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.2083,
+            "wrong_first_choices": 0,
+            "deadlines": 76,
+            "episodes": 96,
+            "route_completion": 0.2083,
+            "contacts": 20,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 1.0,
+          "alignment": 1.0
+        },
+        "cue_probe_bc": {}
+      },
+      "T1_s1214": {
+        "arm": "T1",
+        "seed": 1214,
+        "status": "read",
+        "S": {
+          "macro": 0.0312,
+          "conflict": {
+            "S": 0.0312,
+            "wrong_first_choices": 0,
+            "deadlines": 93,
+            "episodes": 96,
+            "route_completion": 0.0312,
+            "contacts": 3,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.0312,
+            "wrong_first_choices": 0,
+            "deadlines": 93,
+            "episodes": 96,
+            "route_completion": 0.0312,
+            "contacts": 3,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9981,
+          "alignment": 1.0
+        },
+        "cue_probe_bc": {}
+      },
+      "T0_s1216": {
+        "arm": "T0",
+        "seed": 1216,
+        "status": "read",
+        "S": {
+          "macro": 0.4323,
+          "conflict": {
+            "S": 0.375,
+            "wrong_first_choices": 0,
+            "deadlines": 60,
+            "episodes": 96,
+            "route_completion": 0.375,
+            "contacts": 36,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4896,
+            "wrong_first_choices": 0,
+            "deadlines": 49,
+            "episodes": 96,
+            "route_completion": 0.4896,
+            "contacts": 47,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 1.0,
+          "alignment": 1.0
+        },
+        "cue_probe_bc": {}
+      },
+      "T1_s1216": {
+        "arm": "T1",
+        "seed": 1216,
+        "status": "read",
+        "S": {
+          "macro": 0.25,
+          "conflict": {
+            "S": 0.0208,
+            "wrong_first_choices": 0,
+            "deadlines": 94,
+            "episodes": 96,
+            "route_completion": 0.0208,
+            "contacts": 2,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4792,
+            "wrong_first_choices": 0,
+            "deadlines": 50,
+            "episodes": 96,
+            "route_completion": 0.4792,
+            "contacts": 46,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 1.0007,
+          "alignment": 1.0
+        },
+        "cue_probe_bc": {}
+      }
+    },
+    "pool": {
+      "T0_bc_s1212": {
+        "seed": 1212,
+        "key": "T0_bc",
+        "pooled_block_rmse": 33.46,
+        "fused_block_rmse": 38.8,
+        "pooled_sep": 0.8906,
+        "fused_sep": 0.9432,
+        "cue_mass_max_cue": 0.0934,
+        "render_ratio": 0.1744
+      },
+      "T0_s1end_s1212": {
+        "seed": 1212,
+        "key": "T0_s1end",
+        "pooled_block_rmse": 30.58,
+        "fused_block_rmse": 41.72,
+        "pooled_sep": 0.5,
+        "fused_sep": 0.5233,
+        "cue_mass_max_cue": 0.0956,
+        "render_ratio": 0.0868
+      },
+      "T1_bc_s1212": {
+        "seed": 1212,
+        "key": "T1_bc",
+        "pooled_block_rmse": 27.31,
+        "fused_block_rmse": 31.28,
+        "pooled_sep": 0.0003,
+        "fused_sep": 0.001,
+        "cue_mass_max_cue": 0.0756,
+        "render_ratio": 0.0
+      },
+      "T1_pre_s1212": {
+        "seed": 1212,
+        "key": "T1_pre",
+        "pooled_block_rmse": 32.43,
+        "fused_block_rmse": 34.92,
+        "pooled_sep": 0.0014,
+        "fused_sep": 0.0015,
+        "cue_mass_max_cue": 0.0629,
+        "render_ratio": 0.0
+      },
+      "T1_pre1000_s1212": {
+        "seed": 1212,
+        "key": "T1_pre1000",
+        "pooled_block_rmse": 68.83,
+        "fused_block_rmse": 69.33,
+        "pooled_sep": 0.0093,
+        "fused_sep": 0.0085,
+        "cue_mass_max_cue": 0.0593,
+        "render_ratio": 0.0055
+      },
+      "T1_pre3000_s1212": {
+        "seed": 1212,
+        "key": "T1_pre3000",
+        "pooled_block_rmse": 57.68,
+        "fused_block_rmse": 60.9,
+        "pooled_sep": 0.0035,
+        "fused_sep": 0.0038,
+        "cue_mass_max_cue": 0.0603,
+        "render_ratio": 0.0002
+      },
+      "T1_pre4000_s1212": {
+        "seed": 1212,
+        "key": "T1_pre4000",
+        "pooled_block_rmse": 58.36,
+        "fused_block_rmse": 61.93,
+        "pooled_sep": 0.0013,
+        "fused_sep": 0.0013,
+        "cue_mass_max_cue": 0.0594,
+        "render_ratio": 0.0008
+      },
+      "T1_pre7000_s1212": {
+        "seed": 1212,
+        "key": "T1_pre7000",
+        "pooled_block_rmse": 42.43,
+        "fused_block_rmse": 49.94,
+        "pooled_sep": 0.0012,
+        "fused_sep": 0.0014,
+        "cue_mass_max_cue": 0.061,
+        "render_ratio": 0.0
+      },
+      "T1_pre8000_s1212": {
+        "seed": 1212,
+        "key": "T1_pre8000",
+        "pooled_block_rmse": 39.03,
+        "fused_block_rmse": 47.71,
+        "pooled_sep": 0.0005,
+        "fused_sep": 0.0006,
+        "cue_mass_max_cue": 0.0612,
+        "render_ratio": 0.0
+      },
+      "T1_pre10000_s1212": {
+        "seed": 1212,
+        "key": "T1_pre10000",
+        "pooled_block_rmse": 38.34,
+        "fused_block_rmse": 46.38,
+        "pooled_sep": 0.0022,
+        "fused_sep": 0.0026,
+        "cue_mass_max_cue": 0.0621,
+        "render_ratio": 0.0
+      },
+      "T1_pre11000_s1212": {
+        "seed": 1212,
+        "key": "T1_pre11000",
+        "pooled_block_rmse": 39.49,
+        "fused_block_rmse": 44.81,
+        "pooled_sep": 0.0016,
+        "fused_sep": 0.0019,
+        "cue_mass_max_cue": 0.0625,
+        "render_ratio": 0.0
+      },
+      "T1_pre12000_s1212": {
+        "seed": 1212,
+        "key": "T1_pre12000",
+        "pooled_block_rmse": 36.5,
+        "fused_block_rmse": 41.68,
+        "pooled_sep": 0.0012,
+        "fused_sep": 0.0013,
+        "cue_mass_max_cue": 0.0626,
+        "render_ratio": 0.0
+      },
+      "T0_bc_s1214": {
+        "seed": 1214,
+        "key": "T0_bc",
+        "pooled_block_rmse": 44.99,
+        "fused_block_rmse": 52.9,
+        "pooled_sep": 0.3389,
+        "fused_sep": 0.3483,
+        "cue_mass_max_cue": 0.0616,
+        "render_ratio": 0.0644
+      },
+      "T0_s1end_s1214": {
+        "seed": 1214,
+        "key": "T0_s1end",
+        "pooled_block_rmse": 44.07,
+        "fused_block_rmse": 54.6,
+        "pooled_sep": 0.4255,
+        "fused_sep": 0.3536,
+        "cue_mass_max_cue": 0.0636,
+        "render_ratio": 0.0813
+      },
+      "T1_bc_s1214": {
+        "seed": 1214,
+        "key": "T1_bc",
+        "pooled_block_rmse": 60.61,
+        "fused_block_rmse": 58.22,
+        "pooled_sep": 1.3883,
+        "fused_sep": 1.4184,
+        "cue_mass_max_cue": 0.1929,
+        "render_ratio": 0.7227
+      },
+      "T1_pre_s1214": {
+        "seed": 1214,
+        "key": "T1_pre",
+        "pooled_block_rmse": 57.03,
+        "fused_block_rmse": 58.64,
+        "pooled_sep": 1.9802,
+        "fused_sep": 1.9793,
+        "cue_mass_max_cue": 0.0664,
+        "render_ratio": 0.9972
+      },
+      "T1_pre1000_s1214": {
+        "seed": 1214,
+        "key": "T1_pre1000",
+        "pooled_block_rmse": 72.39,
+        "fused_block_rmse": 71.99,
+        "pooled_sep": 0.3584,
+        "fused_sep": 0.3445,
+        "cue_mass_max_cue": 0.0562,
+        "render_ratio": 0.1948
+      },
+      "T1_pre2000_s1214": {
+        "seed": 1214,
+        "key": "T1_pre2000",
+        "pooled_block_rmse": 69.19,
+        "fused_block_rmse": 67.75,
+        "pooled_sep": 1.1918,
+        "fused_sep": 1.1517,
+        "cue_mass_max_cue": 0.0549,
+        "render_ratio": 0.8546
+      },
+      "T1_pre3000_s1214": {
+        "seed": 1214,
+        "key": "T1_pre3000",
+        "pooled_block_rmse": 69.39,
+        "fused_block_rmse": 68.11,
+        "pooled_sep": 1.2019,
+        "fused_sep": 1.1498,
+        "cue_mass_max_cue": 0.0542,
+        "render_ratio": 0.9027
+      },
+      "T1_pre4000_s1214": {
+        "seed": 1214,
+        "key": "T1_pre4000",
+        "pooled_block_rmse": 70.21,
+        "fused_block_rmse": 70.28,
+        "pooled_sep": 0.6816,
+        "fused_sep": 0.6989,
+        "cue_mass_max_cue": 0.0524,
+        "render_ratio": 0.8118
+      },
+      "T1_pre8000_s1214": {
+        "seed": 1214,
+        "key": "T1_pre8000",
+        "pooled_block_rmse": 59.15,
+        "fused_block_rmse": 64.21,
+        "pooled_sep": 1.3195,
+        "fused_sep": 1.2908,
+        "cue_mass_max_cue": 0.0607,
+        "render_ratio": 0.9843
+      },
+      "T1_pre11000_s1214": {
+        "seed": 1214,
+        "key": "T1_pre11000",
+        "pooled_block_rmse": 58.02,
+        "fused_block_rmse": 64.1,
+        "pooled_sep": 1.9584,
+        "fused_sep": 1.9558,
+        "cue_mass_max_cue": 0.0664,
+        "render_ratio": 0.9958
+      },
+      "T1_pre12000_s1214": {
+        "seed": 1214,
+        "key": "T1_pre12000",
+        "pooled_block_rmse": 57.56,
+        "fused_block_rmse": 62.32,
+        "pooled_sep": 1.9811,
+        "fused_sep": 1.978,
+        "cue_mass_max_cue": 0.0658,
+        "render_ratio": 0.9968
+      },
+      "T1_pre13000_s1214": {
+        "seed": 1214,
+        "key": "T1_pre13000",
+        "pooled_block_rmse": 58.05,
+        "fused_block_rmse": 64.72,
+        "pooled_sep": 1.983,
+        "fused_sep": 1.9803,
+        "cue_mass_max_cue": 0.0659,
+        "render_ratio": 0.9969
+      },
+      "T0_bc_s1216": {
+        "seed": 1216,
+        "key": "T0_bc",
+        "pooled_block_rmse": 68.65,
+        "fused_block_rmse": 64.73,
+        "pooled_sep": 1.5887,
+        "fused_sep": 1.5355,
+        "cue_mass_max_cue": 0.1038,
+        "render_ratio": 0.2572
+      },
+      "T0_s1end_s1216": {
+        "seed": 1216,
+        "key": "T0_s1end",
+        "pooled_block_rmse": 68.12,
+        "fused_block_rmse": 64.01,
+        "pooled_sep": 1.4753,
+        "fused_sep": 1.4294,
+        "cue_mass_max_cue": 0.0988,
+        "render_ratio": 0.2322
+      },
+      "T1_bc_s1216": {
+        "seed": 1216,
+        "key": "T1_bc",
+        "pooled_block_rmse": 69.26,
+        "fused_block_rmse": 63.72,
+        "pooled_sep": 1.9157,
+        "fused_sep": 1.8508,
+        "cue_mass_max_cue": 0.1313,
+        "render_ratio": 0.063
+      },
+      "T1_pre_s1216": {
+        "seed": 1216,
+        "key": "T1_pre",
+        "pooled_block_rmse": 53.08,
+        "fused_block_rmse": 55.2,
+        "pooled_sep": 1.9651,
+        "fused_sep": 1.9634,
+        "cue_mass_max_cue": 0.0635,
+        "render_ratio": 0.9903
+      },
+      "T1_pre1000_s1216": {
+        "seed": 1216,
+        "key": "T1_pre1000",
+        "pooled_block_rmse": 73.46,
+        "fused_block_rmse": 67.86,
+        "pooled_sep": 0.7345,
+        "fused_sep": 0.8268,
+        "cue_mass_max_cue": 0.0626,
+        "render_ratio": 0.0138
+      },
+      "T1_pre4000_s1216": {
+        "seed": 1216,
+        "key": "T1_pre4000",
+        "pooled_block_rmse": 69.07,
+        "fused_block_rmse": 70.77,
+        "pooled_sep": 0.988,
+        "fused_sep": 0.9525,
+        "cue_mass_max_cue": 0.0738,
+        "render_ratio": 0.0439
+      },
+      "T1_pre8000_s1216": {
+        "seed": 1216,
+        "key": "T1_pre8000",
+        "pooled_block_rmse": 62.33,
+        "fused_block_rmse": 63.79,
+        "pooled_sep": 1.3797,
+        "fused_sep": 1.3617,
+        "cue_mass_max_cue": 0.069,
+        "render_ratio": 0.8866
+      },
+      "T1_pre11000_s1216": {
+        "seed": 1216,
+        "key": "T1_pre11000",
+        "pooled_block_rmse": 51.26,
+        "fused_block_rmse": 51.3,
+        "pooled_sep": 1.9748,
+        "fused_sep": 1.9728,
+        "cue_mass_max_cue": 0.0664,
+        "render_ratio": 0.9877
+      },
+      "T1_pre12000_s1216": {
+        "seed": 1216,
+        "key": "T1_pre12000",
+        "pooled_block_rmse": 55.27,
+        "fused_block_rmse": 55.27,
+        "pooled_sep": 1.9631,
+        "fused_sep": 1.961,
+        "cue_mass_max_cue": 0.0641,
+        "render_ratio": 0.9867
+      },
+      "T1_pre13000_s1216": {
+        "seed": 1216,
+        "key": "T1_pre13000",
+        "pooled_block_rmse": 52.61,
+        "fused_block_rmse": 51.45,
+        "pooled_sep": 1.9825,
+        "fused_sep": 1.9792,
+        "cue_mass_max_cue": 0.0634,
+        "render_ratio": 0.9897
+      },
+      "T1_pre15000_s1216": {
+        "seed": 1216,
+        "key": "T1_pre15000",
+        "pooled_block_rmse": 52.69,
+        "fused_block_rmse": 51.06,
+        "pooled_sep": 1.9901,
+        "fused_sep": 1.9874,
+        "cue_mass_max_cue": 0.0637,
+        "render_ratio": 0.9899
+      }
+    },
+    "keys": {
+      "seeds_read": [
+        1212,
+        1214,
+        1216
+      ],
+      "K1_block_code_under_tokens": "capacity",
+      "K1_rows": {
+        "1212": {
+          "fused_T1_16000": 34.92,
+          "fused_T0_16000": 41.72,
+          "ratio_fused": 0.837,
+          "pooled_T1_16000": 32.43,
+          "pooled_T0_16000": 30.58,
+          "ratio_pooled": 1.06,
+          "u1_ratio_pooled_sum_fusion": 4.497
+        },
+        "1214": {
+          "fused_T1_16000": 58.64,
+          "fused_T0_16000": 54.6,
+          "ratio_fused": 1.074,
+          "pooled_T1_16000": 57.03,
+          "pooled_T0_16000": 44.07,
+          "ratio_pooled": 1.294,
+          "u1_ratio_pooled_sum_fusion": 3.048
+        },
+        "1216": {
+          "fused_T1_16000": 55.2,
+          "fused_T0_16000": 64.01,
+          "ratio_fused": 0.862,
+          "pooled_T1_16000": 53.08,
+          "pooled_T0_16000": 68.12,
+          "ratio_pooled": 0.779,
+          "u1_ratio_pooled_sum_fusion": 3.424
+        }
+      },
+      "K2_cue_retention_under_tokens": "mixed",
+      "K2_rows": {
+        "1212": {
+          "fused_T1_16000": 0.0015,
+          "pooled_T1_16000": 0.0014,
+          "fused_T1_bc": 0.001,
+          "p002_E_16000": 0.1292
+        },
+        "1214": {
+          "fused_T1_16000": 1.9793,
+          "pooled_T1_16000": 1.9802,
+          "fused_T1_bc": 1.4184,
+          "p002_E_16000": 0.1153
+        },
+        "1216": {
+          "fused_T1_16000": 1.9634,
+          "pooled_T1_16000": 1.9651,
+          "fused_T1_bc": 1.8508,
+          "p002_E_16000": 1.9831
+        }
+      },
+      "T1_trajectory": {
+        "1212": {
+          "1000": {
+            "fused_sep": 0.0085,
+            "fused_block": 69.33
+          },
+          "3000": {
+            "fused_sep": 0.0038,
+            "fused_block": 60.9
+          },
+          "4000": {
+            "fused_sep": 0.0013,
+            "fused_block": 61.93
+          },
+          "7000": {
+            "fused_sep": 0.0014,
+            "fused_block": 49.94
+          },
+          "8000": {
+            "fused_sep": 0.0006,
+            "fused_block": 47.71
+          },
+          "10000": {
+            "fused_sep": 0.0026,
+            "fused_block": 46.38
+          },
+          "11000": {
+            "fused_sep": 0.0019,
+            "fused_block": 44.81
+          },
+          "12000": {
+            "fused_sep": 0.0013,
+            "fused_block": 41.68
+          }
+        },
+        "1214": {
+          "1000": {
+            "fused_sep": 0.3445,
+            "fused_block": 71.99
+          },
+          "2000": {
+            "fused_sep": 1.1517,
+            "fused_block": 67.75
+          },
+          "3000": {
+            "fused_sep": 1.1498,
+            "fused_block": 68.11
+          },
+          "4000": {
+            "fused_sep": 0.6989,
+            "fused_block": 70.28
+          },
+          "8000": {
+            "fused_sep": 1.2908,
+            "fused_block": 64.21
+          },
+          "11000": {
+            "fused_sep": 1.9558,
+            "fused_block": 64.1
+          },
+          "12000": {
+            "fused_sep": 1.978,
+            "fused_block": 62.32
+          },
+          "13000": {
+            "fused_sep": 1.9803,
+            "fused_block": 64.72
+          }
+        },
+        "1216": {
+          "1000": {
+            "fused_sep": 0.8268,
+            "fused_block": 67.86
+          },
+          "4000": {
+            "fused_sep": 0.9525,
+            "fused_block": 70.77
+          },
+          "8000": {
+            "fused_sep": 1.3617,
+            "fused_block": 63.79
+          },
+          "11000": {
+            "fused_sep": 1.9728,
+            "fused_block": 51.3
+          },
+          "12000": {
+            "fused_sep": 1.961,
+            "fused_block": 55.27
+          },
+          "13000": {
+            "fused_sep": 1.9792,
+            "fused_block": 51.45
+          },
+          "15000": {
+            "fused_sep": 1.9874,
+            "fused_block": 51.06
+          }
+        }
+      },
+      "K3_pretraining_effect_route": "hurts",
+      "K3_deltas": {
+        "1212": -0.1875,
+        "1214": -0.1771,
+        "1216": -0.3542
+      },
+      "K3_mean": -0.2396,
+      "arrival": {
+        "T0": {
+          "1212": true,
+          "1214": true,
+          "1216": true
+        },
+        "T1": {
+          "1212": false,
+          "1214": false,
+          "1216": false
+        }
+      },
+      "choice_given_contact_conflict": {
+        "T0": {
+          "1212": 1.0,
+          "1214": 1.0,
+          "1216": 1.0
+        },
+        "T1": {
+          "1212": null,
+          "1214": 1.0,
+          "1216": 1.0
+        }
+      },
+      "route_completion": {
+        "T0": {
+          "1212": {
+            "retained": 0.1771,
+            "conflict": 0.1875
+          },
+          "1214": {
+            "retained": 0.2083,
+            "conflict": 0.2083
+          },
+          "1216": {
+            "retained": 0.4896,
+            "conflict": 0.375
+          }
+        },
+        "T1": {
+          "1212": {
+            "retained": 0.0,
+            "conflict": 0.0
+          },
+          "1214": {
+            "retained": 0.0312,
+            "conflict": 0.0312
+          },
+          "1216": {
+            "retained": 0.4792,
+            "conflict": 0.0208
+          }
+        }
+      },
+      "S_macro": {
+        "T0": {
+          "1212": 0.1823,
+          "1214": 0.2083,
+          "1216": 0.4323
+        },
+        "T1": {
+          "1212": 0.0,
+          "1214": 0.0312,
+          "1216": 0.25
+        }
+      },
+      "K4_fusion_effect_on_scratch": "fusion_hurts",
+      "K4_deltas": {
+        "1212": 0.1875,
+        "1214": -0.7917,
+        "1216": -0.2604
+      },
+      "P16_vs_p002_P16_route_conflict": {
+        "1212": -0.0833,
+        "1214": 0.0104,
+        "1216": 0.0208
+      },
+      "U3_choice": "revise the fusion form before any U3"
+    }
+  },
+  "sessions": [
+    {
+      "label": "rs1212b",
+      "kind": "cpu_readings",
+      "hours": 1.986,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1214b",
+      "kind": "cpu_readings",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "rs1214bc",
+      "kind": "cpu_readings",
+      "hours": 0.611,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1214bd",
+      "kind": "cpu_readings",
+      "hours": 1.512,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1216c",
+      "kind": "cpu_readings",
+      "hours": 1.262,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1212",
+      "kind": "training",
+      "hours": 0.018,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1212b",
+      "kind": "training",
+      "hours": 4.378,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1214",
+      "kind": "training",
+      "hours": 0.019,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1214b",
+      "kind": "training",
+      "hours": 4.375,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1216",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1216c",
+      "kind": "training",
+      "hours": 4.468,
+      "released": true,
+      "note": null
+    }
+  ],
+  "deviations": [
+    {
+      "when": "2026-10-11 14:33 to about 14:45 KST, before any training",
+      "what": "the first launch (labels s1212, s1214, s1216) failed at the launch gate: the merged corpus transport parts (remote/p002_u4_20261006/corpus/parts) had been removed in the P002 local cleanup while the archive itself remained, so the corpus never reached the runtimes and the launcher's corpus assertion stopped each chain; the chains released their sessions at the gate",
+      "effect": "about three short G4 allocations (minutes each) without training; the parts were rebuilt from the archive and verified against the recorded part hashes; replacement labels s1212b, s1214b, s1216b under the same registration"
+    },
+    {
+      "when": "2026-10-11 about 20:00 to 22:05 KST, during the readings of seed 1214",
+      "what": "the CPU readings runtime rs1214b vanished at the provider while its pool probe step was running (12 snapshots bound; 'session not found' from about 22:05); no reading was collected from it",
+      "effect": "the readings of seed 1214 run again on a replacement runtime rs1214bc under the same registration; seed 1212's readings (rs1212b) were collected and released normally"
+    },
+    {
+      "when": "2026-10-11 22:15 to 22:45 KST",
+      "what": "the replacement readings runtime rs1214bc lost its client connection at bootstrap, so nothing was set up on it; the chain's setup poll ran to its deadline and the launch gate failed; the session was released at the gate",
+      "effect": "a second replacement rs1214bd ran the readings of seed 1214 to completion; a bootstrap gate was not added to the running chain (editing a running shell script is unsafe) and is noted for the next unit's tooling"
+    },
+    {
+      "when": "2026-10-11 to 12",
+      "what": "the training session s1216b was refused at the provider's concurrent-session cap while the first-launch s1216 was still releasing; s1216c ran to completion",
+      "effect": "none on the readings"
+    }
+  ],
+  "reference_results": [
+    "p003_u1_pool_locus_20261010.json",
+    "p002_confirmatory_matrix_20261010.json",
+    "p002_u4b_pretraining_exposure_20261007.json"
+  ]
+}

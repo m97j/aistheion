@@ -143,8 +143,6 @@ class ModelConfig:
             raise ValueError("cue_readout must be boolean")
         if type(self.cue_register) is not bool:
             raise ValueError("cue_register must be boolean")
-        if self.cue_register and self.fusion == "cross_attention":
-            raise ValueError("cue_register is defined for the sum / gated fusion of the pooled feature")
         if type(self.cue_register_standardize) is not bool:
             raise ValueError("cue_register_standardize must be boolean")
         if self.cue_register_standardize and not self.cue_register:

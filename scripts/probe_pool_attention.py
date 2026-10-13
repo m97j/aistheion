@@ -236,8 +236,8 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
     n_patches = int(np.prod(patch_grid(mc))); uniform_share = float(cue_mask.float().mean())
     att = {"cue": {tick: [[] for _ in range(heads)] for tick in ("cue", "blank", "decision")}, "agent": {tick: [] for tick in ("cue", "decision")},
            "block": {tick: [] for tick in ("cue", "decision")}, "effective": {tick: [[] for _ in range(heads)] for tick in ("cue", "blank", "decision")}}
-    feature_rows, agent_rows, block_rows, group_rows = [], [], [], []
-    cue_tick_tokens, cue_tick_pooled, render_panels = {}, {}, {}
+    feature_rows, agent_rows, block_rows, group_rows, fused_rows = [], [], [], [], []
+    cue_tick_tokens, cue_tick_pooled, cue_tick_fused, render_panels = {}, {}, {}, {}
     ticks = {"cue": 0, "blank": blank_tick, "decision": decision_tick}
     for episode_id, arrays in episodes.items():
         rgb, proprio, actions, meta = arrays["rgb"], arrays["proprio"], arrays["actions"], arrays["meta"]
@@ -249,6 +249,11 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
         native = frames_all[:, :, :, panel_rows:, :]
         centroid, valid = image_centroid_targets(native)  # model units of the native view
         centroid = (centroid[0] + 1.0) * 256.0; valid = valid[0]  # canvas units
+        # The frame-local input the causal backbone receives (pooled feature, cue register, proprioception, previous
+        # action, and the patch tokens through the cross-attention fusion where configured).
+        _, prop_all, acts_all = prepare_inputs(config, rgb, proprio, actions, T)
+        previous = torch.cat((torch.zeros_like(acts_all[:, :1]), acts_all), dim=1)
+        fused = model.fused_inputs(frames_all, prop_all, previous)[0][0].float() if hasattr(model, "fused_inputs") else None
         for name, tick in ticks.items():
             if tick >= T:
                 continue
@@ -264,7 +269,11 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
         for tick in range(0, T, tick_stride):
             feature_rows.append(pooled[tick].numpy()); agent_rows.append(proprio[tick, :2].astype(np.float64)); group_rows.append(meta["family_id"])
             block_rows.append(centroid[tick].numpy() if bool(valid[tick]) else np.array([np.nan, np.nan]))
+            if fused is not None:
+                fused_rows.append(fused[tick].numpy())
         cue_tick_tokens[episode_id] = tokens[0, 0][cue_mask].float().numpy().reshape(-1); cue_tick_pooled[episode_id] = pooled[0].numpy()
+        if fused is not None:
+            cue_tick_fused[episode_id] = fused[0].numpy()
         rendered, true = render_next_panel(model, config, rgb, proprio, actions, region, ticks=render_ticks)
         render_panels[episode_id] = (rendered.numpy(), true.numpy())
     readings = {"patches": n_patches, "heads": heads, "cue_patch_count": int(cue_mask.sum()), "uniform_cue_share": uniform_share}
@@ -276,12 +285,14 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
         masses = readings["attention"]["cue_mass_by_head"][name]
         readings["attention"][f"cue_mass_max_{name}"] = max(m for m in masses if m is not None) if any(m is not None for m in masses) else None
         readings["attention"][f"cue_mass_mean_{name}"] = float(np.mean([m for m in masses if m is not None])) if any(m is not None for m in masses) else None
-    token_sep, pooled_sep, ratios, error_ratio = [], [], [], []
+    token_sep, pooled_sep, fused_sep, ratios, error_ratio = [], [], [], [], []
     for side0, side1 in pairs:
         if side0 not in cue_tick_tokens or side1 not in cue_tick_tokens:
             continue
         token_sep.append(relative_separation(cue_tick_tokens[side0], cue_tick_tokens[side1]))
         pooled_sep.append(relative_separation(cue_tick_pooled[side0], cue_tick_pooled[side1]))
+        if side0 in cue_tick_fused and side1 in cue_tick_fused:
+            fused_sep.append(relative_separation(cue_tick_fused[side0], cue_tick_fused[side1]))
         (r0, t0), (r1, t1) = render_panels[side0], render_panels[side1]
         true_difference = float(np.linalg.norm((t0[0] - t1[0]).reshape(-1)))
         if true_difference > 0:
@@ -289,13 +300,14 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
             floor = float(((t0[0] - t1[0]) ** 2).mean()) / 4.0
             error = 0.5 * (float(((r0[0] - t0[0]) ** 2).mean()) + float(((r1[0] - t1[0]) ** 2).mean()))
             error_ratio.append(error / floor if floor > 0 else None)
-    readings["cue_tick"] = {"panel_token_pair_separation": summarize(token_sep), "pooled_pair_separation": summarize(pooled_sep)}
+    readings["cue_tick"] = {"panel_token_pair_separation": summarize(token_sep), "pooled_pair_separation": summarize(pooled_sep), "fused_pair_separation": summarize(fused_sep)}
     readings["render"] = {"pair_difference_ratio": summarize(ratios), "panel_error_over_pair_mean_floor": summarize(error_ratio), "prediction": "frame 1 from history <= 0 through the rolled belief and the pixel head"}
     X = np.asarray(feature_rows); groups = np.asarray(group_rows)
     agent_fit = ridge_regression_cv(X, np.asarray(agent_rows), groups)
     block_target = np.asarray(block_rows); keep = np.isfinite(block_target).all(1)
     block_fit = ridge_regression_cv(X[keep], block_target[keep], groups[keep]) if keep.sum() >= 4 else None
-    readings["position_code"] = {"agent_canvas": agent_fit, "block_canvas": block_fit, "tick_stride": tick_stride,
+    fused_block_fit = ridge_regression_cv(np.asarray(fused_rows)[keep], block_target[keep], groups[keep]) if fused_rows and keep.sum() >= 4 else None
+    readings["position_code"] = {"agent_canvas": agent_fit, "block_canvas": block_fit, "fused_block_canvas": fused_block_fit, "tick_stride": tick_stride,
                                  "agent_std_canvas": [float(v) for v in np.asarray(agent_rows).std(0)], "block_std_canvas": [float(v) for v in block_target[keep].std(0)] if keep.any() else None}
     return readings
 

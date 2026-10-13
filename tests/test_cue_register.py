@@ -20,10 +20,35 @@ def inputs(seed=0, B=2, T=7):
 def test_configuration_and_parameters():
     assert config().cue_register and config(cue_register=False).cue_register is False
     with pytest.raises(ValueError, match="cue_register"):
-        config(fusion="cross_attention")
+        config(cue_register=False, cue_register_standardize=True)
     with_register, without = AistheionModel(config()), AistheionModel(config(cue_register=False))
     assert with_register.register_proj is not None and without.register_proj is None
     assert unique_parameters(with_register) - unique_parameters(without) == 16 * 16 + 16
+    assert config(fusion="cross_attention").cue_register  # the register conditions the cross-attention fusion's queries
+
+
+def test_register_reaches_the_cross_attention_fusion_and_streams():
+    torch.manual_seed(3)
+    model = AistheionModel(config(fusion="cross_attention")).eval()
+    rgb, proprio, previous = inputs(B=1, T=6)
+    other = rgb.clone(); other[:, 0] = torch.rand_like(other[:, 0])
+    with torch.no_grad():
+        full, _, _ = model.observe(rgb, proprio, previous)
+        changed, _, _ = model.observe(other, proprio, previous)
+        assert not torch.allclose(full[:, 5], changed[:, 5])
+        fused, register = model.fused_inputs(rgb, proprio, previous)
+        assert fused.shape == (1, 6, 16) and register.shape == (1, 1, 16)
+        torch.testing.assert_close(register, model.vision(rgb[:, :1]), atol=1e-6, rtol=1e-5)
+        caches = None; steps = []
+        for t in range(6):
+            belief, _, caches = model.observe(rgb[:, t:t + 1], proprio[:, t:t + 1], previous[:, t:t + 1], caches)
+            steps.append(belief)
+        assert set(caches) == {"backbone", "cue_register"}
+    torch.testing.assert_close(torch.cat(steps, dim=1), full, atol=1e-5, rtol=1e-4)
+    with torch.no_grad():
+        model.register_proj.weight.zero_(); model.register_proj.bias.zero_()
+        plain, _ = model.fused_inputs(rgb, proprio, previous)
+    assert not torch.equal(plain, fused)
 
 
 def test_first_observation_reaches_every_later_belief_through_the_register():
