@@ -1,0 +1,263 @@
+# aistheion-p003 confirmatory freeze, 2026-10-13: a pre-specified analysis plan with a sealed final set. Every field cites a public
+# record by path and sha256 or a value stated on the design page; the artifact's own sha256 is its identity (docs/results/p003_freeze_20261013.json).
+# Amendments after this point carry a reason, the affected-run list and a new identity.
+protocol_id: aistheion-p003
+stage: confirmatory
+status: frozen_for_the_confirmatory_matrix
+frozen_utc: '2026-10-13T11:09:13Z'
+freeze_kind: a pre-specified analysis plan with a sealed final set; amendments allowed with a recorded reason and a new identity
+design_page:
+  path: docs/protocols/v3/confirmatory_design.md
+  sha256: 8417df475705dc7a9d07b77b24124067c55148ebeccfe6e4d5d7e927b60a3604
+claim: on the index-symbol cue first-choice family under the memory-separating contract (register on, window 6), with the merged corpus and 16,000 stage-1 updates,
+  predictive pretraining whose objective demands the manipulated object's position (P16 plus the block-centroid targets) is not behind scratch behavior cloning at
+  matched exposure on route completion and on the cue-conditioned first choice, and it repairs the route deficit of P16 pretraining
+contract:
+  inherited_from:
+    p002_freeze:
+      path: docs/results/p002_freeze_20261009.json
+      sha256: 4439c7f980c685cb4dc488345f26228ba65c916f4a3a66892a2a16dacc92b6aa
+    p002_final_access:
+      path: docs/results/p002_final_access_20261010.json
+      sha256: 2309390382b3ee69eb700b83573232870fbe6c10818730fa3473bf5edaca3cfc
+    u3_record:
+      path: docs/results/p003_u3_block_demand_20261013.json
+      sha256: c771f61e68a471f50e22d8b16e4ab53cd3856a71d54c569eaf0bd78e30deb848
+  model: hybrid backbone, discretized head (21 bins), cue register with standardization, attention window 6, running vision standardization, fp32 pool path; the B
+    arm adds the two block-centroid heads (13,016,954 unique parameters against 13,016,694)
+  precision: fp32
+  batch: 8
+  context_length: 224
+  prefix_steps: 18
+  loader: 64 GB host episode cache, uint8 transport
+  stage1:
+    updates: 16000
+    snapshots_every: 4000
+    C0: behavior cloning (the P002 checkpoints)
+    C1: latent prediction + SIGReg 0.09 + cue-region-weighted next-frame term (the P002 checkpoints)
+    B: C1's objective plus the block-centroid targets on the rolled belief and on the projected embedding, weight 1 each (model.block_head)
+  cycles: three behavior-cloning cycles of 1,000 updates (peak lr 1e-3, 3e-4, 3e-4), optimizer reset, strict weights from the previous stage end
+  checkpoint_rule: the cycle end with the lowest logged developer behavior-cloning loss
+arms:
+  B:
+    role: hybrid + P16 pretraining with the explicit block-centroid targets (weight 1 on the rolled belief and on the projected embedding) for 16,000 updates (snapshots
+      every 4,000), then the three cycles
+    model_overrides:
+    - model.attention_window=6
+    - model.cue_register=true
+    - model.cue_register_standardize=true
+    - model.temporal=hybrid
+    - model.block_head=true
+    objective_overrides:
+    - objective.pixel_weight=1.0
+    - objective.pixel_weighting=cue_region
+    - objective.cue_region=[0,64,0,64]
+    - objective.cue_region_weight=16
+    - objective.block_weight=1.0
+    - objective.embedding_block_weight=1.0
+    expected_unique_parameters: 13016954
+    trained: in this stage
+  C0:
+    role: scratch hybrid of the P002 confirmatory stage
+    trained: P002, bound by hash below
+  C1:
+    role: P16 hybrid of the P002 confirmatory stage
+    trained: P002, bound by hash below
+p002_checkpoints:
+- arm: C0
+  seed: 1214
+  selected_stage: 3
+  hub_snapshot: runs/p002/public-p002conf-s1214-v1/C0/stage3/step_00001000
+  manifest_sha256: 7bd8e43c8e94a92ec72ac132c4be3f4c148c433de6cd4027f7e2d7fec3260aaf
+  config_sha256: dbbd7d9cd99d909750b2c6adbaf95ae7b00ab937c67f9c6691303994e47ee471
+- arm: C1
+  seed: 1214
+  selected_stage: 4
+  hub_snapshot: runs/p002/public-p002conf-s1214-v1/C1/stage4/step_00001000
+  manifest_sha256: b68d791a936a1c5e97699273c98e90397fbfd01d881930f95b3ad255f1d5b6e1
+  config_sha256: dbbd7d9cd99d909750b2c6adbaf95ae7b00ab937c67f9c6691303994e47ee471
+- arm: C0
+  seed: 1215
+  selected_stage: 4
+  hub_snapshot: runs/p002/public-p002conf-s1215b-v1/C0/stage4/step_00001000
+  manifest_sha256: 57a0b10c742528e44e04905a0965fdab05b6abac1983ab9ad23341423cbec5f1
+  config_sha256: cbfccdb1d1ea0886d68a26f3f5011c46050157ff2cb50928247908110a689a62
+- arm: C1
+  seed: 1215
+  selected_stage: 3
+  hub_snapshot: runs/p002/public-p002conf-s1215b-v1/C1/stage3/step_00001000
+  manifest_sha256: b6e6a6698582fbbda5f98e59456728fa233987486df9a0688e5619f5ef950e01
+  config_sha256: cbfccdb1d1ea0886d68a26f3f5011c46050157ff2cb50928247908110a689a62
+- arm: C0
+  seed: 1216
+  selected_stage: 3
+  hub_snapshot: runs/p002/public-p002conf-s1216b-v1/C0/stage3/step_00001000
+  manifest_sha256: 4541f513eb8bdfab162cee55f35d456566126e08540ce01ccdc205eb1882b86c
+  config_sha256: 0d5a5c9eebaa4a74675927ea77adc284f671a89c9fd0deb6352a43eec283b3af
+- arm: C1
+  seed: 1216
+  selected_stage: 4
+  hub_snapshot: runs/p002/public-p002conf-s1216b-v1/C1/stage4/step_00001000
+  manifest_sha256: dae051e3b20b46f34a1091b8b1e833a6656a5e70146bc548c20cba247de24160
+  config_sha256: 0d5a5c9eebaa4a74675927ea77adc284f671a89c9fd0deb6352a43eec283b3af
+- arm: C0
+  seed: 1217
+  selected_stage: 2
+  hub_snapshot: runs/p002/public-p002conf-s1217c-v1/C0/stage2/step_00001000
+  manifest_sha256: 410c69804c166af097979c8cf0f5362a56b86617bb7a789a431411c86989c3d2
+  config_sha256: f9658e418e64e392495294952a5eaa2a072d52c2e1b7d0251f26b1622bbc8b07
+- arm: C1
+  seed: 1217
+  selected_stage: 3
+  hub_snapshot: runs/p002/public-p002conf-s1217c-v1/C1/stage3/step_00001000
+  manifest_sha256: 0fd33779553fc74a55711ab7405c7c56c5aecfd83f682c870392e052b8bab404
+  config_sha256: 782ecb2857204e9490013f29247f5978f46a7e90c0c38068bc3a33d76bd895bd
+- arm: C0
+  seed: 1218
+  selected_stage: 2
+  hub_snapshot: runs/p002/public-p002conf-s1218b-v1/C0/stage2/step_00001000
+  manifest_sha256: b4e2f8c02b356bfa2e3b37b8b1f0728e08e71ab46358880ae620ccead39bf119
+  config_sha256: e98125153818b2d3eed927e695372ff6d663cfc3aa86267901a46668f97a1947
+- arm: C1
+  seed: 1218
+  selected_stage: 4
+  hub_snapshot: runs/p002/public-p002conf-s1218b-v1/C1/stage4/step_00001000
+  manifest_sha256: abe4486b924ea0c686e61d93a36e35fb2b42f0b69a10937f051c80b8e4b1b9be
+  config_sha256: 7865c0007cbe5f33b0a27d1aefbef0406f268f5495e2cd86d5747199e6fd3fa2
+seeds:
+- 1214
+- 1215
+- 1216
+- 1217
+- 1218
+budget_option: B
+sessions: one G4 session per seed for the B arm, parallel allocation one at a time under the account's session cap, collection and release in the chain
+corpus:
+  training:
+    name: po_cue_index_symbol_x4_20261007_v1
+    manifest_sha256: 98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729
+    split_counts:
+      dev: 192
+      test: 0
+      train: 2480
+    store: data/po_cue_index_symbol_x4_20261007_v1.zip
+  selection:
+    name: po_cue_index_symbol_20260930_v1 developer split
+    manifest_sha256: ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658
+    episodes: 192
+    foreign_corpus_option: true
+final_set:
+  center_count: 48
+  centers_sha256: 2c862d335c4f5882a708cfaff4b46627f52d366a75b80152d767afd75d16fae3
+  roots:
+    center_root: 560928
+    family_root: 560901
+    cue_root: 560902
+    split_seed: 560903
+    derivation: the P002 final-reserved roots (460928 / 460901 / 460902 / 460903) plus 100,000; distinct from every earlier root (P001 developer 260928 / 260901 /
+      260902 / 260903; P001 final 360928 / 360901 / 360902 / 360903; P002 extension center root 261006, family roots 261101 to 261104; P002 final 460928 / 460901
+      / 460902 / 460903)
+  status: physically ungenerated until the final access
+  procedure: 'the P001 / P002 final-access procedure: three independent CPU builds must agree, failing centers excluded never resampled, every checkpoint (the five
+    B and the ten P002 checkpoints) evaluated once with --allow-foreign-corpus'
+  centers_published: with the final access record
+endpoints:
+  primary: route completion under the conflict treatment on the final set, per arm and seed, defined on every seed; paired differences B - C0 (the claim) and B -
+    C1 (the repair) over the five seeds
+  memory: choice-given-contact under the conflict treatment, per arm and seed, defined with at least 10 contacts (otherwise non-arriving); paired difference B - C0
+    over seeds where both arrive
+  secondary:
+  - macro first-choice rate S
+  - arrival per arm
+  - route completion under the retained treatment
+  encoder: cue separation and block decodability of the pooled feature at the B stage-1 snapshots and the selected checkpoint, against the P002 C0 / C1 values of
+    the same seeds (the U1 record)
+thresholds:
+  percentage_points: 15.0
+  sign_agreement: two thirds of the paired seeds
+  basis:
+    u3_developer_deltas_vs_p002_scratch:
+      '1212': 0.8333
+      '1214': -0.4479
+      '1216': 0.0625
+    u3_developer_deltas_vs_p002_p16:
+      '1212': 0.75
+      '1214': 0.5313
+      '1216': 0.6979
+    p002_final_route_completion_conflict:
+      C0:
+        '1214': 0.9857
+        '1215': 0.8857
+        '1216': 0.6143
+        '1217': 0.5714
+        '1218': 0.8429
+      C1:
+        '1214': 0.0
+        '1215': 0.4
+        '1216': 0.0
+        '1217': 0.4857
+        '1218': 0.3
+    p002_final_S_macro:
+      C0:
+        '1214': 0.9929
+        '1215': 0.8357
+        '1216': 0.6071
+        '1217': 0.3643
+        '1218': 0.8357
+      C1:
+        '1214': 0.0
+        '1215': 0.4
+        '1216': 0.0
+        '1217': 0.2643
+        '1218': 0.3571
+    p001_rule_value_route: 0.321
+    note: the P001 rule (larger of 5 points and twice the best arm's seed spread) gives an unreachable value for route completion, so the stage reads non-inferiority
+      within a fixed 15-point band
+  cue_retention_levels:
+  - 0.35
+  - 1.0
+  arrival_contacts: 10
+decision_keys:
+  block_demand_vs_scratch_route: hurts if mean(B - C0) over the five seeds <= -15 points with sign agreement on >= 2/3; helps symmetric; within otherwise
+  repair_vs_p16_route: repaired if mean(B - C1) >= +15 points with sign agreement on >= 2/3; not_repaired otherwise
+  block_demand_vs_scratch_choice: hurts / helps / within on choice-given-contact over seeds where both B and C0 arrive; underpowered below three such seeds
+  arrival: fraction of seeds arriving per arm
+  cue_retention: fraction of B seeds with encoder cue separation at 16,000 >= 0.35, and >= 1.0
+  claim: confirmed if block_demand_vs_scratch_route in {within, helps} and block_demand_vs_scratch_choice in {within, helps} and repair_vs_p16_route == repaired;
+    refuted if block_demand_vs_scratch_route == hurts; partial otherwise with the failing keys named
+non_arrival_rule: 'a seed with fewer than 10 contacts on an arm is non-arriving on that arm: recorded, never rerun; route completion is defined on every seed; the
+  choice key reads underpowered below three seeds where both arms arrive'
+readings_placement: developer readings (pool probe, cue-availability probe, first-command probe, selection evaluation) and the final evaluations on CPU runtimes with
+  the evaluator's foreign-corpus option; training ledgers collected with every session
+budget:
+  rate_cu_per_hour: 8.9
+  estimate:
+    sessions: 5
+    gpu_hours: 12
+    compute_units: 110
+  loss_allowance: about 10 percent
+  p003_spent_before: about 185 compute units
+  cap: 300
+code:
+  checkpoints:
+    path: src/aistheion/training/checkpoints.py
+    sha256: a4e60ddc60a7881ab9889321acaca1fd29874567db370db5cb6774793d2e4d2e
+  objectives:
+    path: src/aistheion/models/objectives.py
+    sha256: eb28ef839491409cf367d4a52d355d8c26ea1e34bad42292c8d3cfb728b9fc07
+  core:
+    path: src/aistheion/models/core.py
+    sha256: 1c3ccef028fdfc868c81c04f9d9db2b8acad813a2036b357e3492d4088ec7200
+  evaluate_po_policy:
+    path: scripts/evaluate_po_policy.py
+    sha256: a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4
+  probe_pool_attention:
+    path: scripts/probe_pool_attention.py
+    sha256: 34825bc774642327a046c692a3a78e0123ea4fc69a2fbb964d0e80bb03bed15b
+  probe_cue_availability:
+    path: scripts/probe_cue_availability.py
+    sha256: a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95
+boundaries:
+- one task structure, one data and exposure point, one form of the object-position demand
+- C0 and C1 are pre-stage checkpoints reused under the identical contract (option B); the B runs are fresh under the freeze
+- the three U3 runs are the exploratory reference outside the confirmatory set

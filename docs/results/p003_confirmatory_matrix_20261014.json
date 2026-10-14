@@ -1,0 +1,1078 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-14",
+  "protocol": "aistheion-p003",
+  "unit_label": "P003-confirmatory-matrix",
+  "scope": "confirmatory_matrix_developer_readings_five_seeds_block_demand_arm",
+  "registration": {
+    "id": "aistheion-p003-confirmatory-matrix-v3",
+    "sha256": "4d78a2ef58495aab655aa7f6b6af1e477943a262b115b5d2ad184b8602fa6c17",
+    "registered_utc": "2026-10-13T23:57:02Z",
+    "declared_before_outcomes": true,
+    "amendment_chain": [
+      {
+        "file": "registration_v1.json",
+        "sha256": "a8d8cb86ab373269983a6a8c25c4999066901ac232251a0fdb2ba98f198ae7b2"
+      },
+      {
+        "file": "registration_v2.json",
+        "sha256": "3410d01f3f5e1ef658a7ddd219e188ab1129831aa072259170eff659f1015e9f"
+      },
+      {
+        "file": "registration_v3.json",
+        "sha256": "4d78a2ef58495aab655aa7f6b6af1e477943a262b115b5d2ad184b8602fa6c17"
+      }
+    ],
+    "amends": {
+      "registration": "registration_v2.json",
+      "sha256": "3410d01f3f5e1ef658a7ddd219e188ab1129831aa072259170eff659f1015e9f",
+      "reason": "four training runtimes vanished at the provider in one night (s1217 / s1218 at about 00:52 with stage 1 complete on the store, s1217b / s1218b at about 03:00 at 12,000 updates) and were replaced by fresh runs each time, spending about 60 compute units without a completed run; the store held usable snapshots in every case",
+      "changes": [
+        "replacement rule: a session lost before completion is continued, not restarted: the next runtime consults the store, reuses complete stages (their final snapshot) and resumes an interrupted stage exactly from its latest snapshot (weights, optimizer, sampler order and RNG state restored by the trainer's exact-resume path); the run id and store prefix stay those of the first session",
+        "stage-1 checkpoint cadence 2,000 updates (resume points) in addition to the registered probe snapshots every 4,000; the resume points are pruned after the run completes, and during training the store keeps the probe steps and the latest two resume points",
+        "every checkpoint receipt is followed by an upload of the per-step ledger up to that step (ledger slices), so a continued stage carries a continuous ledger; stages interrupted before this amendment have a recorded ledger gap (their rows were lost with the runtime) and their stage-end metrics are read from the cycles' ledgers",
+        "after a completed run only the probe snapshots (every 4,000 stage-1 updates and the stage-1 end) and the cycle ends remain on the store; the pruned receipts are listed in the run's evidence and excluded from the readings' targets",
+        "a poll that sees the session gone for five consecutive minutes ends the chain as vanished and the next attempt starts (up to four attempts per seed)"
+      ],
+      "affected_runs": [
+        "public-p003conf-s1217-v1 (stages 1 and 2 reused; stages 3 and 4 trained on s1217r2; cycle A's dev/bc recomputed)",
+        "public-p003conf-s1218-v1 (stage 1 reused; stage 2 resumed from step 250 across runtimes)"
+      ],
+      "unaffected": "seeds 1214, 1215, 1216 completed under version 1 in single sessions; their records stand",
+      "additions_v3": [
+        "resume across runtimes: the trainer's exact-resume contract check ignores the runtime entry (public option resume_across_runtimes; the runtime change recorded in run.json); the first continuation of seed 1218 failed that strict check on a different host",
+        "recomputed cycle-end developer loss: a cycle reused from the store without its ledger (seed 1217, cycle A) gets its end's dev/bc recomputed from the cycle-end snapshot with the run's evaluation contract (developer_metrics_of_snapshot) for the checkpoint rule; marked recomputed in the evidence",
+        "attempt accounting: the first continuation attempt of each seed failed before training (a package import missing in the supervisor) and the later attempts failed to allocate; those runtimes trained nothing"
+      ]
+    },
+    "freeze_identity_sha256": "bead6a15584b6fda5fd4abc73db5d4a043eece6c4c551b951ce2fa3176b4905b"
+  },
+  "design": {
+    "arms": [
+      {
+        "name": "B",
+        "temporal": "hybrid",
+        "predictive": true,
+        "model_overrides": [
+          "model.attention_window=6",
+          "model.cue_register=true",
+          "model.cue_register_standardize=true",
+          "model.temporal=hybrid",
+          "model.block_head=true"
+        ],
+        "objective_overrides": [
+          "objective.pixel_weight=1.0",
+          "objective.pixel_weighting=cue_region",
+          "objective.cue_region=[0,64,0,64]",
+          "objective.cue_region_weight=16",
+          "objective.block_weight=1.0",
+          "objective.embedding_block_weight=1.0"
+        ],
+        "role": "hybrid + P16 pretraining with the explicit block-centroid targets (weight 1 on the rolled belief and on the projected embedding) for 16,000 updates (snapshots every 4,000), then the three cycles"
+      }
+    ],
+    "expected_parameters": {
+      "B": 13016954
+    },
+    "seeds": [
+      1214,
+      1215,
+      1216,
+      1217,
+      1218
+    ],
+    "exposure": {
+      "N_pre": 16000,
+      "stage1_checkpoint_every": 4000,
+      "N_adapt": 1000,
+      "cycles": 3
+    },
+    "corpus": {
+      "training": {
+        "name": "po_cue_index_symbol_x4_20261007_v1",
+        "manifest_sha256": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+        "split_counts": {
+          "dev": 192,
+          "test": 0,
+          "train": 2480
+        }
+      },
+      "selection": {
+        "name": "po_cue_index_symbol_20260930_v1 developer split",
+        "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "episodes": 192,
+        "foreign_corpus_option": true
+      }
+    },
+    "p002_checkpoints": [
+      {
+        "arm": "C0",
+        "seed": 1214,
+        "selected_stage": 3,
+        "hub_snapshot": "runs/p002/public-p002conf-s1214-v1/C0/stage3/step_00001000",
+        "manifest_sha256": "7bd8e43c8e94a92ec72ac132c4be3f4c148c433de6cd4027f7e2d7fec3260aaf",
+        "config_sha256": "dbbd7d9cd99d909750b2c6adbaf95ae7b00ab937c67f9c6691303994e47ee471"
+      },
+      {
+        "arm": "C1",
+        "seed": 1214,
+        "selected_stage": 4,
+        "hub_snapshot": "runs/p002/public-p002conf-s1214-v1/C1/stage4/step_00001000",
+        "manifest_sha256": "b68d791a936a1c5e97699273c98e90397fbfd01d881930f95b3ad255f1d5b6e1",
+        "config_sha256": "dbbd7d9cd99d909750b2c6adbaf95ae7b00ab937c67f9c6691303994e47ee471"
+      },
+      {
+        "arm": "C0",
+        "seed": 1215,
+        "selected_stage": 4,
+        "hub_snapshot": "runs/p002/public-p002conf-s1215b-v1/C0/stage4/step_00001000",
+        "manifest_sha256": "57a0b10c742528e44e04905a0965fdab05b6abac1983ab9ad23341423cbec5f1",
+        "config_sha256": "cbfccdb1d1ea0886d68a26f3f5011c46050157ff2cb50928247908110a689a62"
+      },
+      {
+        "arm": "C1",
+        "seed": 1215,
+        "selected_stage": 3,
+        "hub_snapshot": "runs/p002/public-p002conf-s1215b-v1/C1/stage3/step_00001000",
+        "manifest_sha256": "b6e6a6698582fbbda5f98e59456728fa233987486df9a0688e5619f5ef950e01",
+        "config_sha256": "cbfccdb1d1ea0886d68a26f3f5011c46050157ff2cb50928247908110a689a62"
+      },
+      {
+        "arm": "C0",
+        "seed": 1216,
+        "selected_stage": 3,
+        "hub_snapshot": "runs/p002/public-p002conf-s1216b-v1/C0/stage3/step_00001000",
+        "manifest_sha256": "4541f513eb8bdfab162cee55f35d456566126e08540ce01ccdc205eb1882b86c",
+        "config_sha256": "0d5a5c9eebaa4a74675927ea77adc284f671a89c9fd0deb6352a43eec283b3af"
+      },
+      {
+        "arm": "C1",
+        "seed": 1216,
+        "selected_stage": 4,
+        "hub_snapshot": "runs/p002/public-p002conf-s1216b-v1/C1/stage4/step_00001000",
+        "manifest_sha256": "dae051e3b20b46f34a1091b8b1e833a6656a5e70146bc548c20cba247de24160",
+        "config_sha256": "0d5a5c9eebaa4a74675927ea77adc284f671a89c9fd0deb6352a43eec283b3af"
+      },
+      {
+        "arm": "C0",
+        "seed": 1217,
+        "selected_stage": 2,
+        "hub_snapshot": "runs/p002/public-p002conf-s1217c-v1/C0/stage2/step_00001000",
+        "manifest_sha256": "410c69804c166af097979c8cf0f5362a56b86617bb7a789a431411c86989c3d2",
+        "config_sha256": "f9658e418e64e392495294952a5eaa2a072d52c2e1b7d0251f26b1622bbc8b07"
+      },
+      {
+        "arm": "C1",
+        "seed": 1217,
+        "selected_stage": 3,
+        "hub_snapshot": "runs/p002/public-p002conf-s1217c-v1/C1/stage3/step_00001000",
+        "manifest_sha256": "0fd33779553fc74a55711ab7405c7c56c5aecfd83f682c870392e052b8bab404",
+        "config_sha256": "782ecb2857204e9490013f29247f5978f46a7e90c0c38068bc3a33d76bd895bd"
+      },
+      {
+        "arm": "C0",
+        "seed": 1218,
+        "selected_stage": 2,
+        "hub_snapshot": "runs/p002/public-p002conf-s1218b-v1/C0/stage2/step_00001000",
+        "manifest_sha256": "b4e2f8c02b356bfa2e3b37b8b1f0728e08e71ab46358880ae620ccead39bf119",
+        "config_sha256": "e98125153818b2d3eed927e695372ff6d663cfc3aa86267901a46668f97a1947"
+      },
+      {
+        "arm": "C1",
+        "seed": 1218,
+        "selected_stage": 4,
+        "hub_snapshot": "runs/p002/public-p002conf-s1218b-v1/C1/stage4/step_00001000",
+        "manifest_sha256": "abe4486b924ea0c686e61d93a36e35fb2b42f0b69a10937f051c80b8e4b1b9be",
+        "config_sha256": "7865c0007cbe5f33b0a27d1aefbef0406f268f5495e2cd86d5747199e6fd3fa2"
+      }
+    ]
+  },
+  "readings": {
+    "runs": {
+      "1214": {
+        "seed": 1214,
+        "status": "read",
+        "S": {
+          "macro": 0.5469,
+          "conflict": {
+            "S": 0.5521,
+            "wrong_first_choices": 0,
+            "deadlines": 43,
+            "episodes": 96,
+            "route_completion": 0.5521,
+            "contacts": 53,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.5417,
+            "wrong_first_choices": 0,
+            "deadlines": 44,
+            "episodes": 96,
+            "route_completion": 0.5417,
+            "contacts": 52,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9995,
+          "alignment": 1.0
+        }
+      },
+      "1215": {
+        "seed": 1215,
+        "status": "read",
+        "S": {
+          "macro": 0.5,
+          "conflict": {
+            "S": 0.5208,
+            "wrong_first_choices": 0,
+            "deadlines": 46,
+            "episodes": 96,
+            "route_completion": 0.5208,
+            "contacts": 50,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4792,
+            "wrong_first_choices": 0,
+            "deadlines": 50,
+            "episodes": 96,
+            "route_completion": 0.4792,
+            "contacts": 46,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9992,
+          "alignment": 1.0
+        }
+      },
+      "1216": {
+        "seed": 1216,
+        "status": "read",
+        "S": {
+          "macro": 0.6719,
+          "conflict": {
+            "S": 0.6979,
+            "wrong_first_choices": 0,
+            "deadlines": 29,
+            "episodes": 96,
+            "route_completion": 0.6979,
+            "contacts": 67,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.6458,
+            "wrong_first_choices": 0,
+            "deadlines": 34,
+            "episodes": 96,
+            "route_completion": 0.6458,
+            "contacts": 62,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.997,
+          "alignment": 1.0
+        }
+      },
+      "1217": {
+        "seed": 1217,
+        "status": "read",
+        "S": {
+          "macro": 0.4688,
+          "conflict": {
+            "S": 0.4583,
+            "wrong_first_choices": 0,
+            "deadlines": 52,
+            "episodes": 96,
+            "route_completion": 0.4583,
+            "contacts": 44,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.4792,
+            "wrong_first_choices": 0,
+            "deadlines": 50,
+            "episodes": 96,
+            "route_completion": 0.4792,
+            "contacts": 46,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9991,
+          "alignment": 1.0
+        }
+      },
+      "1218": {
+        "seed": 1218,
+        "status": "read",
+        "S": {
+          "macro": 0.776,
+          "conflict": {
+            "S": 0.7604,
+            "wrong_first_choices": 0,
+            "deadlines": 23,
+            "episodes": 96,
+            "route_completion": 0.7604,
+            "contacts": 73,
+            "choice_given_contact": 1.0
+          },
+          "retained": {
+            "S": 0.7917,
+            "wrong_first_choices": 0,
+            "deadlines": 20,
+            "episodes": 96,
+            "route_completion": 0.7917,
+            "contacts": 76,
+            "choice_given_contact": 1.0
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9989,
+          "alignment": 1.0
+        }
+      }
+    },
+    "pool": {
+      "B_bc_s1214": {
+        "seed": 1214,
+        "key": "B_bc",
+        "pooled_block_rmse": 8.46,
+        "pooled_block_r2": 0.9848,
+        "pooled_sep": 0.2496,
+        "cue_mass_max_cue": 0.0731,
+        "render_ratio": 0.019
+      },
+      "B_pre_s1214": {
+        "seed": 1214,
+        "key": "B_pre",
+        "pooled_block_rmse": 8.42,
+        "pooled_block_r2": 0.985,
+        "pooled_sep": 0.2993,
+        "cue_mass_max_cue": 0.0463,
+        "render_ratio": 0.0911
+      },
+      "B_pre1000_s1214": {
+        "seed": 1214,
+        "key": "B_pre1000",
+        "pooled_block_rmse": 12.9,
+        "pooled_block_r2": 0.9648,
+        "pooled_sep": 0.1247,
+        "cue_mass_max_cue": 0.0529,
+        "render_ratio": 0.0187
+      },
+      "B_pre4000_s1214": {
+        "seed": 1214,
+        "key": "B_pre4000",
+        "pooled_block_rmse": 11.21,
+        "pooled_block_r2": 0.9734,
+        "pooled_sep": 0.5125,
+        "cue_mass_max_cue": 0.0464,
+        "render_ratio": 0.1418
+      },
+      "B_pre6000_s1214": {
+        "seed": 1214,
+        "key": "B_pre6000",
+        "pooled_block_rmse": 8.12,
+        "pooled_block_r2": 0.986,
+        "pooled_sep": 0.8487,
+        "cue_mass_max_cue": 0.0496,
+        "render_ratio": 0.1507
+      },
+      "B_pre8000_s1214": {
+        "seed": 1214,
+        "key": "B_pre8000",
+        "pooled_block_rmse": 9.22,
+        "pooled_block_r2": 0.982,
+        "pooled_sep": 1.017,
+        "cue_mass_max_cue": 0.0468,
+        "render_ratio": 0.1073
+      },
+      "B_pre11000_s1214": {
+        "seed": 1214,
+        "key": "B_pre11000",
+        "pooled_block_rmse": 8.33,
+        "pooled_block_r2": 0.9853,
+        "pooled_sep": 1.0094,
+        "cue_mass_max_cue": 0.0461,
+        "render_ratio": 0.0325
+      },
+      "B_pre12000_s1214": {
+        "seed": 1214,
+        "key": "B_pre12000",
+        "pooled_block_rmse": 8.2,
+        "pooled_block_r2": 0.9858,
+        "pooled_sep": 0.8337,
+        "cue_mass_max_cue": 0.047,
+        "render_ratio": 0.2159
+      },
+      "B_pre13000_s1214": {
+        "seed": 1214,
+        "key": "B_pre13000",
+        "pooled_block_rmse": 8.45,
+        "pooled_block_r2": 0.9849,
+        "pooled_sep": 0.8774,
+        "cue_mass_max_cue": 0.0462,
+        "render_ratio": 0.1011
+      },
+      "B_pre14000_s1214": {
+        "seed": 1214,
+        "key": "B_pre14000",
+        "pooled_block_rmse": 8.05,
+        "pooled_block_r2": 0.9863,
+        "pooled_sep": 0.6246,
+        "cue_mass_max_cue": 0.0468,
+        "render_ratio": 0.1726
+      },
+      "B_bc_s1215": {
+        "seed": 1215,
+        "key": "B_bc",
+        "pooled_block_rmse": 32.12,
+        "pooled_block_r2": 0.7813,
+        "pooled_sep": 1.8617,
+        "cue_mass_max_cue": 0.0696,
+        "render_ratio": 0.0021
+      },
+      "B_pre_s1215": {
+        "seed": 1215,
+        "key": "B_pre",
+        "pooled_block_rmse": 10.1,
+        "pooled_block_r2": 0.9784,
+        "pooled_sep": 0.2096,
+        "cue_mass_max_cue": 0.0626,
+        "render_ratio": 0.124
+      },
+      "B_pre1000_s1215": {
+        "seed": 1215,
+        "key": "B_pre1000",
+        "pooled_block_rmse": 11.91,
+        "pooled_block_r2": 0.97,
+        "pooled_sep": 0.5719,
+        "cue_mass_max_cue": 0.0622,
+        "render_ratio": 0.1976
+      },
+      "B_pre3000_s1215": {
+        "seed": 1215,
+        "key": "B_pre3000",
+        "pooled_block_rmse": 10.18,
+        "pooled_block_r2": 0.978,
+        "pooled_sep": 0.4382,
+        "cue_mass_max_cue": 0.0637,
+        "render_ratio": 0.0502
+      },
+      "B_pre4000_s1215": {
+        "seed": 1215,
+        "key": "B_pre4000",
+        "pooled_block_rmse": 10.34,
+        "pooled_block_r2": 0.9773,
+        "pooled_sep": 0.4945,
+        "cue_mass_max_cue": 0.0654,
+        "render_ratio": 0.1224
+      },
+      "B_pre7000_s1215": {
+        "seed": 1215,
+        "key": "B_pre7000",
+        "pooled_block_rmse": 9.96,
+        "pooled_block_r2": 0.979,
+        "pooled_sep": 0.164,
+        "cue_mass_max_cue": 0.0634,
+        "render_ratio": 0.0094
+      },
+      "B_pre8000_s1215": {
+        "seed": 1215,
+        "key": "B_pre8000",
+        "pooled_block_rmse": 10.6,
+        "pooled_block_r2": 0.9762,
+        "pooled_sep": 0.1636,
+        "cue_mass_max_cue": 0.063,
+        "render_ratio": 0.0246
+      },
+      "B_pre11000_s1215": {
+        "seed": 1215,
+        "key": "B_pre11000",
+        "pooled_block_rmse": 9.74,
+        "pooled_block_r2": 0.9799,
+        "pooled_sep": 0.2292,
+        "cue_mass_max_cue": 0.0627,
+        "render_ratio": 0.1714
+      },
+      "B_pre12000_s1215": {
+        "seed": 1215,
+        "key": "B_pre12000",
+        "pooled_block_rmse": 9.65,
+        "pooled_block_r2": 0.9803,
+        "pooled_sep": 0.1955,
+        "cue_mass_max_cue": 0.0626,
+        "render_ratio": 0.1327
+      },
+      "B_bc_s1216": {
+        "seed": 1216,
+        "key": "B_bc",
+        "pooled_block_rmse": 9.39,
+        "pooled_block_r2": 0.9813,
+        "pooled_sep": 1.801,
+        "cue_mass_max_cue": 0.0636,
+        "render_ratio": 0.9435
+      },
+      "B_pre_s1216": {
+        "seed": 1216,
+        "key": "B_pre",
+        "pooled_block_rmse": 9.23,
+        "pooled_block_r2": 0.9819,
+        "pooled_sep": 1.3792,
+        "cue_mass_max_cue": 0.0471,
+        "render_ratio": 0.9901
+      },
+      "B_pre1000_s1216": {
+        "seed": 1216,
+        "key": "B_pre1000",
+        "pooled_block_rmse": 11.13,
+        "pooled_block_r2": 0.9737,
+        "pooled_sep": 0.4684,
+        "cue_mass_max_cue": 0.0602,
+        "render_ratio": 0.0717
+      },
+      "B_pre4000_s1216": {
+        "seed": 1216,
+        "key": "B_pre4000",
+        "pooled_block_rmse": 10.96,
+        "pooled_block_r2": 0.9746,
+        "pooled_sep": 0.9662,
+        "cue_mass_max_cue": 0.0456,
+        "render_ratio": 0.6793
+      },
+      "B_pre6000_s1216": {
+        "seed": 1216,
+        "key": "B_pre6000",
+        "pooled_block_rmse": 11.29,
+        "pooled_block_r2": 0.973,
+        "pooled_sep": 1.1542,
+        "cue_mass_max_cue": 0.0467,
+        "render_ratio": 0.8963
+      },
+      "B_pre8000_s1216": {
+        "seed": 1216,
+        "key": "B_pre8000",
+        "pooled_block_rmse": 10.1,
+        "pooled_block_r2": 0.9784,
+        "pooled_sep": 1.0682,
+        "cue_mass_max_cue": 0.0467,
+        "render_ratio": 0.0099
+      },
+      "B_pre9000_s1216": {
+        "seed": 1216,
+        "key": "B_pre9000",
+        "pooled_block_rmse": 10.25,
+        "pooled_block_r2": 0.9778,
+        "pooled_sep": 1.4586,
+        "cue_mass_max_cue": 0.0462,
+        "render_ratio": 0.9868
+      },
+      "B_pre10000_s1216": {
+        "seed": 1216,
+        "key": "B_pre10000",
+        "pooled_block_rmse": 8.99,
+        "pooled_block_r2": 0.9829,
+        "pooled_sep": 1.6312,
+        "cue_mass_max_cue": 0.0466,
+        "render_ratio": 0.9966
+      },
+      "B_pre12000_s1216": {
+        "seed": 1216,
+        "key": "B_pre12000",
+        "pooled_block_rmse": 9.1,
+        "pooled_block_r2": 0.9824,
+        "pooled_sep": 1.4007,
+        "cue_mass_max_cue": 0.0455,
+        "render_ratio": 0.9671
+      },
+      "B_bc_s1217": {
+        "seed": 1217,
+        "key": "B_bc",
+        "pooled_block_rmse": 8.92,
+        "pooled_block_r2": 0.9831,
+        "pooled_sep": 1.7341,
+        "cue_mass_max_cue": 0.0394,
+        "render_ratio": 0.0278
+      },
+      "B_pre_s1217": {
+        "seed": 1217,
+        "key": "B_pre",
+        "pooled_block_rmse": 7.52,
+        "pooled_block_r2": 0.988,
+        "pooled_sep": 1.9152,
+        "cue_mass_max_cue": 0.042,
+        "render_ratio": 0.8227
+      },
+      "B_pre4000_s1217": {
+        "seed": 1217,
+        "key": "B_pre4000",
+        "pooled_block_rmse": 11.22,
+        "pooled_block_r2": 0.9733,
+        "pooled_sep": 0.4154,
+        "cue_mass_max_cue": 0.0478,
+        "render_ratio": 0.0454
+      },
+      "B_pre8000_s1217": {
+        "seed": 1217,
+        "key": "B_pre8000",
+        "pooled_block_rmse": 10.25,
+        "pooled_block_r2": 0.9777,
+        "pooled_sep": 1.6772,
+        "cue_mass_max_cue": 0.0417,
+        "render_ratio": 0.5452
+      },
+      "B_pre12000_s1217": {
+        "seed": 1217,
+        "key": "B_pre12000",
+        "pooled_block_rmse": 8.09,
+        "pooled_block_r2": 0.9861,
+        "pooled_sep": 1.8739,
+        "cue_mass_max_cue": 0.0423,
+        "render_ratio": 0.3755
+      },
+      "B_bc_s1218": {
+        "seed": 1218,
+        "key": "B_bc",
+        "pooled_block_rmse": 9.93,
+        "pooled_block_r2": 0.9791,
+        "pooled_sep": 1.4145,
+        "cue_mass_max_cue": 0.0895,
+        "render_ratio": 0.9751
+      },
+      "B_pre_s1218": {
+        "seed": 1218,
+        "key": "B_pre",
+        "pooled_block_rmse": 11.68,
+        "pooled_block_r2": 0.9711,
+        "pooled_sep": 1.5654,
+        "cue_mass_max_cue": 0.096,
+        "render_ratio": 0.9777
+      },
+      "B_pre4000_s1218": {
+        "seed": 1218,
+        "key": "B_pre4000",
+        "pooled_block_rmse": 10.93,
+        "pooled_block_r2": 0.9747,
+        "pooled_sep": 0.9118,
+        "cue_mass_max_cue": 0.0964,
+        "render_ratio": 0.486
+      },
+      "B_pre8000_s1218": {
+        "seed": 1218,
+        "key": "B_pre8000",
+        "pooled_block_rmse": 10.57,
+        "pooled_block_r2": 0.9763,
+        "pooled_sep": 1.5946,
+        "cue_mass_max_cue": 0.0943,
+        "render_ratio": 0.8102
+      },
+      "B_pre12000_s1218": {
+        "seed": 1218,
+        "key": "B_pre12000",
+        "pooled_block_rmse": 11.23,
+        "pooled_block_r2": 0.9733,
+        "pooled_sep": 1.5601,
+        "cue_mass_max_cue": 0.0972,
+        "render_ratio": 0.974
+      }
+    },
+    "keys": {
+      "seeds_read": [
+        1214,
+        1215,
+        1216,
+        1217,
+        1218
+      ],
+      "missing_runs": [],
+      "S_macro": {
+        "1214": 0.5469,
+        "1215": 0.5,
+        "1216": 0.6719,
+        "1217": 0.4688,
+        "1218": 0.776
+      },
+      "route_completion_conflict_B": {
+        "1214": 0.5521,
+        "1215": 0.5208,
+        "1216": 0.6979,
+        "1217": 0.4583,
+        "1218": 0.7604
+      },
+      "route_completion_retained_B": {
+        "1214": 0.5417,
+        "1215": 0.4792,
+        "1216": 0.6458,
+        "1217": 0.4792,
+        "1218": 0.7917
+      },
+      "choice_given_contact_conflict_B": {
+        "1214": 1.0,
+        "1215": 1.0,
+        "1216": 1.0,
+        "1217": 1.0,
+        "1218": 1.0
+      },
+      "arrival_developer_B": {
+        "1214": true,
+        "1215": true,
+        "1216": true,
+        "1217": true,
+        "1218": true
+      },
+      "p002_scratch_route_conflict": {
+        "1214": 1.0,
+        "1215": 0.8229,
+        "1216": 0.6354,
+        "1217": 0.4688,
+        "1218": 0.8958
+      },
+      "p002_p16_route_conflict": {
+        "1214": 0.0208,
+        "1215": 0.4896,
+        "1216": 0.0,
+        "1217": 0.3542,
+        "1218": 0.3958
+      },
+      "p002_scratch_S_macro": {
+        "1214": 1.0,
+        "1215": 0.7552,
+        "1216": 0.6042,
+        "1217": 0.349,
+        "1218": 0.875
+      },
+      "p002_p16_S_macro": {
+        "1214": 0.0104,
+        "1215": 0.4635,
+        "1216": 0.0,
+        "1217": 0.1927,
+        "1218": 0.4167
+      },
+      "developer_route_deltas_B_minus_p002_scratch": {
+        "1214": -0.4479,
+        "1215": -0.3021,
+        "1216": 0.0625,
+        "1217": -0.0105,
+        "1218": -0.1354
+      },
+      "E_at_16000": {
+        "1214": 0.2993,
+        "1215": 0.2096,
+        "1216": 1.3792,
+        "1217": 1.9152,
+        "1218": 1.5654
+      },
+      "block_rmse_16000": {
+        "1214": 8.42,
+        "1215": 10.1,
+        "1216": 9.23,
+        "1217": 7.52,
+        "1218": 11.68
+      },
+      "E_trajectory": {
+        "1214": {
+          "1000": 0.1247,
+          "4000": 0.5125,
+          "6000": 0.8487,
+          "8000": 1.017,
+          "11000": 1.0094,
+          "12000": 0.8337,
+          "13000": 0.8774,
+          "14000": 0.6246
+        },
+        "1215": {
+          "1000": 0.5719,
+          "3000": 0.4382,
+          "4000": 0.4945,
+          "7000": 0.164,
+          "8000": 0.1636,
+          "11000": 0.2292,
+          "12000": 0.1955
+        },
+        "1216": {
+          "1000": 0.4684,
+          "4000": 0.9662,
+          "6000": 1.1542,
+          "8000": 1.0682,
+          "9000": 1.4586,
+          "10000": 1.6312,
+          "12000": 1.4007
+        },
+        "1217": {
+          "4000": 0.4154,
+          "8000": 1.6772,
+          "12000": 1.8739
+        },
+        "1218": {
+          "4000": 0.9118,
+          "8000": 1.5946,
+          "12000": 1.5601
+        }
+      },
+      "block_trajectory": {
+        "1214": {
+          "1000": 12.9,
+          "4000": 11.21,
+          "6000": 8.12,
+          "8000": 9.22,
+          "11000": 8.33,
+          "12000": 8.2,
+          "13000": 8.45,
+          "14000": 8.05
+        },
+        "1215": {
+          "1000": 11.91,
+          "3000": 10.18,
+          "4000": 10.34,
+          "7000": 9.96,
+          "8000": 10.6,
+          "11000": 9.74,
+          "12000": 9.65
+        },
+        "1216": {
+          "1000": 11.13,
+          "4000": 10.96,
+          "6000": 11.29,
+          "8000": 10.1,
+          "9000": 10.25,
+          "10000": 8.99,
+          "12000": 9.1
+        },
+        "1217": {
+          "4000": 11.22,
+          "8000": 10.25,
+          "12000": 8.09
+        },
+        "1218": {
+          "4000": 10.93,
+          "8000": 10.57,
+          "12000": 11.23
+        }
+      }
+    }
+  },
+  "note": "developer readings only; the frozen decision keys are read on the sealed final set at the final access",
+  "sessions": [
+    {
+      "label": "rs1214",
+      "kind": "developer_readings",
+      "hours": 1.398,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1215",
+      "kind": "developer_readings",
+      "hours": 1.336,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1216",
+      "kind": "developer_readings",
+      "hours": 0.035,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1216b",
+      "kind": "developer_readings",
+      "hours": 0.214,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1216c",
+      "kind": "developer_readings",
+      "hours": 0.929,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1217r6",
+      "kind": "developer_readings",
+      "hours": 0.8,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "rs1218r13",
+      "kind": "developer_readings",
+      "hours": 0.824,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1214",
+      "kind": "training",
+      "hours": 2.367,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1215",
+      "kind": "training",
+      "hours": 2.396,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1216",
+      "kind": "training",
+      "hours": 2.411,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1217",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1217b",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1217r1",
+      "kind": "training",
+      "hours": 0.064,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1217r2",
+      "kind": "training",
+      "hours": 0.614,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1217r6",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1217r7",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1218",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1218b",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1218r1",
+      "kind": "training",
+      "hours": 0.045,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1218r11",
+      "kind": "training",
+      "hours": 0.046,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1218r12",
+      "kind": "training",
+      "hours": 0.243,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1218r13",
+      "kind": "training",
+      "hours": 0.667,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1218r2",
+      "kind": "training",
+      "hours": 0.582,
+      "released": true,
+      "note": null
+    },
+    {
+      "label": "s1218r3",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1218r6",
+      "kind": "training",
+      "hours": null,
+      "released": false,
+      "note": "no release receipt: the session vanished at the provider or was released at its launch gate by the chain"
+    },
+    {
+      "label": "s1218r9",
+      "kind": "training",
+      "hours": 0.204,
+      "released": true,
+      "note": null
+    }
+  ],
+  "deviations": [
+    {
+      "when": "2026-10-13 22:39 to 2026-10-14 00:52 KST",
+      "what": "the batch-2 training runtimes s1217 and s1218 vanished at the provider at about 00:52 with their B runs at 15,018 and 13,920 of 16,000 pretraining updates (session not found from the next poll); their stage-1 snapshots up to 12,000 reached the store, the runs were not completed",
+      "effect": "replaced by fresh runs s1217b and s1218b under the same registration (the registered replacement rule); no partial run is reused"
+    },
+    {
+      "when": "2026-10-13 22:39 to 23:12 KST",
+      "what": "the first readings launcher for batch 1 failed before allocating (it looked for a probe hash under a key the frozen registration does not carry); fixed to read the frozen code record; rs1216 then failed its launch gate because the source upload's reservation step errored on the runtime, and rs1216b failed because the corpus manifest upload dropped once without a retry",
+      "effect": "rs1214 and rs1215 collected normally; seed 1216 was read by rs1216c; the readings chain now retries the corpus manifest upload and gates on the extraction (v2), used from the batch-2 readings on"
+    },
+    {
+      "when": "2026-10-14 01:50 to about 03:00 KST",
+      "what": "the replacement runtimes s1217b and s1218b also vanished at the provider, at about 03:00 with their B runs at 9,856 and 10,219 of 16,000 pretraining updates (session not found from the next poll)",
+      "effect": "seeds 1217 and 1218 have no completed B run after two attempts each; about 60 compute units were spent on the four vanished runs; the P003 spend reached the 300-unit cap, so a third attempt needs a separate decision"
+    },
+    {
+      "when": "2026-10-14 08:10 to 09:50 KST",
+      "what": "continuation attempts r1 to r11 of seeds 1217 and 1218: r1 failed before training (the supervisor could not import the package), s1218r2 / r6 failed the strict resume contract on another host, s1217r2 trained cycles B and C but the checkpoint rule lacked cycle A's logged loss, s1218r9 failed the store namespace contract (runtime-dependent config hash), s1218r11 lost its corpus manifest upload; several allocation attempts returned 'uncertain' and left backends assigned that were released by endpoint",
+      "effect": "about 2 GPU hours spent on attempts that trained nothing or little; every cause fixed in the public code or the chains (resume across runtimes, recomputed cycle-end loss, runtime-free namespace identity, idempotent commit retry, corpus and forwarding gates); registration_v3 records the form"
+    },
+    {
+      "when": "2026-10-14 09:53 to 10:08 KST",
+      "what": "two sessions trained cycle A of run public-p003conf-s1218-v1 concurrently: the stopped attempt loop's running chain (s1218r12) was not stopped with it, and the replacement loop started s1218r13 on the same run id; r13's checkpoints landed first, r12's trainer collided on the step-250 snapshot and died, r12 was collected and released",
+      "effect": "cycle A of seed 1218 is r13's fresh run (complete, with ledger slices); r12 trained about 8 minutes for nothing; a per-run lock is added to the attempt loop so that one run id never has two sessions"
+    }
+  ],
+  "reference_results": [
+    "p003_final_access_20261014.json",
+    "p003_freeze_20261013.json"
+  ]
+}

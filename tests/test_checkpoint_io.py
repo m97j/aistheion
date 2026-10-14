@@ -355,3 +355,59 @@ def test_hub_commit_gives_up_after_bounded_conflicts_and_other_errors_are_not_re
     with pytest.raises(ConnectionError):
         sync_snapshot(path, cfg, api=api)
     assert sum(name == "create_commit" for name, _ in api.calls) == 1
+
+
+def test_resume_across_runtimes_ignores_only_the_runtime_entry(saved):
+    path, _, state = saved
+    other = dict(state["contract"]); other["runtime"] = {**(state["contract"].get("runtime") or {}), "device_name": "another host", "platform": "elsewhere"}
+    target = torch.nn.Linear(3, 2)
+    with pytest.raises(ValueError, match="resume config differs"):
+        load_snapshot(path, target, trusted=True, expected_config=other)
+    restored = load_snapshot(path, target, trusted=True, expected_config=other, ignore_runtime=True)
+    assert restored["step"] == 3 and restored["runtime_change"]["current"]["device_name"] == "another host"
+    different = dict(other); different["width"] = 99
+    with pytest.raises(ValueError, match="resume config differs"):
+        load_snapshot(path, target, trusted=True, expected_config=different, ignore_runtime=True)
+
+
+def test_resume_mismatch_names_the_differing_paths_without_values(saved):
+    from aistheion.training.checkpoints import config_difference
+    path, _, state = saved
+    other = dict(state["contract"]); other["width"] = 99; other["extra"] = {"nested": {"a": 1}}
+    assert config_difference(state["contract"], other) == ["extra", "width"]
+    assert config_difference({"a": {"b": 1, "c": 2}}, {"a": {"b": 1, "c": 3}}) == ["a.c"]
+    with pytest.raises(ValueError, match="resume config differs at \['extra', 'width'\]"):
+        load_snapshot(path, torch.nn.Linear(3, 2), trusted=True, expected_config=other)
+
+
+@pytest.mark.parametrize("case", ["runtime_free_match", "no_snapshots_rewrite", "snapshots_remain"])
+def test_namespace_contract_can_ignore_the_runtime_of_a_continued_session(saved, tmp_path, monkeypatch, case):
+    from aistheion.training.checkpoints import without_runtime, _json_bytes
+    path, _, _ = saved
+    monkeypatch.setenv("TEST_HF_TOKEN", "dummy")
+    prefix = "runs/owned"
+    cfg = HubSyncConfig(enabled=True, repo_id="example/research", token_env="TEST_HF_TOKEN", path_prefix=prefix, namespace_contract="ignore_runtime")
+    config = json.loads((path / "config.json").read_text(encoding="utf-8"))
+    runtime_free = hashlib.sha256(_json_bytes(without_runtime(config))).hexdigest()
+    existing = [f"{prefix}/run_contract.json", f"{prefix}/refs/latest.json"] + ([f"{prefix}/step_00000001/manifest.json"] if case == "snapshots_remain" else [])
+    marker = tmp_path / "remote_contract.json"
+    prior = {"schema_version": 1, "config_sha256": "c" * 64}
+    if case == "runtime_free_match":
+        prior["config_without_runtime_sha256"] = runtime_free
+    marker.write_text(json.dumps(prior))
+    api = FakeApi(existing=existing)
+    if case == "snapshots_remain":
+        with pytest.raises(ValueError, match="contract"):
+            sync_snapshot(path, cfg, api=api, download_file=lambda **kwargs: marker)
+        return
+    result = sync_snapshot(path, cfg, api=api, download_file=lambda **kwargs: marker)
+    assert result["config_sha256"] == hashlib.sha256((path / "config.json").read_bytes()).hexdigest()
+    commit = [kwargs for name, kwargs in api.calls if name == "create_commit"][0]
+    contract_ops = [op for op in commit["operations"] if op.path_in_repo == f"{prefix}/run_contract.json"]
+    if case == "no_snapshots_rewrite":
+        assert len(contract_ops) == 1 and json.loads(contract_ops[0].path_or_fileobj)["config_without_runtime_sha256"] == runtime_free
+    else:
+        assert not contract_ops
+    strict = HubSyncConfig(enabled=True, repo_id="example/research", token_env="TEST_HF_TOKEN", path_prefix=prefix)
+    with pytest.raises(ValueError, match="contract"):
+        sync_snapshot(path, strict, api=FakeApi(existing=existing), download_file=lambda **kwargs: marker)

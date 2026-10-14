@@ -241,11 +241,33 @@ def load_weights(snapshot, model):
     return json.loads((snapshot / "config.json").read_text(encoding="utf-8"))
 
 
-def load_snapshot(snapshot, model, *, trusted=False, expected_config=None):
+def config_difference(left, right, prefix=""):
+    """The dotted paths at which two public configs differ (keys only, never values: the message may be logged)."""
+    if isinstance(left, dict) and isinstance(right, dict):
+        paths = []
+        for key in sorted(set(left) | set(right)):
+            if key not in left or key not in right:
+                paths.append(f"{prefix}{key}")
+            elif left[key] != right[key]:
+                paths += config_difference(left[key], right[key], f"{prefix}{key}.")
+        return paths
+    return [prefix.rstrip(".") or "<root>"]
+
+
+def without_runtime(config):
+    """A contract or public config with its ``runtime`` entry (host platform, device name, thread count) removed."""
+    if not isinstance(config, dict):
+        return config
+    return {key: value for key, value in config.items() if key != "runtime"}
+
+
+def load_snapshot(snapshot, model, *, trusted=False, expected_config=None, ignore_runtime=False):
     """Load own trusted training state with weights_only=True and strict config.
 
 SHA256 detects corruption; it does not authenticate an untrusted uploader.
 The caller restores optimizer/scaler/sampler/RNG after validating its contract.
+``ignore_runtime=True`` lets a session continue on another host of the same kind: the contract is compared without its
+``runtime`` entry, and the two runtime descriptions are returned under ``state["runtime_change"]`` for the record.
 """
     if not trusted:
         raise ValueError("full resume requires trusted=True for an owned/verified snapshot")
@@ -254,14 +276,17 @@ The caller restores optimizer/scaler/sampler/RNG after validating its contract.
         raise ValueError("inference exports cannot resume training")
     snapshot = Path(snapshot)
     config = json.loads((snapshot / "config.json").read_text(encoding="utf-8"))
-    if expected_config is not None and config != public_config(expected_config):
-        raise ValueError("resume config differs")
+    compare = without_runtime if ignore_runtime else (lambda value: value)
+    if expected_config is not None and compare(config) != compare(public_config(expected_config)):
+        raise ValueError(f"resume config differs at {config_difference(compare(config), compare(public_config(expected_config)))}")
     state = torch.load(snapshot / "trainer_state.pt", map_location="cpu", weights_only=True)
     _check_trainer_state(state)
     if not isinstance(state, dict) or state.get("step") != manifest["step"]:
         raise ValueError("trainer state step differs from manifest")
     if "contract" in state and public_config(state["contract"]) != config:
         raise ValueError("trainer contract differs from config.json")
+    if ignore_runtime and expected_config is not None:
+        state["runtime_change"] = {"snapshot": config.get("runtime"), "current": public_config(expected_config).get("runtime")}
     load_weights(snapshot, model)
     return state
 
@@ -275,6 +300,10 @@ class HubSyncConfig:
     token_env: str = "HF_TOKEN"
     private_required: bool = True
     create_repo: bool = False
+    # "strict": a run namespace accepts only snapshots whose config.json hash equals the namespace contract's.
+    # "ignore_runtime": also accepts a config that differs only in its runtime entry (a session continued on another
+    # host); a namespace whose contract predates that identity and holds no snapshot any more is re-established.
+    namespace_contract: str = "strict"
 
 
 def _remote_path(value):
@@ -319,6 +348,9 @@ Failures leave the completed local spool intact for a deliberate retry.
     remote = f"{prefix}/{snapshot.name}"
     contract_path = f"{prefix}/run_contract.json"
     contract_sha256 = _sha256(snapshot / "config.json")
+    if config.namespace_contract not in {"strict", "ignore_runtime"}:
+        raise ValueError("namespace_contract must be strict or ignore_runtime")
+    runtime_free_sha256 = hashlib.sha256(_json_bytes(without_runtime(json.loads((snapshot / "config.json").read_text(encoding="utf-8"))))).hexdigest()
     attempt = 0
     while True:
         attempt += 1
@@ -333,8 +365,22 @@ Failures leave the completed local spool intact for a deliberate retry.
         existing = set(api.list_repo_files(repo_id=config.repo_id, repo_type="model",
                                            revision=parent_commit, token=token))
         if any(name.startswith(remote + "/") for name in existing):
+            if attempt > 1 and f"{remote}/manifest.json" in existing:
+                # A retried commit whose first attempt was applied by the Hub although its reply failed: the same
+                # snapshot (byte-identical manifest) is already at this path, so the upload is complete.
+                if download_file is None:
+                    download_file = hf_hub_download
+                remote_manifest = Path(download_file(repo_id=config.repo_id, repo_type="model", filename=f"{remote}/manifest.json",
+                                                     revision=parent_commit, token=token))
+                if _sha256(remote_manifest) == _sha256(snapshot / "manifest.json"):
+                    receipt = {"schema_version": 1, "repo_id": config.repo_id, "commit_oid": parent_commit, "snapshot": remote,
+                               "manifest_sha256": _sha256(snapshot / "manifest.json"), "config_sha256": contract_sha256,
+                               "refs": sorted(set(refs)), "applied_by_an_earlier_attempt": True}
+                    _write(snapshot / f"hub_receipt_{parent_commit}.json", _json_bytes(receipt))
+                    return receipt
             raise FileExistsError(f"remote snapshot already exists: {remote}")
         owned_namespace = {name for name in existing if name.startswith(prefix + "/")}
+        rewrite_contract = False
         if owned_namespace:
             if contract_path not in existing:
                 raise ValueError("existing Hub run namespace has no verified contract; choose a new path_prefix")
@@ -343,13 +389,21 @@ Failures leave the completed local spool intact for a deliberate retry.
             prior_path = Path(download_file(repo_id=config.repo_id, repo_type="model", filename=contract_path,
                                             revision=parent_commit, token=token))
             prior = json.loads(prior_path.read_text(encoding="utf-8"))
-            if prior.get("schema_version") != 1 or prior.get("config_sha256") != contract_sha256:
+            prior_ok = prior.get("schema_version") == 1 and prior.get("config_sha256") == contract_sha256
+            if not prior_ok and prior.get("schema_version") == 1 and config.namespace_contract == "ignore_runtime":
+                if prior.get("config_without_runtime_sha256") == runtime_free_sha256:
+                    prior_ok = True
+                elif not any(name.startswith(prefix + "/step_") for name in existing):
+                    # The namespace's contract predates the runtime-free identity and no snapshot is left to compare
+                    # against (pruned before a fresh restart): the contract is re-established with both identities.
+                    prior_ok = rewrite_contract = True
+            if not prior_ok:
                 raise ValueError("Hub run namespace belongs to a different training contract; choose a new path_prefix")
         operations = [CommitOperationAdd(path_in_repo=f"{remote}/{name}", path_or_fileobj=str(snapshot / name))
                       for name in sorted(set(manifest["files"]) | {"manifest.json"})]
-        if not owned_namespace:
+        if not owned_namespace or rewrite_contract:
             operations.append(CommitOperationAdd(path_in_repo=contract_path, path_or_fileobj=_json_bytes(
-                {"schema_version": 1, "config_sha256": contract_sha256})))
+                {"schema_version": 1, "config_sha256": contract_sha256, "config_without_runtime_sha256": runtime_free_sha256})))
         ref = {"schema_version": 1, "snapshot": remote, "step": manifest["step"],
                "manifest_sha256": _sha256(snapshot / "manifest.json"), "config_sha256": contract_sha256}
         operations += [CommitOperationAdd(path_in_repo=f"{prefix}/refs/{name}.json", path_or_fileobj=_json_bytes(ref))
@@ -406,3 +460,97 @@ Downloading a checkpoint is distinct from authorizing trusted full resume.
         snapshot = staging
     verify_snapshot(snapshot)
     return snapshot
+
+
+# Store continuity for interrupted sessions: listing a run's snapshots and ledger slices, pruning superseded snapshots
+# and keeping the per-step ledger continuous across runtimes (a resumed session starts a new ledger file).
+_STEP_DIR = re.compile(r"step_(\d{8})$")
+_LEDGER_SLICE = re.compile(r"metrics_upto_(\d{8})\.jsonl$")
+
+
+def list_store_run(repo_id, prefix, *, api, revision="main", token_env="HF_TOKEN"):
+    """The snapshots and ledger slices of one run namespace on the store at the branch head.
+
+Returns ``{"head": commit, "snapshots": {step: remote_dir}, "ledgers": {step: remote_file}}``; nothing is downloaded.
+"""
+    prefix = _remote_path(prefix)
+    token = os.environ.get(token_env)
+    info = api.repo_info(repo_id=repo_id, repo_type="model", revision=revision, token=token)
+    files = api.list_repo_files(repo_id=repo_id, repo_type="model", revision=info.sha, token=token)
+    snapshots, ledgers = {}, {}
+    for name in files:
+        if not name.startswith(prefix + "/"):
+            continue
+        parts = name[len(prefix) + 1:].split("/")
+        if len(parts) == 2 and parts[1] == "manifest.json" and _STEP_DIR.fullmatch(parts[0]):
+            snapshots[int(parts[0][5:])] = f"{prefix}/{parts[0]}"
+        elif len(parts) == 2 and parts[0] == "ledgers" and _LEDGER_SLICE.fullmatch(parts[1]):
+            ledgers[int(parts[1][13:21])] = name
+    return {"head": info.sha, "snapshots": snapshots, "ledgers": ledgers}
+
+
+def resumable_step(listing, total_steps, *, require_ledger=True):
+    """Where a stage can continue from: ``("complete", total_steps)`` when the final snapshot exists, ``("resume", step)``
+for the latest earlier snapshot (with a ledger slice when required), ``("fresh", 0)`` when nothing usable exists."""
+    steps = sorted(listing["snapshots"])
+    if total_steps in steps:
+        return "complete", total_steps
+    candidates = [s for s in steps if 0 < s < total_steps and (not require_ledger or s in listing["ledgers"])]
+    return ("resume", candidates[-1]) if candidates else ("fresh", 0)
+
+
+def _commit_with_retry(api, *, repo_id, revision, operations, message, token):
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            return api.create_commit(repo_id=repo_id, repo_type="model", revision=revision, operations=operations,
+                                     commit_message=message, token=token, run_as_future=False)
+        except Exception as error:  # noqa: BLE001 - only the two concurrent-writer conflicts are retried
+            if _http_status(error) not in (409, 412) or attempt >= _COMMIT_ATTEMPTS:
+                raise
+            time.sleep(min(30., 2. ** attempt + random.uniform(0., 1.)))
+
+
+def prune_store_snapshots(repo_id, prefix, *, keep_steps=(), keep_latest=2, api, revision="main", token_env="HF_TOKEN", listing=None):
+    """Delete the run namespace's snapshot directories except ``keep_steps`` and the latest ``keep_latest`` other steps,
+in one commit (retried on concurrent-writer conflicts). Returns the deleted steps. The repository's history keeps the
+blobs until it is squashed; pruning bounds what the branch head lists."""
+    from huggingface_hub import CommitOperationDelete
+    prefix = _remote_path(prefix)
+    token = os.environ.get(token_env)
+    if listing is None:
+        listing = list_store_run(repo_id, prefix, api=api, revision=revision, token_env=token_env)
+    steps = sorted(listing["snapshots"])
+    others = [s for s in steps if s not in set(keep_steps)]
+    keep = set(keep_steps) | set(others[len(others) - keep_latest:] if keep_latest else [])
+    delete = [s for s in steps if s not in keep]
+    if not delete:
+        return []
+    operations = [CommitOperationDelete(path_in_repo=listing["snapshots"][s] + "/", is_folder=True) for s in delete]
+    _commit_with_retry(api, repo_id=repo_id, revision=revision, operations=operations,
+                       message=f"Prune {len(delete)} superseded snapshots under {prefix}", token=token)
+    return delete
+
+
+def ledger_rows_upto(ledger_path, step):
+    """The per-step ledger lines whose step is at most ``step``; the last one must be ``step`` itself."""
+    rows = [line for line in Path(ledger_path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    kept = [line for line in rows if json.loads(line).get("step", 0) <= step]
+    if not kept or json.loads(kept[-1]).get("step") != step:
+        raise ValueError("ledger does not reach the requested step")
+    return kept
+
+
+def upload_ledger_slice(ledger_path, repo_id, prefix, step, *, api, revision="main", token_env="HF_TOKEN"):
+    """Upload the ledger rows up to ``step`` as ``prefix/ledgers/metrics_upto_<step>.jsonl``, so that a session resumed
+from that step's snapshot on another runtime can continue the ledger without a gap. Returns the remote path."""
+    from huggingface_hub import CommitOperationAdd
+    prefix = _remote_path(prefix)
+    token = os.environ.get(token_env)
+    kept = ledger_rows_upto(ledger_path, step)
+    remote = f"{prefix}/ledgers/metrics_upto_{step:08d}.jsonl"
+    operations = [CommitOperationAdd(path_in_repo=remote, path_or_fileobj=("\n".join(kept) + "\n").encode("utf-8"))]
+    _commit_with_retry(api, repo_id=repo_id, revision=revision, operations=operations,
+                       message=f"Ledger slice to step {step} under {prefix}", token=token)
+    return remote

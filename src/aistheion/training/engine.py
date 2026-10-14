@@ -350,8 +350,11 @@ class Trainer:
                 "optimizer":self.optimizer.state_dict(),"scheduler":self.scheduler.state_dict(),
                 "scaler":self.scaler.state_dict(),"sampler":self.stream.state_dict(),"rng":rng_state()}
 
-    def load_state_dict(self,state):
-        if state.get("schema_version") != 2 or state["contract"] != self.contract:
+    def load_state_dict(self,state,*,ignore_runtime=False):
+        """Restore the trainer from a trusted state; ``ignore_runtime`` accepts a state written on another host of the same
+        kind (the contract is compared without its ``runtime`` entry; the continuation is exact in every other respect)."""
+        strip=(lambda c:{k:v for k,v in c.items() if k!="runtime"}) if ignore_runtime else (lambda c:c)
+        if state.get("schema_version") != 2 or strip(state["contract"]) != strip(self.contract):
             raise ValueError("resume contract differs (data/model/precision/runtime/training)")
         self.optimizer.load_state_dict(state["optimizer"])
         self.scheduler.load_state_dict(state["scheduler"])

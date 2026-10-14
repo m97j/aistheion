@@ -96,6 +96,28 @@ def validate_config(cfg):
         raise ValueError("tracker resume requires a checkpoint with persisted run id")
 
 
+def developer_metrics_of_snapshot(cfg, snapshot):
+    """The developer metrics a training run under ``cfg`` logs at a checkpoint, recomputed from that snapshot's weights:
+    the same datasets, trainer construction, batch count and batch size as the run. Used to recover a cycle end's logged
+    developer loss when its per-step ledger was lost with a runtime (the checkpoint rule reads that value)."""
+    validate_config(cfg)
+    ds_cfg=cfg["data"]
+    train=make_dataset(ds_cfg,"train")
+    dev=make_dataset(ds_cfg,"dev")
+    c=ModelConfig(**cfg["model"])
+    trainer=Trainer(AistheionModel(c),train,seed=cfg["seed"],batch_size=cfg["train"]["batch_size"],
+       lr=cfg["optimizer"]["lr"],weight_decay=cfg["optimizer"]["weight_decay"],
+       clip_norm=cfg["optimizer"]["clip_norm"],grouped_weight_decay=cfg["optimizer"]["grouped_weight_decay"],
+       accumulation_steps=cfg["train"]["accumulation_steps"],scheduler=cfg["scheduler"]["name"],
+       warmup_steps=cfg["scheduler"]["warmup_steps"],total_steps=cfg["train"]["steps"],
+       min_lr_ratio=cfg["scheduler"]["min_lr_ratio"],device=cfg["device"],precision=cfg["precision"],
+       prediction_weight=cfg["stage"]["prediction_weight"],policy_weight=cfg["stage"]["policy_weight"],
+       objective=cfg.get("objective"), paired=bool(cfg["train"].get("paired_batches", False)))
+    load_weights(snapshot,trainer.model)
+    metrics=evaluate_developer(trainer,dev,max_batches=cfg["train"]["eval_batches"],batch_size=cfg["train"]["batch_size"])
+    return {**metrics,"recomputed_from_snapshot":str(snapshot),"eval_batches":cfg["train"]["eval_batches"],"batch_size":cfg["train"]["batch_size"]}
+
+
 @torch.no_grad()
 def evaluate_developer(trainer, dataset, *, max_batches=8, batch_size=4):
     """Developer split only, deterministic finite subset; never used as test score."""
@@ -182,8 +204,11 @@ def run_experiment(cfg, output_dir=None):
     if cfg.get("weights_from"):
         load_weights(cfg["weights_from"],trainer.model)
     if cfg.get("resume"):
-        restored=load_snapshot(cfg["resume"],trainer.model,trusted=True,expected_config=technical_config)
-        trainer.load_state_dict(restored)
+        # resume_across_runtimes: the snapshot may come from another host of the same kind (a session continued after
+        # a lost runtime); the contract is compared without its runtime entry and the change is recorded in run.json.
+        across=bool(cfg.get("resume_across_runtimes", False))
+        restored=load_snapshot(cfg["resume"],trainer.model,trusted=True,expected_config=technical_config,ignore_runtime=across)
+        trainer.load_state_dict(restored,ignore_runtime=across)
     if trainer.step_number>=cfg["train"]["steps"]:
         raise ValueError("checkpoint already reached this training plan's total steps")
     previous_tracking=restored.get("tracking",{})
@@ -269,5 +294,6 @@ def run_experiment(cfg, output_dir=None):
     write_json(output_dir/"profile.json",profile)
     write_json(output_dir/"run.json",{"status":"run-complete","checkpoint_format":"safetensors+trusted-trainer-state",
       "checkpoints":checkpoints,"resume_parent":cfg.get("resume"),"weights_parent":cfg.get("weights_from"),
+      "resume_runtime_change":restored.get("runtime_change"),
       "tracking":tracker.state_dict(),"hub_sync_enabled":hub.enabled,"profile_hash":profile["profile_hash"]})
     return output_dir,profile
