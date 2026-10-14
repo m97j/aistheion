@@ -286,11 +286,15 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
         readings["attention"][f"cue_mass_max_{name}"] = max(m for m in masses if m is not None) if any(m is not None for m in masses) else None
         readings["attention"][f"cue_mass_mean_{name}"] = float(np.mean([m for m in masses if m is not None])) if any(m is not None for m in masses) else None
     token_sep, pooled_sep, fused_sep, ratios, error_ratio = [], [], [], [], []
+    reserved = int(getattr(mc, "pool_reserved_width", 0) or 0); shared_sep, reserved_sep = [], []
     for side0, side1 in pairs:
         if side0 not in cue_tick_tokens or side1 not in cue_tick_tokens:
             continue
         token_sep.append(relative_separation(cue_tick_tokens[side0], cue_tick_tokens[side1]))
         pooled_sep.append(relative_separation(cue_tick_pooled[side0], cue_tick_pooled[side1]))
+        if reserved:  # the pooled feature's shared slice (the learned-query pool) and its reserved slice (the region channel)
+            shared_sep.append(relative_separation(cue_tick_pooled[side0][:-reserved], cue_tick_pooled[side1][:-reserved]))
+            reserved_sep.append(relative_separation(cue_tick_pooled[side0][-reserved:], cue_tick_pooled[side1][-reserved:]))
         if side0 in cue_tick_fused and side1 in cue_tick_fused:
             fused_sep.append(relative_separation(cue_tick_fused[side0], cue_tick_fused[side1]))
         (r0, t0), (r1, t1) = render_panels[side0], render_panels[side1]
@@ -301,6 +305,9 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
             error = 0.5 * (float(((r0[0] - t0[0]) ** 2).mean()) + float(((r1[0] - t1[0]) ** 2).mean()))
             error_ratio.append(error / floor if floor > 0 else None)
     readings["cue_tick"] = {"panel_token_pair_separation": summarize(token_sep), "pooled_pair_separation": summarize(pooled_sep), "fused_pair_separation": summarize(fused_sep)}
+    if reserved:
+        readings["cue_tick"]["shared_slice_pair_separation"] = summarize(shared_sep); readings["cue_tick"]["reserved_slice_pair_separation"] = summarize(reserved_sep)
+        readings["cue_tick"]["reserved_width"] = reserved
     readings["render"] = {"pair_difference_ratio": summarize(ratios), "panel_error_over_pair_mean_floor": summarize(error_ratio), "prediction": "frame 1 from history <= 0 through the rolled belief and the pixel head"}
     X = np.asarray(feature_rows); groups = np.asarray(group_rows)
     agent_fit = ridge_regression_cv(X, np.asarray(agent_rows), groups)

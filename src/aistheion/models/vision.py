@@ -10,14 +10,17 @@ from ..layers import Block, RMSNorm
 
 
 class LearnedQueryPool(nn.Module):
-    """One learned query attends to all spatial tokens within one frame."""
-    def __init__(self, width, heads):
+    """One learned query attends to all spatial tokens within one frame.
+
+    ``out_width`` narrows the output projection when part of the pooled feature is reserved for another channel.
+    """
+    def __init__(self, width, heads, out_width=None):
         super().__init__()
         self.heads = heads
         self.query = nn.Parameter(torch.randn(1, 1, width) * .02)
         self.norm = RMSNorm(width)
         self.kv = nn.Linear(width, 2 * width, bias=False)
-        self.out = nn.Linear(width, width, bias=False)
+        self.out = nn.Linear(width, width if out_width is None else out_width, bias=False)
 
     def forward(self, tokens):
         b, n, w = tokens.shape
@@ -25,6 +28,40 @@ class LearnedQueryPool(nn.Module):
         k, v = self.kv(self.norm(tokens)).view(b, n, 2, self.heads, w // self.heads).permute(2, 0, 3, 1, 4)
         pooled = F.scaled_dot_product_attention(q, k, v)
         return self.out(pooled.transpose(1, 2).reshape(b, w))
+
+
+def region_patch_mask(image_shape, patch_size, region):
+    """Boolean [N] mask (row-major patch grid) of the patches that intersect the pixel region [y0, y1, x0, x1]."""
+    rows, cols = image_shape[1] // patch_size, image_shape[2] // patch_size
+    y0, y1, x0, x1 = (int(v) for v in region)
+    mask = torch.zeros(rows * cols, dtype=torch.bool)
+    for r in range(rows):
+        for c in range(cols):
+            if r * patch_size < y1 and (r + 1) * patch_size > y0 and c * patch_size < x1 and (c + 1) * patch_size > x0:
+                mask[r * cols + c] = True
+    return mask
+
+
+class ReservedRegionChannel(nn.Module):
+    """A slice of the pooled feature that only the patch tokens of one pixel region can write.
+
+    The tokens of the region are averaged (a parameter-free pool over the region), normalized and projected to the
+    reserved width; nothing outside the region reaches these dimensions, so a capacity contest at the shared pool
+    cannot remove what the region's tokens carry (P003 read the cue in the panel tokens of every seed while the
+    shared pool lost it on a seed-dependent subset).
+    """
+    def __init__(self, width, reserved, image_shape, patch_size, region):
+        super().__init__()
+        self.norm = RMSNorm(width)
+        self.proj = nn.Linear(width, reserved, bias=False)
+        self.register_buffer("patches", region_patch_mask(image_shape, patch_size, region), persistent=False)
+
+    def forward(self, tokens):
+        b, n, w = tokens.shape
+        if n != self.patches.numel():
+            raise ValueError("the reserved region channel is defined on the configured patch grid")
+        region = tokens[:, self.patches].mean(dim=1)
+        return self.proj(self.norm(region))
 
 
 class VisionEncoder(nn.Module):
@@ -56,19 +93,23 @@ class VisionEncoder(nn.Module):
         self.spatial_position = nn.Parameter(torch.randn(1, n, c.width) * .02)
         self.spatial = nn.ModuleList([Block(c.width, c.heads, c.mlp_ratio, causal=False,
                                             positional=False) for _ in range(c.spatial_layers)])
+        reserved = int(getattr(c, "pool_reserved_width", 0) or 0)
         if c.vision_pool == "flatten":
             self.spatial_pool = nn.Linear(n * c.width, c.width)
         elif c.vision_pool == "attention":
-            self.spatial_pool = LearnedQueryPool(c.width, c.heads)
+            self.spatial_pool = LearnedQueryPool(c.width, c.heads, out_width=c.width - reserved if reserved else None)
         else:
             self.spatial_pool = None
+        self.reserved = (ReservedRegionChannel(c.width, reserved, c.image_shape, c.patch_size, c.pool_reserved_region)
+                         if reserved else None)
         self.standardization = c.vision_standardization
         self.epsilon = float(c.vision_standardization_epsilon)
         if self.standardization == "initial":
             if self.spatial_pool is None:
                 raise ValueError("initial pooled-feature standardization needs a linear pooling layer")
-            if self._fold_layer().bias is None:
-                self._fold_layer().bias = nn.Parameter(torch.zeros(c.width))
+            for layer, lo, hi in self._fold_layers():
+                if layer.bias is None:
+                    layer.bias = nn.Parameter(torch.zeros(hi - lo))
             self.register_buffer("initial_standardized", torch.zeros((), dtype=torch.int64))
         if self.standardization == "running":
             self.momentum = float(c.vision_standardization_momentum)
@@ -102,9 +143,23 @@ class VisionEncoder(nn.Module):
             return standardized if getattr(self.config, "fp32_pool_path", False) else standardized.to(pooled.dtype)
 
     def _fold_layer(self):
-        """The linear layer whose weight and bias absorb the one-time fold."""
+        """The linear layer whose weight and bias absorb the one-time fold (the shared pool's output projection)."""
         pool = self.spatial_pool
         return pool.out if isinstance(pool, LearnedQueryPool) else pool
+
+    def _fold_layers(self):
+        """(layer, lo, hi): the linear layers that write the pooled dimensions [lo, hi) and absorb the fold."""
+        shared = self._fold_layer()
+        layers = [(shared, 0, shared.out_features)]
+        if self.reserved is not None:
+            layers.append((self.reserved.proj, shared.out_features, self.config.width))
+        return layers
+
+    def _attention_pool(self, flat):
+        pooled = self.spatial_pool(flat)
+        if self.reserved is not None:
+            pooled = torch.cat([pooled, self.reserved(flat)], dim=-1)
+        return pooled
 
     def _pool(self, tokens):
         b, t, n, w = tokens.shape
@@ -113,8 +168,8 @@ class VisionEncoder(nn.Module):
         if self.config.vision_pool == "attention":
             if getattr(self.config, "fp32_pool_path", False):
                 with torch.autocast(device_type=tokens.device.type, enabled=False):
-                    return self.spatial_pool(tokens.reshape(b*t, n, w).float()).reshape(b, t, w)
-            return self.spatial_pool(tokens.reshape(b*t, n, w)).reshape(b, t, w)
+                    return self._attention_pool(tokens.reshape(b*t, n, w).float()).reshape(b, t, w)
+            return self._attention_pool(tokens.reshape(b*t, n, w)).reshape(b, t, w)
         return tokens.mean(dim=2)
 
     @torch.no_grad()
@@ -132,9 +187,9 @@ class VisionEncoder(nn.Module):
                 return
             mean = values.mean(0)
             std = (values.var(0, unbiased=False) + self.epsilon).sqrt()
-            layer = self._fold_layer()
-            layer.weight.div_(std[:, None])
-            layer.bias.sub_(mean).div_(std)
+            for layer, lo, hi in self._fold_layers():
+                layer.weight.div_(std[lo:hi, None])
+                layer.bias.sub_(mean[lo:hi]).div_(std[lo:hi])
             self.initial_standardized.fill_(1)
 
     def _position(self, h, w):

@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-14",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U1-pre-read",
+  "scope": "construction_check_random_initializations_no_training",
+  "registration": {
+    "id": "aistheion-p004-u1-reserved-pool-v1",
+    "sha256": "ac11dc0d6950bf5bcf874b7e10271e48147b5cbfcecb42a39b02738e6e94714e",
+    "registered_utc": "2026-10-14T03:46:01Z",
+    "declared_before_outcomes": true
+  },
+  "question": "Is the seed-dependent loss of the cue at the pooled feature removed when part of the pooled feature is reserved for the cue-panel tokens, and does the pretrained policy then reach the scratch level on route completion on the seeds that lost the cue under B?",
+  "gate_from_records": {
+    "statement": "read from the public P003 records after their outcomes (not pre-registered; a synthesis, not a key): the cue-panel patch tokens separate the developer pairs at the cue tick on every one of the thirteen seeds read (P002 eight P16 seeds at 16,000: 1.40 to 1.76; P003 five B seeds at 16,000: 1.38 to 1.52) while the pooled feature separates them on seven (P002 1211 / 1215 / 1216 / 1218 at about 2.0, P003 1216 / 1217 / 1218 at 1.4 to 1.9) and not on six (P002 1212 / 1213 / 1214 / 1217 at 0.08 to 0.19; P003 1214 / 1215 at 0.30 / 0.21); on the P003 seeds the pooled separation wanders along stage 1 (1214: 0.12, 0.51, 1.02, 0.83, 0.30 at 1,000 / 4,000 / 8,000 / 12,000 / 16,000) while the token separation stays within 1.38 to 1.59",
+    "reading": "the cue survives the spatial layers on every seed and is lost in the shared pool's projection on a seed-dependent subset; a channel that only the panel tokens write cannot lose what the tokens carry",
+    "sources": [
+      "docs/results/p003_u1_pool_locus_20261010.json",
+      "docs/results/p003_confirmatory_matrix_20261014.json"
+    ]
+  },
+  "single_change": "model.pool_reserved_width=8 with model.pool_reserved_region=[0,64,0,64] on the P003 B arm: the learned-query pool writes 56 of the 64 pooled dimensions; the remaining eight are the projected mean of the sixteen cue-panel tokens (RMSNorm then a bias-free linear map); nothing else writes them; the initial / running standardizations, the register, the fusion and every objective are unchanged (public code: src/aistheion/models/vision.py ReservedRegionChannel, configuration.py validation; tests/test_pool_reserved_channel.py; the probe reads the shared and reserved slices: scripts/probe_pool_attention.py, tests/test_probe_pool_reserved_slice.py)",
+  "design": {
+    "pre_read": {
+      "kind": "cpu_readings_session",
+      "placement": "one Colab CPU runtime",
+      "probe": "scripts/probe_pool_attention.py",
+      "probe_sha256": "136e2ca0e37ac23ed3fdb61a1486b35125e5e2a924298d5df375e0864fe96507",
+      "probe_arguments": {
+        "cue_region": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "panel_rows": 64,
+        "blank_tick": 2,
+        "decision_tick": 18,
+        "tick_stride": 3,
+        "render_ticks": 2,
+        "split": "dev"
+      },
+      "corpus": {
+        "path": "work/data/po_cue_index_symbol_20260930_v1",
+        "split": "dev",
+        "episodes": 192,
+        "pairs": 96
+      },
+      "note": "random initializations only (the probe's seeding, not the trainer's exact initial state); the B initializations are the same-seed controls; U1 of P003 read the P16 random initialization's pooled separation at about 0.45"
+    },
+    "targets": [
+      "R_config",
+      "B_config",
+      "R_init_s1214",
+      "R_init_s1215",
+      "R_init_s1216",
+      "B_init_s1214",
+      "B_init_s1215",
+      "B_init_s1216"
+    ],
+    "pilot_registered_not_run": {
+      "arms": [
+        {
+          "name": "R",
+          "temporal": "hybrid",
+          "predictive": true,
+          "model_overrides": [
+            "model.attention_window=6",
+            "model.cue_register=true",
+            "model.cue_register_standardize=true",
+            "model.temporal=hybrid",
+            "model.block_head=true",
+            "model.pool_reserved_width=8",
+            "model.pool_reserved_region=[0,64,0,64]"
+          ],
+          "objective_overrides": [
+            "objective.pixel_weight=1.0",
+            "objective.pixel_weighting=cue_region",
+            "objective.cue_region=[0,64,0,64]",
+            "objective.cue_region_weight=16",
+            "objective.block_weight=1.0",
+            "objective.embedding_block_weight=1.0"
+          ],
+          "role": "the B arm (P16 plus the block-centroid targets, hybrid, cue register, window 6) with eight of the 64 pooled dimensions reserved for the cue-panel tokens: 16,000 pretraining updates (snapshots every 4,000, resume points every 2,000), then the three cycles"
+        }
+      ],
+      "expected_parameters": {
+        "R": 13017018,
+        "B_for_reference": 13016954
+      },
+      "seeds": [
+        1214,
+        1215,
+        1216
+      ],
+      "exposure": {
+        "N_pre": 16000,
+        "stage1_checkpoint_every": 4000,
+        "stage1_resume_every": 2000,
+        "N_adapt": 1000,
+        "cycles": 3
+      }
+    }
+  },
+  "readings_registered": [
+    "K0 pre-read: per seed, the pooled, shared-slice and reserved-slice pair separations of the R initialization and the pooled separation of the B initialization",
+    "K1: the pooled cue separation of R at 16,000 and at every retained stage-1 snapshot, and the reserved slice's separation at the same steps",
+    "K2: the pooled block-centroid error of R at 16,000 and at the selected checkpoint against B's of the same seed",
+    "K3: conflict route completion (developer set, full intervention and conflict treatment) of R against the P002 scratch of the same seed, with arrival and choice-given-contact under the non-arrival rule",
+    "K4: conflict route completion of R against B of the same seed"
+  ],
+  "decision_keys": {
+    "K0_slice_carries_cue_at_init": "constructed if the reserved slice's pair separation is >= 1.0 on three of three R initializations and the pooled separation of R exceeds that of the B initialization of the same seed on three of three; partial if two of three; not_constructed otherwise (a not_constructed reading stops the GPU pilot)",
+    "K1_lottery_removed": "removed if R's pooled cue separation at 16,000 is >= 1.0 on three of three seeds and the reserved slice's separation is >= 1.0 at every retained stage-1 snapshot of every seed; partial if 1214 and 1215 both reach >= 1.0 at 16,000 but a snapshot falls below; persists if either of 1214 / 1215 ends below 1.0",
+    "K2_block_code_kept": "kept if R's pooled block error at 16,000 is <= 1.5 x B's on at least two of three seeds; displaced otherwise",
+    "K3_pretraining_effect_route": "R minus the P002 scratch of the same seed on conflict route completion, the P002 rule (mean beyond 15 points with two-thirds sign agreement -> helps / hurts; within otherwise)",
+    "K4_repair_of_the_lottery_seeds": "repaired if R exceeds B by >= 15 points on both of 1214 and 1215; partial on one; not_repaired on none",
+    "next_rule": "removed + kept + K3 in {within, helps} -> a claim candidate (the reserved channel removes the pooling loss and the pretraining deficit against scratch): a confirmatory design on five seeds with a sealed final set, budget decision first; removed but K3 hurts -> the deficit is not the pool: the belief path is the next locus (P002's hand-over), no further pooling unit; persists -> the reserved slice itself drifts: read where (norm, projection, tokens) before any further unit"
+  },
+  "thresholds": {
+    "cue_separation_retained": 1.0,
+    "block_ratio_kept": 1.5,
+    "route_points": 15,
+    "sign_agreement": "two of three",
+    "arrival_contacts": 10
+  },
+  "boundaries": [
+    "developer readings only; nothing here is a final access",
+    "three seeds: a pilot reading, not a confirmatory one",
+    "the reserved width (8) and region (the 64-row panel) are fixed before the outcome; no sweep",
+    "the B, scratch and P16 controls are the existing records of the same seeds, not reruns"
+  ],
+  "readings": {
+    "per_seed": {
+      "1214": {
+        "R_pooled": 0.8292,
+        "R_shared_slice": 0.8867,
+        "R_reserved_slice": 0.0375,
+        "R_panel_tokens": 0.9707,
+        "B_pooled": 0.8517,
+        "B_panel_tokens": 0.9707,
+        "R_calibrated": true,
+        "B_calibrated": true
+      },
+      "1215": {
+        "R_pooled": 0.5957,
+        "R_shared_slice": 0.6316,
+        "R_reserved_slice": 0.1489,
+        "R_panel_tokens": 1.0423,
+        "B_pooled": 0.6573,
+        "B_panel_tokens": 1.0423,
+        "R_calibrated": true,
+        "B_calibrated": true
+      },
+      "1216": {
+        "R_pooled": 0.512,
+        "R_shared_slice": 0.5465,
+        "R_reserved_slice": 0.1141,
+        "R_panel_tokens": 1.0147,
+        "B_pooled": 0.5311,
+        "B_panel_tokens": 1.0147,
+        "R_calibrated": true,
+        "B_calibrated": true
+      }
+    },
+    "keys": {
+      "K0_slice_carries_cue_at_init": "not_constructed",
+      "slice_at_or_above_threshold": 0,
+      "pooled_R_above_B": 0,
+      "threshold": 1.0
+    },
+    "episodes": 192,
+    "pairs": 96,
+    "report_sha256": "e2b1e4ef5fe6b9c12e049a3a6646740cb792d576541f254a3131526164fec41a"
+  },
+  "note": "K0 not_constructed by the registered rule: the GPU pilot registered in the same record does not run; the parameter-free region mean dilutes the symbol across the panel's patches and the running standardization scales the slice by the panel's presence swing, so at initialization the slice carries the cue at a few per cent of its norm; whether the objective writes the cue into the slice during training is a different question (not read here)",
+  "sessions": [
+    {
+      "label": "init1",
+      "session": "aistheion-cpu-p004init-init1-20261014",
+      "accelerator": "CPU",
+      "steps": 6,
+      "released": true
+    }
+  ],
+  "reference_results": [
+    "p003_confirmatory_matrix_20261014.json",
+    "p003_u1_pool_locus_20261010.json"
+  ]
+}

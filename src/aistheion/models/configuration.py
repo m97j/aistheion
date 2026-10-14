@@ -56,6 +56,11 @@ class ModelConfig:
     # at the same loss whenever the two standardizations were stacked; the amplifier is the pool's bf16 computation
     # (forcing only the pool into fp32 restores the fp32 gradient). Off: the earlier numerics, bit for bit.
     fp32_pool_path: bool = False
+    # P004: reserve pool_reserved_width of the pooled feature's dimensions for the patch tokens of one pixel region
+    # [y0, y1, x0, x1] (the cue panel): those dimensions are the projected mean of the region's tokens and nothing else
+    # writes them; the learned-query pool keeps the remaining dimensions. 0 = the single shared pool.
+    pool_reserved_width: int = 0
+    pool_reserved_region: tuple = ()
 
     def __post_init__(self):
         if self.policy_head not in {"deterministic", "discretized"}:
@@ -153,6 +158,20 @@ class ModelConfig:
             raise ValueError("fp32_pool_path must be boolean")
         if self.fp32_pool_path and self.vision_pool != "attention":
             raise ValueError("fp32_pool_path is defined for the learned-query attention pool")
+        if type(self.pool_reserved_width) is not int or self.pool_reserved_width < 0:
+            raise ValueError("pool_reserved_width must be a nonnegative integer")
+        region = tuple(self.pool_reserved_region) if self.pool_reserved_region is not None else ()
+        if self.pool_reserved_width:
+            if self.vision_pool != "attention":
+                raise ValueError("pool_reserved_width is defined for the learned-query attention pool")
+            if self.pool_reserved_width >= self.width:
+                raise ValueError("pool_reserved_width must leave at least one dimension to the shared pool")
+            if len(region) != 4 or any(type(v) is not int or v < 0 for v in region) or region[0] >= region[1] or region[2] >= region[3]:
+                raise ValueError("pool_reserved_region must be four nonnegative integers [y0, y1, x0, x1] with y0 < y1 and x0 < x1")
+            if region[1] > self.image_shape[1] or region[3] > self.image_shape[2]:
+                raise ValueError("pool_reserved_region must lie inside the configured image")
+        elif region:
+            raise ValueError("pool_reserved_region needs pool_reserved_width")
         if type(self.cue_classes) is not int or self.cue_classes < 2:
             raise ValueError("cue_classes must be an integer >= 2")
         if self.vision_standardization not in {"none", "initial", "running"}:

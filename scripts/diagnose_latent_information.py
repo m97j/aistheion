@@ -45,7 +45,7 @@ from aistheion.models.objectives import (ACTION_CONTRAST_ROTATIONS, PARTITION_LA
 from aistheion.models.predictive import sigreg, variance_floor
 from aistheion.training.checkpoints import load_weights
 
-GROUPS = ("vision.patch", "vision.spatial_position", "vision.spatial", "vision.spatial_pool",
+GROUPS = ("vision.patch", "vision.spatial_position", "vision.spatial", "vision.spatial_pool", "vision.reserved",
           "fusion", "backbone", "belief_norm", "transition", "latent_projector", "latent_predictor",
           "proprio_head", "pixel_head", "embedding_proprio_head", "block_head", "embedding_block_head", "block_partition_head")
 HORIZONS = (1, 2, 4)
