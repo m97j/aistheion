@@ -1,6 +1,6 @@
 # Protocol P004: a reserved cue channel at the visual pool
 
-Identifier `aistheion-p004`. Revision draft-2026-10-14.1. Status: **open, exploratory** (nothing frozen). Scope page: [README](README.md). Executed units and outcomes: [P004 units](../../training/p004_units.md).
+Identifier `aistheion-p004`. Revision draft-2026-10-14.1. Status: **closed 2026-10-21, no claim** ([closure](CLOSURE.md)); nothing was frozen. Scope page: [README](README.md). Executed units and outcomes: [P004 units](../../training/p004_units.md).
 
 ## 1. Question
 

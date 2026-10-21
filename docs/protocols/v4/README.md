@@ -1,4 +1,6 @@
-# Protocol P004 (`aistheion-p004`, opened 2026-10-14)
+# Protocol P004 (`aistheion-p004`, opened 2026-10-14, closed 2026-10-21)
+
+**Closed 2026-10-21 with no claim: [closure record](CLOSURE.md).** The pages below are the protocol as it was written at the opening and revised during the units.
 
 Living protocol: [experimental_protocol.md](experimental_protocol.md). Executed units: [P004 units](../../training/p004_units.md). Protocol numbers are independent of release numbers ([lifecycle](../LIFECYCLE.md)); P004 does not imply a release.
 
