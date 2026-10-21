@@ -237,7 +237,7 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
     att = {"cue": {tick: [[] for _ in range(heads)] for tick in ("cue", "blank", "decision")}, "agent": {tick: [] for tick in ("cue", "decision")},
            "block": {tick: [] for tick in ("cue", "decision")}, "effective": {tick: [[] for _ in range(heads)] for tick in ("cue", "blank", "decision")}}
     feature_rows, agent_rows, block_rows, group_rows, fused_rows = [], [], [], [], []
-    cue_tick_tokens, cue_tick_pooled, cue_tick_fused, render_panels = {}, {}, {}, {}
+    cue_tick_tokens, cue_tick_pooled, cue_tick_fused, render_panels, cue_tick_panel_mean = {}, {}, {}, {}, {}
     ticks = {"cue": 0, "blank": blank_tick, "decision": decision_tick}
     for episode_id, arrays in episodes.items():
         rgb, proprio, actions, meta = arrays["rgb"], arrays["proprio"], arrays["actions"], arrays["meta"]
@@ -272,6 +272,7 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
             if fused is not None:
                 fused_rows.append(fused[tick].numpy())
         cue_tick_tokens[episode_id] = tokens[0, 0][cue_mask].float().numpy().reshape(-1); cue_tick_pooled[episode_id] = pooled[0].numpy()
+        cue_tick_panel_mean[episode_id] = tokens[0, 0][cue_mask].float().mean(dim=0).numpy()  # the input of a region-mean reserved channel
         if fused is not None:
             cue_tick_fused[episode_id] = fused[0].numpy()
         rendered, true = render_next_panel(model, config, rgb, proprio, actions, region, ticks=render_ticks)
@@ -286,11 +287,12 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
         readings["attention"][f"cue_mass_max_{name}"] = max(m for m in masses if m is not None) if any(m is not None for m in masses) else None
         readings["attention"][f"cue_mass_mean_{name}"] = float(np.mean([m for m in masses if m is not None])) if any(m is not None for m in masses) else None
     token_sep, pooled_sep, fused_sep, ratios, error_ratio = [], [], [], [], []
-    reserved = int(getattr(mc, "pool_reserved_width", 0) or 0); shared_sep, reserved_sep = [], []
+    reserved = int(getattr(mc, "pool_reserved_width", 0) or 0); shared_sep, reserved_sep, panel_mean_sep = [], [], []
     for side0, side1 in pairs:
         if side0 not in cue_tick_tokens or side1 not in cue_tick_tokens:
             continue
         token_sep.append(relative_separation(cue_tick_tokens[side0], cue_tick_tokens[side1]))
+        panel_mean_sep.append(relative_separation(cue_tick_panel_mean[side0], cue_tick_panel_mean[side1]))
         pooled_sep.append(relative_separation(cue_tick_pooled[side0], cue_tick_pooled[side1]))
         if reserved:  # the pooled feature's shared slice (the learned-query pool) and its reserved slice (the region channel)
             shared_sep.append(relative_separation(cue_tick_pooled[side0][:-reserved], cue_tick_pooled[side1][:-reserved]))
@@ -304,7 +306,7 @@ def read_model(model, config, episodes, pairs, *, region, blank_tick, decision_t
             floor = float(((t0[0] - t1[0]) ** 2).mean()) / 4.0
             error = 0.5 * (float(((r0[0] - t0[0]) ** 2).mean()) + float(((r1[0] - t1[0]) ** 2).mean()))
             error_ratio.append(error / floor if floor > 0 else None)
-    readings["cue_tick"] = {"panel_token_pair_separation": summarize(token_sep), "pooled_pair_separation": summarize(pooled_sep), "fused_pair_separation": summarize(fused_sep)}
+    readings["cue_tick"] = {"panel_token_pair_separation": summarize(token_sep), "panel_mean_pair_separation": summarize(panel_mean_sep), "pooled_pair_separation": summarize(pooled_sep), "fused_pair_separation": summarize(fused_sep)}
     if reserved:
         readings["cue_tick"]["shared_slice_pair_separation"] = summarize(shared_sep); readings["cue_tick"]["reserved_slice_pair_separation"] = summarize(reserved_sep)
         readings["cue_tick"]["reserved_width"] = reserved

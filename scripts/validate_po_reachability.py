@@ -63,7 +63,8 @@ def run(args):
                           ("stable-worldmodel", "gymnasium", "pygame", "pymunk", "numpy", "opencv-python")},
               "config": {"family_root": args.family_root, "cue_root": args.cue_root,
                          "decision_tick": args.decision_tick, "ticks_per_waypoint": args.ticks_per_waypoint,
-                         "centers": centers, "envelope": envelope, "cue_code": args.cue_code, "conditions": list(args.conditions)},
+                         "centers": centers, "envelope": envelope, "cue_code": args.cue_code, "conditions": list(args.conditions),
+                         **({"advance_tolerance": args.advance_tolerance} if args.advance_tolerance is not None else {})},
               "tolerate_family_failures": bool(args.tolerate_family_failures)}
     adapter = None
     try:
@@ -82,7 +83,7 @@ def run(args):
                 report["families"].append(attempt)
                 try:
                     family = discover_targets(adapter, candidate_recipe(block_x=x, block_y=y,
-                        ticks_per_waypoint=ticks, envelope=envelope), seed=plan.family_seed,
+                        ticks_per_waypoint=ticks, envelope=envelope, advance_tolerance=args.advance_tolerance), seed=plan.family_seed,
                         identity_prefix=f"construct-family{index}", progress=attempt["construction"])
                 except (ValueError, RuntimeError) as exc:
                     # A registered failure tolerance records the failed family and continues;
@@ -116,7 +117,7 @@ def run(args):
                 plan = make_pair_plan(pair_index=index, family_root=args.family_root,
                                       cue_root=args.cue_root, contract=POAuditContract())
                 validate_constructed_family(family, expected_recipe=candidate_recipe(block_x=x,
-                    block_y=y, ticks_per_waypoint=ticks, envelope=envelope), expected_seed=plan.family_seed)
+                    block_y=y, ticks_per_waypoint=ticks, envelope=envelope, advance_tolerance=args.advance_tolerance), expected_seed=plan.family_seed)
                 current = {"family_index": index, "target_sha256": family["target_sha256"],
                            "conditions": [], "status": "running"}
                 report["families"].append(current)
@@ -181,6 +182,7 @@ def main():
     parser.add_argument("--cue-root", type=int, default=907)
     parser.add_argument("--decision-tick", type=int, default=18)
     parser.add_argument("--ticks-per-waypoint", type=int, default=24)
+    parser.add_argument("--advance-tolerance", type=float, default=None, help="task amendment A4: advance to the next waypoint once the agent is within this distance (native units); the dwell becomes a cap")
     parser.add_argument("--cue-code", choices=CUE_CODES, default="target_render", help="registered cue assets: the target render or the family-invariant index symbol")
     parser.add_argument("--conditions", nargs="+", choices=sorted(CONDITION_WINDOWS), default=["retained", "conflict"], help="cue conditions validated per family (part of the report identity)")
     args = parser.parse_args()

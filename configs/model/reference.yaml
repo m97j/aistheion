@@ -25,3 +25,8 @@ cue_register_standardize: false
 cue_register_momentum: 0.1
 # Run the learned-query pool, the standardizations and the register addition in fp32 under autocast (the matrix setting; off = the earlier numerics).
 fp32_pool_path: false
+# P004: reserve pool_reserved_width pooled dimensions for the patch tokens of pool_reserved_region [y0, y1, x0, x1]
+# (the cue panel); form mean = the projected mean of the region's tokens, flatten = their concatenation projected. 0 = off.
+pool_reserved_width: 0
+pool_reserved_region: []
+pool_reserved_form: mean

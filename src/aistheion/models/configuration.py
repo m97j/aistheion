@@ -61,6 +61,9 @@ class ModelConfig:
     # writes them; the learned-query pool keeps the remaining dimensions. 0 = the single shared pool.
     pool_reserved_width: int = 0
     pool_reserved_region: tuple = ()
+    # "mean": the projected mean of the region's tokens; "flatten": the projection of the region's tokens concatenated in
+    # patch order (the symbol's position inside the region survives).
+    pool_reserved_form: str = "mean"
 
     def __post_init__(self):
         if self.policy_head not in {"deterministic", "discretized"}:
@@ -172,6 +175,8 @@ class ModelConfig:
                 raise ValueError("pool_reserved_region must lie inside the configured image")
         elif region:
             raise ValueError("pool_reserved_region needs pool_reserved_width")
+        if self.pool_reserved_form not in {"mean", "flatten"}:
+            raise ValueError("pool_reserved_form must be mean/flatten")
         if type(self.cue_classes) is not int or self.cue_classes < 2:
             raise ValueError("cue_classes must be an integer >= 2")
         if self.vision_standardization not in {"none", "initial", "running"}:

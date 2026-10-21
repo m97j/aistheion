@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-21",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U4-K4-pilot",
+  "scope": "scratch_bc_pilot_three_seeds_two_corpora_developer_readings_no_final_access",
+  "registration": {
+    "umbrella": {
+      "id": "po-cue-index-symbol-dense-corpus-v1",
+      "sha256": "0fdbedcf0a46d676f0f51ff4500ab357b15f14428a354da05a836aa2679a1a9a",
+      "key": "GPU, decided after K1 to K3: scratch hybrid behavior cloning (the P002 C0 model overrides: attention_window 6, cue register standardized, temporal hybrid; discretized head; running standardization; lr 1e-3) for 4,000 updates at batch 8 on each corpus (T116 and dense), seeds 1214 to 1216, each policy read on its own developer set with the registered evaluator (full intervention, conflict and retained); key: required-target-1 conflict route completion, dense minus T116 per seed, the P002 rule (mean beyond 15 points with two-thirds sign agreement -> helps / hurts; within otherwise); about 12 compute units",
+      "next_rule": "K1 fails -> the tolerance is revised (a v2 registration) before any collection is used; K2 or K3 fails -> the corpus is not admitted and the failure is recorded; K1 to K3 pass -> the pilot (K4) is called for; K4 helps -> the dense corpus becomes the teacher of record for the next protocol stage and the P003 / P004 pretraining question is re-posed on it; K4 within or hurts -> the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus"
+    },
+    "pilot": {
+      "id": "public-p004u4pilot-pilot3-v1",
+      "sha256": "a22a784f88a745f91706cd1c21f7ee499d7d6c0e1e5537a7be3df50d1c6347f6",
+      "registered_utc": "2026-10-20T23:27:55Z",
+      "declared_before_outcomes": true,
+      "session": "aistheion-g4-p004u4pilot-pilot3-20261020",
+      "corpora": {
+        "A3": {
+          "dir": "po_cue_index_symbol_20260930_v1",
+          "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+          "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a",
+          "local": "work/data/po_cue_index_symbol_20260930_v1"
+        },
+        "A4": {
+          "dir": "po_cue_index_symbol_dense_20261020_v1",
+          "manifest_sha256": "2f1f79c870a5fc6b6a573650f66ba09d6d55a3adbe6ec206c16738c33edffc00",
+          "family_manifest_file_sha256": "293467e18c59b16f49d82af00b08e567dc256e427528cabbfef894a1e3c8d332",
+          "local": "work/data/po_cue_index_symbol_dense_20261020_v1"
+        }
+      },
+      "model_overrides": [
+        "model.attention_window=6",
+        "model.cue_register=true",
+        "model.cue_register_standardize=true",
+        "model.temporal=hybrid"
+      ],
+      "updates": 4000,
+      "seeds": [
+        1214,
+        1215,
+        1216
+      ]
+    }
+  },
+  "readings": {
+    "keys": {
+      "K4_scratch_pilot_decision": "within",
+      "required1_conflict_route_completion": {
+        "A3": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0
+        },
+        "A4": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0
+        }
+      },
+      "deltas_dense_minus_A3": {
+        "1214": 0.0,
+        "1215": 0.0,
+        "1216": 0.0
+      },
+      "mean_delta": 0.0,
+      "sign_agreement": "0 of 3",
+      "overall_conflict_route_completion": {
+        "A3": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0
+        },
+        "A4": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0
+        }
+      },
+      "overall_conflict_S": {
+        "A3": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0
+        },
+        "A4": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0
+        }
+      },
+      "choice_given_contact_conflict": {
+        "A3": {
+          "1214": null,
+          "1215": null,
+          "1216": null
+        },
+        "A4": {
+          "1214": null,
+          "1215": null,
+          "1216": null
+        }
+      },
+      "required0_conflict_route_completion": {
+        "A3": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0
+        },
+        "A4": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0
+        }
+      },
+      "next_rule_reading": "K4 within: the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus"
+    },
+    "substance": {
+      "reading": "unread_floor",
+      "note": "every policy of the six scores 0 on both corpora (route completion 0, no contacts, choice-given-contact undefined; dev behavior-cloning loss 0.7 to 2.1 against a train loss of 0.001 to 0.03): the P002 C0 scratch recipe (hybrid temporal, attention window 6, standardized register) at 4,000 updates and batch 8 does not produce a competent policy on either corpus, so the key's 'within' carries no information about the teacher; the A3 policies never move the block (stall 1.0 of the conflict deadline episodes on seed 1214), the dense-corpus policies move it without arriving (wandering 0.54, misrouted 0.25) and have the better first command (cosine 0.80 / 0.58 / 0.50 against 0.66 / -0.36 / -0.50) and the lower dev loss (1.16 / 1.38 / 0.72 against 1.85 / 1.23 / 2.09)",
+      "cause": "a design error of K4 v1: the T117 adapter selection reached a 0.81 first-choice rate in 1,000 updates with the po_developer base (default temporal, no attention window) plus the running standardization and the standardized cue register; the hybrid scratch recipe needed 16,000 updates plus three cycles on the four-times corpus in P002 to complete routes",
+      "consequence": "K4 is re-registered (umbrella registration_v2) with the T117 recipe at 1,000 updates on both corpora; the v1 outcome stays on the record as read"
+    },
+    "runs": {
+      "A3_s1214": {
+        "seed": 1214,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 0.6563,
+          "pair_ratio": 0.0037,
+          "alignment": -0.0001
+        },
+        "ledger_end": {
+          "step": 4000,
+          "total": 0.0289,
+          "dev_total": 1.8465
+        },
+        "train_seconds": 1814.3,
+        "mean_step_seconds": 0.4250835915842811
+      },
+      "A4_s1214": {
+        "seed": 1214,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 0.7981,
+          "pair_ratio": 0.0156,
+          "alignment": 0.9696
+        },
+        "ledger_end": {
+          "step": 4000,
+          "total": 0.0007,
+          "dev_total": 1.158
+        },
+        "train_seconds": 1322.9,
+        "mean_step_seconds": 0.3143149057767428
+      },
+      "A3_s1215": {
+        "seed": 1215,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": -0.3608,
+          "pair_ratio": 0.0089,
+          "alignment": 0.0625
+        },
+        "ledger_end": {
+          "step": 4000,
+          "total": 0.0266,
+          "dev_total": 1.2335
+        },
+        "train_seconds": 1798.2,
+        "mean_step_seconds": 0.4240789362780031
+      },
+      "A4_s1215": {
+        "seed": 1215,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 0.5808,
+          "pair_ratio": 0.0026,
+          "alignment": -0.1783
+        },
+        "ledger_end": {
+          "step": 4000,
+          "total": 0.0018,
+          "dev_total": 1.3763
+        },
+        "train_seconds": 1308.6,
+        "mean_step_seconds": 0.31085938861518725
+      },
+      "A3_s1216": {
+        "seed": 1216,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": -0.5001,
+          "pair_ratio": 0.002,
+          "alignment": -0.0
+        },
+        "ledger_end": {
+          "step": 4000,
+          "total": 0.0331,
+          "dev_total": 2.0879
+        },
+        "train_seconds": 1776.3,
+        "mean_step_seconds": 0.4185753273374935
+      },
+      "A4_s1216": {
+        "seed": 1216,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 0.4998,
+          "pair_ratio": 0.0003,
+          "alignment": -0.6058
+        },
+        "ledger_end": {
+          "step": 4000,
+          "total": 0.0005,
+          "dev_total": 0.7234
+        },
+        "train_seconds": 1305.8,
+        "mean_step_seconds": 0.30997493941367354
+      }
+    },
+    "reports": {
+      "A3_s1214": "b143cc4891557ee11df895edfb4742120291c6f3259c2ce68d4218dce15a65e2",
+      "A4_s1214": "a6699e65d345c6918190f60eabe25117f3cac27c82a0b25ad0c3b745208601f3",
+      "A3_s1215": "b4a5299495e26b2ec339dac13964e8c7f006acc7b61d28df2c348a34929e61d8",
+      "A4_s1215": "06be32530db341ff6e415bf0a13c686c8ca02501825cb9fd0f5f5e72f408a422",
+      "A3_s1216": "4af6d4a4071d15e248d336d3e83602f72050883af37508a87d0c69386b291c64",
+      "A4_s1216": "ba4c7cfaaeaacac2a333cfcfed098fe43f6ff70c7888bc26577feb526f1cd870"
+    },
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "unique_total_parameters": 13016694
+  },
+  "reading_of_record": "K4 within: required-target-1 conflict route completion, dense minus A3 per seed = 0.0 / 0.0 / 0.0 (mean 0.0, sign agreement 0 of 3); A3 0.0 / 0.0 / 0.0, dense 0.0 / 0.0 / 0.0; overall conflict route completion A3 0.0 / 0.0 / 0.0, dense 0.0 / 0.0 / 0.0. K4 within: the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus. In substance: unread_floor: every policy of the six scores 0 on both corpora (route completion 0, no contacts, choice-given-contact undefined; dev behavior-cloning loss 0.7 to 2.1 against a train loss of 0.001 to 0.03): the P002 C0 scratch recipe (hybrid temporal, attention window 6, standardized register) at 4,000 updates and batch 8 does not produce a competent policy on either corpus, so the key's 'within' carries no information about the teacher; the A3 policies never move the block (stall 1.0 of the conflict deadline episodes on seed 1214), the dense-corpus policies move it without arriving (wandering 0.54, misrouted 0.25) and have the better first command (cosine 0.80 / 0.58 / 0.50 against 0.66 / -0.36 / -0.50) and the lower dev loss (1.16 / 1.38 / 0.72 against 1.85 / 1.23 / 2.09). Cause: a design error of K4 v1: the T117 adapter selection reached a 0.81 first-choice rate in 1,000 updates with the po_developer base (default temporal, no attention window) plus the running standardization and the standardized cue register; the hybrid scratch recipe needed 16,000 updates plus three cycles on the four-times corpus in P002 to complete routes. K4 is re-registered (umbrella registration_v2) with the T117 recipe at 1,000 updates on both corpora; the v1 outcome stays on the record as read.",
+  "reference_results": [
+    "p004_u4_dense_corpus_20261020.json",
+    "p004_u3_teacher_terminal_20261020.json",
+    "p002_confirmatory_matrix_20261010.json"
+  ]
+}

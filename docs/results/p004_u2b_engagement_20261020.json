@@ -1,0 +1,1004 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-20",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U2b-engagement-and-near-miss",
+  "scope": "cpu_reading_of_collected_developer_records_no_final_access",
+  "registration": {
+    "id": "aistheion-p004-u2b-engagement-and-near-miss-v1",
+    "sha256": "63c01fe7d1656d04c2aa25b1f412e067e2e6f33605e8d56847ddbc1dd08b2032",
+    "registered_utc": "2026-10-20T12:35:56Z",
+    "declared_before_outcomes": true,
+    "approval": "2026-10-20: U2b approved to proceed from its registration (after the U2 reading)",
+    "follows": {
+      "registration": "registration_v1.json",
+      "sha256": "72dc54ea243d8375b09fa55c79170de51a8963493ab4b27b859ae0f755215518",
+      "record": "docs/results/p004_u2_route_execution_20261020.json",
+      "reading": "the pretrained policies' deadline episodes are a late engagement (median 61 to 75 free actions before the block moves; successes at tick 2) followed by a terminal near miss that plateaus from tick 100; U2 measured the block's distance only, while the scorer's success needs the joint agent-plus-block distance below 20 native units and the block angle within twenty degrees"
+    }
+  },
+  "question": "Why does the pretrained policy engage the block late on seed 1215 (hedged commands, or motion that does not approach the block), and which component of the scorer's success condition (block angle, agent position, block position) blocks the near-miss episodes; are these shared with B and scratch on the same seeds and with R on seed 1214?",
+  "design": {
+    "kind": "cpu_reading_of_collected_records",
+    "placement": "local CPU; no session; no compute units",
+    "arms": [
+      "R (U1 pilot, flatten form, selected checkpoint R_bc)",
+      "B (P003 confirmatory, selected checkpoint B_bc)",
+      "scratch (P002 confirmatory C0, selected checkpoint C0_bc)"
+    ],
+    "seeds": [
+      1214,
+      1215,
+      1216
+    ],
+    "treatment_primary": "conflict",
+    "treatment_secondary": "retained",
+    "intervention": "full",
+    "inputs": {
+      "R_s1214": {
+        "arm": "R",
+        "seed": 1214,
+        "path": "work/evidence/p004_u1_reserved_pool/readings/s1214/eval_R_bc.json",
+        "sha256": "6eed92b923c2320aeab6b8f4fc538bf33b690e8f2de08b18d5381f02abb5e3db",
+        "bytes": 58436988
+      },
+      "R_s1215": {
+        "arm": "R",
+        "seed": 1215,
+        "path": "work/evidence/p004_u1_reserved_pool/readings/s1215/eval_R_bc.json",
+        "sha256": "90fe9612ffbed0a5ad944fe98520d6363d8a7e4bb2ec906acc1fcaccdbc73464",
+        "bytes": 85198192
+      },
+      "R_s1216": {
+        "arm": "R",
+        "seed": 1216,
+        "path": "work/evidence/p004_u1_reserved_pool/readings/s1216/eval_R_bc.json",
+        "sha256": "ad7e253f3f0ee0394031ee944a2bb09ba5f62772371c2373da8ceaa8aeb87a46",
+        "bytes": 70192110
+      },
+      "B_s1214": {
+        "arm": "B",
+        "seed": 1214,
+        "path": "work/evidence/p003_u4_confirmatory/readings/s1214/eval_B_bc.json",
+        "sha256": "2c73a8aec94000fdb8bb47d48ddd474f406c87b4c1146ff01af2c8769487769e",
+        "bytes": 77253620
+      },
+      "B_s1215": {
+        "arm": "B",
+        "seed": 1215,
+        "path": "work/evidence/p003_u4_confirmatory/readings/s1215/eval_B_bc.json",
+        "sha256": "340a3c032c4c2337e14448c2da124a0d218146f2de1e97f8d59d5dabbd62f1c1",
+        "bytes": 81197264
+      },
+      "B_s1216": {
+        "arm": "B",
+        "seed": 1216,
+        "path": "work/evidence/p003_u4_confirmatory/readings/s1216/eval_B_bc.json",
+        "sha256": "e16fdaf7a24e5b3df81dbde119e6cb360204ee9be419af499d246f9202b9b79d",
+        "bytes": 73697906
+      },
+      "scratch_s1214": {
+        "arm": "scratch",
+        "seed": 1214,
+        "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1214/eval_C0_bc.json.gz",
+        "sha256": "99026c58ae76e702dbe5e928a57385cc7c37b1f497c826aed286fd50273a6a32",
+        "bytes": 3608649
+      },
+      "scratch_s1215": {
+        "arm": "scratch",
+        "seed": 1215,
+        "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1215/eval_C0_bc.json.gz",
+        "sha256": "9474bf8a57e4556b8da923f64e503dbb3edba6d1922ca668fe468274aa155bc8",
+        "bytes": 4574679
+      },
+      "scratch_s1216": {
+        "arm": "scratch",
+        "seed": 1216,
+        "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1216/eval_C0_bc.json.gz",
+        "sha256": "b42a9c532dac2d1c2607253273a5f3d0a3d5fad0caaf9f933a385c6354c47ab0",
+        "bytes": 4759563
+      }
+    },
+    "instrument": {
+      "script": "scripts/diagnose_engagement_phase.py",
+      "sha256": "2f91a1a56ce089d27b0feb4027e0fac6b960660d0ef06352284c64a89748a57a",
+      "tests": "tests/test_diagnose_engagement_phase.py",
+      "thresholds": {
+        "motion_units": 1.0,
+        "early_window": 20,
+        "terminal_window": 100,
+        "joint_radius": 20.0,
+        "angle_tolerance_deg": 20.0
+      },
+      "groups": "per arm and seed: success_early, success_late, deadline_early, deadline_late (late = first block motion after free action 20)",
+      "engagement_quantities": "median applied-command norm over the first ten free actions and over the pre-engagement window; agent-to-block distance at the start, before the first motion and its minimum; approach rate (units per free action); agent path before engagement",
+      "terminal_quantities": "for deadline episodes whose block moved: at the end and at the best joint distance over the last 100 free actions, the joint agent-plus-block distance, its agent and block components and the wrapped angle error; the blocking component (angle when inside the joint radius; otherwise agent, block or both by the larger component against 20 / sqrt 2); whether the joint radius or both conditions were ever met in the window"
+    }
+  },
+  "decision_keys": {
+    "K1_engagement_cause_R1215": "on R-1215 conflict deadline_late against R-1215 success_early: hedged if the pre-engagement command norm is below 0.5 x the successes' first-ten norm; misdirected if the norm ratio is at or above 0.5 and the approach rate is at or below 0 (the agent does not close on the block before the motion); both if both hold; slow_approach if the norm ratio is at or above 0.5 and the approach rate is positive",
+    "K2_engagement_contrast": "shared if R-1214's and scratch-1216's deadline_late groups read the same category as R-1215's (B-1215 too); differs otherwise, naming the arms that differ",
+    "K3_near_miss_component_R1215": "the dominant blocking component at the end among R-1215's conflict deadline episodes with block motion: dominant at a share of 0.5; mixed below 0.4; with the ever-inside-joint count as the qualifier (a near miss that was inside the joint radius at some tick in the last 100 and still failed is an angle or a hold failure)",
+    "K4_near_miss_contrast": "shared if B-1215 and scratch-1216 read the same dominant component; differs otherwise",
+    "next_rule": "K1 hedged -> a command-scale reading against the teacher's free-phase norms and a teacher-quality / command-scale unit (P002 hand-over candidate 3); K1 misdirected -> the agent's positional readout (proprio / belief) is the locus: a position-readout probe on the belief path before any training; K1 slow_approach -> per-family geometry; K3 angle -> the terminal behaviour of the teacher (orientation) is the locus: a teacher terminal-precision unit; K3 agent -> the policy stops short of the agent's required position: the same teacher terminal unit with the agent placement; K3 block -> pushing precision; if K2 and K4 both read shared, the failure is a property of the task's teacher, not of pretraining, and the next unit is on the teacher"
+  },
+  "thresholds": {
+    "norm_ratio_hedged": 0.5,
+    "approach_rate_misdirected": 0.0,
+    "dominant_share": 0.5,
+    "mode_floor": 0.4
+  },
+  "boundaries": [
+    "developer records only; no final access; no new rollouts; no training",
+    "three seeds: a diagnostic reading, not a confirmatory one",
+    "the thresholds are conventions fixed before the reading; the success geometry (20 units, twenty degrees) is the scorer's",
+    "the records were produced under the arms' own registrations; this unit reads them without changing them"
+  ],
+  "readings": {
+    "keys": {
+      "K1_engagement_cause_R1215": "hedged",
+      "K1_rows": {
+        "R_s1215": {
+          "category": "hedged",
+          "norm_ratio": 0.327,
+          "approach_rate": 2.221,
+          "n_late": 48,
+          "late_first_motion": 67.0,
+          "late_norm_first10": 0.5,
+          "late_norm_pre": 0.081,
+          "ref_norm_first10": 0.248
+        },
+        "R_s1214": {
+          "category": "hedged",
+          "norm_ratio": 0.4,
+          "approach_rate": 2.339,
+          "n_late": 9,
+          "late_first_motion": 62,
+          "late_norm_first10": 0.499,
+          "late_norm_pre": 0.1,
+          "ref_norm_first10": 0.25
+        },
+        "B_s1215": {
+          "category": "hedged",
+          "norm_ratio": 0.348,
+          "approach_rate": 2.135,
+          "n_late": 46,
+          "late_first_motion": 69.0,
+          "late_norm_first10": 0.5,
+          "late_norm_pre": 0.087,
+          "ref_norm_first10": 0.25
+        },
+        "scratch_s1216": {
+          "category": "hedged",
+          "norm_ratio": 0.4,
+          "approach_rate": 2.484,
+          "n_late": 31,
+          "late_first_motion": 61,
+          "late_norm_first10": 0.5,
+          "late_norm_pre": 0.1,
+          "ref_norm_first10": 0.25
+        },
+        "B_s1214": {
+          "category": "hedged",
+          "norm_ratio": 0.4,
+          "approach_rate": 2.242,
+          "n_late": 43,
+          "late_first_motion": 64,
+          "late_norm_first10": 0.5,
+          "late_norm_pre": 0.1,
+          "ref_norm_first10": 0.25
+        },
+        "B_s1216": {
+          "category": "hedged",
+          "norm_ratio": 0.325,
+          "approach_rate": 1.963,
+          "n_late": 29,
+          "late_first_motion": 75,
+          "late_norm_first10": 0.498,
+          "late_norm_pre": 0.081,
+          "ref_norm_first10": 0.249
+        },
+        "R_s1216": {
+          "category": "hedged",
+          "norm_ratio": 0.4,
+          "approach_rate": 2.45,
+          "n_late": 19,
+          "late_first_motion": 61,
+          "late_norm_first10": 0.5,
+          "late_norm_pre": 0.1,
+          "ref_norm_first10": 0.25
+        },
+        "scratch_s1215": {
+          "category": "both",
+          "norm_ratio": 0.0,
+          "approach_rate": -0.765,
+          "n_late": 15,
+          "late_first_motion": 52,
+          "late_norm_first10": 0.5,
+          "late_norm_pre": 0.0,
+          "ref_norm_first10": 0.25
+        },
+        "scratch_s1214": {
+          "category": "unread",
+          "n_late": 0
+        }
+      },
+      "K2_engagement_contrast": "shared",
+      "K2_rows": {
+        "R_1215": "hedged",
+        "R_s1214": "hedged",
+        "B_s1215": "hedged",
+        "scratch_s1216": "hedged",
+        "differs": []
+      },
+      "K3_near_miss_component_R1215": "agent_and_block",
+      "K3_rows": {
+        "R_s1215": {
+          "component": "agent_and_block",
+          "share": 0.6949,
+          "n": 59,
+          "ever_inside_joint": 0,
+          "ever_inside_both": 0,
+          "end_median": {
+            "joint": 206.37,
+            "agent": 206.37,
+            "block": 22.32,
+            "angle_deg": 6.3
+          },
+          "command_norm_window": 0.093,
+          "shares": {
+            "angle": 0.0,
+            "agent": 0.3051,
+            "block": 0.0,
+            "agent_and_block": 0.6949,
+            "inside": 0.0
+          }
+        },
+        "B_s1215": {
+          "component": "agent_and_block",
+          "share": 0.5,
+          "n": 46,
+          "ever_inside_joint": 0,
+          "ever_inside_both": 0,
+          "end_median": {
+            "joint": 154.145,
+            "agent": 137.71,
+            "block": 14.755,
+            "angle_deg": 5.15
+          },
+          "command_norm_window": 0.017,
+          "shares": {
+            "angle": 0.0,
+            "agent": 0.4783,
+            "block": 0.0217,
+            "agent_and_block": 0.5,
+            "inside": 0.0
+          }
+        },
+        "scratch_s1216": {
+          "component": "agent",
+          "share": 1.0,
+          "n": 21,
+          "ever_inside_joint": 0,
+          "ever_inside_both": 0,
+          "end_median": {
+            "joint": 141.93,
+            "agent": 141.62,
+            "block": 6.98,
+            "angle_deg": 0.1
+          },
+          "command_norm_window": 0.052,
+          "shares": {
+            "angle": 0.0,
+            "agent": 1.0,
+            "block": 0.0,
+            "agent_and_block": 0.0,
+            "inside": 0.0
+          }
+        },
+        "R_s1214": {
+          "component": "agent",
+          "share": 0.5556,
+          "n": 9,
+          "ever_inside_joint": 0,
+          "ever_inside_both": 0,
+          "end_median": {
+            "joint": 283.44,
+            "agent": 283.09,
+            "block": 13.87,
+            "angle_deg": 6.6
+          },
+          "command_norm_window": 0.033,
+          "shares": {
+            "angle": 0.0,
+            "agent": 0.5556,
+            "block": 0.0,
+            "agent_and_block": 0.4444,
+            "inside": 0.0
+          }
+        },
+        "B_s1214": {
+          "component": "agent_and_block",
+          "share": 1.0,
+          "n": 43,
+          "ever_inside_joint": 1,
+          "ever_inside_both": 0,
+          "end_median": {
+            "joint": 415.29,
+            "agent": 414.01,
+            "block": 32.05,
+            "angle_deg": 13.2
+          },
+          "command_norm_window": 0.214,
+          "shares": {
+            "angle": 0.0,
+            "agent": 0.0,
+            "block": 0.0,
+            "agent_and_block": 1.0,
+            "inside": 0.0
+          }
+        },
+        "B_s1216": {
+          "component": "agent",
+          "share": 0.5172,
+          "n": 29,
+          "ever_inside_joint": 0,
+          "ever_inside_both": 0,
+          "end_median": {
+            "joint": 28.73,
+            "agent": 24.87,
+            "block": 13.89,
+            "angle_deg": 11.3
+          },
+          "command_norm_window": 0.001,
+          "shares": {
+            "angle": 0.0,
+            "agent": 0.5172,
+            "block": 0.069,
+            "agent_and_block": 0.4138,
+            "inside": 0.0
+          }
+        },
+        "R_s1216": {
+          "component": "agent_and_block",
+          "share": 0.75,
+          "n": 24,
+          "ever_inside_joint": 0,
+          "ever_inside_both": 0,
+          "end_median": {
+            "joint": 340.985,
+            "agent": 339.575,
+            "block": 22.29,
+            "angle_deg": 7.05
+          },
+          "command_norm_window": 0.1,
+          "shares": {
+            "angle": 0.0,
+            "agent": 0.25,
+            "block": 0.0,
+            "agent_and_block": 0.75,
+            "inside": 0.0
+          }
+        },
+        "scratch_s1215": {
+          "component": "agent_and_block",
+          "share": 0.8,
+          "n": 5,
+          "ever_inside_joint": 0,
+          "ever_inside_both": 0,
+          "end_median": {
+            "joint": 183.15,
+            "agent": 144.39,
+            "block": 107.8,
+            "angle_deg": 19.6
+          },
+          "command_norm_window": 0.0,
+          "shares": {
+            "angle": 0.0,
+            "agent": 0.2,
+            "block": 0.0,
+            "agent_and_block": 0.8,
+            "inside": 0.0
+          }
+        }
+      },
+      "K4_near_miss_contrast": "differs",
+      "K4_rows": {
+        "R_1215": "agent_and_block",
+        "B_1215": "agent_and_block",
+        "scratch_1216": "agent",
+        "differs": [
+          "scratch_s1216"
+        ]
+      },
+      "next_rule_reading": "K1 hedged: a command-scale reading against the teacher's free-phase norms and a teacher-quality / command-scale unit (P002 hand-over candidate 3) | K3 agent and block: the policy stops short of both: the teacher terminal unit (placement and parking)"
+    },
+    "per_arm_seed_treatment": {
+      "R_s1214_conflict": {
+        "success": 87,
+        "deadline": 9,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 39,
+        "late_deadline": 9,
+        "late_first_motion": 62,
+        "late_norm_first10": 0.499,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 538.32,
+        "terminal": {
+          "deadline_with_motion": 9,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.5556,
+            "block": 0.0,
+            "agent_and_block": 0.4444,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 283.44,
+            "agent": 283.09,
+            "block": 13.87,
+            "angle_deg": 6.6
+          },
+          "command_norm_window": 0.033
+        }
+      },
+      "R_s1214_retained": {
+        "success": 83,
+        "deadline": 13,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 35,
+        "late_deadline": 13,
+        "late_first_motion": 62,
+        "late_norm_first10": 0.499,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 534.55,
+        "terminal": {
+          "deadline_with_motion": 13,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 1.0,
+            "block": 0.0,
+            "agent_and_block": 0.0,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 279.55,
+            "agent": 279.54,
+            "block": 4.91,
+            "angle_deg": 3.6
+          },
+          "command_norm_window": 0.022
+        }
+      },
+      "R_s1215_conflict": {
+        "success": 37,
+        "deadline": 59,
+        "early_success": 37,
+        "early_deadline": 11,
+        "late_success": 0,
+        "late_deadline": 48,
+        "late_first_motion": 67.0,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.081,
+        "late_agent_path_pre": 510.17,
+        "terminal": {
+          "deadline_with_motion": 59,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.3051,
+            "block": 0.0,
+            "agent_and_block": 0.6949,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent_and_block",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 206.37,
+            "agent": 206.37,
+            "block": 22.32,
+            "angle_deg": 6.3
+          },
+          "command_norm_window": 0.093
+        }
+      },
+      "R_s1215_retained": {
+        "success": 43,
+        "deadline": 53,
+        "early_success": 42,
+        "early_deadline": 6,
+        "late_success": 1,
+        "late_deadline": 47,
+        "late_first_motion": 66,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.084,
+        "late_agent_path_pre": 514.32,
+        "terminal": {
+          "deadline_with_motion": 53,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.3019,
+            "block": 0.0189,
+            "agent_and_block": 0.6792,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent_and_block",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 187.12,
+            "agent": 181.4,
+            "block": 21.87,
+            "angle_deg": 10.0
+          },
+          "command_norm_window": 0.045
+        }
+      },
+      "R_s1216_conflict": {
+        "success": 72,
+        "deadline": 24,
+        "early_success": 43,
+        "early_deadline": 5,
+        "late_success": 29,
+        "late_deadline": 19,
+        "late_first_motion": 61,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 502.28,
+        "terminal": {
+          "deadline_with_motion": 24,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.25,
+            "block": 0.0,
+            "agent_and_block": 0.75,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent_and_block",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 340.985,
+            "agent": 339.575,
+            "block": 22.29,
+            "angle_deg": 7.05
+          },
+          "command_norm_window": 0.1
+        }
+      },
+      "R_s1216_retained": {
+        "success": 64,
+        "deadline": 32,
+        "early_success": 45,
+        "early_deadline": 3,
+        "late_success": 19,
+        "late_deadline": 29,
+        "late_first_motion": 61,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 505.41,
+        "terminal": {
+          "deadline_with_motion": 32,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.0938,
+            "block": 0.0,
+            "agent_and_block": 0.9062,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent_and_block",
+          "ever_inside_joint_in_window": 1,
+          "end_median": {
+            "joint": 342.915,
+            "agent": 341.25,
+            "block": 21.675,
+            "angle_deg": 12.05
+          },
+          "command_norm_window": 0.099
+        }
+      },
+      "B_s1214_conflict": {
+        "success": 53,
+        "deadline": 43,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 5,
+        "late_deadline": 43,
+        "late_first_motion": 64,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 523.18,
+        "terminal": {
+          "deadline_with_motion": 43,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.0,
+            "block": 0.0,
+            "agent_and_block": 1.0,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent_and_block",
+          "ever_inside_joint_in_window": 1,
+          "end_median": {
+            "joint": 415.29,
+            "agent": 414.01,
+            "block": 32.05,
+            "angle_deg": 13.2
+          },
+          "command_norm_window": 0.214
+        }
+      },
+      "B_s1214_retained": {
+        "success": 52,
+        "deadline": 44,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 4,
+        "late_deadline": 44,
+        "late_first_motion": 65.0,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 524.3,
+        "terminal": {
+          "deadline_with_motion": 44,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.0,
+            "block": 0.0,
+            "agent_and_block": 1.0,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent_and_block",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 411.105,
+            "agent": 409.58,
+            "block": 36.055,
+            "angle_deg": 11.75
+          },
+          "command_norm_window": 0.205
+        }
+      },
+      "B_s1215_conflict": {
+        "success": 50,
+        "deadline": 46,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 2,
+        "late_deadline": 46,
+        "late_first_motion": 69.0,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.087,
+        "late_agent_path_pre": 521.775,
+        "terminal": {
+          "deadline_with_motion": 46,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.4783,
+            "block": 0.0217,
+            "agent_and_block": 0.5,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent_and_block",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 154.145,
+            "agent": 137.71,
+            "block": 14.755,
+            "angle_deg": 5.15
+          },
+          "command_norm_window": 0.017
+        }
+      },
+      "B_s1215_retained": {
+        "success": 46,
+        "deadline": 50,
+        "early_success": 46,
+        "early_deadline": 2,
+        "late_success": 0,
+        "late_deadline": 48,
+        "late_first_motion": 69.0,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.093,
+        "late_agent_path_pre": 527.75,
+        "terminal": {
+          "deadline_with_motion": 50,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.6,
+            "block": 0.0,
+            "agent_and_block": 0.4,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 114.59,
+            "agent": 113.12,
+            "block": 10.985,
+            "angle_deg": 6.25
+          },
+          "command_norm_window": 0.007
+        }
+      },
+      "B_s1216_conflict": {
+        "success": 67,
+        "deadline": 29,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 19,
+        "late_deadline": 29,
+        "late_first_motion": 75,
+        "late_norm_first10": 0.498,
+        "late_norm_pre": 0.081,
+        "late_agent_path_pre": 554.85,
+        "terminal": {
+          "deadline_with_motion": 29,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.5172,
+            "block": 0.069,
+            "agent_and_block": 0.4138,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 28.73,
+            "agent": 24.87,
+            "block": 13.89,
+            "angle_deg": 11.3
+          },
+          "command_norm_window": 0.001
+        }
+      },
+      "B_s1216_retained": {
+        "success": 62,
+        "deadline": 34,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 14,
+        "late_deadline": 34,
+        "late_first_motion": 73.0,
+        "late_norm_first10": 0.498,
+        "late_norm_pre": 0.085,
+        "late_agent_path_pre": 552.235,
+        "terminal": {
+          "deadline_with_motion": 34,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.5882,
+            "block": 0.0294,
+            "agent_and_block": 0.3824,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 31.32,
+            "agent": 27.48,
+            "block": 13.49,
+            "angle_deg": 9.1
+          },
+          "command_norm_window": 0.001
+        }
+      },
+      "scratch_s1214_conflict": {
+        "success": 96,
+        "deadline": 0,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 48,
+        "late_deadline": 0,
+        "late_first_motion": 62.0,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 526.525,
+        "terminal": {
+          "deadline_with_motion": 0,
+          "end_component_shares": {
+            "angle": null,
+            "agent": null,
+            "block": null,
+            "agent_and_block": null,
+            "inside": null
+          },
+          "dominant_end_component": null,
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": null,
+            "agent": null,
+            "block": null,
+            "angle_deg": null
+          },
+          "command_norm_window": null
+        }
+      },
+      "scratch_s1214_retained": {
+        "success": 96,
+        "deadline": 0,
+        "early_success": 48,
+        "early_deadline": 0,
+        "late_success": 48,
+        "late_deadline": 0,
+        "late_first_motion": 62.0,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 526.515,
+        "terminal": {
+          "deadline_with_motion": 0,
+          "end_component_shares": {
+            "angle": null,
+            "agent": null,
+            "block": null,
+            "agent_and_block": null,
+            "inside": null
+          },
+          "dominant_end_component": null,
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": null,
+            "agent": null,
+            "block": null,
+            "angle_deg": null
+          },
+          "command_norm_window": null
+        }
+      },
+      "scratch_s1215_conflict": {
+        "success": 79,
+        "deadline": 17,
+        "early_success": 46,
+        "early_deadline": 2,
+        "late_success": 33,
+        "late_deadline": 15,
+        "late_first_motion": 52,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.0,
+        "late_agent_path_pre": 1002.6,
+        "terminal": {
+          "deadline_with_motion": 5,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.2,
+            "block": 0.0,
+            "agent_and_block": 0.8,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent_and_block",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 183.15,
+            "agent": 144.39,
+            "block": 107.8,
+            "angle_deg": 19.6
+          },
+          "command_norm_window": 0.0
+        }
+      },
+      "scratch_s1215_retained": {
+        "success": 66,
+        "deadline": 30,
+        "early_success": 43,
+        "early_deadline": 5,
+        "late_success": 23,
+        "late_deadline": 25,
+        "late_first_motion": 77.5,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.0,
+        "late_agent_path_pre": 1037.7,
+        "terminal": {
+          "deadline_with_motion": 9,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.6667,
+            "block": 0.0,
+            "agent_and_block": 0.3333,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 186.95,
+            "agent": 177.8,
+            "block": 0.81,
+            "angle_deg": 0.0
+          },
+          "command_norm_window": 0.0
+        }
+      },
+      "scratch_s1216_conflict": {
+        "success": 61,
+        "deadline": 35,
+        "early_success": 44,
+        "early_deadline": 4,
+        "late_success": 17,
+        "late_deadline": 31,
+        "late_first_motion": 61,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 527.16,
+        "terminal": {
+          "deadline_with_motion": 21,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 1.0,
+            "block": 0.0,
+            "agent_and_block": 0.0,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 141.93,
+            "agent": 141.62,
+            "block": 6.98,
+            "angle_deg": 0.1
+          },
+          "command_norm_window": 0.052
+        }
+      },
+      "scratch_s1216_retained": {
+        "success": 55,
+        "deadline": 41,
+        "early_success": 45,
+        "early_deadline": 2,
+        "late_success": 10,
+        "late_deadline": 39,
+        "late_first_motion": 61,
+        "late_norm_first10": 0.5,
+        "late_norm_pre": 0.1,
+        "late_agent_path_pre": 1395.83,
+        "terminal": {
+          "deadline_with_motion": 19,
+          "end_component_shares": {
+            "angle": 0.0,
+            "agent": 0.7895,
+            "block": 0.0,
+            "agent_and_block": 0.2105,
+            "inside": 0.0
+          },
+          "dominant_end_component": "agent",
+          "ever_inside_joint_in_window": 0,
+          "end_median": {
+            "joint": 141.46,
+            "agent": 141.23,
+            "block": 6.33,
+            "angle_deg": 0.1
+          },
+          "command_norm_window": 0.051
+        }
+      }
+    },
+    "reports": {
+      "R_s1214_conflict.json": "8d20a2696fd01171dccf8a346dfec0631d1ac87da987651e4686a9da92149e02",
+      "R_s1214_retained.json": "520f04d9e8ac5a3cdd94494e559faee9d7d47572e56670f588357922708732be",
+      "R_s1215_conflict.json": "111cba1d9b755b1545ad04a4d5df98b18b18979e6b463fba015ef7419220ebe3",
+      "R_s1215_retained.json": "0ba9a9294f0ad53bf435f3690566cf5e9627cf64446385fc410f61b6e0d335d7",
+      "R_s1216_conflict.json": "6b2e3b5519370173c899ffa54225274a4f247f663bb50762bb84418e1c98dc6d",
+      "R_s1216_retained.json": "21229fba8edec19f90bde786187155ef87fafec9c0eeef3765b521c43324d5c2",
+      "B_s1214_conflict.json": "6d71c648c691bcde9deeb617e17a3b7923c1415511d78b7610f4918021bbcb6e",
+      "B_s1214_retained.json": "70c24653d1a2142daa5a9f1f53bcb1684b9b2d0ea02e4b21df5127bc96893b67",
+      "B_s1215_conflict.json": "5ecc86acff1f391366e0b5d09b06cbc965f6bcf94db60841ceaf17597dacafca",
+      "B_s1215_retained.json": "28cbda4809ba131050cb18e6cb8e9ba31d176cd3db1fd358f479cdde1dfbdbdd",
+      "B_s1216_conflict.json": "6c5e7980cfbba30d0e9964406b825c724e49f4ea406ea00722fd44eb34fd3b00",
+      "B_s1216_retained.json": "24e64fd60f684d21d7fe5a3f0b19b5422aed3f7ba0ec3ef530dcf0e927a7d72d",
+      "scratch_s1214_conflict.json": "4dfb8cddbbec28e7af0ee4624c03e33b712fa820b845e0f5fa86d4ec77b46a09",
+      "scratch_s1214_retained.json": "c8b99a918ab17eae5f88aa0f7a9d8e643db4fade7f1aaccf829a8ac9c6540fe9",
+      "scratch_s1215_conflict.json": "ff6f767d565b7ec59269d7a22116ebf67b4229cf066c53f97b2f936d1c181d4c",
+      "scratch_s1215_retained.json": "68a9d7e083ec9b93552e6139aa8886e06ba187e8511f8ded584912cc591807f4",
+      "scratch_s1216_conflict.json": "5d49554a3cf9f3b7384cb180add44ed45b43425f06a9bf3a92dc1cc8b4382762",
+      "scratch_s1216_retained.json": "a925981e21ce52d152a0d7b04563ee9e0bc836e6dbe6a5d0e4c3fc11e2ef3a4a"
+    }
+  },
+  "reading_of_record": "By the letter: K1 hedged (R-1215's late engagers command at a median 0.08 before the block moves against 0.25 in its early successes), K2 shared (R-1214, B-1215 and scratch-1216 read the same), K3 agent_and_block (0.69 of R-1215's deadline episodes end outside the joint radius on both components; none was ever inside it in the last 100 free actions), K4 differs (B-1215 agent_and_block 0.50; scratch-1216 agent 1.0 with the block within 7 units). In substance the records read differently from the registered categories. The two sides of every developer pair are two geometries: for required target 0 the agent is already behind the T at the free boundary and pushes it straight to its goal (first block motion at free action 2, success at about 50; every arm succeeds on 44 to 48 of 48), while for required target 1 the block must be pushed back toward the agent's side, so the agent circles the block for about 60 to 75 free actions (agent path about 520 units at a median command norm of 0.08 to 0.10 after a full-speed first ten) before it moves; the successful scratch-1214 does this with the same timing, so the late engagement and the low pre-engagement norms are the task's geometry, not hesitation, and K1's category mislabels it. The whole deficit sits on the required-target-1 side: successes of 48 are scratch 48 / 33 / 17, R 39 / 0 / 29, B 5 / 2 / 19 (seeds 1214 / 1215 / 1216). Its failures end with the block 14 to 32 units short of its goal, the agent 140 to 410 units from its required parking position (the scorer's joint radius covers both) and the commands near zero (median 0.00 to 0.21 over the last 100 free actions): the policy goes quiet before completing the push and never parks; the block angle never blocks (5 to 13 degrees). Next, before any training unit: the teacher's terminal segment on the required-target-1 side (how the demonstrations finish the push and park; whether their commands decay) against the policy's command decay at matched block-to-goal distance (CPU, corpus and records); then a terminal-competence unit needs a separate decision.",
+  "reference_results": [
+    "p004_u2_route_execution_20261020.json",
+    "p004_u1_pilot_20261020.json",
+    "p003_confirmatory_matrix_20261014.json",
+    "p002_confirmatory_matrix_20261010.json"
+  ]
+}

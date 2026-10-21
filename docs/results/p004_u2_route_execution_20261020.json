@@ -1,0 +1,875 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-20",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U2-route-execution",
+  "scope": "cpu_reading_of_collected_developer_records_no_final_access",
+  "registration": {
+    "id": "aistheion-p004-u2-route-execution-v1",
+    "sha256": "72dc54ea243d8375b09fa55c79170de51a8963493ab4b27b859ae0f755215518",
+    "registered_utc": "2026-10-20T12:28:55Z",
+    "declared_before_outcomes": true,
+    "approval": "2026-10-20: U2 approved to proceed from its registration; the next direction chosen was to close the pooling line as the locus and to open this unit (the fallback option (a) was a pooled-readout amendment plus a belief-path unit)"
+  },
+  "origin": {
+    "u1_pilot_record": "docs/results/p004_u1_pilot_20261020.json",
+    "reading": "the reserved slice holds the cue at every retained snapshot on every seed, the policy chooses correctly (choice-given-contact 1.0, first command cosine 1.0 on all seeds) and seed 1215 still ends 59 of 96 conflict episodes at the free-control deadline (route completion 0.39 against B 0.52 and scratch 0.82); with the cue guaranteed at the pool, the deficit is in route execution"
+  },
+  "question": "How do the deadline episodes of the pretrained policies fail after a correct choice: does the block never move (stall), move toward the required target without entering in time (approach_slow), move toward the other target (misrouted), or move without a net approach (wandering); does the failure mode of R on seed 1215 differ from B's and from scratch's on the same seed and from R's on seed 1214; and which mode carries the deficit?",
+  "design": {
+    "kind": "cpu_reading_of_collected_records",
+    "placement": "local CPU; no session; no compute units",
+    "arms": [
+      "R (U1 pilot, flatten form, selected checkpoint R_bc)",
+      "B (P003 confirmatory, selected checkpoint B_bc)",
+      "scratch (P002 confirmatory C0, selected checkpoint C0_bc)"
+    ],
+    "seeds": [
+      1214,
+      1215,
+      1216
+    ],
+    "treatment_primary": "conflict",
+    "treatment_secondary": "retained",
+    "intervention": "full",
+    "free_horizon": 200,
+    "inputs": {
+      "R_s1214": {
+        "arm": "R",
+        "seed": 1214,
+        "path": "work/evidence/p004_u1_reserved_pool/readings/s1214/eval_R_bc.json",
+        "sha256": "6eed92b923c2320aeab6b8f4fc538bf33b690e8f2de08b18d5381f02abb5e3db",
+        "bytes": 58436988
+      },
+      "R_s1215": {
+        "arm": "R",
+        "seed": 1215,
+        "path": "work/evidence/p004_u1_reserved_pool/readings/s1215/eval_R_bc.json",
+        "sha256": "90fe9612ffbed0a5ad944fe98520d6363d8a7e4bb2ec906acc1fcaccdbc73464",
+        "bytes": 85198192
+      },
+      "R_s1216": {
+        "arm": "R",
+        "seed": 1216,
+        "path": "work/evidence/p004_u1_reserved_pool/readings/s1216/eval_R_bc.json",
+        "sha256": "ad7e253f3f0ee0394031ee944a2bb09ba5f62772371c2373da8ceaa8aeb87a46",
+        "bytes": 70192110
+      },
+      "B_s1214": {
+        "arm": "B",
+        "seed": 1214,
+        "path": "work/evidence/p003_u4_confirmatory/readings/s1214/eval_B_bc.json",
+        "sha256": "2c73a8aec94000fdb8bb47d48ddd474f406c87b4c1146ff01af2c8769487769e",
+        "bytes": 77253620
+      },
+      "B_s1215": {
+        "arm": "B",
+        "seed": 1215,
+        "path": "work/evidence/p003_u4_confirmatory/readings/s1215/eval_B_bc.json",
+        "sha256": "340a3c032c4c2337e14448c2da124a0d218146f2de1e97f8d59d5dabbd62f1c1",
+        "bytes": 81197264
+      },
+      "B_s1216": {
+        "arm": "B",
+        "seed": 1216,
+        "path": "work/evidence/p003_u4_confirmatory/readings/s1216/eval_B_bc.json",
+        "sha256": "e16fdaf7a24e5b3df81dbde119e6cb360204ee9be419af499d246f9202b9b79d",
+        "bytes": 73697906
+      },
+      "scratch_s1214": {
+        "arm": "scratch",
+        "seed": 1214,
+        "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1214/eval_C0_bc.json.gz",
+        "sha256": "99026c58ae76e702dbe5e928a57385cc7c37b1f497c826aed286fd50273a6a32",
+        "bytes": 3608649
+      },
+      "scratch_s1215": {
+        "arm": "scratch",
+        "seed": 1215,
+        "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1215/eval_C0_bc.json.gz",
+        "sha256": "9474bf8a57e4556b8da923f64e503dbb3edba6d1922ca668fe468274aa155bc8",
+        "bytes": 4574679
+      },
+      "scratch_s1216": {
+        "arm": "scratch",
+        "seed": 1216,
+        "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1216/eval_C0_bc.json.gz",
+        "sha256": "b42a9c532dac2d1c2607253273a5f3d0a3d5fad0caaf9f933a385c6354c47ab0",
+        "bytes": 4759563
+      }
+    },
+    "instrument": {
+      "script": "scripts/diagnose_route_execution.py",
+      "sha256": "9eddf7e5a886c4dd72c4db6393468e34dbbd1846a6a7b34bc91edd96dc0478d2",
+      "tests": "tests/test_diagnose_route_execution.py",
+      "thresholds": {
+        "stall_units": 10.0,
+        "approach_ratio": 0.5,
+        "motion_units": 1.0
+      },
+      "block_pose": "native evaluator state[2:4] per free action; targets from the family manifest (index final.required_target)",
+      "note": "records start at the first free action after the 18-step scripted prefix; the start distance is the block's distance at that tick"
+    }
+  },
+  "decision_keys": {
+    "K1_failure_mode_R1215": "the dominant deadline mode of R on seed 1215 (conflict): stall if its share is >= 0.5; otherwise the largest share names the mode; 'mixed' if no mode reaches 0.4",
+    "K2_arm_contrast_1215": "differs if the dominant mode of R-1215 is not the dominant mode of B-1215 or of scratch-1215, or if R-1215's share of that mode exceeds the control's by >= 0.25; shared otherwise (the controls fail the same way, in different amounts)",
+    "K3_seed_contrast_R": "differs if R-1214's dominant mode is not R-1215's, or the share differs by >= 0.25; shared otherwise",
+    "K4_deficit_carrier": "the mode whose deadline count difference R-1215 minus scratch-1215 is the largest (conflict); it carries the deficit when it accounts for at least half of the deadline difference",
+    "next_rule": "stall-dominant and differs from scratch -> the free-phase commands of the pretrained policy are too small or hedged after the choice: a command-magnitude reading on the records (free actions' norms, R vs scratch) and, if confirmed, a teacher-quality / command-scale unit (P002 hand-over candidate 3); approach_slow-dominant -> the pretrained policy pushes but slowly: an efficiency reading (block path per approach) and a horizon control before any training unit; misrouted-dominant -> the choice is right at the first command but the route turns to the other target: the belief path (cue memory during execution) is the locus: a cue-availability reading along the free phase; wandering or mixed -> per-family reading first; shared with the controls at similar shares -> the deficit is a count, not a mode: compare the stalled share across arms and read the command norms"
+  },
+  "thresholds": {
+    "dominant_share": 0.5,
+    "mode_floor": 0.4,
+    "share_difference": 0.25,
+    "deficit_half": 0.5
+  },
+  "boundaries": [
+    "developer records only; no final access; no new rollouts; no training",
+    "three seeds: a diagnostic reading, not a confirmatory one",
+    "the thresholds are conventions fixed before the reading; a mode's native-unit thresholds (10 units of block motion, half the start distance) are not calibrated against the success region",
+    "the records were produced under the arms' own registrations; this unit reads them without changing them"
+  ],
+  "readings": {
+    "keys": {
+      "K1_failure_mode_R1215": "approach_slow",
+      "K1_share": 0.7458,
+      "K2_arm_contrast_1215": "differs",
+      "K2_rows": {
+        "R": [
+          "approach_slow",
+          0.7458
+        ],
+        "B": [
+          "approach_slow",
+          0.7391
+        ],
+        "scratch": [
+          "stall",
+          0.7059
+        ],
+        "differs_from": [
+          "scratch"
+        ]
+      },
+      "K3_seed_contrast_R": "differs",
+      "K3_rows": {
+        "R_1214": [
+          "approach_slow",
+          1.0
+        ],
+        "R_1215": [
+          "approach_slow",
+          0.7458
+        ],
+        "share_gap": 0.2542
+      },
+      "K4_deficit_carrier": {
+        "mode": "approach_slow",
+        "carries": true,
+        "deadline_difference_R_minus_scratch": 42,
+        "by_mode": {
+          "stall": -12,
+          "misrouted": 0,
+          "approach_slow": 43,
+          "wandering": 11
+        }
+      },
+      "next_rule_reading": "approach_slow-dominant: the pretrained policy pushes but slowly; an efficiency reading (block path per approach) and a horizon control before any training unit"
+    },
+    "per_arm_seed_treatment": {
+      "R_s1214_conflict": {
+        "route_completion": 0.9062,
+        "deadline": 9,
+        "success": 87,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 1.0,
+          "wandering": 0.0
+        },
+        "deadline_median": {
+          "d_required_start": 89.02,
+          "d_required_end": 13.87,
+          "gain_required": 74.86,
+          "block_path_length": 83.31,
+          "block_net_motion": 82.88,
+          "first_motion_tick": 62,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 89.02,
+          "50": 89.02,
+          "100": 13.87,
+          "150": 13.87,
+          "199": 13.87
+        },
+        "deadline_path_length": 83.31,
+        "success_median": {
+          "free_actions_to_success": 48,
+          "d_required_start": 70.0,
+          "block_path_length": 71.1,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 71.1
+      },
+      "R_s1214_retained": {
+        "route_completion": 0.8646,
+        "deadline": 13,
+        "success": 83,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 1.0,
+          "wandering": 0.0
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 4.91,
+          "gain_required": 81.53,
+          "block_path_length": 87.37,
+          "block_net_motion": 81.74,
+          "first_motion_tick": 62,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 4.91,
+          "150": 4.91,
+          "199": 4.91
+        },
+        "deadline_path_length": 87.37,
+        "success_median": {
+          "free_actions_to_success": 47,
+          "d_required_start": 70.0,
+          "block_path_length": 70.94,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 70.94
+      },
+      "R_s1215_conflict": {
+        "route_completion": 0.3854,
+        "deadline": 59,
+        "success": 37,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 0.7458,
+          "wandering": 0.2542
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 22.32,
+          "gain_required": 67.09,
+          "block_path_length": 112.67,
+          "block_net_motion": 110.5,
+          "first_motion_tick": 66,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 11.2,
+          "150": 15.38,
+          "199": 22.32
+        },
+        "deadline_path_length": 112.67,
+        "success_median": {
+          "free_actions_to_success": 52,
+          "d_required_start": 70.0,
+          "block_path_length": 70.69,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 70.69
+      },
+      "R_s1215_retained": {
+        "route_completion": 0.4479,
+        "deadline": 53,
+        "success": 43,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 0.8491,
+          "wandering": 0.1509
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 21.87,
+          "gain_required": 67.22,
+          "block_path_length": 113.8,
+          "block_net_motion": 109.25,
+          "first_motion_tick": 66,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 11.85,
+          "150": 12.11,
+          "199": 21.87
+        },
+        "deadline_path_length": 113.8,
+        "success_median": {
+          "free_actions_to_success": 50,
+          "d_required_start": 70.0,
+          "block_path_length": 70.69,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 70.69
+      },
+      "R_s1216_conflict": {
+        "route_completion": 0.75,
+        "deadline": 24,
+        "success": 72,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 1.0,
+          "wandering": 0.0
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 22.29,
+          "gain_required": 67.22,
+          "block_path_length": 110.4,
+          "block_net_motion": 109.09,
+          "first_motion_tick": 61.0,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 22.29,
+          "150": 22.29,
+          "199": 22.29
+        },
+        "deadline_path_length": 110.4,
+        "success_median": {
+          "free_actions_to_success": 51.0,
+          "d_required_start": 70.0,
+          "block_path_length": 71.13,
+          "first_motion_tick": 2.0
+        },
+        "success_first_motion_tick": 2.0,
+        "success_path_length": 71.13
+      },
+      "R_s1216_retained": {
+        "route_completion": 0.6667,
+        "deadline": 32,
+        "success": 64,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 1.0,
+          "wandering": 0.0
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 21.68,
+          "gain_required": 68.29,
+          "block_path_length": 111.74,
+          "block_net_motion": 111.02,
+          "first_motion_tick": 61.0,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 21.68,
+          "150": 21.68,
+          "199": 21.68
+        },
+        "deadline_path_length": 111.74,
+        "success_median": {
+          "free_actions_to_success": 50.5,
+          "d_required_start": 70.0,
+          "block_path_length": 71.24,
+          "first_motion_tick": 2.0
+        },
+        "success_first_motion_tick": 2.0,
+        "success_path_length": 71.24
+      },
+      "B_s1214_conflict": {
+        "route_completion": 0.5521,
+        "deadline": 43,
+        "success": 53,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 0.8837,
+          "wandering": 0.1163
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 32.05,
+          "gain_required": 57.95,
+          "block_path_length": 122.03,
+          "block_net_motion": 121.89,
+          "first_motion_tick": 64,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 32.05,
+          "150": 32.05,
+          "199": 32.05
+        },
+        "deadline_path_length": 122.03,
+        "success_median": {
+          "free_actions_to_success": 54,
+          "d_required_start": 70.0,
+          "block_path_length": 70.8,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 70.8
+      },
+      "B_s1214_retained": {
+        "route_completion": 0.5417,
+        "deadline": 44,
+        "success": 52,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 0.7727,
+          "wandering": 0.2273
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 36.05,
+          "gain_required": 53.95,
+          "block_path_length": 126.09,
+          "block_net_motion": 124.65,
+          "first_motion_tick": 65.0,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 36.05,
+          "150": 36.05,
+          "199": 36.05
+        },
+        "deadline_path_length": 126.09,
+        "success_median": {
+          "free_actions_to_success": 53.0,
+          "d_required_start": 70.0,
+          "block_path_length": 70.81,
+          "first_motion_tick": 2.0
+        },
+        "success_first_motion_tick": 2.0,
+        "success_path_length": 70.81
+      },
+      "B_s1215_conflict": {
+        "route_completion": 0.5208,
+        "deadline": 46,
+        "success": 50,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 0.7391,
+          "wandering": 0.2609
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 14.75,
+          "gain_required": 74.5,
+          "block_path_length": 103.9,
+          "block_net_motion": 102.33,
+          "first_motion_tick": 69.0,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 11.82,
+          "150": 12.29,
+          "199": 14.75
+        },
+        "deadline_path_length": 103.9,
+        "success_median": {
+          "free_actions_to_success": 61.0,
+          "d_required_start": 70.0,
+          "block_path_length": 70.82,
+          "first_motion_tick": 2.0
+        },
+        "success_first_motion_tick": 2.0,
+        "success_path_length": 70.82
+      },
+      "B_s1215_retained": {
+        "route_completion": 0.4792,
+        "deadline": 50,
+        "success": 46,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 0.9,
+          "wandering": 0.1
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 10.98,
+          "gain_required": 77.14,
+          "block_path_length": 101.01,
+          "block_net_motion": 97.42,
+          "first_motion_tick": 68.5,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 8.82,
+          "150": 9.39,
+          "199": 10.98
+        },
+        "deadline_path_length": 101.01,
+        "success_median": {
+          "free_actions_to_success": 63.0,
+          "d_required_start": 70.0,
+          "block_path_length": 70.8,
+          "first_motion_tick": 2.0
+        },
+        "success_first_motion_tick": 2.0,
+        "success_path_length": 70.8
+      },
+      "B_s1216_conflict": {
+        "route_completion": 0.6979,
+        "deadline": 29,
+        "success": 67,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 1.0,
+          "wandering": 0.0
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 13.89,
+          "gain_required": 76.11,
+          "block_path_length": 77.49,
+          "block_net_motion": 77.33,
+          "first_motion_tick": 75,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 13.89,
+          "150": 13.89,
+          "199": 13.89
+        },
+        "deadline_path_length": 77.49,
+        "success_median": {
+          "free_actions_to_success": 55,
+          "d_required_start": 70.0,
+          "block_path_length": 71.33,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 71.33
+      },
+      "B_s1216_retained": {
+        "route_completion": 0.6458,
+        "deadline": 34,
+        "success": 62,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.0,
+          "misrouted": 0.0,
+          "approach_slow": 1.0,
+          "wandering": 0.0
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 13.49,
+          "gain_required": 76.51,
+          "block_path_length": 78.91,
+          "block_net_motion": 78.83,
+          "first_motion_tick": 73.0,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 13.49,
+          "150": 13.49,
+          "199": 13.49
+        },
+        "deadline_path_length": 78.91,
+        "success_median": {
+          "free_actions_to_success": 56.0,
+          "d_required_start": 70.0,
+          "block_path_length": 72.89,
+          "first_motion_tick": 2.0
+        },
+        "success_first_motion_tick": 2.0,
+        "success_path_length": 72.89
+      },
+      "scratch_s1214_conflict": {
+        "route_completion": 1.0,
+        "deadline": 0,
+        "success": 96,
+        "dominant": null,
+        "shares": {
+          "stall": null,
+          "misrouted": null,
+          "approach_slow": null,
+          "wandering": null
+        },
+        "deadline_median": {
+          "d_required_start": null,
+          "d_required_end": null,
+          "gain_required": null,
+          "block_path_length": null,
+          "block_net_motion": null,
+          "first_motion_tick": null,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "199": null
+        },
+        "deadline_path_length": null,
+        "success_median": {
+          "free_actions_to_success": 95.5,
+          "d_required_start": 76.68,
+          "block_path_length": 82.47,
+          "first_motion_tick": 31.5
+        },
+        "success_first_motion_tick": 31.5,
+        "success_path_length": 82.47
+      },
+      "scratch_s1214_retained": {
+        "route_completion": 1.0,
+        "deadline": 0,
+        "success": 96,
+        "dominant": null,
+        "shares": {
+          "stall": null,
+          "misrouted": null,
+          "approach_slow": null,
+          "wandering": null
+        },
+        "deadline_median": {
+          "d_required_start": null,
+          "d_required_end": null,
+          "gain_required": null,
+          "block_path_length": null,
+          "block_net_motion": null,
+          "first_motion_tick": null,
+          "never_moved": 0
+        },
+        "deadline_d_required_at": {
+          "0": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "199": null
+        },
+        "deadline_path_length": null,
+        "success_median": {
+          "free_actions_to_success": 93.0,
+          "d_required_start": 76.68,
+          "block_path_length": 82.47,
+          "first_motion_tick": 31.5
+        },
+        "success_first_motion_tick": 31.5,
+        "success_path_length": 82.47
+      },
+      "scratch_s1215_conflict": {
+        "route_completion": 0.8229,
+        "deadline": 17,
+        "success": 79,
+        "dominant": "stall",
+        "shares": {
+          "stall": 0.7059,
+          "misrouted": 0.0,
+          "approach_slow": 0.0588,
+          "wandering": 0.2353
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 90.0,
+          "gain_required": 0.0,
+          "block_path_length": 0.0,
+          "block_net_motion": 0.0,
+          "first_motion_tick": 50,
+          "never_moved": 12
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 90.0,
+          "150": 90.0,
+          "199": 90.0
+        },
+        "deadline_path_length": 0.0,
+        "success_median": {
+          "free_actions_to_success": 60,
+          "d_required_start": 70.0,
+          "block_path_length": 70.81,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 70.81
+      },
+      "scratch_s1215_retained": {
+        "route_completion": 0.6875,
+        "deadline": 30,
+        "success": 66,
+        "dominant": "stall",
+        "shares": {
+          "stall": 0.7,
+          "misrouted": 0.0333,
+          "approach_slow": 0.2333,
+          "wandering": 0.0333
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 90.0,
+          "gain_required": 0.0,
+          "block_path_length": 0.0,
+          "block_net_motion": 0.0,
+          "first_motion_tick": 2,
+          "never_moved": 21
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 90.0,
+          "150": 90.0,
+          "199": 90.0
+        },
+        "deadline_path_length": 0.0,
+        "success_median": {
+          "free_actions_to_success": 59.0,
+          "d_required_start": 70.0,
+          "block_path_length": 70.81,
+          "first_motion_tick": 2.0
+        },
+        "success_first_motion_tick": 2.0,
+        "success_path_length": 70.81
+      },
+      "scratch_s1216_conflict": {
+        "route_completion": 0.6354,
+        "deadline": 35,
+        "success": 61,
+        "dominant": "approach_slow",
+        "shares": {
+          "stall": 0.4,
+          "misrouted": 0.0,
+          "approach_slow": 0.6,
+          "wandering": 0.0
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 9.74,
+          "gain_required": 69.18,
+          "block_path_length": 70.83,
+          "block_net_motion": 70.83,
+          "first_motion_tick": 61,
+          "never_moved": 14
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 9.74,
+          "150": 9.74,
+          "199": 9.74
+        },
+        "deadline_path_length": 70.83,
+        "success_median": {
+          "free_actions_to_success": 48,
+          "d_required_start": 70.0,
+          "block_path_length": 70.86,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 70.86
+      },
+      "scratch_s1216_retained": {
+        "route_completion": 0.5729,
+        "deadline": 41,
+        "success": 55,
+        "dominant": "stall",
+        "shares": {
+          "stall": 0.5366,
+          "misrouted": 0.0,
+          "approach_slow": 0.3902,
+          "wandering": 0.0732
+        },
+        "deadline_median": {
+          "d_required_start": 90.0,
+          "d_required_end": 83.36,
+          "gain_required": 0.0,
+          "block_path_length": 0.0,
+          "block_net_motion": 0.0,
+          "first_motion_tick": 61,
+          "never_moved": 22
+        },
+        "deadline_d_required_at": {
+          "0": 90.0,
+          "50": 90.0,
+          "100": 83.36,
+          "150": 83.36,
+          "199": 83.36
+        },
+        "deadline_path_length": 0.0,
+        "success_median": {
+          "free_actions_to_success": 48,
+          "d_required_start": 70.0,
+          "block_path_length": 70.85,
+          "first_motion_tick": 2
+        },
+        "success_first_motion_tick": 2,
+        "success_path_length": 70.85
+      }
+    },
+    "reports": {
+      "R_s1214_conflict.json": "ceeb48800b42665824a27f45d9e3bf3f83f073903b1628f23d6a73a2cec81987",
+      "R_s1214_retained.json": "acf6e41eeb2dbb6b6dbfa8672e81e450563446d6bc47d000cacb14f677a9edb1",
+      "R_s1215_conflict.json": "68c6e6466083b648beb52bc74b5476b105355ba2665f6dd338c2d699225aedcb",
+      "R_s1215_retained.json": "a7359dac509fc0f0aa1173f46e9fc35331de4c7f17027ffd384108515c36da79",
+      "R_s1216_conflict.json": "17c40634792206ca4a580b9c0562cb016cd1773e8f3eaddc6d67d29cd40b15f6",
+      "R_s1216_retained.json": "b1f892984abd9e8d28472e2e16d56dde671357979efc5a868998ee7da2e38a2e",
+      "B_s1214_conflict.json": "215d3372070c1f8c0e888c51e47f1250d593831adf003564ccf34570ac7482dd",
+      "B_s1214_retained.json": "c4f507ff49f5bc4b0a0af3d657d7d9cd53a72a45d2129410e50a4bac2e5ed4ec",
+      "B_s1215_conflict.json": "320fcf7519d953df94bd4f4bc54b9839de463a2e1275ca0dfc7f5da73be8d4be",
+      "B_s1215_retained.json": "302c50eada5aa7b44e1d624e83ba7de7c37a00a5e12e0002bd24378a0488fca4",
+      "B_s1216_conflict.json": "734d53eee34a681bc1a48b3a7be6f241832852ace444b8f31f6acb8dd530d2d3",
+      "B_s1216_retained.json": "a4b5f79e2833ef80d19cd91a0facbaccc48297b24f4fc36b84fc020ce193bba7",
+      "scratch_s1214_conflict.json": "20209fc04f680c9a8a6fbc4dcb7d4559d149e0244378a8e0d5802f8ca4f93120",
+      "scratch_s1214_retained.json": "a6097f7198258efab4b7213b621e66095f86f8921348b0b5f0943e6d77afdfdb",
+      "scratch_s1215_conflict.json": "54281a49f5bd41675294e66a9648a2276603b7f17cb15b9f3bf3ea7155375d56",
+      "scratch_s1215_retained.json": "38bd941fe33482119c0281f5d7210194fba5eb7352c34068e6148b9b325e47a0",
+      "scratch_s1216_conflict.json": "fcbc65ff58fda6d97e012ec7c9c023b9f4b83159cee855c9c9b623d87acba23e",
+      "scratch_s1216_retained.json": "c6ac785bf21560156789c36cf2088007472aa890b125f7169776c6727fb1906c"
+    }
+  },
+  "reading_of_record": "By the letter: K1 approach_slow (0.75 of R-1215's conflict deadline episodes), K2 differs (B-1215 fails the same way at 0.74; scratch-1215 fails by stalls, 0.71), K3 differs (R-1214's share is 1.0 on nine deadline episodes against 0.75), K4 approach_slow carries the deficit against scratch (43 of the 42 extra deadlines). In substance: the deadline episodes of the pretrained policies (R and B, every seed) share one shape: the block is not touched for about 60 to 70 free actions (median first motion 61 to 75 against 2 in successful episodes), is then pushed to within 11 to 32 units of the required target by tick 100 (successes end within about 1 unit; the region's edge is near 10 to 15), and stays there for the remaining 100 ticks: a late engagement followed by a terminal near miss, not a slow push and not a horizon limit (the distance plateaus from tick 100). On seed 1215 no successful episode engaged late (0 of 37) and 48 of the 59 failures did; on seed 1214, 39 of 87 successes engaged late, so late engagement is survivable there. Scratch-1215's failures are stalls (the block never moves in 12 of 17) and scratch-1216's mirror the pretrained near miss. The horizon control of the registered next rule is answered by the plateau; the efficiency reading shows the pushing path after contact is longer in failures (104 to 122 units against 71). Next: a reading of the engagement phase on the same records (free-phase command norms and the agent-to-block distance over the first 60 ticks, R-1215 against R-1214 and scratch) and of the terminal near miss against the scorer's full state distance (orientation), before any training unit.",
+  "reference_results": [
+    "p004_u1_pilot_20261020.json",
+    "p003_confirmatory_matrix_20261014.json",
+    "p002_confirmatory_matrix_20261010.json"
+  ]
+}

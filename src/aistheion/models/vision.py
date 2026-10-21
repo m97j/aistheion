@@ -45,23 +45,31 @@ def region_patch_mask(image_shape, patch_size, region):
 class ReservedRegionChannel(nn.Module):
     """A slice of the pooled feature that only the patch tokens of one pixel region can write.
 
-    The tokens of the region are averaged (a parameter-free pool over the region), normalized and projected to the
-    reserved width; nothing outside the region reaches these dimensions, so a capacity contest at the shared pool
-    cannot remove what the region's tokens carry (P003 read the cue in the panel tokens of every seed while the
-    shared pool lost it on a seed-dependent subset).
+    ``form="mean"``: the tokens of the region are averaged (a parameter-free pool over the region), normalized and
+    projected to the reserved width. ``form="flatten"``: the normalized tokens of the region are concatenated in
+    patch order and projected to the reserved width, so the symbol's position inside the region survives (the mean
+    cancels the patch differences of a symbol that spans several patches). Nothing outside the region reaches these
+    dimensions, so a capacity contest at the shared pool cannot remove what the region's tokens carry (P003 read the
+    cue in the panel tokens of every seed while the shared pool lost it on a seed-dependent subset).
     """
-    def __init__(self, width, reserved, image_shape, patch_size, region):
+    def __init__(self, width, reserved, image_shape, patch_size, region, form="mean"):
         super().__init__()
+        if form not in {"mean", "flatten"}:
+            raise ValueError("reserved channel form must be mean/flatten")
+        self.form = form
+        mask = region_patch_mask(image_shape, patch_size, region)
         self.norm = RMSNorm(width)
-        self.proj = nn.Linear(width, reserved, bias=False)
-        self.register_buffer("patches", region_patch_mask(image_shape, patch_size, region), persistent=False)
+        self.proj = nn.Linear(width * (int(mask.sum()) if form == "flatten" else 1), reserved, bias=False)
+        self.register_buffer("patches", mask, persistent=False)
 
     def forward(self, tokens):
         b, n, w = tokens.shape
         if n != self.patches.numel():
             raise ValueError("the reserved region channel is defined on the configured patch grid")
-        region = tokens[:, self.patches].mean(dim=1)
-        return self.proj(self.norm(region))
+        region = self.norm(tokens[:, self.patches])
+        if self.form == "flatten":
+            return self.proj(region.reshape(b, -1))
+        return self.proj(region.mean(dim=1))
 
 
 class VisionEncoder(nn.Module):
@@ -100,7 +108,7 @@ class VisionEncoder(nn.Module):
             self.spatial_pool = LearnedQueryPool(c.width, c.heads, out_width=c.width - reserved if reserved else None)
         else:
             self.spatial_pool = None
-        self.reserved = (ReservedRegionChannel(c.width, reserved, c.image_shape, c.patch_size, c.pool_reserved_region)
+        self.reserved = (ReservedRegionChannel(c.width, reserved, c.image_shape, c.patch_size, c.pool_reserved_region, getattr(c, "pool_reserved_form", "mean"))
                          if reserved else None)
         self.standardization = c.vision_standardization
         self.epsilon = float(c.vision_standardization_epsilon)

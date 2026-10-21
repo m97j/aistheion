@@ -110,3 +110,27 @@ def test_training_step_reaches_the_reserved_projection(fp32_pool_path):
     assert torch.isfinite(total)
     assert model.vision.reserved.proj.weight.grad is not None and torch.isfinite(model.vision.reserved.proj.weight.grad).all()
     assert model.vision.spatial_pool.out.weight.grad is not None
+
+
+def test_flatten_form_keeps_the_symbol_position_and_is_validated():
+    with pytest.raises(ValueError):
+        ModelConfig(**BASE, **RESERVED, pool_reserved_form="query")
+    torch.manual_seed(7)
+    encoder = VisionEncoder(ModelConfig(**{**BASE, "patch_size": 4, "image_size": 16}, pool_reserved_width=2, pool_reserved_region=(0, 8, 0, 8), pool_reserved_form="flatten")).eval()
+    assert encoder.reserved.patches.sum() == 4 and encoder.reserved.proj.weight.shape == (2, 4 * 8)
+    tokens = torch.randn(2, 3, 16, 8)
+    swapped = tokens.clone(); swapped[:, :, [0, 1]] = tokens[:, :, [1, 0]]  # the two upper-left region patches exchange places
+    with torch.no_grad():
+        a = encoder.pool(tokens)[..., 6:]; b = encoder.pool(swapped)[..., 6:]
+    assert not torch.allclose(a, b)  # the flatten form sees the position
+    torch.manual_seed(7)
+    mean_form = VisionEncoder(ModelConfig(**{**BASE, "patch_size": 4, "image_size": 16}, pool_reserved_width=2, pool_reserved_region=(0, 8, 0, 8))).eval()
+    with torch.no_grad():
+        c = mean_form.pool(tokens)[..., 6:]; d = mean_form.pool(swapped)[..., 6:]
+    assert torch.allclose(c, d, atol=1e-6)  # the mean form does not
+    model = AistheionModel(ModelConfig(**BASE, **RESERVED, pool_reserved_form="flatten", vision_standardization="initial")).train()
+    g = torch.Generator().manual_seed(1)
+    data = {"rgb": torch.rand(3, 5, 3, 16, 16, generator=g), "proprio": torch.randn(3, 5, 2, generator=g), "actions": torch.randn(3, 4, 2, generator=g)}
+    total, _ = loss_terms(model, data, 1., 1., ObjectiveConfig(name="latent_sigreg", sigreg_knots=5, sigreg_projections=8))
+    total.backward()
+    assert torch.isfinite(total) and model.vision.reserved.proj.weight.grad is not None and int(model.vision.initial_standardized) == 1

@@ -46,3 +46,13 @@ def test_reserved_slices_are_read_and_the_reserved_slice_sees_only_the_panel():
     assert cue["reserved_width"] == 4 and cue["reserved_slice_pair_separation"]["n"] == 6 and cue["shared_slice_pair_separation"]["n"] == 6
     assert cue["reserved_slice_pair_separation"]["median"] > 0 and cue["panel_token_pair_separation"]["median"] > 0
     assert cue["pooled_pair_separation"]["n"] == 6
+
+
+def test_panel_mean_separation_is_read_for_every_model():
+    torch.manual_seed(1)
+    base = dict(image_size=32, image_height=48, patch_size=8, width=16, heads=2, spatial_layers=1, temporal_layers=1, mlp_ratio=2,
+                vision_pool="attention", latent_dim=8, latent_hidden_dim=16)
+    plain = read(AistheionModel(ModelConfig(**base)).eval())
+    cue = plain["cue_tick"]
+    assert cue["panel_mean_pair_separation"]["n"] == 6 and cue["panel_mean_pair_separation"]["median"] > 0
+    assert cue["panel_mean_pair_separation"]["median"] <= cue["panel_token_pair_separation"]["median"] * 4

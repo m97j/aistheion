@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-20",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U4-dense-teacher",
+  "scope": "task_amendment_corpus_regeneration_cpu_gates_no_policy_claim",
+  "registration": {
+    "id": "po-cue-index-symbol-dense-corpus-v1",
+    "sha256": "0fdbedcf0a46d676f0f51ff4500ab357b15f14428a354da05a836aa2679a1a9a",
+    "registered_utc": "2026-10-20T13:29:14Z",
+    "declared_before_outcomes": true,
+    "approval": "2026-10-20: the teacher amendment unit approved to proceed from its registration (after U3 read the teacher's sparse parking leg; registered next rule: a teacher amendment precedes any policy unit)",
+    "dry_run": {
+      "description": "six extended-envelope centers through construct / validate A / validate B / manifest / collect with the dense routes in a scratch directory (engineering, not a reading)",
+      "status": "passed",
+      "date": "2026-10-20",
+      "centers": "the first six of centers_v1.json (extended envelope; dwell caps 20 / 20 / 28 / ...)",
+      "variants": {
+        "v1_tolerance_only": "advance on arrival at every waypoint: construction 4 of 6 (the two reset failures of T106 / T116), validation 3 of 4 (family 4: 'reset settling changed a cue target' after a push left the block moving at the advance); routes 23 / 70 actions, idle share 0.0",
+        "v2_last_waypoint_dwells": "the last waypoint keeps the full dwell: same failure on family 4; routes 34 to 42 / 77 to 85",
+        "v3_block_at_rest": "advance only with the block at rest (hidden physics at construction): construction 4 of 6, validation 4 of 4, fresh-process replay exact, manifest 4 families / 16 episodes, collection passed; routes 47 to 56 / 89 to 100 actions (the demonstrations end at success: required 0 median 35 free actions, required 1 median 82; idle share 0.40 / 0.158 against the T116 55 / 155 and 0.555 on required 1)"
+      },
+      "registered_variant": "v3_block_at_rest",
+      "elapsed_seconds": 50,
+      "note": "engineering, not a reading; the construction failures are the T106 / T116 'candidate initial state changed during native reset' families (same centers)"
+    }
+  },
+  "amendment": {
+    "label": "A4 (task amendment): dense teacher routes",
+    "what_changes": "the scripted routes advance to their next waypoint as soon as the agent is within advance_tolerance native units of the current one and the block is at rest (hidden physics read at construction only; the last waypoint keeps its full dwell so the discovered target is settled), the dwell of ticks_per_waypoint becoming a cap, instead of holding every waypoint for the fixed dwell; the proportional waypoint controller, the waypoints, the action limit (0.5), the envelope and the centers are unchanged; the target poses are re-discovered by executing the dense routes, so the families, the developer split and the corpus are regenerated",
+    "advance_tolerance": 5.0,
+    "dwell_cap": "ticks_per_waypoint from the centers file (20, 24 or 28)",
+    "what_is_unchanged": "task id, family recipe id (the recipe dict carries advance_tolerance so dense witnesses cannot be mistaken for fixed-dwell ones), the extended envelope, the index-symbol cue code, both treatments (cue windows, the 64-row panel ROI, decision tick 18, history 19), the 18-tick zero prefix, the resolution, the exclusive first-choice endpoint (position within 20 units and angle within 20 degrees), the split rule and roots, the failure rules",
+    "why": "U3 (docs/results/p004_u3_teacher_terminal_20261020.json) read the teacher's required-target-1 route as a sparse burst-and-idle command stream (55 percent of free actions below 0.05; a 77-action parking leg mostly idle) because the fixed dwell leaves the proportional controller idle at every waypoint; the pretrained policies reproduce the structure and the weak seeds lose the placed block during a parking leg that never finishes; the registered next rule puts a teacher amendment before any policy unit",
+    "cost_to_the_question": "the memory question is unchanged (the cue is gone by the decision; the conflict treatment still requires the last cue to win); the demonstrations become shorter and dense; the target poses differ from the T116 corpus (a new task version, not a paired corpus), so policies trained on either corpus are read on their own developer set",
+    "prior_registration": "po-cue-index-symbol-corpus-v1 (T116; registration_v1.json)",
+    "prior_registration_sha256": "40bdb90f9d38f7cd10bcd27473dfc9812673769741efdb387ee34fba6456978c",
+    "u3_record_sha256": "36a3fab3878e9ec00e3faaaccbcca6efec437b0efe6a4e8497595324190ac390"
+  },
+  "task": {
+    "task_id": "swm-pusht-cue-first-choice-v1-diagnostic",
+    "family_recipe": "swm-pusht-translated-vertical-push-witness-v1",
+    "envelope": "extended",
+    "treatments": {
+      "retained": {
+        "cue_windows": [
+          [
+            0,
+            2
+          ]
+        ],
+        "cue_roi": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "decision_tick": 18,
+        "history_observations": 19,
+        "gap_ticks_after_last_cue": 16
+      },
+      "conflict": {
+        "cue_windows": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "cue_roi": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "decision_tick": 18,
+        "history_observations": 19,
+        "gap_ticks_after_last_cue": 12
+      }
+    },
+    "prefix": "18 zero commands (the agent holds during the cue and the hidden interval); the first free decision at observation 18",
+    "resolution": "3 x 288 x 224 (native 224 plus the 64-row cue panel)",
+    "endpoint": "exclusive first-choice: the required target must be entered first (native region: position within 20 units and angle within 20 degrees); entering the other target first is terminal failure; the control score S of the four-arm matrix is the required-target first-choice rate on the developer families",
+    "coverage": "translated upright-T vertical pushes only (two recorded routes per family, waypoint duration 20 / 24 / 28 ticks); not broader manipulation coverage; the cue codes the required target's index (up / down), not its pose",
+    "cue_code": "index_symbol_v1",
+    "family_recipe_amendment": "advance_tolerance=5.0 (on_arrival_within_tolerance_or_at_the_dwell_cap)"
+  },
+  "generator": {
+    "centers_file": "centers_v1.json (byte copy of the T106 / T116 file)",
+    "centers_file_sha256": "c519be11d754fcd37be668b6dd0a7f3555e383cd4347d37e05a4e1afad2dfb40",
+    "count": 240,
+    "rule": "uniform block centers inside the extended envelope, one decimal; waypoint duration from {20, 24, 28}; distinct centers; no resampling on outcomes",
+    "center_root": 260928,
+    "final_reserved_root": 360928,
+    "final_reserved_count": 48,
+    "final_reserved_policy": "the 48 final-reserved centers are listed in the centers file and physically ungenerated; they are constructed only when the freeze artifact opens final access; no developer or training use"
+  },
+  "roots": {
+    "family_root": 260901,
+    "cue_root": 260902,
+    "split_seed": 260903,
+    "note": "identical to the T106 / T116 corpora by design (same centers, roots and split rule; the physical families differ because the dense routes end in different target poses)"
+  },
+  "split": {
+    "method": "physical_connected_components_hash_rank_v1 (po_manifest)",
+    "developer_components": 48,
+    "train_components": "passed physical components minus 48",
+    "test_components": 0,
+    "rule": "fixed before construction: the developer count is 48 whatever the pass rate; a family that fails construction or validation is recorded and excluded, never resampled; if fewer than 200 families pass, the corpus is reported as short and the shortfall is a registered outcome, not a reason to extend"
+  },
+  "failure_rules_for_the_learned_arms": {
+    "score": "required-target first-choice rate on the 48 developer families (chance 0.5; the scripted route pair gives 0.5 by construction)",
+    "reactive_no_shortcut": "a tuned reactive policy (history 1 observation, no cue in its history) must read at or below 0.60; above reads a cue or clock shortcut in the task and the corpus is not admitted",
+    "equal_history_viable": "an equal-history attention policy with the complete cue in its history must read at or above 0.75 on the retained treatment; below, the task is not learnable under the registered exposure and the corpus is not admitted",
+    "reveal_restores": "the reveal control (the required target visible at the decision) must read at or above 0.90; below, the endpoint or the task is defective",
+    "cue_free_control": "the cue-free control (history without any cue-containing observation) must read at or below 0.60",
+    "evaluation": "these rules are evaluated on the developer families after the behavior-cloning adapter selection and before the freeze artifact; none of them is evaluated in this unit"
+  },
+  "keys_before_any_policy_use": {
+    "K1_density": "on the train split, conflict treatment, required target 1: the median free actions to success of the dense routes is below 100 and the median share of free actions with command norm below 0.05 is below 0.25 (scripts/diagnose_terminal_segment.py and the idle-share reading on the new corpus records); the T116 values are 155 and 0.555; the dry run read 82 and 0.158 (the remaining idle is the wait for the block to stop after a push, at contact)",
+    "K2_pipeline_integrity": "construction and validation pass on at least 180 of the 240 centers (T116: 198), validation B is a fresh-process exact replay of A, the manifest holds 48 developer components, and the collection's closeout checks pass (manifest audit valid, episode bindings valid, every teacher episode ends in success)",
+    "K3_cue_decodable_at_initialization": "the cue availability probe on the developer split of the new corpus, random-init developer models (vision_standardization=running, with and without the standardized cue register; seeds 1211 and 100): the pair-contrast ridge probe on the encoder feature at the cue ticks (ticks 0-1) reads accuracy at or above 0.90 with the Wilson lower bound above 0.75 on every variant, and the within-pair separation R2 reads at or above 0.01 (the T110 present band); below on any variant, the amendment did not make the cue decodable by the encoder and the unit closes negative (repeated on the new corpus; the cue is unchanged, so this is a regression gate)",
+    "K4_scratch_pilot_decision": "GPU, decided after K1 to K3: scratch hybrid behavior cloning (the P002 C0 model overrides: attention_window 6, cue register standardized, temporal hybrid; discretized head; running standardization; lr 1e-3) for 4,000 updates at batch 8 on each corpus (T116 and dense), seeds 1214 to 1216, each policy read on its own developer set with the registered evaluator (full intervention, conflict and retained); key: required-target-1 conflict route completion, dense minus T116 per seed, the P002 rule (mean beyond 15 points with two-thirds sign agreement -> helps / hurts; within otherwise); about 12 compute units",
+    "next_rule": "K1 fails -> the tolerance is revised (a v2 registration) before any collection is used; K2 or K3 fails -> the corpus is not admitted and the failure is recorded; K1 to K3 pass -> the pilot (K4) is called for; K4 helps -> the dense corpus becomes the teacher of record for the next protocol stage and the P003 / P004 pretraining question is re-posed on it; K4 within or hurts -> the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus"
+  },
+  "source_sha256": {
+    "src/aistheion/environments/po_reachability.py": "a7478a5c70dce338db68ba59bccaf075b5112a159d265b38ddbc63bc63978d39",
+    "src/aistheion/environments/po_pusht.py": "79d530dcf0c4f2afc086383ddf99e5e6dd0fa6728e500a99c5e9e56960d61dc5",
+    "src/aistheion/environments/po_audit.py": "425e351479c6992bcb527bd895161559881b6b12de20ac248a22d4c969b5086d",
+    "src/aistheion/environments/pusht.py": "34fa7803ebdbbec11c696e8ffe7bc956423b12d6602e8bb53688d1692f333308",
+    "src/aistheion/contracts.py": "f0f1fdf23055d7c9823fc75308847888e8ed6e5eb813e42e9cb2cd372c962ca5",
+    "src/aistheion/po_manifest.py": "0e4bd2ccec752fd4252d9abab22d7a30b522fe4d3d7a455475456c6515de70b5",
+    "src/aistheion/data.py": "ab83bec3698431be87375e15daa588ab1b224594eff13c043e377aba3b6d4295",
+    "scripts/validate_po_reachability.py": "4651fa9bb34587a3518c4603bfe6b3f3087f56bcc633662edb26bc211e7def6e",
+    "scripts/collect_po_developer.py": "44f88752bcfb6dd4871944cd41d87a4989fbfb8b44c532fb500d3bf29694537a",
+    "scripts/evaluate_po_policy.py": "a017cd661f7c43b92fa8d21436483a5886515175b61090e89167955bfbccfbd4",
+    "scripts/probe_cue_availability.py": "a81c7bfb001687d7494ab095bc94a35c3dadd9289aefa600c17bb8267f93fb95",
+    "scripts/diagnose_terminal_segment.py": "3cedf35c4034c837d591d5fe81672ac83a3dc8064af7d4e46f40b2d35abc1a6e"
+  },
+  "code_change": {
+    "files": [
+      "src/aistheion/environments/po_reachability.py (candidate_recipe advance_tolerance; discover_targets advances on arrival and records waypoint_ticks; validate_constructed_family accepts dense routes)",
+      "scripts/validate_po_reachability.py (--advance-tolerance in the config identity and both recipe calls)"
+    ],
+    "tests": "tests/test_po_dense_routes.py (5 cases) + tests/test_po_reachability.py unchanged (23 cases); the PO task files 243 passed"
+  },
+  "corpus": {
+    "path": "work/data/po_cue_index_symbol_dense_20261020_v1",
+    "manifest_sha256": "2f1f79c870a5fc6b6a573650f66ba09d6d55a3adbe6ec206c16738c33edffc00",
+    "family_manifest_sha256": "e8782a6a462a4d1cedbbef1108abc0ef611dd2b990836afe1f81c8d0f05e3fa2",
+    "counts": {
+      "centers": 240,
+      "constructed": 190,
+      "skipped": 50,
+      "episodes": 760,
+      "train_episodes": 568,
+      "dev_episodes": 192
+    },
+    "ledger": {
+      "gpu": 0,
+      "seconds": {
+        "construct": 75.58172798156738,
+        "validate_a": 352.2115511894226,
+        "validate_b": 378.93274092674255,
+        "collect": 375.605614900589
+      },
+      "transitions": 57644
+    },
+    "closeout_checks": {
+      "registration_preceded_construction": true,
+      "centers_file_pinned_and_used": true,
+      "roots_as_registered_and_as_t116": true,
+      "dense_recipe_registered_everywhere": true,
+      "cue_code_registered_everywhere": true,
+      "assets_identical_across_families": true,
+      "panel_frames_as_registered": true,
+      "construction_validation_passed": true,
+      "validation_bound_to_construction": true,
+      "source_pins_unchanged_at_closeout": true,
+      "failed_families_recorded_not_resampled": true,
+      "split_rule_applied": true,
+      "collection_passed_and_bound": true,
+      "four_episodes_per_family_all_bound": true,
+      "episode_audit_valid": true,
+      "every_teacher_episode_succeeds": true,
+      "at_least_180_families": true,
+      "final_reserved_ungenerated": true,
+      "no_test_partition": true,
+      "no_gpu": true
+    },
+    "closeout_readings": {
+      "corpus_short_by_registered_rule": true,
+      "passed_families": 190,
+      "registered_short_threshold": 200,
+      "families_shared_with_t116_by_id": 189,
+      "t116_families": 198,
+      "developer_split_overlap_with_t116": 11,
+      "note": "family ids are center indices; the physical targets differ from T116 by design (dense routes), so the developer split (a hash rank over family content) may differ"
+    }
+  },
+  "readings": {
+    "keys": {
+      "K1_density": "pass",
+      "K2_pipeline_integrity": "pass",
+      "K3_cue_decodable_at_initialization": "pass",
+      "K4_scratch_pilot_decision": "pending (a separate GPU decision)",
+      "next_rule_reading": "K1 to K3 pass: the pilot (K4) needs a separate decision"
+    },
+    "K1_density": {
+      "required1_free_actions_median": 80.0,
+      "required1_idle_share_median": 0.1375,
+      "required0_free_actions_median": 35.0,
+      "required0_idle_share_median": 0.4,
+      "n_required1": 142,
+      "instrument_required1": {
+        "n": 142,
+        "free_actions": 80.0,
+        "first_motion_tick": 33.0,
+        "norm_pre_engagement": 0.5,
+        "norm_last10": 0.5,
+        "block_within20_tick": 37.0,
+        "agent_distance_at_block20": 175.63,
+        "ticks_from_block20_to_end": 43.0
+      },
+      "instrument_bins_required1": {
+        "0-20": {
+          "episodes": 142,
+          "ticks": 43.0,
+          "norm": 0.3879,
+          "agent": 174.4645
+        },
+        "20-40": {
+          "episodes": 142,
+          "ticks": 2.0,
+          "norm": 0.444,
+          "agent": 188.016
+        },
+        "40-60": {
+          "episodes": 142,
+          "ticks": 1.0,
+          "norm": 0.5,
+          "agent": 208.3406
+        },
+        "60-100": {
+          "episodes": 142,
+          "ticks": 34.0,
+          "norm": 0.5,
+          "agent": 285.8262
+        },
+        "100+": {
+          "episodes": 0,
+          "ticks": null,
+          "norm": null,
+          "agent": null
+        }
+      },
+      "t116": {
+        "required1_free_actions_median": 155.0,
+        "required1_idle_share_median": 0.555
+      },
+      "verdict": "pass"
+    },
+    "K2_pipeline_integrity": {
+      "constructed": 203,
+      "validated": 190,
+      "centers": 240,
+      "validation_b_exact": true,
+      "developer_components": 48,
+      "closeout_all_checks": true,
+      "closeout_failed": [],
+      "episodes": 760,
+      "verdict": "pass"
+    },
+    "K3_cue_gate": {
+      "verdict": "pass",
+      "variants": {
+        "running-init-s1211": {
+          "R": 0.46777652,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.9804,
+            1.0
+          ],
+          "n": 192
+        },
+        "running-init-s100": {
+          "R": 0.54370708,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.9804,
+            1.0
+          ],
+          "n": 192
+        },
+        "register-std-init-s1211": {
+          "R": 0.46777652,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.9804,
+            1.0
+          ],
+          "n": 192
+        },
+        "register-std-init-s100": {
+          "R": 0.54370708,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.9804,
+            1.0
+          ],
+          "n": 192
+        }
+      }
+    }
+  },
+  "reading_of_record": "K1 pass: the dense required-target-1 train routes take a median 80.0 free actions with an idle share of 0.1375 (T116: 155 and 0.555); the block first moves at free action 33.0 (T116: 74) at a pre-engagement command norm of 0.5 (T116: 0.018), and the parking leg takes 43.0 actions at a median norm of 0.3879 in the last 20 units (T116: 77 at 0.007); the remaining idle is the wait for the block to stop after a push, at contact. K2 pass: 190 of 240 centers constructed and validated (T116: 198), validation B a fresh-process exact replay, 48 developer components, 760 episodes, every closeout check passed; the corpus is short of 200 by the registered rule, as T116 was. K3 pass: the cue gate of T116 repeated on the new developer split. K4 (the scratch pilot on both corpora) is a separate GPU decision: K1 to K3 pass: the pilot (K4) needs a separate decision.",
+  "reference_results": [
+    "p004_u3_teacher_terminal_20261020.json",
+    "po_cue_index_symbol_corpus_20260930.json"
+  ]
+}

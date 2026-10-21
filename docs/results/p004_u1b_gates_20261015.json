@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-15",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U1b-reserved-pool-gates",
+  "scope": "construction_and_dynamics_gates_cpu_no_final_access",
+  "registration": {
+    "id": "aistheion-p004-u1b-reserved-pool-gates-v2",
+    "sha256": "525869e21896352e4060cf2bf6826a74a90e155e2360ddba53c7c0c4ad4311b7",
+    "registered_utc": "2026-10-15T00:23:52Z",
+    "declared_before_outcomes": true,
+    "amends_v1": {
+      "registration": "registration_u1b_v1.json",
+      "sha256": "b3a3bc100ee56116c423b854a5651c2c62ebfe0f16f939a2070e356439a985dc",
+      "reason": "pre-read B's placement: the CPU smoke's update was measured at about 107 s on two threads (local two-update reproduction, 2026-10-15 09:10 KST, 403 s for setup plus two updates), and the three two-vCPU Colab runtimes (smF1214d to smF1216d) wrote no ledger row in 33 min of training before the host slept and the provider reclaimed them; 300 updates per seed is beyond any CPU wall budget. The pre-read keeps every registered quantity and moves to one G4 session that runs the three seeds in sequence (about 5 compute units of the 150-unit cap). Pre-outcome: no smoke has produced a ledger row or a probe reading.",
+      "outcomes_before_amendment": "none (smF1214 to smF1216: composition failure; b: released before training; c and d: runtimes reclaimed during the first update)"
+    },
+    "v1": {
+      "id": "aistheion-p004-u1b-reserved-pool-gates-v1",
+      "sha256": "b3a3bc100ee56116c423b854a5651c2c62ebfe0f16f939a2070e356439a985dc",
+      "registered_utc": "2026-10-14T14:09:15Z"
+    },
+    "amends": {
+      "registration": "registration_v1.json",
+      "sha256": "ac11dc0d6950bf5bcf874b7e10271e48147b5cbfcecb42a39b02738e6e94714e",
+      "reason": "K0 of registration_v1 read not_constructed (interpretation_pre_v1.json): its threshold (1.0 at initialization) was taken from trained encoders and no initialization reaches it; the gates are re-posed on the trained encoders' inputs (A) and on the channel's dynamics under the objective (B); the pilot's keys K1 to K4 and its design are unchanged",
+      "k0_reading": {
+        "K0_slice_carries_cue_at_init": "not_constructed",
+        "slice_at_or_above_threshold": 0,
+        "pooled_R_above_B": 0,
+        "threshold": 1.0
+      }
+    }
+  },
+  "question": "Which reserved-channel construction carries the cue given the tokens a trained encoder produces (A), and does the objective write the cue into the reserved slice during training (B)?",
+  "single_change": "the reserved channel's form: pool_reserved_form = mean (the projected mean of the sixteen panel tokens) or flatten (the projection of the sixteen normalized panel tokens concatenated in patch order, 1,024 -> 8); everything else as registration_v1 (public code: vision.ReservedRegionChannel form; configuration.pool_reserved_form; the probe's panel_mean_pair_separation reading; tests)",
+  "design": {
+    "pre_read_A": {
+      "kind": "cpu_readings_session",
+      "placement": "Colab CPU runtimes",
+      "probe": "scripts/probe_pool_attention.py",
+      "probe_sha256": "5586fa21f7582d8b4d81c9b80eb0ace3673724aaa2f2f86132f3557deeb3925e",
+      "probe_arguments": {
+        "cue_region": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "panel_rows": 64,
+        "blank_tick": 2,
+        "decision_tick": 18,
+        "tick_stride": 3,
+        "render_ticks": 2,
+        "split": "dev"
+      },
+      "corpus": {
+        "path": "work/data/po_cue_index_symbol_20260930_v1",
+        "split": "dev",
+        "episodes": 192,
+        "pairs": 96
+      },
+      "readings": "per target: panel_token_pair_separation (the flatten form's input), panel_mean_pair_separation (the mean form's input), pooled_pair_separation (the shared pool, on record)",
+      "targets": [
+        "B_pre_s1214",
+        "B_bc_s1214",
+        "B_pre_s1215",
+        "B_bc_s1215",
+        "B_pre_s1216",
+        "B_bc_s1216",
+        "B_pre_s1217",
+        "B_bc_s1217",
+        "B_pre_s1218",
+        "B_bc_s1218"
+      ]
+    },
+    "pre_read_B": {
+      "kind": "gpu_training_smoke",
+      "placement": "one Colab G4 session; the three seeds in sequence (training then the probe per seed); outputs in one bundle; no store upload",
+      "arms": "R with the form admitted by A (R_flatten; the mean form was not admitted by K0a); the B configuration's stage-1 objective (latent_sigreg + P16 + block-centroid targets), optimizer and loader contract",
+      "updates": 300,
+      "warmup": 50,
+      "lr": 0.001,
+      "batch_size": 8,
+      "context_length": 224,
+      "corpus": "po_cue_index_symbol_20260930_v1 train split (600 episodes; the P001 corpus, not the merged corpus: a smoke of the dynamics, not an exposure point)",
+      "seeds": [
+        1214,
+        1215,
+        1216
+      ],
+      "device": "cuda",
+      "precision": "fp32",
+      "readings": "the probe on the initialization and on the 300-update snapshot: pooled, shared-slice and reserved-slice pair separations; the training ledger",
+      "threads": 6
+    },
+    "pilot": "registration_v1.json design.pilot, unchanged; runs with the form admitted by A and B (if both forms pass, flatten, the form that keeps the symbol's position)"
+  },
+  "decision_keys": {
+    "K0a_form_admitted": "per form: admitted if its input separation is >= 1.0 on all five seeds at 16,000 (B_pre) and on at least four of five at the selected checkpoint (B_bc); partial if >= 1.0 on the three retaining seeds (1216 to 1218) but not on both losing seeds; not_admitted otherwise; a not_admitted form is not trained in B",
+    "K0b_slice_learns_cue": "per admitted form: constructed if the reserved slice's pair separation at 300 updates is >= 1.0 on three of three seeds and not below its initialization value on any seed; partial if >= 1.0 on two of three; not_constructed otherwise (the GPU pilot waits for a constructed form)",
+    "next_rule": "a constructed form -> the GPU pilot of registration_v1 with that form (cap 150 units); both forms not_constructed -> the channel's standardization is the next suspect (read the slice's unstandardized separation before any further unit); no form admitted by A -> the trained encoders do not carry the symbol in any panel readout the channel can use, and the pooling line closes"
+  },
+  "thresholds": {
+    "cue_separation_retained": 1.0
+  },
+  "boundaries": [
+    "pre-reads only; no final access; no GPU beyond the pre-read B smoke (one G4 session)",
+    "A reads existing checkpoints (no training); B trains 300 updates on the P001 corpus on CPU (a dynamics smoke, not an exposure point)",
+    "the forms are fixed before the outcome: mean and flatten; no other form, no width or region sweep"
+  ],
+  "readings": {
+    "pre_read_A": {
+      "per_seed": {
+        "1214": {
+          "B_pre": {
+            "panel_mean": 1.1838,
+            "panel_tokens": 1.4746,
+            "pooled": 0.2993
+          },
+          "B_bc": {
+            "panel_mean": 0.0196,
+            "panel_tokens": 1.2811,
+            "pooled": 0.2496
+          }
+        },
+        "1215": {
+          "B_pre": {
+            "panel_mean": 0.1214,
+            "panel_tokens": 1.4542,
+            "pooled": 0.2096
+          },
+          "B_bc": {
+            "panel_mean": 0.8677,
+            "panel_tokens": 1.5258,
+            "pooled": 1.8617
+          }
+        },
+        "1216": {
+          "B_pre": {
+            "panel_mean": 0.3638,
+            "panel_tokens": 1.4949,
+            "pooled": 1.3792
+          },
+          "B_bc": {
+            "panel_mean": 0.0524,
+            "panel_tokens": 1.4871,
+            "pooled": 1.801
+          }
+        },
+        "1217": {
+          "B_pre": {
+            "panel_mean": 0.0885,
+            "panel_tokens": 1.5248,
+            "pooled": 1.9152
+          },
+          "B_bc": {
+            "panel_mean": 0.4936,
+            "panel_tokens": 1.5274,
+            "pooled": 1.7341
+          }
+        },
+        "1218": {
+          "B_pre": {
+            "panel_mean": 0.7557,
+            "panel_tokens": 1.383,
+            "pooled": 1.5654
+          },
+          "B_bc": {
+            "panel_mean": 0.7262,
+            "panel_tokens": 1.335,
+            "pooled": 1.4145
+          }
+        }
+      },
+      "keys": {
+        "K0a_form_admitted": {
+          "mean": {
+            "verdict": "not_admitted",
+            "pre_at_or_above": [
+              1214
+            ],
+            "bc_at_or_above": []
+          },
+          "flatten": {
+            "verdict": "admitted",
+            "pre_at_or_above": [
+              1214,
+              1215,
+              1216,
+              1217,
+              1218
+            ],
+            "bc_at_or_above": [
+              1214,
+              1215,
+              1216,
+              1217,
+              1218
+            ]
+          }
+        },
+        "threshold": 1.0,
+        "forms_for_pre_read_B": [
+          "flatten"
+        ]
+      },
+      "reports": {
+        "trA1": "77e3287822f48e6811297021721b38aaabbcecf99dd590109e99b5f6867e7eca",
+        "trA2": "2d7a36e490e550a2b316ec3afe78727d99fd892e45cba10a3d0ebd2fb100737e"
+      }
+    },
+    "pre_read_B": {
+      "flatten": {
+        "per_seed": {
+          "1214": {
+            "init": {
+              "pooled": 0.5092,
+              "shared_slice": 0.0087,
+              "reserved_slice": 1.7125,
+              "panel_tokens": 0.9707
+            },
+            "end": {
+              "pooled": 0.7537,
+              "shared_slice": 0.458,
+              "reserved_slice": 1.7396,
+              "panel_tokens": 1.7419
+            },
+            "label": "smG1",
+            "final_step": 300,
+            "final_total": 0.1707,
+            "first_total": 1.2256,
+            "mean_step_seconds": 0.506,
+            "train_seconds": 255.5,
+            "unique_total_parameters": 13024698
+          },
+          "1215": {
+            "init": {
+              "pooled": 0.8626,
+              "shared_slice": 0.0091,
+              "reserved_slice": 1.623,
+              "panel_tokens": 1.0423
+            },
+            "end": {
+              "pooled": 0.4745,
+              "shared_slice": 0.2361,
+              "reserved_slice": 1.5758,
+              "panel_tokens": 1.5405
+            },
+            "label": "smG1",
+            "final_step": 300,
+            "final_total": 0.1419,
+            "first_total": 1.3514,
+            "mean_step_seconds": 0.506,
+            "train_seconds": 245.7,
+            "unique_total_parameters": 13024698
+          },
+          "1216": {
+            "init": {
+              "pooled": 0.6343,
+              "shared_slice": 0.009,
+              "reserved_slice": 0.8844,
+              "panel_tokens": 1.0147
+            },
+            "end": {
+              "pooled": 0.6387,
+              "shared_slice": 0.3183,
+              "reserved_slice": 1.534,
+              "panel_tokens": 1.4811
+            },
+            "label": "smG1",
+            "final_step": 300,
+            "final_total": 0.1711,
+            "first_total": 1.137,
+            "mean_step_seconds": 0.499,
+            "train_seconds": 243.5,
+            "unique_total_parameters": 13024698
+          }
+        },
+        "keys": {
+          "K0b_slice_learns_cue": "partial",
+          "form": "flatten",
+          "at_or_above_threshold_at_end": [
+            "1214",
+            "1215",
+            "1216"
+          ],
+          "not_below_initialization": [
+            "1214",
+            "1216"
+          ],
+          "threshold": 1.0,
+          "updates": 300,
+          "seeds_read": [
+            "1214",
+            "1215",
+            "1216"
+          ]
+        },
+        "reports": {
+          "s1214": "4a8fa2d76830c383b30f7c2a5f73e1f36875ad5a3adac48d99baae43cf86e7ab",
+          "s1215": "74cfc640baf21aa9e7f31b571b29a375135ca87eb28a31ae681eb90c8475dff6",
+          "s1216": "d59a061a6384e8b7ce8bc283c9462ef8d34b8b73d3d58db6e90e33cad8791523"
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "label": "trA1",
+      "session": "aistheion-cpu-p004trained-trA1-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "trA2",
+      "session": "aistheion-cpu-p004trained-trA2-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1214",
+      "session": "aistheion-cpu-p004smoke-smF1214-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1214b",
+      "session": "aistheion-cpu-p004smoke-smF1214b-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1214c",
+      "session": "aistheion-cpu-p004smoke-smF1214c-20261014",
+      "accelerator": "CPU",
+      "released": false
+    },
+    {
+      "label": "smF1214d",
+      "session": "aistheion-cpu-p004smoke-smF1214d-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1215",
+      "session": "aistheion-cpu-p004smoke-smF1215-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1215b",
+      "session": "aistheion-cpu-p004smoke-smF1215b-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1215c",
+      "session": "aistheion-cpu-p004smoke-smF1215c-20261014",
+      "accelerator": "CPU",
+      "released": false
+    },
+    {
+      "label": "smF1215d",
+      "session": "aistheion-cpu-p004smoke-smF1215d-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1216",
+      "session": "aistheion-cpu-p004smoke-smF1216-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1216b",
+      "session": "aistheion-cpu-p004smoke-smF1216b-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smF1216c",
+      "session": "aistheion-cpu-p004smoke-smF1216c-20261014",
+      "accelerator": "CPU",
+      "released": false
+    },
+    {
+      "label": "smF1216d",
+      "session": "aistheion-cpu-p004smoke-smF1216d-20261014",
+      "accelerator": "CPU",
+      "released": true
+    },
+    {
+      "label": "smG1",
+      "session": "aistheion-g4-p004smoke-smG1-20261014",
+      "accelerator": "G4",
+      "released": true
+    }
+  ],
+  "reference_results": [
+    "p004_u1_pre_read_20261014.json",
+    "p003_confirmatory_matrix_20261014.json"
+  ]
+}

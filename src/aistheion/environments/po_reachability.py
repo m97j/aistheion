@@ -70,8 +70,12 @@ ENVELOPES = {
 }
 
 
-def candidate_recipe(*, block_x=256., block_y=200., ticks_per_waypoint=24, envelope="inspected"):
+def candidate_recipe(*, block_x=256., block_y=200., ticks_per_waypoint=24, envelope="inspected", advance_tolerance=None):
     """A small translated upright-T family, explicitly not final task coverage.
+
+    ``advance_tolerance`` (native units) makes the route advance to its next waypoint as soon as the agent is within
+    that distance of the current one (the dwell of ``ticks_per_waypoint`` becomes a cap): a dense route without the
+    idle tail that the fixed dwell leaves at every waypoint (task amendment A4). None keeps the fixed-dwell routes.
 
     ``envelope`` names the registered candidate box; the inspected box keeps the
     original recipe identity, the extended box adds its name to the recipe so that
@@ -84,6 +88,8 @@ def candidate_recipe(*, block_x=256., block_y=200., ticks_per_waypoint=24, envel
         raise ValueError("developer candidate lies outside the registered route envelope")
     if type(ticks_per_waypoint) is not int or not 16 <= ticks_per_waypoint <= 40:
         raise ValueError("waypoint duration must be an integer in 16..40")
+    if advance_tolerance is not None and (type(advance_tolerance) is not float or not 0 < advance_tolerance <= 50):
+        raise ValueError("advance tolerance must be a float in (0, 50] native units")
     x, y = float(block_x), float(block_y)
     initial = np.array([x, y + 170, x, y, 0., 0., 0.])
     park = [x - 140, y + 170]
@@ -98,12 +104,24 @@ def candidate_recipe(*, block_x=256., block_y=200., ticks_per_waypoint=24, envel
               "coverage": "translated_upright_T_vertical_pushes_only", "trained_policy": False}
     if envelope != "inspected":
         recipe["envelope"] = envelope
+    if advance_tolerance is not None:
+        recipe["advance_tolerance"] = float(advance_tolerance)
+        recipe["waypoint_advance"] = "on_arrival_within_tolerance_with_the_block_at_rest_or_at_the_dwell_cap; the last waypoint keeps the full dwell"
     return recipe
 
 
 def _source_transition(output, adapter):
     return {"native_transition": output.trace, "native_evaluator": output.evaluator,
             "hidden_physics": hidden_physics_probe(adapter)}
+
+
+def _block_at_rest(adapter, *, speed=1e-3, angular_speed=1e-3):
+    """A dense route leaves a waypoint only once the block has stopped (construction-side hidden physics; the recorded
+    commands are what the demonstrations carry)."""
+    block = getattr(adapter.env, "block", None)
+    if block is None:
+        return True
+    return float(np.hypot(*block.velocity)) < speed and abs(float(block.angular_velocity)) < angular_speed
 
 
 def discover_targets(adapter, recipe, *, seed, identity_prefix, progress=None):
@@ -127,15 +145,25 @@ def discover_targets(adapter, recipe, *, seed, identity_prefix, progress=None):
         routes.append(commands)
         route_record = {"route_index": route_index, "records": route_records, "status": "running"}
         records.append(route_record)
-        for waypoint in waypoints:
+        tolerance = recipe.get("advance_tolerance")
+        waypoint_ticks = []
+        for position, waypoint in enumerate(waypoints):
+            # The last waypoint keeps the full dwell so the discovered target pose is a settled state (the
+            # recorded demonstrations end at the success tick, before that dwell).
+            advance = tolerance if position < len(waypoints) - 1 else None
+            spent = 0
             for _ in range(recipe["ticks_per_waypoint"]):
                 command = waypoint_command(actor.proprio, waypoint, action_limit=recipe["action_limit"])
                 output = adapter.step(command)
                 commands.append(command.tolist())
                 route_records.append(_source_transition(output, adapter))
                 actor = output.actor
+                spent += 1
                 if output.trace["terminated"] or output.trace["truncated"]:
                     raise ValueError("discovery ended before the complete registered waypoint route")
+                if advance is not None and float(np.linalg.norm(np.asarray(actor.proprio[:2]) - np.asarray(waypoint))) <= advance and _block_at_rest(adapter):
+                    break
+            waypoint_ticks.append(spent)
         target = np.asarray(adapter.env._get_obs(), dtype=np.float64).copy()
         displacement = float(np.linalg.norm(target[2:4] - initial[2:4]))
         if displacement < recipe["minimum_block_displacement"]:
@@ -145,7 +173,7 @@ def discover_targets(adapter, recipe, *, seed, identity_prefix, progress=None):
         # native reset/render correspondence before using the target.
         target[5:] = 0
         targets.append(target.tolist())
-        route_record.update({"status": "passed", "block_displacement": displacement,
+        route_record.update({"status": "passed", "block_displacement": displacement, "waypoint_ticks": waypoint_ticks,
                              "final_observed_state": adapter.env._get_obs().tolist(),
                              "registered_target": target.tolist(),
                              "target_transformation": "agent_velocity_set_to_zero; position_and_angle_unchanged",
@@ -193,7 +221,16 @@ def validate_constructed_family(family, *, expected_recipe, expected_seed):
     if len(routes) != 2 or len(discoveries) != 2:
         raise ValueError("exactly two complete physical routes are required")
     for index, (commands, discovery) in enumerate(zip(routes, discoveries)):
-        expected_length = len(expected_recipe["routes"][index]) * expected_recipe["ticks_per_waypoint"]
+        waypoints = len(expected_recipe["routes"][index])
+        if expected_recipe.get("advance_tolerance") is None:
+            expected_length = waypoints * expected_recipe["ticks_per_waypoint"]
+        else:
+            ticks = discovery.get("waypoint_ticks")
+            if (not isinstance(ticks, list) or len(ticks) != waypoints
+                    or any(type(t) is not int or not 1 <= t <= expected_recipe["ticks_per_waypoint"] for t in ticks)
+                    or ticks[-1] != expected_recipe["ticks_per_waypoint"]):
+                raise ValueError("dense route requires one recorded tick count per waypoint within the dwell cap, the last at the cap")
+            expected_length = sum(ticks)
         array = np.asarray(commands)
         if array.shape != (expected_length, 2) or not np.isfinite(array).all() or np.any(abs(array) > 1):
             raise ValueError("constructed commands violate the registered route")

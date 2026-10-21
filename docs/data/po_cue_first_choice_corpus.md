@@ -367,3 +367,20 @@ The 48 final-reserved centers (root 360928) were constructed, validated (A, then
 | interaction I | 0.36 | 0.04 | -0.22 | 0.06 (6.2 pp) | no | yes | 0.02 |
 
 Reactive controls on the final set: seed 1211: 0.00 (no_shortcut), seed 1212: 0.00 (no_shortcut), seed 1213: 0.00 (no_shortcut). Decision: `main_effects_only`. The final set carries the train split label by the manifest builder's constraint; nothing trained on it and it was scored once.
+
+## Dense teacher routes: task amendment A4
+
+P004 U3 ([record](../results/p004_u3_teacher_terminal_20261020.json)) read the scripted teacher's required-target-1 route as a sparse burst-and-idle command stream (55 percent of its free actions below 0.05; a 77-action parking leg mostly idle): the generator follows each waypoint for a fixed dwell of 24 ticks with a proportional controller that goes idle once the agent arrives, and the pretrained policies that reproduce that stream lose the placed block on the weak seeds during a parking leg that never finishes. A4 changes the generator only: the route advances to its next waypoint as soon as the agent is within 5 native units of the current one and the block is at rest (hidden physics, read at construction only; the last waypoint keeps its full dwell so the discovered target pose is settled); the dwell becomes a cap. The waypoints, the controller, the action limit, the envelope, the centers, the roots, the split rule, the failure rules and the index-symbol cue are unchanged ([registration](../results/p004_u4_dense_corpus_20261020.json)). The target poses are re-discovered by executing the dense routes, so the physical families differ from the A3 corpus and the developer split (a hash rank over family content) differs with them (11 of 48 developer families in common): policies trained on either corpus are read on their own developer set.
+
+The pipeline of the A3 corpus reran under the dense recipe: 203 of 240 centers constructed, 190 validated (A3: 198; the failures are the same reset-settling families plus a few whose settled target changed), validation B a fresh-process exact replay, 760 episodes (568 train, 192 dev) in `work/data/po_cue_index_symbol_dense_20261020_v1`, every closeout check passed. The teacher's required-target-1 train routes now take a median 80 free actions (A3: 155) with an idle share of 0.14 (A3: 0.555); the block first moves at free action 33 (A3: 74) at a pre-engagement command norm of 0.50 (A3: 0.018), and the parking leg takes 43 actions at a median norm of 0.39 in the last 20 units (A3: 77 at 0.007); the remaining idle is the wait, at contact, for the block to stop after a push. Required target 0: 35 actions (A3: 55).
+
+The cue gate of A3 was repeated on the new developer split (random-init developer models, first-cue label):
+
+| Random-init variant | Encoder cue separation (R2) | Encoder pair-contrast probe [Wilson 95] | Gate |
+|---|---:|---:|---|
+| running-init-s1211 | 4.7e-01 | 1.00 [0.98, 1.00] | pass |
+| running-init-s100 | 5.4e-01 | 1.00 [0.98, 1.00] | pass |
+| register-std-init-s1211 | 4.7e-01 | 1.00 [0.98, 1.00] | pass |
+| register-std-init-s100 | 5.4e-01 | 1.00 [0.98, 1.00] | pass |
+
+The registered policy-side reading (a scratch behavior-cloning pilot on both corpora, 4,000 updates, seeds 1214 to 1216, each policy on its own developer set, keyed on required-target-1 conflict route completion by the P002 rule) is a GPU decision that follows these gates; nothing here trains a policy.

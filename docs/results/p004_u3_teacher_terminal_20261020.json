@@ -1,0 +1,5886 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-20",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U3-teacher-terminal",
+  "scope": "cpu_reading_of_teacher_and_developer_records_no_final_access",
+  "registration": {
+    "id": "aistheion-p004-u3-teacher-terminal-v1",
+    "sha256": "717f723a489ca5d98debcbd6fd4e8c577e6c636639237c46c024f44c612fdf02",
+    "registered_utc": "2026-10-20T12:46:19Z",
+    "declared_before_outcomes": true,
+    "scoping_declared": {
+      "read_before_registration": "per split, treatment and required target: the teacher's free actions to success (median 55 on required 0, 155 on required 1), its first-ten and last-ten command norms (0.22 / 0.47 on required 0; 0.49 / 0.50 on required 1), its start distances (block 70 / 90, agent 141 / 155), its end distances (block 0.0, agent 12.9 / 17.0) and the agent's distance to its required position when the block first comes within 20 of its goal (166 / 176); every teacher episode ends in success",
+      "consequence": "the bins (block-to-goal distance 0-20, 20-40, 40-60, 60-100, 100+) and the keys below are fixed with this in view; K1 to K4 read quantities the scoping did not: the teacher's binned norms, first-motion tick and parking duration, and the policies' binned norms, engagement delay and time budget"
+    },
+    "approval": "2026-10-20: the teacher terminal-segment reading unit approved to proceed from its registration (after U2b)",
+    "follows": {
+      "registration": "work/evidence/p004_u2_route_execution/registration_b_v1.json",
+      "record": "docs/results/p004_u2b_engagement_20261020.json",
+      "reading": "the pretrained policies' deficit sits on the required-target-1 side (the block pushed back toward the agent's side after circling the T); its failures end with the block 14 to 32 units short of its goal, the agent 140 to 410 units from its required position and the commands near zero"
+    }
+  },
+  "question": "Does the teacher sustain its commands through the terminal approach on the required-target-1 side, and does the pretrained policy's command fall below the teacher's at the same block-to-goal distance; does the policy's engagement delay plus the teacher's route length exhaust the 200-action horizon; and is the teacher's parking a separate leg after the block is placed?",
+  "design": {
+    "kind": "cpu_reading_of_collected_records",
+    "placement": "local CPU; no session; no compute units",
+    "teacher": {
+      "corpus": "work/data/po_cue_index_symbol_20260930_v1",
+      "corpus_manifest_sha256": "aecb1197632b07f0e4fcf6d025e6925f1493140c6556c1ba72c9a21ebf8ca37c",
+      "family_manifest_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a",
+      "records": "evaluator/<episode>.json free_records (per-tick native states and applied commands; the teacher is a recorded correct route ending at the success tick)",
+      "splits": "train (primary, 300 episodes per treatment) and dev (the 96 developer pairs' sides, secondary)",
+      "treatment_primary": "conflict"
+    },
+    "policies": {
+      "arms": [
+        "R (U1 pilot, flatten form, selected checkpoint R_bc)",
+        "B (P003 confirmatory, selected checkpoint B_bc)",
+        "scratch (P002 confirmatory C0, selected checkpoint C0_bc)"
+      ],
+      "seeds": [
+        1214,
+        1215,
+        1216
+      ],
+      "inputs": {
+        "R_s1214": {
+          "arm": "R",
+          "seed": 1214,
+          "path": "work/evidence/p004_u1_reserved_pool/readings/s1214/eval_R_bc.json",
+          "sha256": "6eed92b923c2320aeab6b8f4fc538bf33b690e8f2de08b18d5381f02abb5e3db",
+          "bytes": 58436988
+        },
+        "R_s1215": {
+          "arm": "R",
+          "seed": 1215,
+          "path": "work/evidence/p004_u1_reserved_pool/readings/s1215/eval_R_bc.json",
+          "sha256": "90fe9612ffbed0a5ad944fe98520d6363d8a7e4bb2ec906acc1fcaccdbc73464",
+          "bytes": 85198192
+        },
+        "R_s1216": {
+          "arm": "R",
+          "seed": 1216,
+          "path": "work/evidence/p004_u1_reserved_pool/readings/s1216/eval_R_bc.json",
+          "sha256": "ad7e253f3f0ee0394031ee944a2bb09ba5f62772371c2373da8ceaa8aeb87a46",
+          "bytes": 70192110
+        },
+        "B_s1214": {
+          "arm": "B",
+          "seed": 1214,
+          "path": "work/evidence/p003_u4_confirmatory/readings/s1214/eval_B_bc.json",
+          "sha256": "2c73a8aec94000fdb8bb47d48ddd474f406c87b4c1146ff01af2c8769487769e",
+          "bytes": 77253620
+        },
+        "B_s1215": {
+          "arm": "B",
+          "seed": 1215,
+          "path": "work/evidence/p003_u4_confirmatory/readings/s1215/eval_B_bc.json",
+          "sha256": "340a3c032c4c2337e14448c2da124a0d218146f2de1e97f8d59d5dabbd62f1c1",
+          "bytes": 81197264
+        },
+        "B_s1216": {
+          "arm": "B",
+          "seed": 1216,
+          "path": "work/evidence/p003_u4_confirmatory/readings/s1216/eval_B_bc.json",
+          "sha256": "e16fdaf7a24e5b3df81dbde119e6cb360204ee9be419af499d246f9202b9b79d",
+          "bytes": 73697906
+        },
+        "scratch_s1214": {
+          "arm": "scratch",
+          "seed": 1214,
+          "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1214/eval_C0_bc.json.gz",
+          "sha256": "99026c58ae76e702dbe5e928a57385cc7c37b1f497c826aed286fd50273a6a32",
+          "bytes": 3608649
+        },
+        "scratch_s1215": {
+          "arm": "scratch",
+          "seed": 1215,
+          "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1215/eval_C0_bc.json.gz",
+          "sha256": "9474bf8a57e4556b8da923f64e503dbb3edba6d1922ca668fe468274aa155bc8",
+          "bytes": 4574679
+        },
+        "scratch_s1216": {
+          "arm": "scratch",
+          "seed": 1216,
+          "path": "work/evidence/p002_u6_confirmatory_matrix/readings/s1216/eval_C0_bc.json.gz",
+          "sha256": "b42a9c532dac2d1c2607253273a5f3d0a3d5fad0caaf9f933a385c6354c47ab0",
+          "bytes": 4759563
+        }
+      },
+      "treatment_primary": "conflict",
+      "intervention": "full",
+      "free_horizon": 200
+    },
+    "instrument": {
+      "script": "scripts/diagnose_terminal_segment.py",
+      "sha256": "3cedf35c4034c837d591d5fe81672ac83a3dc8064af7d4e46f40b2d35abc1a6e",
+      "tests": "tests/test_diagnose_terminal_segment.py",
+      "bins": [
+        "0-20",
+        "20-40",
+        "40-60",
+        "60-100",
+        "100+"
+      ],
+      "quantities": "per episode the block-to-goal and agent-to-required-position distances and the applied-command norm per free action; medians per bin; first block motion (> 1 unit) and the pre-engagement norm; the tick at which the block first comes within 20 of its goal, the agent's distance then and the ticks from then to the end"
+    }
+  },
+  "decision_keys": {
+    "K1_teacher_terminal_form": "required target 1, train, conflict: sustained if the teacher's median norm in bin 0-20 is at or above 0.5 x its median norm in bin 40-60; decays otherwise",
+    "K2_policy_at_matched_distance": "R-1215 conflict deadline episodes on required target 1: under if the policy's median norm in bin 20-40 is below 0.5 x the teacher's (train, required 1) in that bin; matched otherwise; the same reading on B-1215 and scratch-1216 as contrasts, and on the successes of R-1214 as the reference",
+    "K3_time_budget": "required target 1: delay = the policy's median first-motion tick on its deadline episodes minus the teacher's median first-motion tick (train); budget_binding if the teacher's median free actions to success plus the delay is at or above 0.9 x 200; slack otherwise (read on R-1215, B-1215, scratch-1216)",
+    "K4_parking_form": "teacher, required target 1, train: sequential if the agent's median distance to its required position when the block first comes within 20 is at or above 100; joint if below 40; intermediate otherwise; with the parking leg's median length (ticks from block-within-20 to success)",
+    "next_rule": "K1 sustained and K2 under -> the policy quiets where the teacher does not: a terminal-competence training unit (terminal-segment weighting in the policy objective, or snapshot selection on the terminal ticks of the dev loss), GPU, by a separate decision; K3 budget_binding -> part of the deficit is the horizon: a developer-only evaluation control with a longer free horizon before any training unit; K4 sequential -> the parking leg is a separate travel after placement and must be weighted in any terminal unit; K1 decays -> the teacher's own terminal commands are small and a teacher amendment (P002 hand-over candidate 3) precedes any policy unit; K2 matched -> the policy's norms are not the deficit: read its direction (command alignment with the teacher's at matched distance) before any unit"
+  },
+  "thresholds": {
+    "norm_ratio": 0.5,
+    "budget_fraction": 0.9,
+    "parking_sequential_units": 100.0,
+    "parking_joint_units": 40.0,
+    "free_horizon": 200
+  },
+  "boundaries": [
+    "developer and training records only; no final access; no new rollouts; no training",
+    "three policy seeds: a diagnostic reading, not a confirmatory one",
+    "the teacher is a recorded route, not a controller: its terminal segment is what the demonstrations show, not what a controller would do",
+    "the bins and ratios are conventions fixed here"
+  ],
+  "readings": {
+    "keys": {
+      "K1_teacher_terminal_form": "decays",
+      "K1_rows": {
+        "ratio_0_20_over_40_60": 0.0134,
+        "free_actions": 155.0,
+        "first_motion": 74.0,
+        "norm_pre": 0.0179,
+        "norm_0_20": 0.0067,
+        "norm_20_40": 0.444,
+        "norm_40_60": 0.5,
+        "agent_at_block20": 175.61,
+        "parking_leg": 77.0,
+        "block20_tick": 78.0,
+        "n": 150
+      },
+      "K2_policy_at_matched_distance": "matched",
+      "K2_rows": {
+        "R_s1215": {
+          "group": "required1/deadline",
+          "norm_20_40": 0.4411,
+          "teacher_norm_20_40": 0.444,
+          "ratio": 0.9935,
+          "verdict": "matched",
+          "norm_0_20": 0.0857,
+          "ticks_0_20": 115,
+          "d_block_end": 24.275,
+          "d_block_min": 2.15,
+          "d_agent_end": 218.9,
+          "parking_leg": 130,
+          "n": 48
+        },
+        "B_s1215": {
+          "group": "required1/deadline",
+          "norm_20_40": 0.472,
+          "teacher_norm_20_40": 0.444,
+          "ratio": 1.0631,
+          "verdict": "matched",
+          "norm_0_20": 0.0414,
+          "ticks_0_20": 126,
+          "d_block_end": 14.755,
+          "d_block_min": 1.895,
+          "d_agent_end": 137.71,
+          "parking_leg": 128,
+          "n": 46
+        },
+        "scratch_s1216": {
+          "group": "required1/deadline",
+          "norm_20_40": 0.5,
+          "teacher_norm_20_40": 0.444,
+          "ratio": 1.1261,
+          "verdict": "matched",
+          "norm_0_20": 0.0008,
+          "ticks_0_20": 136,
+          "d_block_end": 9.88,
+          "d_block_min": 1.99,
+          "d_agent_end": 139.9,
+          "parking_leg": 136,
+          "n": 31
+        },
+        "R_s1214": {
+          "group": "required1/success",
+          "norm_20_40": 0.4495,
+          "teacher_norm_20_40": 0.444,
+          "ratio": 1.0124,
+          "verdict": "matched",
+          "norm_0_20": 0.1,
+          "ticks_0_20": 60,
+          "d_block_end": 3.52,
+          "d_block_min": 1.32,
+          "d_agent_end": 17.38,
+          "parking_leg": 60,
+          "n": 39
+        }
+      },
+      "K3_time_budget": "slack",
+      "K3_rows": {
+        "R_s1215": {
+          "policy_first_motion": 67.0,
+          "teacher_first_motion": 74.0,
+          "delay": -7.0,
+          "teacher_free_actions": 155.0,
+          "total": 148.0,
+          "verdict": "slack"
+        },
+        "B_s1215": {
+          "policy_first_motion": 69.0,
+          "teacher_first_motion": 74.0,
+          "delay": -5.0,
+          "teacher_free_actions": 155.0,
+          "total": 150.0,
+          "verdict": "slack"
+        },
+        "scratch_s1216": {
+          "policy_first_motion": 61,
+          "teacher_first_motion": 74.0,
+          "delay": -13.0,
+          "teacher_free_actions": 155.0,
+          "total": 142.0,
+          "verdict": "slack"
+        }
+      },
+      "K4_parking_form": "sequential",
+      "K4_rows": {
+        "agent_distance_at_block20": 175.61,
+        "parking_leg_ticks": 77.0,
+        "block20_tick": 78.0
+      },
+      "next_rule_reading": "K4 sequential: the parking leg is a separate travel after placement and must be weighted in any terminal unit | K1 decays: the teacher's own terminal commands are small; a teacher amendment (P002 hand-over candidate 3) precedes any policy unit | K2 matched: the policy's norms are not the deficit at matched distance; read its direction (command alignment with the teacher's) before any unit"
+    },
+    "per_source": {
+      "teacher_train_conflict": {
+        "required0/success": {
+          "n": 150,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.94,
+          "norm_first10": 0.2221,
+          "norm_last10": 0.469,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.37,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 150,
+              "ticks": 51.0,
+              "norm": 0.0022,
+              "agent": 140.0892
+            },
+            "20-40": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.4949,
+              "agent": 159.1593
+            },
+            "40-60": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 150,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5638
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 150,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.94,
+          "norm_first10": 0.2221,
+          "norm_last10": 0.469,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.37,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 150,
+              "ticks": 51.0,
+              "norm": 0.0022,
+              "agent": 140.0892
+            },
+            "20-40": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.4949,
+              "agent": 159.1593
+            },
+            "40-60": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 150,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5638
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 150,
+          "free_actions": 155.0,
+          "d_block_start": 90.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.02,
+          "norm_first10": 0.494,
+          "norm_last10": 0.5,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0179,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 175.61,
+          "ticks_from_block20_to_end": 77.0,
+          "bins": {
+            "0-20": {
+              "episodes": 150,
+              "ticks": 77.0,
+              "norm": 0.0067,
+              "agent": 229.999
+            },
+            "20-40": {
+              "episodes": 150,
+              "ticks": 2.0,
+              "norm": 0.444,
+              "agent": 187.9746
+            },
+            "40-60": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 208.2281
+            },
+            "60-100": {
+              "episodes": 150,
+              "ticks": 75.0,
+              "norm": 0.0193,
+              "agent": 284.9917
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 150,
+          "free_actions": 155.0,
+          "d_block_start": 90.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.02,
+          "norm_first10": 0.494,
+          "norm_last10": 0.5,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0179,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 175.61,
+          "ticks_from_block20_to_end": 77.0,
+          "bins": {
+            "0-20": {
+              "episodes": 150,
+              "ticks": 77.0,
+              "norm": 0.0067,
+              "agent": 229.999
+            },
+            "20-40": {
+              "episodes": 150,
+              "ticks": 2.0,
+              "norm": 0.444,
+              "agent": 187.9746
+            },
+            "40-60": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 208.2281
+            },
+            "60-100": {
+              "episodes": 150,
+              "ticks": 75.0,
+              "norm": 0.0193,
+              "agent": 284.9917
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "teacher_train_retained": {
+        "required0/success": {
+          "n": 150,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.94,
+          "norm_first10": 0.2221,
+          "norm_last10": 0.469,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.37,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 150,
+              "ticks": 51.0,
+              "norm": 0.0022,
+              "agent": 140.0892
+            },
+            "20-40": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.4949,
+              "agent": 159.1593
+            },
+            "40-60": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 150,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5638
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 150,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.94,
+          "norm_first10": 0.2221,
+          "norm_last10": 0.469,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.37,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 150,
+              "ticks": 51.0,
+              "norm": 0.0022,
+              "agent": 140.0892
+            },
+            "20-40": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.4949,
+              "agent": 159.1593
+            },
+            "40-60": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 150,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5638
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 150,
+          "free_actions": 155.0,
+          "d_block_start": 90.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.02,
+          "norm_first10": 0.494,
+          "norm_last10": 0.5,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0179,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 175.61,
+          "ticks_from_block20_to_end": 77.0,
+          "bins": {
+            "0-20": {
+              "episodes": 150,
+              "ticks": 77.0,
+              "norm": 0.0067,
+              "agent": 229.999
+            },
+            "20-40": {
+              "episodes": 150,
+              "ticks": 2.0,
+              "norm": 0.444,
+              "agent": 187.9746
+            },
+            "40-60": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 208.2281
+            },
+            "60-100": {
+              "episodes": 150,
+              "ticks": 75.0,
+              "norm": 0.0193,
+              "agent": 284.9917
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 150,
+          "free_actions": 155.0,
+          "d_block_start": 90.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.02,
+          "norm_first10": 0.494,
+          "norm_last10": 0.5,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0179,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 175.61,
+          "ticks_from_block20_to_end": 77.0,
+          "bins": {
+            "0-20": {
+              "episodes": 150,
+              "ticks": 77.0,
+              "norm": 0.0067,
+              "agent": 229.999
+            },
+            "20-40": {
+              "episodes": 150,
+              "ticks": 2.0,
+              "norm": 0.444,
+              "agent": 187.9746
+            },
+            "40-60": {
+              "episodes": 150,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 208.2281
+            },
+            "60-100": {
+              "episodes": 150,
+              "ticks": 75.0,
+              "norm": 0.0193,
+              "agent": 284.9917
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "teacher_dev_conflict": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.94,
+          "norm_first10": 0.2221,
+          "norm_last10": 0.469,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.37,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 51.0,
+              "norm": 0.0022,
+              "agent": 140.0892
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4949,
+              "agent": 159.1593
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5638
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.94,
+          "norm_first10": 0.2221,
+          "norm_last10": 0.469,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.37,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 51.0,
+              "norm": 0.0022,
+              "agent": 140.0892
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4949,
+              "agent": 159.1593
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5638
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 48,
+          "free_actions": 155.0,
+          "d_block_start": 90.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.02,
+          "norm_first10": 0.494,
+          "norm_last10": 0.5,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0179,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 175.61,
+          "ticks_from_block20_to_end": 77.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 77.0,
+              "norm": 0.0067,
+              "agent": 229.999
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.444,
+              "agent": 187.9746
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 208.2281
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 75.0,
+              "norm": 0.0193,
+              "agent": 284.9917
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 155.0,
+          "d_block_start": 90.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.02,
+          "norm_first10": 0.494,
+          "norm_last10": 0.5,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0179,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 175.61,
+          "ticks_from_block20_to_end": 77.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 77.0,
+              "norm": 0.0067,
+              "agent": 229.999
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.444,
+              "agent": 187.9746
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 208.2281
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 75.0,
+              "norm": 0.0193,
+              "agent": 284.9917
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "teacher_dev_retained": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.94,
+          "norm_first10": 0.2221,
+          "norm_last10": 0.469,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.37,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 51.0,
+              "norm": 0.0022,
+              "agent": 140.0892
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4949,
+              "agent": 159.1593
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5638
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.94,
+          "norm_first10": 0.2221,
+          "norm_last10": 0.469,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.37,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 51.0,
+              "norm": 0.0022,
+              "agent": 140.0892
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4949,
+              "agent": 159.1593
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5638
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 48,
+          "free_actions": 155.0,
+          "d_block_start": 90.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.02,
+          "norm_first10": 0.494,
+          "norm_last10": 0.5,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0179,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 175.61,
+          "ticks_from_block20_to_end": 77.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 77.0,
+              "norm": 0.0067,
+              "agent": 229.999
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.444,
+              "agent": 187.9746
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 208.2281
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 75.0,
+              "norm": 0.0193,
+              "agent": 284.9917
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 155.0,
+          "d_block_start": 90.0,
+          "d_block_end": 0.0,
+          "d_block_min": 0.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.02,
+          "norm_first10": 0.494,
+          "norm_last10": 0.5,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0179,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 175.61,
+          "ticks_from_block20_to_end": 77.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 77.0,
+              "norm": 0.0067,
+              "agent": 229.999
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.444,
+              "agent": 187.9746
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 208.2281
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 75.0,
+              "norm": 0.0193,
+              "agent": 284.9917
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "R_s1214_conflict": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 46.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.89,
+          "d_block_min": 0.475,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.345,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3651,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4995,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.55,
+          "ticks_from_block20_to_end": 42.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 42.0,
+              "norm": 0.0339,
+              "agent": 140.2011
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 159.2011
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5851
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4995,
+              "agent": 142.5565
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 46.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.89,
+          "d_block_min": 0.475,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.345,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3651,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4995,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.55,
+          "ticks_from_block20_to_end": 42.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 42.0,
+              "norm": 0.0339,
+              "agent": 140.2011
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 159.2011
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5851
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4995,
+              "agent": 142.5565
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 39,
+          "free_actions": 126,
+          "d_block_start": 90.0,
+          "d_block_end": 3.52,
+          "d_block_min": 1.32,
+          "d_agent_start": 154.76,
+          "d_agent_end": 17.38,
+          "norm_first10": 0.4995,
+          "norm_last10": 0.4999,
+          "first_motion_tick": 62,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 66,
+          "agent_distance_at_block20": 176.12,
+          "ticks_from_block20_to_end": 60,
+          "bins": {
+            "0-20": {
+              "episodes": 39,
+              "ticks": 60,
+              "norm": 0.1,
+              "agent": 225.8946
+            },
+            "20-40": {
+              "episodes": 39,
+              "ticks": 1,
+              "norm": 0.4495,
+              "agent": 186.0963
+            },
+            "40-60": {
+              "episodes": 38,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 203.1549
+            },
+            "60-100": {
+              "episodes": 39,
+              "ticks": 63,
+              "norm": 0.1005,
+              "agent": 282.2792
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 9,
+          "free_actions": 200,
+          "d_block_start": 89.02,
+          "d_block_end": 13.87,
+          "d_block_min": 13.62,
+          "d_agent_start": 154.75,
+          "d_agent_end": 283.09,
+          "norm_first10": 0.4993,
+          "norm_last10": 0.0203,
+          "first_motion_tick": 62,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 0.8889,
+          "block_within20_tick": 66.5,
+          "agent_distance_at_block20": 180.63,
+          "ticks_from_block20_to_end": 133.5,
+          "bins": {
+            "0-20": {
+              "episodes": 8,
+              "ticks": 133.5,
+              "norm": 0.0325,
+              "agent": 237.9552
+            },
+            "20-40": {
+              "episodes": 9,
+              "ticks": 2,
+              "norm": 0.3212,
+              "agent": 188.98
+            },
+            "40-60": {
+              "episodes": 9,
+              "ticks": 1,
+              "norm": 0.4997,
+              "agent": 205.2879
+            },
+            "60-100": {
+              "episodes": 9,
+              "ticks": 64,
+              "norm": 0.1004,
+              "agent": 282.2641
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 127.0,
+          "d_block_start": 90.0,
+          "d_block_end": 4.92,
+          "d_block_min": 1.795,
+          "d_agent_start": 154.76,
+          "d_agent_end": 17.925,
+          "norm_first10": 0.4995,
+          "norm_last10": 0.4998,
+          "first_motion_tick": 62.0,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 66,
+          "agent_distance_at_block20": 176.92,
+          "ticks_from_block20_to_end": 61,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 61,
+              "norm": 0.1,
+              "agent": 227.1307
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.445,
+              "agent": 186.6845
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 203.1916
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 63.0,
+              "norm": 0.1005,
+              "agent": 282.278
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "R_s1214_retained": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 46.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.855,
+          "d_block_min": 0.505,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.95,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3537,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4994,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.55,
+          "ticks_from_block20_to_end": 42.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 42.0,
+              "norm": 0.0358,
+              "agent": 140.1399
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 159.1989
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5836
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4994,
+              "agent": 142.5561
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 46.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.855,
+          "d_block_min": 0.505,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.95,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3537,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4994,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.55,
+          "ticks_from_block20_to_end": 42.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 42.0,
+              "norm": 0.0358,
+              "agent": 140.1399
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 159.1989
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5836
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4994,
+              "agent": 142.5561
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 35,
+          "free_actions": 125,
+          "d_block_start": 90.0,
+          "d_block_end": 4.97,
+          "d_block_min": 1.98,
+          "d_agent_start": 154.76,
+          "d_agent_end": 16.39,
+          "norm_first10": 0.4994,
+          "norm_last10": 0.4998,
+          "first_motion_tick": 62,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 65,
+          "agent_distance_at_block20": 178.02,
+          "ticks_from_block20_to_end": 59,
+          "bins": {
+            "0-20": {
+              "episodes": 35,
+              "ticks": 59,
+              "norm": 0.1001,
+              "agent": 221.034
+            },
+            "20-40": {
+              "episodes": 35,
+              "ticks": 1,
+              "norm": 0.4556,
+              "agent": 187.5174
+            },
+            "40-60": {
+              "episodes": 34,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 201.7475
+            },
+            "60-100": {
+              "episodes": 35,
+              "ticks": 63,
+              "norm": 0.1002,
+              "agent": 282.279
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 13,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 4.91,
+          "d_block_min": 4.91,
+          "d_agent_start": 154.75,
+          "d_agent_end": 279.54,
+          "norm_first10": 0.4993,
+          "norm_last10": 0.0099,
+          "first_motion_tick": 62,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 66,
+          "agent_distance_at_block20": 178.77,
+          "ticks_from_block20_to_end": 134,
+          "bins": {
+            "0-20": {
+              "episodes": 13,
+              "ticks": 134,
+              "norm": 0.0242,
+              "agent": 232.58
+            },
+            "20-40": {
+              "episodes": 13,
+              "ticks": 2,
+              "norm": 0.3992,
+              "agent": 185.7607
+            },
+            "40-60": {
+              "episodes": 13,
+              "ticks": 1,
+              "norm": 0.4997,
+              "agent": 202.0308
+            },
+            "60-100": {
+              "episodes": 13,
+              "ticks": 63,
+              "norm": 0.1002,
+              "agent": 282.2788
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 126.0,
+          "d_block_start": 90.0,
+          "d_block_end": 4.94,
+          "d_block_min": 2.175,
+          "d_agent_start": 154.76,
+          "d_agent_end": 17.645,
+          "norm_first10": 0.4994,
+          "norm_last10": 0.4998,
+          "first_motion_tick": 62.0,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 66.0,
+          "agent_distance_at_block20": 178.47,
+          "ticks_from_block20_to_end": 60.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 60.0,
+              "norm": 0.1001,
+              "agent": 223.2745
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4493,
+              "agent": 187.1714
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 202.0254
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 63.0,
+              "norm": 0.1002,
+              "agent": 282.279
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "R_s1215_conflict": {
+        "required0/success": {
+          "n": 37,
+          "free_actions": 52,
+          "d_block_start": 70.0,
+          "d_block_end": 0.69,
+          "d_block_min": 0.62,
+          "d_agent_start": 140.78,
+          "d_agent_end": 15.55,
+          "norm_first10": 0.2481,
+          "norm_last10": 0.396,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.4996,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.5,
+          "ticks_from_block20_to_end": 48,
+          "bins": {
+            "0-20": {
+              "episodes": 37,
+              "ticks": 48,
+              "norm": 0.0271,
+              "agent": 140.6672
+            },
+            "20-40": {
+              "episodes": 37,
+              "ticks": 1,
+              "norm": 0.4996,
+              "agent": 159.205
+            },
+            "40-60": {
+              "episodes": 37,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 150.5904
+            },
+            "60-100": {
+              "episodes": 37,
+              "ticks": 2,
+              "norm": 0.4996,
+              "agent": 142.5592
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 11,
+          "free_actions": 200,
+          "d_block_start": 70.0,
+          "d_block_end": 0.73,
+          "d_block_min": 0.64,
+          "d_agent_start": 140.78,
+          "d_agent_end": 186.21,
+          "norm_first10": 0.2475,
+          "norm_last10": 0.0168,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.4996,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.48,
+          "ticks_from_block20_to_end": 196,
+          "bins": {
+            "0-20": {
+              "episodes": 11,
+              "ticks": 196,
+              "norm": 0.3,
+              "agent": 159.7291
+            },
+            "20-40": {
+              "episodes": 11,
+              "ticks": 1,
+              "norm": 0.4995,
+              "agent": 159.2084
+            },
+            "40-60": {
+              "episodes": 11,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 150.5907
+            },
+            "60-100": {
+              "episodes": 11,
+              "ticks": 2,
+              "norm": 0.4996,
+              "agent": 142.5596
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 53.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.69,
+          "d_block_min": 0.62,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.56,
+          "norm_first10": 0.248,
+          "norm_last10": 0.3921,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4996,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.49,
+          "ticks_from_block20_to_end": 49.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 49.0,
+              "norm": 0.0292,
+              "agent": 141.0586
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4995,
+              "agent": 159.2056
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5906
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4996,
+              "agent": 142.5593
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 24.275,
+          "d_block_min": 2.15,
+          "d_agent_start": 154.78,
+          "d_agent_end": 218.9,
+          "norm_first10": 0.4998,
+          "norm_last10": 0.0367,
+          "first_motion_tick": 67.0,
+          "norm_pre_engagement": 0.0807,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 70,
+          "agent_distance_at_block20": 176.58,
+          "ticks_from_block20_to_end": 130,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 115,
+              "norm": 0.0857,
+              "agent": 303.0029
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 4.0,
+              "norm": 0.4411,
+              "agent": 186.2819
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 198.6021
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 68.0,
+              "norm": 0.087,
+              "agent": 281.6554
+            },
+            "100+": {
+              "episodes": 2,
+              "ticks": 25.5,
+              "norm": 0.2177,
+              "agent": 115.7014
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 24.275,
+          "d_block_min": 2.15,
+          "d_agent_start": 154.78,
+          "d_agent_end": 218.9,
+          "norm_first10": 0.4998,
+          "norm_last10": 0.0367,
+          "first_motion_tick": 67.0,
+          "norm_pre_engagement": 0.0807,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 70,
+          "agent_distance_at_block20": 176.58,
+          "ticks_from_block20_to_end": 130,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 115,
+              "norm": 0.0857,
+              "agent": 303.0029
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 4.0,
+              "norm": 0.4411,
+              "agent": 186.2819
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 198.6021
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 68.0,
+              "norm": 0.087,
+              "agent": 281.6554
+            },
+            "100+": {
+              "episodes": 2,
+              "ticks": 25.5,
+              "norm": 0.2177,
+              "agent": 115.7014
+            }
+          }
+        }
+      },
+      "R_s1215_retained": {
+        "required0/success": {
+          "n": 42,
+          "free_actions": 49.5,
+          "d_block_start": 70.0,
+          "d_block_end": 0.69,
+          "d_block_min": 0.64,
+          "d_agent_start": 140.78,
+          "d_agent_end": 15.785,
+          "norm_first10": 0.2485,
+          "norm_last10": 0.3927,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4995,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.51,
+          "ticks_from_block20_to_end": 45.5,
+          "bins": {
+            "0-20": {
+              "episodes": 42,
+              "ticks": 45.5,
+              "norm": 0.0358,
+              "agent": 140.3443
+            },
+            "20-40": {
+              "episodes": 42,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 159.2034
+            },
+            "40-60": {
+              "episodes": 42,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5884
+            },
+            "60-100": {
+              "episodes": 42,
+              "ticks": 2.0,
+              "norm": 0.4995,
+              "agent": 142.5589
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 6,
+          "free_actions": 200.0,
+          "d_block_start": 70.0,
+          "d_block_end": 2.59,
+          "d_block_min": 0.655,
+          "d_agent_start": 140.78,
+          "d_agent_end": 134.33,
+          "norm_first10": 0.2479,
+          "norm_last10": 0.1717,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4994,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.49,
+          "ticks_from_block20_to_end": 196.0,
+          "bins": {
+            "0-20": {
+              "episodes": 6,
+              "ticks": 196.0,
+              "norm": 0.324,
+              "agent": 158.4133
+            },
+            "20-40": {
+              "episodes": 6,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 159.205
+            },
+            "40-60": {
+              "episodes": 6,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5881
+            },
+            "60-100": {
+              "episodes": 6,
+              "ticks": 2.0,
+              "norm": 0.4994,
+              "agent": 142.5608
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 50.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.695,
+          "d_block_min": 0.64,
+          "d_agent_start": 140.78,
+          "d_agent_end": 16.145,
+          "norm_first10": 0.2485,
+          "norm_last10": 0.3789,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4995,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.51,
+          "ticks_from_block20_to_end": 46.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 46.0,
+              "norm": 0.0374,
+              "agent": 140.358
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 159.2034
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5884
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4995,
+              "agent": 142.559
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 1,
+          "free_actions": 153,
+          "d_block_start": 85.48,
+          "d_block_end": 6.99,
+          "d_block_min": 4.59,
+          "d_agent_start": 154.78,
+          "d_agent_end": 17.41,
+          "norm_first10": 0.4997,
+          "norm_last10": 0.4999,
+          "first_motion_tick": 70,
+          "norm_pre_engagement": 0.0683,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 73,
+          "agent_distance_at_block20": 179.58,
+          "ticks_from_block20_to_end": 80,
+          "bins": {
+            "0-20": {
+              "episodes": 1,
+              "ticks": 80,
+              "norm": 0.0434,
+              "agent": 209.3777
+            },
+            "20-40": {
+              "episodes": 1,
+              "ticks": 1,
+              "norm": 0.4999,
+              "agent": 190.6075
+            },
+            "40-60": {
+              "episodes": 1,
+              "ticks": 1,
+              "norm": 0.4999,
+              "agent": 204.6097
+            },
+            "60-100": {
+              "episodes": 1,
+              "ticks": 71,
+              "norm": 0.0755,
+              "agent": 281.724
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 47,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 22.78,
+          "d_block_min": 1.97,
+          "d_agent_start": 154.78,
+          "d_agent_end": 185.31,
+          "norm_first10": 0.4997,
+          "norm_last10": 0.0164,
+          "first_motion_tick": 66,
+          "norm_pre_engagement": 0.0844,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 69,
+          "agent_distance_at_block20": 175.67,
+          "ticks_from_block20_to_end": 131,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 117,
+              "norm": 0.0614,
+              "agent": 289.8704
+            },
+            "20-40": {
+              "episodes": 46,
+              "ticks": 2.0,
+              "norm": 0.4257,
+              "agent": 184.6051
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.4997,
+              "agent": 198.0718
+            },
+            "60-100": {
+              "episodes": 47,
+              "ticks": 67,
+              "norm": 0.0929,
+              "agent": 280.8593
+            },
+            "100+": {
+              "episodes": 2,
+              "ticks": 74.0,
+              "norm": 0.2059,
+              "agent": 217.7736
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 22.665,
+          "d_block_min": 2.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 184.09,
+          "norm_first10": 0.4997,
+          "norm_last10": 0.018,
+          "first_motion_tick": 66.0,
+          "norm_pre_engagement": 0.0841,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 69.0,
+          "agent_distance_at_block20": 175.845,
+          "ticks_from_block20_to_end": 131.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 116.5,
+              "norm": 0.0584,
+              "agent": 289.4637
+            },
+            "20-40": {
+              "episodes": 47,
+              "ticks": 2,
+              "norm": 0.4258,
+              "agent": 184.6819
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 198.1577
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 67.0,
+              "norm": 0.0927,
+              "agent": 280.8812
+            },
+            "100+": {
+              "episodes": 2,
+              "ticks": 74.0,
+              "norm": 0.2059,
+              "agent": 217.7736
+            }
+          }
+        }
+      },
+      "R_s1216_conflict": {
+        "required0/success": {
+          "n": 43,
+          "free_actions": 50,
+          "d_block_start": 70.0,
+          "d_block_end": 1.0,
+          "d_block_min": 0.52,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.01,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3502,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.4999,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.57,
+          "ticks_from_block20_to_end": 46,
+          "bins": {
+            "0-20": {
+              "episodes": 43,
+              "ticks": 46,
+              "norm": 0.0408,
+              "agent": 144.3971
+            },
+            "20-40": {
+              "episodes": 43,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 159.2146
+            },
+            "40-60": {
+              "episodes": 43,
+              "ticks": 1,
+              "norm": 0.4999,
+              "agent": 150.5941
+            },
+            "60-100": {
+              "episodes": 43,
+              "ticks": 2,
+              "norm": 0.4999,
+              "agent": 142.5601
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 5,
+          "free_actions": 200,
+          "d_block_start": 70.0,
+          "d_block_end": 0.93,
+          "d_block_min": 0.53,
+          "d_agent_start": 140.78,
+          "d_agent_end": 642.85,
+          "norm_first10": 0.25,
+          "norm_last10": 0.0085,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.4998,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.57,
+          "ticks_from_block20_to_end": 196,
+          "bins": {
+            "0-20": {
+              "episodes": 5,
+              "ticks": 196,
+              "norm": 0.0569,
+              "agent": 493.0176
+            },
+            "20-40": {
+              "episodes": 5,
+              "ticks": 1,
+              "norm": 0.4997,
+              "agent": 159.2144
+            },
+            "40-60": {
+              "episodes": 5,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 150.5931
+            },
+            "60-100": {
+              "episodes": 5,
+              "ticks": 2,
+              "norm": 0.4998,
+              "agent": 142.5591
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 50.5,
+          "d_block_start": 70.0,
+          "d_block_end": 1.0,
+          "d_block_min": 0.52,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.595,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3498,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4999,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.57,
+          "ticks_from_block20_to_end": 46.5,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 46.5,
+              "norm": 0.042,
+              "agent": 144.957
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 159.2144
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5939
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4999,
+              "agent": 142.5599
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 29,
+          "free_actions": 132,
+          "d_block_start": 90.0,
+          "d_block_end": 15.03,
+          "d_block_min": 3.1,
+          "d_agent_start": 154.78,
+          "d_agent_end": 9.96,
+          "norm_first10": 0.4998,
+          "norm_last10": 0.4997,
+          "first_motion_tick": 63,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 66,
+          "agent_distance_at_block20": 171.09,
+          "ticks_from_block20_to_end": 65,
+          "bins": {
+            "0-20": {
+              "episodes": 29,
+              "ticks": 65,
+              "norm": 0.0999,
+              "agent": 208.5789
+            },
+            "20-40": {
+              "episodes": 29,
+              "ticks": 1,
+              "norm": 0.4918,
+              "agent": 181.983
+            },
+            "40-60": {
+              "episodes": 29,
+              "ticks": 1,
+              "norm": 0.4996,
+              "agent": 196.4026
+            },
+            "60-100": {
+              "episodes": 29,
+              "ticks": 64,
+              "norm": 0.1002,
+              "agent": 282.3282
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 19,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 24.44,
+          "d_block_min": 4.28,
+          "d_agent_start": 154.78,
+          "d_agent_end": 270.16,
+          "norm_first10": 0.4998,
+          "norm_last10": 0.0312,
+          "first_motion_tick": 61,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 0.8947,
+          "block_within20_tick": 64,
+          "agent_distance_at_block20": 171.28,
+          "ticks_from_block20_to_end": 136,
+          "bins": {
+            "0-20": {
+              "episodes": 17,
+              "ticks": 4,
+              "norm": 0.2637,
+              "agent": 160.6567
+            },
+            "20-40": {
+              "episodes": 19,
+              "ticks": 133,
+              "norm": 0.1,
+              "agent": 194.7752
+            },
+            "40-60": {
+              "episodes": 19,
+              "ticks": 1,
+              "norm": 0.4997,
+              "agent": 199.1964
+            },
+            "60-100": {
+              "episodes": 19,
+              "ticks": 62,
+              "norm": 0.1002,
+              "agent": 282.3447
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 135.0,
+          "d_block_start": 90.0,
+          "d_block_end": 16.65,
+          "d_block_min": 3.69,
+          "d_agent_start": 154.78,
+          "d_agent_end": 13.95,
+          "norm_first10": 0.4998,
+          "norm_last10": 0.4996,
+          "first_motion_tick": 62.0,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 0.9583,
+          "block_within20_tick": 65.0,
+          "agent_distance_at_block20": 171.175,
+          "ticks_from_block20_to_end": 67.0,
+          "bins": {
+            "0-20": {
+              "episodes": 46,
+              "ticks": 64.5,
+              "norm": 0.1,
+              "agent": 202.8866
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4708,
+              "agent": 187.3006
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4996,
+              "agent": 197.8519
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 63.0,
+              "norm": 0.1002,
+              "agent": 282.3364
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "R_s1216_retained": {
+        "required0/success": {
+          "n": 45,
+          "free_actions": 50,
+          "d_block_start": 70.0,
+          "d_block_end": 1.07,
+          "d_block_min": 0.52,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.54,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3553,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.4999,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.57,
+          "ticks_from_block20_to_end": 46,
+          "bins": {
+            "0-20": {
+              "episodes": 45,
+              "ticks": 46,
+              "norm": 0.0395,
+              "agent": 145.1174
+            },
+            "20-40": {
+              "episodes": 45,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 159.2157
+            },
+            "40-60": {
+              "episodes": 45,
+              "ticks": 1,
+              "norm": 0.4999,
+              "agent": 150.5946
+            },
+            "60-100": {
+              "episodes": 45,
+              "ticks": 2,
+              "norm": 0.4999,
+              "agent": 142.5604
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 3,
+          "free_actions": 200,
+          "d_block_start": 70.0,
+          "d_block_end": 0.95,
+          "d_block_min": 0.53,
+          "d_agent_start": 140.78,
+          "d_agent_end": 643.06,
+          "norm_first10": 0.2499,
+          "norm_last10": 0.0054,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.4998,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.57,
+          "ticks_from_block20_to_end": 196,
+          "bins": {
+            "0-20": {
+              "episodes": 3,
+              "ticks": 196,
+              "norm": 0.0577,
+              "agent": 490.6005
+            },
+            "20-40": {
+              "episodes": 3,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 159.2151
+            },
+            "40-60": {
+              "episodes": 3,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 150.5936
+            },
+            "60-100": {
+              "episodes": 3,
+              "ticks": 2,
+              "norm": 0.4998,
+              "agent": 142.5596
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 50.0,
+          "d_block_start": 70.0,
+          "d_block_end": 1.07,
+          "d_block_min": 0.52,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.745,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3529,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4999,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.57,
+          "ticks_from_block20_to_end": 46.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 46.0,
+              "norm": 0.0408,
+              "agent": 145.391
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 159.2154
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5944
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4999,
+              "agent": 142.5603
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 19,
+          "free_actions": 131,
+          "d_block_start": 90.0,
+          "d_block_end": 14.04,
+          "d_block_min": 2.59,
+          "d_agent_start": 154.78,
+          "d_agent_end": 8.68,
+          "norm_first10": 0.4998,
+          "norm_last10": 0.4997,
+          "first_motion_tick": 63,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 67,
+          "agent_distance_at_block20": 171.32,
+          "ticks_from_block20_to_end": 64,
+          "bins": {
+            "0-20": {
+              "episodes": 19,
+              "ticks": 64,
+              "norm": 0.1,
+              "agent": 206.3294
+            },
+            "20-40": {
+              "episodes": 19,
+              "ticks": 1,
+              "norm": 0.4899,
+              "agent": 182.6976
+            },
+            "40-60": {
+              "episodes": 19,
+              "ticks": 1,
+              "norm": 0.4995,
+              "agent": 196.9099
+            },
+            "60-100": {
+              "episodes": 19,
+              "ticks": 65,
+              "norm": 0.1001,
+              "agent": 282.2207
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 29,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 22.01,
+          "d_block_min": 3.35,
+          "d_agent_start": 154.78,
+          "d_agent_end": 329.52,
+          "norm_first10": 0.4998,
+          "norm_last10": 0.0223,
+          "first_motion_tick": 61,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 0.9655,
+          "block_within20_tick": 65.0,
+          "agent_distance_at_block20": 172.29,
+          "ticks_from_block20_to_end": 135.0,
+          "bins": {
+            "0-20": {
+              "episodes": 28,
+              "ticks": 4.5,
+              "norm": 0.2088,
+              "agent": 159.0948
+            },
+            "20-40": {
+              "episodes": 29,
+              "ticks": 131,
+              "norm": 0.0999,
+              "agent": 193.6304
+            },
+            "40-60": {
+              "episodes": 27,
+              "ticks": 1,
+              "norm": 0.4997,
+              "agent": 200.4864
+            },
+            "60-100": {
+              "episodes": 29,
+              "ticks": 63,
+              "norm": 0.1001,
+              "agent": 282.3015
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 19.705,
+          "d_block_min": 2.945,
+          "d_agent_start": 154.78,
+          "d_agent_end": 224.09,
+          "norm_first10": 0.4998,
+          "norm_last10": 0.0668,
+          "first_motion_tick": 62.0,
+          "norm_pre_engagement": 0.1001,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 65,
+          "agent_distance_at_block20": 171.94,
+          "ticks_from_block20_to_end": 135,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 60,
+              "norm": 0.1499,
+              "agent": 190.2723
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 3.5,
+              "norm": 0.3156,
+              "agent": 189.6615
+            },
+            "40-60": {
+              "episodes": 46,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 199.083
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 63.0,
+              "norm": 0.1001,
+              "agent": 282.269
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "B_s1214_conflict": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 53.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.8,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.715,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3914,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4997,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.58,
+          "ticks_from_block20_to_end": 49.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 49.0,
+              "norm": 0.0235,
+              "agent": 140.1123
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2198
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5967
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4997,
+              "agent": 142.5614
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 53.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.8,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 12.715,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3914,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4997,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.58,
+          "ticks_from_block20_to_end": 49.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 49.0,
+              "norm": 0.0235,
+              "agent": 140.1123
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2198
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5967
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4997,
+              "agent": 142.5614
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 5,
+          "free_actions": 140,
+          "d_block_start": 90.0,
+          "d_block_end": 15.9,
+          "d_block_min": 4.71,
+          "d_agent_start": 154.78,
+          "d_agent_end": 9.55,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.4997,
+          "first_motion_tick": 65,
+          "norm_pre_engagement": 0.0991,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 69,
+          "agent_distance_at_block20": 176.98,
+          "ticks_from_block20_to_end": 71,
+          "bins": {
+            "0-20": {
+              "episodes": 5,
+              "ticks": 71,
+              "norm": 0.0947,
+              "agent": 216.3957
+            },
+            "20-40": {
+              "episodes": 5,
+              "ticks": 1,
+              "norm": 0.4997,
+              "agent": 187.5515
+            },
+            "40-60": {
+              "episodes": 5,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 201.1562
+            },
+            "60-100": {
+              "episodes": 5,
+              "ticks": 67,
+              "norm": 0.1,
+              "agent": 282.2591
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 43,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 32.05,
+          "d_block_min": 5.22,
+          "d_agent_start": 154.78,
+          "d_agent_end": 414.01,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.0101,
+          "first_motion_tick": 64,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 68,
+          "agent_distance_at_block20": 178.86,
+          "ticks_from_block20_to_end": 132,
+          "bins": {
+            "0-20": {
+              "episodes": 43,
+              "ticks": 3,
+              "norm": 0.4037,
+              "agent": 171.7164
+            },
+            "20-40": {
+              "episodes": 43,
+              "ticks": 129,
+              "norm": 0.1831,
+              "agent": 202.7633
+            },
+            "40-60": {
+              "episodes": 43,
+              "ticks": 1,
+              "norm": 0.4998,
+              "agent": 202.7161
+            },
+            "60-100": {
+              "episodes": 43,
+              "ticks": 66,
+              "norm": 0.1,
+              "agent": 282.1602
+            },
+            "100+": {
+              "episodes": 3,
+              "ticks": 103,
+              "norm": 0.0042,
+              "agent": 483.9548
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 30.795,
+          "d_block_min": 5.185,
+          "d_agent_start": 154.78,
+          "d_agent_end": 412.605,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.0106,
+          "first_motion_tick": 65.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 68.0,
+          "agent_distance_at_block20": 178.65,
+          "ticks_from_block20_to_end": 132.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 3.0,
+              "norm": 0.3996,
+              "agent": 172.0734
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 128.0,
+              "norm": 0.1855,
+              "agent": 201.8419
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 202.6322
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 66.0,
+              "norm": 0.1,
+              "agent": 282.1855
+            },
+            "100+": {
+              "episodes": 3,
+              "ticks": 103,
+              "norm": 0.0042,
+              "agent": 483.9548
+            }
+          }
+        }
+      },
+      "B_s1214_retained": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 53.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 13.01,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3896,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4998,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.58,
+          "ticks_from_block20_to_end": 49.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 49.0,
+              "norm": 0.0249,
+              "agent": 140.103
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2237
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5996
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4998,
+              "agent": 142.5624
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 53.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 13.01,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3896,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4998,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.58,
+          "ticks_from_block20_to_end": 49.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 49.0,
+              "norm": 0.0249,
+              "agent": 140.103
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2237
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5996
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4998,
+              "agent": 142.5624
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 4,
+          "free_actions": 141.0,
+          "d_block_start": 90.0,
+          "d_block_end": 11.62,
+          "d_block_min": 1.93,
+          "d_agent_start": 154.78,
+          "d_agent_end": 11.81,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.4997,
+          "first_motion_tick": 66.5,
+          "norm_pre_engagement": 0.0983,
+          "ticks_from_motion_to_block20": 3.5,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 70.0,
+          "agent_distance_at_block20": 176.06,
+          "ticks_from_block20_to_end": 71.0,
+          "bins": {
+            "0-20": {
+              "episodes": 4,
+              "ticks": 71.0,
+              "norm": 0.0917,
+              "agent": 213.921
+            },
+            "20-40": {
+              "episodes": 4,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 186.8308
+            },
+            "40-60": {
+              "episodes": 4,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 200.6003
+            },
+            "60-100": {
+              "episodes": 4,
+              "ticks": 68.0,
+              "norm": 0.1,
+              "agent": 282.1381
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 44,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 36.055,
+          "d_block_min": 5.1,
+          "d_agent_start": 154.78,
+          "d_agent_end": 409.58,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.0138,
+          "first_motion_tick": 65.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.9773,
+          "block_within20_tick": 68,
+          "agent_distance_at_block20": 176.41,
+          "ticks_from_block20_to_end": 132,
+          "bins": {
+            "0-20": {
+              "episodes": 43,
+              "ticks": 3,
+              "norm": 0.4088,
+              "agent": 170.6164
+            },
+            "20-40": {
+              "episodes": 44,
+              "ticks": 128.0,
+              "norm": 0.1777,
+              "agent": 202.1295
+            },
+            "40-60": {
+              "episodes": 44,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 197.6356
+            },
+            "60-100": {
+              "episodes": 44,
+              "ticks": 67.0,
+              "norm": 0.1,
+              "agent": 281.9625
+            },
+            "100+": {
+              "episodes": 6,
+              "ticks": 104.0,
+              "norm": 0.0038,
+              "agent": 331.9905
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 34.76,
+          "d_block_min": 4.765,
+          "d_agent_start": 154.78,
+          "d_agent_end": 408.85,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.0168,
+          "first_motion_tick": 65.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 69,
+          "agent_distance_at_block20": 176.41,
+          "ticks_from_block20_to_end": 131,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 3,
+              "norm": 0.4042,
+              "agent": 170.7604
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 127.5,
+              "norm": 0.1819,
+              "agent": 201.2971
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 198.5484
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 67.0,
+              "norm": 0.1,
+              "agent": 282.0063
+            },
+            "100+": {
+              "episodes": 6,
+              "ticks": 104.0,
+              "norm": 0.0038,
+              "agent": 331.9905
+            }
+          }
+        }
+      },
+      "B_s1215_conflict": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 61.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.82,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 14.575,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3873,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4998,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.57,
+          "ticks_from_block20_to_end": 57.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 57.0,
+              "norm": 0.0049,
+              "agent": 140.1021
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2197
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5967
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4998,
+              "agent": 142.5608
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 61.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.82,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 14.575,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3873,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4998,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.57,
+          "ticks_from_block20_to_end": 57.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 57.0,
+              "norm": 0.0049,
+              "agent": 140.1021
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2197
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5967
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4998,
+              "agent": 142.5608
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 2,
+          "free_actions": 149.5,
+          "d_block_start": 90.0,
+          "d_block_end": 7.32,
+          "d_block_min": 1.64,
+          "d_agent_start": 154.78,
+          "d_agent_end": 16.795,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.499,
+          "first_motion_tick": 68.0,
+          "norm_pre_engagement": 0.0867,
+          "ticks_from_motion_to_block20": 3.5,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 71.5,
+          "agent_distance_at_block20": 178.815,
+          "ticks_from_block20_to_end": 78.0,
+          "bins": {
+            "0-20": {
+              "episodes": 2,
+              "ticks": 78.0,
+              "norm": 0.0892,
+              "agent": 220.0919
+            },
+            "20-40": {
+              "episodes": 2,
+              "ticks": 1.0,
+              "norm": 0.4979,
+              "agent": 189.8427
+            },
+            "40-60": {
+              "episodes": 2,
+              "ticks": 1.0,
+              "norm": 0.4996,
+              "agent": 203.8037
+            },
+            "60-100": {
+              "episodes": 2,
+              "ticks": 69.5,
+              "norm": 0.092,
+              "agent": 278.5888
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 46,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 14.755,
+          "d_block_min": 1.895,
+          "d_agent_start": 154.78,
+          "d_agent_end": 137.71,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.0128,
+          "first_motion_tick": 69.0,
+          "norm_pre_engagement": 0.0866,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.9783,
+          "block_within20_tick": 72,
+          "agent_distance_at_block20": 174.95,
+          "ticks_from_block20_to_end": 128,
+          "bins": {
+            "0-20": {
+              "episodes": 45,
+              "ticks": 126,
+              "norm": 0.0414,
+              "agent": 167.6309
+            },
+            "20-40": {
+              "episodes": 45,
+              "ticks": 1,
+              "norm": 0.472,
+              "agent": 182.3784
+            },
+            "40-60": {
+              "episodes": 45,
+              "ticks": 1,
+              "norm": 0.4985,
+              "agent": 196.1223
+            },
+            "60-100": {
+              "episodes": 46,
+              "ticks": 71.0,
+              "norm": 0.0955,
+              "agent": 278.6012
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 13.93,
+          "d_block_min": 1.895,
+          "d_agent_start": 154.78,
+          "d_agent_end": 136.145,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.0141,
+          "first_motion_tick": 69.0,
+          "norm_pre_engagement": 0.0866,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 72,
+          "agent_distance_at_block20": 174.95,
+          "ticks_from_block20_to_end": 127,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 126,
+              "norm": 0.0427,
+              "agent": 168.0999
+            },
+            "20-40": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.476,
+              "agent": 182.5995
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.4986,
+              "agent": 196.3025
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 71.0,
+              "norm": 0.0953,
+              "agent": 278.6012
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "B_s1215_retained": {
+        "required0/success": {
+          "n": 46,
+          "free_actions": 63.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.8,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 15.565,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3828,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4995,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.56,
+          "ticks_from_block20_to_end": 59.0,
+          "bins": {
+            "0-20": {
+              "episodes": 46,
+              "ticks": 59.0,
+              "norm": 0.0049,
+              "agent": 140.111
+            },
+            "20-40": {
+              "episodes": 46,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2105
+            },
+            "40-60": {
+              "episodes": 46,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5892
+            },
+            "60-100": {
+              "episodes": 46,
+              "ticks": 2.0,
+              "norm": 0.4995,
+              "agent": 142.5576
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 2,
+          "free_actions": 200.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.82,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 93.115,
+          "norm_first10": 0.25,
+          "norm_last10": 0.1529,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4999,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.58,
+          "ticks_from_block20_to_end": 196.0,
+          "bins": {
+            "0-20": {
+              "episodes": 2,
+              "ticks": 196.0,
+              "norm": 0.1519,
+              "agent": 134.0103
+            },
+            "20-40": {
+              "episodes": 2,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2223
+            },
+            "40-60": {
+              "episodes": 2,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5992
+            },
+            "60-100": {
+              "episodes": 2,
+              "ticks": 2.0,
+              "norm": 0.4999,
+              "agent": 142.562
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 63.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.8,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 15.705,
+          "norm_first10": 0.25,
+          "norm_last10": 0.3816,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4995,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.565,
+          "ticks_from_block20_to_end": 59.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 59.0,
+              "norm": 0.0049,
+              "agent": 140.111
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 159.2111
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4999,
+              "agent": 150.5896
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4995,
+              "agent": 142.5578
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 11.415,
+          "d_block_min": 2.25,
+          "d_agent_start": 154.78,
+          "d_agent_end": 113.12,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.004,
+          "first_motion_tick": 69.0,
+          "norm_pre_engagement": 0.093,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 72,
+          "agent_distance_at_block20": 170.94,
+          "ticks_from_block20_to_end": 128,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 126,
+              "norm": 0.0099,
+              "agent": 163.3639
+            },
+            "20-40": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.468,
+              "agent": 180.8931
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.4985,
+              "agent": 196.9878
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 70.0,
+              "norm": 0.0982,
+              "agent": 278.649
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 11.415,
+          "d_block_min": 2.25,
+          "d_agent_start": 154.78,
+          "d_agent_end": 113.12,
+          "norm_first10": 0.4999,
+          "norm_last10": 0.004,
+          "first_motion_tick": 69.0,
+          "norm_pre_engagement": 0.093,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 72,
+          "agent_distance_at_block20": 170.94,
+          "ticks_from_block20_to_end": 128,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 126,
+              "norm": 0.0099,
+              "agent": 163.3639
+            },
+            "20-40": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.468,
+              "agent": 180.8931
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.4985,
+              "agent": 196.9878
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 70.0,
+              "norm": 0.0982,
+              "agent": 278.649
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "B_s1216_conflict": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 53.0,
+          "d_block_start": 70.0,
+          "d_block_end": 1.16,
+          "d_block_min": 0.55,
+          "d_agent_start": 140.78,
+          "d_agent_end": 14.16,
+          "norm_first10": 0.2491,
+          "norm_last10": 0.3795,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4996,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.535,
+          "ticks_from_block20_to_end": 49.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 49.0,
+              "norm": 0.0163,
+              "agent": 141.2072
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 159.2103
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5913
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4996,
+              "agent": 142.5587
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 53.0,
+          "d_block_start": 70.0,
+          "d_block_end": 1.16,
+          "d_block_min": 0.55,
+          "d_agent_start": 140.78,
+          "d_agent_end": 14.16,
+          "norm_first10": 0.2491,
+          "norm_last10": 0.3795,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4996,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.535,
+          "ticks_from_block20_to_end": 49.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 49.0,
+              "norm": 0.0163,
+              "agent": 141.2072
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 159.2103
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5913
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4996,
+              "agent": 142.5587
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 19,
+          "free_actions": 159,
+          "d_block_start": 90.0,
+          "d_block_end": 2.5,
+          "d_block_min": 2.4,
+          "d_agent_start": 154.7,
+          "d_agent_end": 18.8,
+          "norm_first10": 0.4978,
+          "norm_last10": 0.4022,
+          "first_motion_tick": 73,
+          "norm_pre_engagement": 0.0804,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 77,
+          "agent_distance_at_block20": 170.56,
+          "ticks_from_block20_to_end": 81,
+          "bins": {
+            "0-20": {
+              "episodes": 19,
+              "ticks": 81,
+              "norm": 0.054,
+              "agent": 230.9272
+            },
+            "20-40": {
+              "episodes": 19,
+              "ticks": 1,
+              "norm": 0.4481,
+              "agent": 180.8806
+            },
+            "40-60": {
+              "episodes": 18,
+              "ticks": 1.0,
+              "norm": 0.4997,
+              "agent": 196.9813
+            },
+            "60-100": {
+              "episodes": 19,
+              "ticks": 74,
+              "norm": 0.0912,
+              "agent": 281.6272
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 29,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 13.89,
+          "d_block_min": 13.89,
+          "d_agent_start": 154.71,
+          "d_agent_end": 24.87,
+          "norm_first10": 0.4982,
+          "norm_last10": 0.0001,
+          "first_motion_tick": 75,
+          "norm_pre_engagement": 0.0812,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.8621,
+          "block_within20_tick": 79,
+          "agent_distance_at_block20": 171.53,
+          "ticks_from_block20_to_end": 121,
+          "bins": {
+            "0-20": {
+              "episodes": 25,
+              "ticks": 121,
+              "norm": 0.0021,
+              "agent": 168.5174
+            },
+            "20-40": {
+              "episodes": 29,
+              "ticks": 2,
+              "norm": 0.3,
+              "agent": 176.8697
+            },
+            "40-60": {
+              "episodes": 29,
+              "ticks": 1,
+              "norm": 0.4996,
+              "agent": 194.456
+            },
+            "60-100": {
+              "episodes": 29,
+              "ticks": 76,
+              "norm": 0.0912,
+              "agent": 281.7575
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 8.355,
+          "d_block_min": 8.355,
+          "d_agent_start": 154.71,
+          "d_agent_end": 19.655,
+          "norm_first10": 0.4979,
+          "norm_last10": 0.0005,
+          "first_motion_tick": 74.0,
+          "norm_pre_engagement": 0.0806,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 0.9167,
+          "block_within20_tick": 78.0,
+          "agent_distance_at_block20": 171.12,
+          "ticks_from_block20_to_end": 118.5,
+          "bins": {
+            "0-20": {
+              "episodes": 44,
+              "ticks": 102.0,
+              "norm": 0.0234,
+              "agent": 176.2034
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.3945,
+              "agent": 179.4201
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.4996,
+              "agent": 195.0603
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 75.5,
+              "norm": 0.0912,
+              "agent": 281.7021
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "B_s1216_retained": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 54.0,
+          "d_block_start": 70.0,
+          "d_block_end": 2.695,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 13.035,
+          "norm_first10": 0.2493,
+          "norm_last10": 0.379,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4997,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.55,
+          "ticks_from_block20_to_end": 50.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 50.0,
+              "norm": 0.0221,
+              "agent": 140.9008
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 159.2127
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5926
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4997,
+              "agent": 142.5596
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 54.0,
+          "d_block_start": 70.0,
+          "d_block_end": 2.695,
+          "d_block_min": 0.51,
+          "d_agent_start": 140.78,
+          "d_agent_end": 13.035,
+          "norm_first10": 0.2493,
+          "norm_last10": 0.379,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4997,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.55,
+          "ticks_from_block20_to_end": 50.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 50.0,
+              "norm": 0.0221,
+              "agent": 140.9008
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 159.2127
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.4998,
+              "agent": 150.5926
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4997,
+              "agent": 142.5596
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 14,
+          "free_actions": 160.0,
+          "d_block_start": 90.0,
+          "d_block_end": 2.29,
+          "d_block_min": 0.62,
+          "d_agent_start": 154.73,
+          "d_agent_end": 18.33,
+          "norm_first10": 0.4986,
+          "norm_last10": 0.4887,
+          "first_motion_tick": 73.0,
+          "norm_pre_engagement": 0.0787,
+          "ticks_from_motion_to_block20": 4.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 77.0,
+          "agent_distance_at_block20": 170.965,
+          "ticks_from_block20_to_end": 83.5,
+          "bins": {
+            "0-20": {
+              "episodes": 14,
+              "ticks": 83.5,
+              "norm": 0.0484,
+              "agent": 231.3439
+            },
+            "20-40": {
+              "episodes": 14,
+              "ticks": 1.0,
+              "norm": 0.4481,
+              "agent": 182.1872
+            },
+            "40-60": {
+              "episodes": 14,
+              "ticks": 1.0,
+              "norm": 0.4996,
+              "agent": 200.4391
+            },
+            "60-100": {
+              "episodes": 14,
+              "ticks": 74.0,
+              "norm": 0.0818,
+              "agent": 281.4369
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 34,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 13.49,
+          "d_block_min": 13.49,
+          "d_agent_start": 154.72,
+          "d_agent_end": 27.48,
+          "norm_first10": 0.4984,
+          "norm_last10": 0.0002,
+          "first_motion_tick": 73.0,
+          "norm_pre_engagement": 0.0855,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.8529,
+          "block_within20_tick": 77,
+          "agent_distance_at_block20": 172.8,
+          "ticks_from_block20_to_end": 123,
+          "bins": {
+            "0-20": {
+              "episodes": 29,
+              "ticks": 122,
+              "norm": 0.001,
+              "agent": 170.7304
+            },
+            "20-40": {
+              "episodes": 34,
+              "ticks": 2.0,
+              "norm": 0.2995,
+              "agent": 178.9805
+            },
+            "40-60": {
+              "episodes": 33,
+              "ticks": 1,
+              "norm": 0.4995,
+              "agent": 196.2224
+            },
+            "60-100": {
+              "episodes": 34,
+              "ticks": 74.0,
+              "norm": 0.095,
+              "agent": 281.5565
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 10.59,
+          "d_block_min": 10.59,
+          "d_agent_start": 154.72,
+          "d_agent_end": 23.805,
+          "norm_first10": 0.4984,
+          "norm_last10": 0.0002,
+          "first_motion_tick": 73.0,
+          "norm_pre_engagement": 0.084,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.8958,
+          "block_within20_tick": 77,
+          "agent_distance_at_block20": 172.22,
+          "ticks_from_block20_to_end": 121,
+          "bins": {
+            "0-20": {
+              "episodes": 43,
+              "ticks": 121,
+              "norm": 0.0022,
+              "agent": 172.7407
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.3632,
+              "agent": 180.4301
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.4995,
+              "agent": 196.2284
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 74.0,
+              "norm": 0.0923,
+              "agent": 281.5436
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "scratch_s1214_conflict": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 47.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.47,
+          "norm_first10": 0.25,
+          "norm_last10": 0.45,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 43.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 43.0,
+              "norm": 0.0,
+              "agent": 141.1309
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.2308
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6039
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5636
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 47.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.47,
+          "norm_first10": 0.25,
+          "norm_last10": 0.45,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 43.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 43.0,
+              "norm": 0.0,
+              "agent": 141.1309
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.2308
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6039
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5636
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 48,
+          "free_actions": 131.0,
+          "d_block_start": 90.0,
+          "d_block_end": 8.0,
+          "d_block_min": 1.565,
+          "d_agent_start": 154.78,
+          "d_agent_end": 8.87,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 62.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 65.0,
+          "agent_distance_at_block20": 176.55,
+          "ticks_from_block20_to_end": 66.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 66.0,
+              "norm": 0.05,
+              "agent": 221.2449
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 187.6444
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 201.8958
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 63.0,
+              "norm": 0.1,
+              "agent": 282.4248
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 131.0,
+          "d_block_start": 90.0,
+          "d_block_end": 8.0,
+          "d_block_min": 1.565,
+          "d_agent_start": 154.78,
+          "d_agent_end": 8.87,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 62.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 65.0,
+          "agent_distance_at_block20": 176.55,
+          "ticks_from_block20_to_end": 66.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 66.0,
+              "norm": 0.05,
+              "agent": 221.2449
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 187.6444
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 201.8958
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 63.0,
+              "norm": 0.1,
+              "agent": 282.4248
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "scratch_s1214_retained": {
+        "required0/success": {
+          "n": 48,
+          "free_actions": 47.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.325,
+          "norm_first10": 0.25,
+          "norm_last10": 0.4497,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 43.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 43.0,
+              "norm": 0.0,
+              "agent": 141.0601
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.2307
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6037
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5635
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 47.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.325,
+          "norm_first10": 0.25,
+          "norm_last10": 0.4497,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 43.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 43.0,
+              "norm": 0.0,
+              "agent": 141.0601
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.2307
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6037
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5635
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 48,
+          "free_actions": 131.0,
+          "d_block_start": 90.0,
+          "d_block_end": 8.015,
+          "d_block_min": 1.565,
+          "d_agent_start": 154.78,
+          "d_agent_end": 8.855,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 62.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 65.0,
+          "agent_distance_at_block20": 176.65,
+          "ticks_from_block20_to_end": 66.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 66.0,
+              "norm": 0.05,
+              "agent": 221.2092
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 187.7586
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 201.9796
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 63.0,
+              "norm": 0.1,
+              "agent": 282.4253
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 131.0,
+          "d_block_start": 90.0,
+          "d_block_end": 8.015,
+          "d_block_min": 1.565,
+          "d_agent_start": 154.78,
+          "d_agent_end": 8.855,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 62.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 65.0,
+          "agent_distance_at_block20": 176.65,
+          "ticks_from_block20_to_end": 66.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 66.0,
+              "norm": 0.05,
+              "agent": 221.2092
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 187.7586
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 201.9796
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 63.0,
+              "norm": 0.1,
+              "agent": 282.4253
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "scratch_s1215_conflict": {
+        "required0/success": {
+          "n": 46,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.285,
+          "norm_first10": 0.25,
+          "norm_last10": 0.448,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 46,
+              "ticks": 51.0,
+              "norm": 0.0,
+              "agent": 140.8028
+            },
+            "20-40": {
+              "episodes": 46,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.2307
+            },
+            "40-60": {
+              "episodes": 46,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6037
+            },
+            "60-100": {
+              "episodes": 46,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5635
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 2,
+          "free_actions": 200.0,
+          "d_block_start": 70.0,
+          "d_block_end": 123.4,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 297.68,
+          "norm_first10": 0.25,
+          "norm_last10": 0.0,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 196.0,
+          "bins": {
+            "0-20": {
+              "episodes": 2,
+              "ticks": 22.5,
+              "norm": 0.0,
+              "agent": 175.4817
+            },
+            "20-40": {
+              "episodes": 2,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 179.0457
+            },
+            "40-60": {
+              "episodes": 2,
+              "ticks": 9.5,
+              "norm": 0.25,
+              "agent": 218.0012
+            },
+            "60-100": {
+              "episodes": 2,
+              "ticks": 90.5,
+              "norm": 0.25,
+              "agent": 214.0654
+            },
+            "100+": {
+              "episodes": 1,
+              "ticks": 151,
+              "norm": 0.0,
+              "agent": 160.7845
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.37,
+          "norm_first10": 0.25,
+          "norm_last10": 0.4472,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 51.0,
+              "norm": 0.0,
+              "agent": 140.8635
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.2307
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6037
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5635
+            },
+            "100+": {
+              "episodes": 1,
+              "ticks": 151,
+              "norm": 0.0,
+              "agent": 160.7845
+            }
+          }
+        },
+        "required1/success": {
+          "n": 33,
+          "free_actions": 157,
+          "d_block_start": 90.0,
+          "d_block_end": 5.39,
+          "d_block_min": 1.13,
+          "d_agent_start": 154.78,
+          "d_agent_end": 11.54,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 76,
+          "norm_pre_engagement": 0.0001,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 79,
+          "agent_distance_at_block20": 177.8,
+          "ticks_from_block20_to_end": 78,
+          "bins": {
+            "0-20": {
+              "episodes": 33,
+              "ticks": 78,
+              "norm": 0.0,
+              "agent": 223.3301
+            },
+            "20-40": {
+              "episodes": 33,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 189.0791
+            },
+            "40-60": {
+              "episodes": 33,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 203.6975
+            },
+            "60-100": {
+              "episodes": 33,
+              "ticks": 77,
+              "norm": 0.0002,
+              "agent": 282.4259
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 15,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 90.0,
+          "d_block_min": 90.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 155.06,
+          "norm_first10": 0.5,
+          "norm_last10": 0.0,
+          "first_motion_tick": 52,
+          "norm_pre_engagement": 0.0,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.0667,
+          "block_within20_tick": 88,
+          "agent_distance_at_block20": 160.21,
+          "ticks_from_block20_to_end": 112,
+          "bins": {
+            "0-20": {
+              "episodes": 1,
+              "ticks": 112,
+              "norm": 0.0,
+              "agent": 155.6433
+            },
+            "20-40": {
+              "episodes": 1,
+              "ticks": 1,
+              "norm": 0.4,
+              "agent": 167.269
+            },
+            "40-60": {
+              "episodes": 1,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 179.8414
+            },
+            "60-100": {
+              "episodes": 15,
+              "ticks": 200,
+              "norm": 0.0,
+              "agent": 147.0789
+            },
+            "100+": {
+              "episodes": 2,
+              "ticks": 146.5,
+              "norm": 0.0,
+              "agent": 139.2894
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 157.0,
+          "d_block_start": 90.0,
+          "d_block_end": 6.33,
+          "d_block_min": 1.65,
+          "d_agent_start": 154.78,
+          "d_agent_end": 13.585,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 76.0,
+          "norm_pre_engagement": 0.0001,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 0.7083,
+          "block_within20_tick": 79.0,
+          "agent_distance_at_block20": 177.785,
+          "ticks_from_block20_to_end": 78.0,
+          "bins": {
+            "0-20": {
+              "episodes": 34,
+              "ticks": 78.0,
+              "norm": 0.0,
+              "agent": 223.2242
+            },
+            "20-40": {
+              "episodes": 34,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 189.0406
+            },
+            "40-60": {
+              "episodes": 34,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 203.5439
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 77.0,
+              "norm": 0.0001,
+              "agent": 282.4259
+            },
+            "100+": {
+              "episodes": 2,
+              "ticks": 146.5,
+              "norm": 0.0,
+              "agent": 139.2894
+            }
+          }
+        }
+      },
+      "scratch_s1215_retained": {
+        "required0/success": {
+          "n": 43,
+          "free_actions": 55,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.3,
+          "norm_first10": 0.25,
+          "norm_last10": 0.4483,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 51,
+          "bins": {
+            "0-20": {
+              "episodes": 43,
+              "ticks": 51,
+              "norm": 0.0,
+              "agent": 140.8243
+            },
+            "20-40": {
+              "episodes": 43,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 159.2314
+            },
+            "40-60": {
+              "episodes": 43,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 150.6044
+            },
+            "60-100": {
+              "episodes": 43,
+              "ticks": 2,
+              "norm": 0.5,
+              "agent": 142.5637
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 5,
+          "free_actions": 200,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 302.79,
+          "norm_first10": 0.25,
+          "norm_last10": 0.0001,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 196,
+          "bins": {
+            "0-20": {
+              "episodes": 5,
+              "ticks": 196,
+              "norm": 0.0,
+              "agent": 163.0021
+            },
+            "20-40": {
+              "episodes": 5,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 159.2307
+            },
+            "40-60": {
+              "episodes": 5,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 150.6037
+            },
+            "60-100": {
+              "episodes": 5,
+              "ticks": 2,
+              "norm": 0.5,
+              "agent": 142.5631
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 55.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.81,
+          "d_block_min": 0.5,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.475,
+          "norm_first10": 0.25,
+          "norm_last10": 0.4448,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.59,
+          "ticks_from_block20_to_end": 51.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 51.0,
+              "norm": 0.0,
+              "agent": 140.952
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.2314
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6043
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5637
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 23,
+          "free_actions": 157,
+          "d_block_start": 90.0,
+          "d_block_end": 5.34,
+          "d_block_min": 1.55,
+          "d_agent_start": 154.78,
+          "d_agent_end": 11.62,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 76,
+          "norm_pre_engagement": 0.0002,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 79,
+          "agent_distance_at_block20": 175.23,
+          "ticks_from_block20_to_end": 78,
+          "bins": {
+            "0-20": {
+              "episodes": 23,
+              "ticks": 78,
+              "norm": 0.0,
+              "agent": 223.869
+            },
+            "20-40": {
+              "episodes": 23,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 186.4837
+            },
+            "40-60": {
+              "episodes": 23,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 202.1168
+            },
+            "60-100": {
+              "episodes": 23,
+              "ticks": 77,
+              "norm": 0.0004,
+              "agent": 282.426
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 25,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 90.0,
+          "d_block_min": 90.0,
+          "d_agent_start": 154.78,
+          "d_agent_end": 167.9,
+          "norm_first10": 0.5,
+          "norm_last10": 0.0,
+          "first_motion_tick": 77.5,
+          "norm_pre_engagement": 0.0,
+          "ticks_from_motion_to_block20": 4.5,
+          "block_within20_share": 0.08,
+          "block_within20_tick": 82.0,
+          "agent_distance_at_block20": 160.65,
+          "ticks_from_block20_to_end": 118.0,
+          "bins": {
+            "0-20": {
+              "episodes": 2,
+              "ticks": 118.0,
+              "norm": 0.0,
+              "agent": 175.0261
+            },
+            "20-40": {
+              "episodes": 2,
+              "ticks": 2.0,
+              "norm": 0.3,
+              "agent": 167.3062
+            },
+            "40-60": {
+              "episodes": 2,
+              "ticks": 1.5,
+              "norm": 0.5,
+              "agent": 187.6559
+            },
+            "60-100": {
+              "episodes": 25,
+              "ticks": 200,
+              "norm": 0.0,
+              "agent": 141.5128
+            },
+            "100+": {
+              "episodes": 2,
+              "ticks": 123.0,
+              "norm": 0.0,
+              "agent": 98.02
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 16.71,
+          "d_block_min": 12.635,
+          "d_agent_start": 154.78,
+          "d_agent_end": 75.035,
+          "norm_first10": 0.5,
+          "norm_last10": 0.3936,
+          "first_motion_tick": 76,
+          "norm_pre_engagement": 0.0,
+          "ticks_from_motion_to_block20": 4,
+          "block_within20_share": 0.5208,
+          "block_within20_tick": 79,
+          "agent_distance_at_block20": 174.59,
+          "ticks_from_block20_to_end": 78,
+          "bins": {
+            "0-20": {
+              "episodes": 25,
+              "ticks": 78,
+              "norm": 0.0,
+              "agent": 223.0702
+            },
+            "20-40": {
+              "episodes": 25,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 186.3703
+            },
+            "40-60": {
+              "episodes": 25,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 202.0299
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 86.0,
+              "norm": 0.0001,
+              "agent": 282.426
+            },
+            "100+": {
+              "episodes": 2,
+              "ticks": 123.0,
+              "norm": 0.0,
+              "agent": 98.02
+            }
+          }
+        }
+      },
+      "scratch_s1216_conflict": {
+        "required0/success": {
+          "n": 44,
+          "free_actions": 48.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.84,
+          "d_block_min": 0.47,
+          "d_agent_start": 140.78,
+          "d_agent_end": 18.045,
+          "norm_first10": 0.2503,
+          "norm_last10": 0.4026,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.6,
+          "ticks_from_block20_to_end": 44.0,
+          "bins": {
+            "0-20": {
+              "episodes": 44,
+              "ticks": 44.0,
+              "norm": 0.0,
+              "agent": 141.1039
+            },
+            "20-40": {
+              "episodes": 44,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.231
+            },
+            "40-60": {
+              "episodes": 44,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6041
+            },
+            "60-100": {
+              "episodes": 44,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5636
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 4,
+          "free_actions": 200.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.825,
+          "d_block_min": 0.485,
+          "d_agent_start": 140.78,
+          "d_agent_end": 267.635,
+          "norm_first10": 0.2501,
+          "norm_last10": 0.205,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.595,
+          "ticks_from_block20_to_end": 196.0,
+          "bins": {
+            "0-20": {
+              "episodes": 4,
+              "ticks": 196.0,
+              "norm": 0.0002,
+              "agent": 178.833
+            },
+            "20-40": {
+              "episodes": 4,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.2308
+            },
+            "40-60": {
+              "episodes": 4,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6038
+            },
+            "60-100": {
+              "episodes": 4,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5634
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 48.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.84,
+          "d_block_min": 0.47,
+          "d_agent_start": 140.78,
+          "d_agent_end": 18.19,
+          "norm_first10": 0.2503,
+          "norm_last10": 0.4021,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 166.6,
+          "ticks_from_block20_to_end": 44.0,
+          "bins": {
+            "0-20": {
+              "episodes": 48,
+              "ticks": 44.0,
+              "norm": 0.0,
+              "agent": 141.1698
+            },
+            "20-40": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 159.231
+            },
+            "40-60": {
+              "episodes": 48,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 150.6041
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.5,
+              "agent": 142.5636
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 17,
+          "free_actions": 131,
+          "d_block_start": 90.0,
+          "d_block_end": 4.8,
+          "d_block_min": 1.9,
+          "d_agent_start": 154.78,
+          "d_agent_end": 13.9,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 61,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 64,
+          "agent_distance_at_block20": 177.63,
+          "ticks_from_block20_to_end": 66,
+          "bins": {
+            "0-20": {
+              "episodes": 17,
+              "ticks": 66,
+              "norm": 0.0507,
+              "agent": 224.3761
+            },
+            "20-40": {
+              "episodes": 17,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 188.1193
+            },
+            "40-60": {
+              "episodes": 17,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 202.307
+            },
+            "60-100": {
+              "episodes": 17,
+              "ticks": 62,
+              "norm": 0.1,
+              "agent": 282.4214
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 31,
+          "free_actions": 200,
+          "d_block_start": 90.0,
+          "d_block_end": 9.88,
+          "d_block_min": 1.99,
+          "d_agent_start": 154.78,
+          "d_agent_end": 139.9,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 61,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 0.5484,
+          "block_within20_tick": 64,
+          "agent_distance_at_block20": 176.36,
+          "ticks_from_block20_to_end": 136,
+          "bins": {
+            "0-20": {
+              "episodes": 17,
+              "ticks": 136,
+              "norm": 0.0008,
+              "agent": 173.9887
+            },
+            "20-40": {
+              "episodes": 17,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 187.0896
+            },
+            "40-60": {
+              "episodes": 17,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 201.5351
+            },
+            "60-100": {
+              "episodes": 31,
+              "ticks": 62,
+              "norm": 0.1,
+              "agent": 282.4232
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 8.215,
+          "d_block_min": 1.945,
+          "d_agent_start": 154.78,
+          "d_agent_end": 135.365,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 61.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 0.7083,
+          "block_within20_tick": 64.0,
+          "agent_distance_at_block20": 177.355,
+          "ticks_from_block20_to_end": 101.0,
+          "bins": {
+            "0-20": {
+              "episodes": 34,
+              "ticks": 101.0,
+              "norm": 0.0501,
+              "agent": 202.6791
+            },
+            "20-40": {
+              "episodes": 34,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 187.9232
+            },
+            "40-60": {
+              "episodes": 34,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 202.2895
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 62.0,
+              "norm": 0.1,
+              "agent": 282.4226
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      },
+      "scratch_s1216_retained": {
+        "required0/success": {
+          "n": 45,
+          "free_actions": 48,
+          "d_block_start": 70.0,
+          "d_block_end": 0.83,
+          "d_block_min": 0.48,
+          "d_agent_start": 140.78,
+          "d_agent_end": 16.9,
+          "norm_first10": 0.2504,
+          "norm_last10": 0.4007,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.5,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.6,
+          "ticks_from_block20_to_end": 44,
+          "bins": {
+            "0-20": {
+              "episodes": 45,
+              "ticks": 44,
+              "norm": 0.0,
+              "agent": 140.8835
+            },
+            "20-40": {
+              "episodes": 45,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 159.2293
+            },
+            "40-60": {
+              "episodes": 45,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 150.6027
+            },
+            "60-100": {
+              "episodes": 45,
+              "ticks": 2,
+              "norm": 0.5,
+              "agent": 142.5628
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/deadline": {
+          "n": 3,
+          "free_actions": 200,
+          "d_block_start": 70.0,
+          "d_block_end": 66.76,
+          "d_block_min": 6.74,
+          "d_agent_start": 140.46,
+          "d_agent_end": 285.36,
+          "norm_first10": 0.4213,
+          "norm_last10": 0.3845,
+          "first_motion_tick": 2.0,
+          "norm_pre_engagement": 0.4417,
+          "ticks_from_motion_to_block20": 2.0,
+          "block_within20_share": 0.6667,
+          "block_within20_tick": 4.0,
+          "agent_distance_at_block20": 167.54,
+          "ticks_from_block20_to_end": 196.0,
+          "bins": {
+            "0-20": {
+              "episodes": 2,
+              "ticks": 3.0,
+              "norm": 0.4009,
+              "agent": 177.1754
+            },
+            "20-40": {
+              "episodes": 2,
+              "ticks": 97.5,
+              "norm": 0.2507,
+              "agent": 159.678
+            },
+            "40-60": {
+              "episodes": 2,
+              "ticks": 2.0,
+              "norm": 0.4688,
+              "agent": 177.6782
+            },
+            "60-100": {
+              "episodes": 3,
+              "ticks": 193,
+              "norm": 0.1,
+              "agent": 153.1711
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required0/all": {
+          "n": 48,
+          "free_actions": 48.0,
+          "d_block_start": 70.0,
+          "d_block_end": 0.84,
+          "d_block_min": 0.48,
+          "d_agent_start": 140.78,
+          "d_agent_end": 17.36,
+          "norm_first10": 0.2504,
+          "norm_last10": 0.399,
+          "first_motion_tick": 2,
+          "norm_pre_engagement": 0.4999,
+          "ticks_from_motion_to_block20": 2,
+          "block_within20_share": 0.9792,
+          "block_within20_tick": 4,
+          "agent_distance_at_block20": 166.6,
+          "ticks_from_block20_to_end": 44,
+          "bins": {
+            "0-20": {
+              "episodes": 47,
+              "ticks": 44,
+              "norm": 0.0,
+              "agent": 140.8882
+            },
+            "20-40": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 159.2293
+            },
+            "40-60": {
+              "episodes": 47,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 150.6027
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 2.0,
+              "norm": 0.4999,
+              "agent": 142.5628
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/success": {
+          "n": 10,
+          "free_actions": 132.0,
+          "d_block_start": 90.0,
+          "d_block_end": 7.67,
+          "d_block_min": 1.25,
+          "d_agent_start": 154.78,
+          "d_agent_end": 13.225,
+          "norm_first10": 0.5,
+          "norm_last10": 0.5,
+          "first_motion_tick": 61.0,
+          "norm_pre_engagement": 0.1,
+          "ticks_from_motion_to_block20": 3.0,
+          "block_within20_share": 1.0,
+          "block_within20_tick": 64.0,
+          "agent_distance_at_block20": 176.775,
+          "ticks_from_block20_to_end": 67.0,
+          "bins": {
+            "0-20": {
+              "episodes": 10,
+              "ticks": 67.0,
+              "norm": 0.0644,
+              "agent": 222.4916
+            },
+            "20-40": {
+              "episodes": 10,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 187.4369
+            },
+            "40-60": {
+              "episodes": 10,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 202.0155
+            },
+            "60-100": {
+              "episodes": 10,
+              "ticks": 62.0,
+              "norm": 0.1,
+              "agent": 282.4221
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/deadline": {
+          "n": 38,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 84.915,
+          "d_block_min": 84.915,
+          "d_agent_start": 154.78,
+          "d_agent_end": 139.715,
+          "norm_first10": 0.5,
+          "norm_last10": 0.075,
+          "first_motion_tick": 61,
+          "norm_pre_engagement": 0.0954,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 0.3947,
+          "block_within20_tick": 64,
+          "agent_distance_at_block20": 177.77,
+          "ticks_from_block20_to_end": 136,
+          "bins": {
+            "0-20": {
+              "episodes": 15,
+              "ticks": 136,
+              "norm": 0.0005,
+              "agent": 176.3416
+            },
+            "20-40": {
+              "episodes": 15,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 188.8302
+            },
+            "40-60": {
+              "episodes": 16,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 203.2182
+            },
+            "60-100": {
+              "episodes": 38,
+              "ticks": 200.0,
+              "norm": 0.0955,
+              "agent": 282.4226
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        },
+        "required1/all": {
+          "n": 48,
+          "free_actions": 200.0,
+          "d_block_start": 90.0,
+          "d_block_end": 9.925,
+          "d_block_min": 7.945,
+          "d_agent_start": 154.78,
+          "d_agent_end": 136.215,
+          "norm_first10": 0.5,
+          "norm_last10": 0.4541,
+          "first_motion_tick": 61,
+          "norm_pre_engagement": 0.0998,
+          "ticks_from_motion_to_block20": 3,
+          "block_within20_share": 0.5208,
+          "block_within20_tick": 64,
+          "agent_distance_at_block20": 177.63,
+          "ticks_from_block20_to_end": 132,
+          "bins": {
+            "0-20": {
+              "episodes": 25,
+              "ticks": 132,
+              "norm": 0.0016,
+              "agent": 181.6973
+            },
+            "20-40": {
+              "episodes": 25,
+              "ticks": 1,
+              "norm": 0.5,
+              "agent": 188.3285
+            },
+            "40-60": {
+              "episodes": 26,
+              "ticks": 1.0,
+              "norm": 0.5,
+              "agent": 203.087
+            },
+            "60-100": {
+              "episodes": 48,
+              "ticks": 66.0,
+              "norm": 0.0999,
+              "agent": 282.4226
+            },
+            "100+": {
+              "episodes": 0,
+              "ticks": null,
+              "norm": null,
+              "agent": null
+            }
+          }
+        }
+      }
+    },
+    "reports": {
+      "teacher_train_conflict": "4ba82354cec7ae71bfd333c2ed829768b9fb9f3a954189b1b3b97122c7f54c32",
+      "teacher_train_retained": "57ef1a40127f360d5fcf5686697e9f267e911457d5545a308f6f5a143670cd43",
+      "teacher_dev_conflict": "4d28d4d02774271cffffb5971e729c9a7e2664b52bdf70cce97fb3ab61d38658",
+      "teacher_dev_retained": "f77e7acf892b3d6bd875cff55eb06fbadda13009abcb73f840364821f26012c1",
+      "R_s1214_conflict": "0ac50eff796e9f527c98f25d149b1d5ef0691a3a53c3d2418dbd4c694a673f3d",
+      "R_s1214_retained": "093d191c113e5c53c061e5e15621403d1a6d4c77afd0331296f41caebcf7ae78",
+      "R_s1215_conflict": "d6a93bcfd48de3eb8584fee5e24a903a6490ff0df079d76fe30b6fd1e6f3eb2b",
+      "R_s1215_retained": "40edd76c9b6f902ca52c7611de85aaecc09d1b645a97e9df78783fc3fae44d4e",
+      "R_s1216_conflict": "f170626a22c325bcdef46f9a55cba20e3d459cc09b19980e45a22d12c5dad01a",
+      "R_s1216_retained": "7fd0c87f446be28fb949dc7b74397f59bdcf8dde8586d0840865af73745fc45a",
+      "B_s1214_conflict": "fb11aa3d971e36320cf8e0b8881006f5b6a3e01999cb6ee87e4fc3090c90628e",
+      "B_s1214_retained": "e24b2b1b5c2a8af816812aafb89d4827379a7418f46569f0e970460f21f2f830",
+      "B_s1215_conflict": "0b205a9e5482b6d2cfc61de50ef75eff6c89732d056b53bf195d5fa75c23caf2",
+      "B_s1215_retained": "b8744fe7e9f0866e5c3db032ddd4966aa327fd24995ad1a7086a789bcd2e7379",
+      "B_s1216_conflict": "6c00efcf47decb5bcde13240002fb1eaa94843b00a7f6f14bf87c0c27b973e50",
+      "B_s1216_retained": "69163995b7e7f4ccbe587930cb912036291b7fb1136dfaf14d21713d01f1aa6e",
+      "scratch_s1214_conflict": "31834a63097879b01a0af55ba2ae08fac16e5d60e3fee679dff3444aa6ab2847",
+      "scratch_s1214_retained": "b537f09e19ad340b7d18edb389b5a40e45170f0a15014bcddd224258964be154",
+      "scratch_s1215_conflict": "a0831d334e472c4aded5fdb4ce08d6e7f3423629b9c15d54245077202a585791",
+      "scratch_s1215_retained": "60b4d5ea8778f153a8eae0a23ac94f236387266a4277716c521214378167d812",
+      "scratch_s1216_conflict": "2c39bbc52c66c09da53c59d1dc5c8ad815a152b738c7278fbda5d4c109cf6ceb",
+      "scratch_s1216_retained": "b869bb85477e4afc87d83c541bf762e4bc79fe3d839ba79f047bce92bcd97188"
+    }
+  },
+  "reading_of_record": "By the letter: K1 decays (the teacher's median command norm in the last 20 units of block-to-goal distance is 0.0067 against 0.5 in the 40-60 bin), K2 matched (R-1215's failing episodes command at 0.4411 in the 20-40 bin against the teacher's 0.444), K3 slack (the policy engages at free action 67.0 against the teacher's 74.0; the teacher's route is 155.0 actions of the 200), K4 sequential (when the block first comes within 20 of its goal the teacher's agent is 175.61 units from its required position; its parking leg takes 77.0 actions). In substance: the teacher's required-target-1 route is a sparse command stream, 55 percent of its free actions below 0.05 with about seven bursts: ten full-speed actions, about 65 near-idle actions, a three-to-four-action push that takes the block from 90 to within 20 units, then a 77-action parking leg of mostly idle actions with a few bursts that carries the agent 176 units to its required position. The policies reproduce this structure (48 percent near-idle, seven bursts in successes, nine in failures) and engage earlier than the teacher (62 to 69 against 74), so neither the command size at matched distance nor the time budget is the deficit. The failing episodes place the block (minimum distance about 2 units) and then lose it during a parking leg that never finishes (115 to 136 actions in the last 20 units at norms of 0.03 to 0.09; block drifts back out to 10 to 24; agent ends 138 to 283 units from its position), while successes finish the leg in 60 to 66 actions. The deficit is the imitation of the teacher's sparse parking leg on the weak seeds: small non-zero commands where the teacher idles and extra bursts that disturb the placed block. By the registered next rule the teacher's own terminal commands are small (K1 decays), so a teacher amendment on this side (a dense, continuous parking route, or a terminal controller instead of a recorded sparse route) precedes any policy unit, and K2 matched asks for the command-direction reading at matched distance before any unit; both need a separate decision.",
+  "reference_results": [
+    "p004_u2b_engagement_20261020.json",
+    "p004_u2_route_execution_20261020.json",
+    "p004_u1_pilot_20261020.json"
+  ]
+}
