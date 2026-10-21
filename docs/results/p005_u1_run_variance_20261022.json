@@ -1,0 +1,808 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-22",
+  "protocol": "aistheion-p005",
+  "unit_label": "P005-U1-run-variance",
+  "scope": "scratch_bc_pilot_five_seeds_two_single_changes_developer_readings_no_final_access",
+  "registration": {
+    "id": "aistheion-p005-u1-run-variance-v1",
+    "sha256": "27bde3b8bcccc6bf8ff0bec0e4b752527211ad5c056beb5eb45d1872abc47a5e",
+    "registered_utc": "2026-10-21T13:16:09Z",
+    "declared_before_outcomes": true,
+    "approval": "2026-10-21: approved P005 candidate 1 (run-level variance as the direct target), with the cap set at 200 compute units (exploratory)",
+    "session_registration_sha256": "eadb8a8d6a64e08d3a02ef1e68f57c66f9d5ff01dec18b12ca3ca7f3e8181321",
+    "session_label": "u1b"
+  },
+  "origin": {
+    "p004_closure": "docs/protocols/v4/CLOSURE.md",
+    "p004_closure_sha256": "e277512ef7bc101a286d414ef02b423c75cc62b85b2d5d40c41620cc830cb2cb",
+    "reference_reading": "docs/results/p004_u4_pilot_20261021_v4.json (the A3 arm: required-target-1 conflict route completion 0.17 / 0.92 / 0.27 / 0.83 / 0.85, sd 0.32; the logged dev loss oscillating two orders of magnitude within runs)"
+  },
+  "question": "Does averaging the weights of the saved snapshots (Q1) or the merged four-times corpus under the same recipe (Q2) reduce the spread of required-target-1 conflict route completion across five seeds and remove the runs that never reach a dev-loss trough, without lowering the mean?",
+  "single_changes": {
+    "Q1": "the evaluated weights: the uniform average of the snapshots at updates 500, 750 and 1,000 (floating-point tensors averaged, other buffers from the last snapshot) in place of the selected snapshot; the training run is unchanged",
+    "Q2": "the training corpus: the merged four-times corpus (2,480 training episodes, 304,848 transitions) in place of A3 (600 episodes, 73,224 transitions); the recipe, the exposure (1,000 updates at batch 8) and the evaluation set (the P001 developer split, foreign-corpus option) unchanged"
+  },
+  "design": {
+    "kind": "gpu_scratch_bc_pilot",
+    "recipe": "T117 with the snapshot rule: po_developer base, vision_standardization running, cue_register with cue_register_standardize, discretized head, fp32 pool path, lr 1e-3 cosine with 50 warmup updates to a tenth, batch 8, context 224, 1,000 updates, checkpoints and evaluations every 250, the lowest logged dev loss selected",
+    "seeds": [
+      1214,
+      1215,
+      1216,
+      1217,
+      1218
+    ],
+    "treatment_primary": "conflict",
+    "intervention": "full",
+    "free_horizon": 200,
+    "arms": {
+      "C": {
+        "corpus": "work/data/po_cue_index_symbol_20260930_v1",
+        "corpus_manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+        "evaluation_set": "its own developer split (A3)",
+        "readings": [
+          "selected",
+          "averaged"
+        ]
+      },
+      "D": {
+        "corpus": "work/data/po_cue_index_symbol_x4_20261007_v1",
+        "corpus_manifest_sha256": "98d04884d8bef14bb032f772741c61c0535086aef3c3194e17ddd3698fd5e729",
+        "evaluation_set": "the A3 developer split with the evaluator's foreign-corpus option (training moments kept)",
+        "readings": [
+          "selected",
+          "averaged"
+        ]
+      }
+    },
+    "averaging": {
+      "form": "uniform average of the snapshots at 500 / 750 / 1,000 (the last three of the four saved); saved as a snapshot at step 1001 with the run's configuration; evaluated like the selected snapshot",
+      "note": "EMA during training is not implemented in the trainer; the tail average is the registered form"
+    },
+    "reference": {
+      "arm": "K4 v4 A3 (lr 1e-3, selected snapshot)",
+      "per_seed_required1_conflict_route": {
+        "1214": 0.1667,
+        "1215": 0.9167,
+        "1216": 0.2708,
+        "1217": 0.8333,
+        "1218": 0.8542
+      },
+      "logged_dev": {
+        "1214": [
+          [
+            250,
+            1.9221881100652265
+          ],
+          [
+            500,
+            0.010648806056683408
+          ],
+          [
+            750,
+            0.025875793105703506
+          ],
+          [
+            1000,
+            0.009256677057219706
+          ]
+        ],
+        "1215": [
+          [
+            250,
+            0.47852169762493346
+          ],
+          [
+            500,
+            0.38379115713577644
+          ],
+          [
+            750,
+            0.18427361443857937
+          ],
+          [
+            1000,
+            0.008593764559562117
+          ]
+        ],
+        "1216": [
+          [
+            250,
+            0.29419191316792775
+          ],
+          [
+            500,
+            0.3464087536010672
+          ],
+          [
+            750,
+            0.016010848986779284
+          ],
+          [
+            1000,
+            0.010487116133684622
+          ]
+        ],
+        "1217": [
+          [
+            250,
+            0.9417628595495925
+          ],
+          [
+            500,
+            0.47234781196012215
+          ],
+          [
+            750,
+            2.4183714944942323
+          ],
+          [
+            1000,
+            0.008119976480420697
+          ]
+        ],
+        "1218": [
+          [
+            250,
+            3.174519413242153
+          ],
+          [
+            500,
+            0.10353237212471225
+          ],
+          [
+            750,
+            0.041792546061105
+          ],
+          [
+            1000,
+            0.012572910407256773
+          ]
+        ]
+      },
+      "note": "arm C retrains the same deterministic trajectories to save the snapshots for averaging; its selected reading must reproduce this reference within the evaluator's determinism"
+    },
+    "store_prefix": "records/p005/u1/t117-1000-sel-avg-v1",
+    "evaluation": "scripts/evaluate_po_policy.py (full intervention, free horizon 200, cpu) and scripts/probe_first_command.py on the selected snapshot; evaluate_po_policy.py on the averaged snapshot"
+  },
+  "decision_keys": {
+    "K1_troughs": "per arm: the count of runs whose minimum logged dev loss is above 0.1; for the averaged reading, the count of runs whose averaged snapshot's dev loss is above 0.1; a reading 'removes' the no-trough runs if its count is 0 where the selected reading's is above 0",
+    "K2_competence_Q1": "arm C: required-target-1 conflict route completion, averaged minus selected per seed, the P002 rule on five seeds (mean beyond 15 points with three-of-five sign agreement -> helps / hurts; within otherwise)",
+    "K2_competence_Q2": "selected readings: arm D minus arm C per seed, the same rule; and averaged D minus averaged C reported",
+    "K3_spread": "per reading: the standard deviation of required-target-1 conflict route completion across the five seeds; 'narrows' if at most half the arm C selected reading's",
+    "next_rule": "a reading with K3 narrows and K2 within or helps -> that reading is the recipe candidate: one replication unit on five new seeds (1219 to 1223) before it becomes the recipe of record and Q3 is re-posed; K3 narrows only under D -> data scale is the lever and the pretraining question moves to the merged corpus; no reading narrows -> the variance is not averaging nor data: the model size or the objective is next (one single change) or the protocol closes to a second task structure; K2 hurts under averaging -> the average crosses a barrier between snapshots: EMA during training replaces the tail average in a follow-up"
+  },
+  "thresholds": {
+    "route_points": 15,
+    "sign_agreement": "three of five",
+    "no_trough_dev": 0.1,
+    "spread_halving": 0.5
+  },
+  "boundaries": [
+    "developer readings only; no final access; five seeds: a pilot reading, not a confirmatory one",
+    "two single changes read separately (averaging within a run; data scale across arms), never combined in a key",
+    "the merged corpus's policies are read on the P001 developer set, as in P003 and P004"
+  ],
+  "readings": {
+    "keys": {
+      "K1_troughs": {
+        "C_selected": 0,
+        "C_averaged": 3,
+        "D_selected": 0,
+        "D_averaged": 3
+      },
+      "K2_competence_Q1": {
+        "deltas": {
+          "1214": -0.1667,
+          "1215": -0.9167,
+          "1216": -0.2708,
+          "1217": -0.8333,
+          "1218": -0.8542
+        },
+        "mean": -0.6083,
+        "signs": "+0 / -5",
+        "verdict": "hurts"
+      },
+      "K2_competence_Q2": {
+        "deltas": {
+          "1214": 0.375,
+          "1215": 0.0833,
+          "1216": -0.25,
+          "1217": -0.3125,
+          "1218": -0.8125
+        },
+        "mean": -0.1833,
+        "signs": "+2 / -3",
+        "verdict": "hurts"
+      },
+      "K2_Q2_averaged": {
+        "deltas": {
+          "1214": 0.0417,
+          "1215": 0.0,
+          "1216": 0.0,
+          "1217": 0.0,
+          "1218": 0.3958
+        },
+        "mean": 0.0875,
+        "signs": "+2 / -0",
+        "verdict": "within"
+      },
+      "K3_spread": {
+        "C_averaged": "narrows",
+        "D_selected": "unchanged",
+        "D_averaged": "narrows"
+      },
+      "reference_check": {
+        "1214": [
+          0.1667,
+          0.1667
+        ],
+        "1215": [
+          0.9167,
+          0.9167
+        ],
+        "1216": [
+          0.2708,
+          0.2708
+        ],
+        "1217": [
+          0.8333,
+          0.8333
+        ],
+        "1218": [
+          0.8542,
+          0.8542
+        ]
+      },
+      "next_rule_reading": "recipe candidate(s) ['D_averaged']: one replication unit on five new seeds (1219 to 1223) before the recipe of record and Q3"
+    },
+    "summary": {
+      "C_selected": {
+        "required1": {
+          "1214": 0.1667,
+          "1215": 0.9167,
+          "1216": 0.2708,
+          "1217": 0.8333,
+          "1218": 0.8542
+        },
+        "mean": 0.6083,
+        "sd": 0.321,
+        "no_trough_runs": 0,
+        "conflict_mean": 0.8021
+      },
+      "C_averaged": {
+        "required1": {
+          "1214": 0.0,
+          "1215": 0.0,
+          "1216": 0.0,
+          "1217": 0.0,
+          "1218": 0.0
+        },
+        "mean": 0.0,
+        "sd": 0.0,
+        "no_trough_runs": 3,
+        "conflict_mean": 0.125
+      },
+      "D_selected": {
+        "required1": {
+          "1214": 0.5417,
+          "1215": 1.0,
+          "1216": 0.0208,
+          "1217": 0.5208,
+          "1218": 0.0417
+        },
+        "mean": 0.425,
+        "sd": 0.3643,
+        "no_trough_runs": 0,
+        "conflict_mean": 0.6833
+      },
+      "D_averaged": {
+        "required1": {
+          "1214": 0.0417,
+          "1215": 0.0,
+          "1216": 0.0,
+          "1217": 0.0,
+          "1218": 0.3958
+        },
+        "mean": 0.0875,
+        "sd": 0.155,
+        "no_trough_runs": 3,
+        "conflict_mean": 0.1146
+      }
+    },
+    "runs": {
+      "A3_s1214": {
+        "arm": "C",
+        "seed": 1214,
+        "logged_dev": [
+          [
+            250,
+            1.9222
+          ],
+          [
+            500,
+            0.0106
+          ],
+          [
+            750,
+            0.0259
+          ],
+          [
+            1000,
+            0.0093
+          ]
+        ],
+        "min_logged_dev": 0.0093,
+        "selected_step": 1000,
+        "selected_dev": 0.0093,
+        "averaged_dev": 0.0522,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.1667,
+          "conflict": 0.5729,
+          "retained": 0.8229,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0,
+          "conflict": 0.1979,
+          "retained": 0.5312,
+          "choice_given_contact": 1.0
+        },
+        "FC_cosine": 1.0
+      },
+      "A3_s1215": {
+        "arm": "C",
+        "seed": 1215,
+        "logged_dev": [
+          [
+            250,
+            0.4785
+          ],
+          [
+            500,
+            0.3838
+          ],
+          [
+            750,
+            0.1843
+          ],
+          [
+            1000,
+            0.0086
+          ]
+        ],
+        "min_logged_dev": 0.0086,
+        "selected_step": 1000,
+        "selected_dev": 0.0086,
+        "averaged_dev": 1.0184,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.9167,
+          "conflict": 0.9583,
+          "retained": 0.9375,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0,
+          "conflict": 0.0,
+          "retained": 0.0,
+          "choice_given_contact": null
+        },
+        "FC_cosine": 1.0
+      },
+      "A3_s1216": {
+        "arm": "C",
+        "seed": 1216,
+        "logged_dev": [
+          [
+            250,
+            0.2942
+          ],
+          [
+            500,
+            0.3464
+          ],
+          [
+            750,
+            0.016
+          ],
+          [
+            1000,
+            0.0105
+          ]
+        ],
+        "min_logged_dev": 0.0105,
+        "selected_step": 1000,
+        "selected_dev": 0.0105,
+        "averaged_dev": 0.0136,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.2708,
+          "conflict": 0.6354,
+          "retained": 0.5417,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0,
+          "conflict": 0.4271,
+          "retained": 0.5,
+          "choice_given_contact": 1.0
+        },
+        "FC_cosine": 1.0
+      },
+      "A3_s1217": {
+        "arm": "C",
+        "seed": 1217,
+        "logged_dev": [
+          [
+            250,
+            0.9418
+          ],
+          [
+            500,
+            0.4723
+          ],
+          [
+            750,
+            2.4184
+          ],
+          [
+            1000,
+            0.0081
+          ]
+        ],
+        "min_logged_dev": 0.0081,
+        "selected_step": 1000,
+        "selected_dev": 0.0081,
+        "averaged_dev": 0.5242,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.8333,
+          "conflict": 0.9167,
+          "retained": 0.9896,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0,
+          "conflict": 0.0,
+          "retained": 0.0,
+          "choice_given_contact": null
+        },
+        "FC_cosine": 1.0
+      },
+      "A3_s1218": {
+        "arm": "C",
+        "seed": 1218,
+        "logged_dev": [
+          [
+            250,
+            3.1745
+          ],
+          [
+            500,
+            0.1035
+          ],
+          [
+            750,
+            0.0418
+          ],
+          [
+            1000,
+            0.0126
+          ]
+        ],
+        "min_logged_dev": 0.0126,
+        "selected_step": 1000,
+        "selected_dev": 0.0126,
+        "averaged_dev": 0.2539,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.8542,
+          "conflict": 0.9271,
+          "retained": 0.9271,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0,
+          "conflict": 0.0,
+          "retained": 0.0,
+          "choice_given_contact": null
+        },
+        "FC_cosine": 1.0
+      },
+      "X4_s1214": {
+        "arm": "D",
+        "seed": 1214,
+        "logged_dev": [
+          [
+            250,
+            4.2924
+          ],
+          [
+            500,
+            0.1016
+          ],
+          [
+            750,
+            0.824
+          ],
+          [
+            1000,
+            0.0072
+          ]
+        ],
+        "min_logged_dev": 0.0072,
+        "selected_step": 1000,
+        "selected_dev": 0.0072,
+        "averaged_dev": 0.0629,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.5417,
+          "conflict": 0.7708,
+          "retained": 0.9896,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0417,
+          "conflict": 0.0312,
+          "retained": 0.5521,
+          "choice_given_contact": 1.0
+        },
+        "FC_cosine": 1.0
+      },
+      "X4_s1215": {
+        "arm": "D",
+        "seed": 1215,
+        "logged_dev": [
+          [
+            250,
+            0.5036
+          ],
+          [
+            500,
+            0.4087
+          ],
+          [
+            750,
+            0.0133
+          ],
+          [
+            1000,
+            0.0076
+          ]
+        ],
+        "min_logged_dev": 0.0076,
+        "selected_step": 1000,
+        "selected_dev": 0.0076,
+        "averaged_dev": 0.2142,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 1.0,
+          "conflict": 1.0,
+          "retained": 0.9271,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0,
+          "conflict": 0.0,
+          "retained": 0.0,
+          "choice_given_contact": null
+        },
+        "FC_cosine": 1.0
+      },
+      "X4_s1216": {
+        "arm": "D",
+        "seed": 1216,
+        "logged_dev": [
+          [
+            250,
+            2.0101
+          ],
+          [
+            500,
+            0.0751
+          ],
+          [
+            750,
+            3.7652
+          ],
+          [
+            1000,
+            0.0101
+          ]
+        ],
+        "min_logged_dev": 0.0101,
+        "selected_step": 1000,
+        "selected_dev": 0.0101,
+        "averaged_dev": 1.151,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.0208,
+          "conflict": 0.3646,
+          "retained": 0.5208,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0,
+          "conflict": 0.0,
+          "retained": 0.0,
+          "choice_given_contact": null
+        },
+        "FC_cosine": 1.0
+      },
+      "X4_s1217": {
+        "arm": "D",
+        "seed": 1217,
+        "logged_dev": [
+          [
+            250,
+            1.0104
+          ],
+          [
+            500,
+            0.0088
+          ],
+          [
+            750,
+            0.0363
+          ],
+          [
+            1000,
+            0.0063
+          ]
+        ],
+        "min_logged_dev": 0.0063,
+        "selected_step": 1000,
+        "selected_dev": 0.0063,
+        "averaged_dev": 0.835,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.5208,
+          "conflict": 0.7604,
+          "retained": 0.6042,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.0,
+          "conflict": 0.0,
+          "retained": 0.0,
+          "choice_given_contact": null
+        },
+        "FC_cosine": 1.0
+      },
+      "X4_s1218": {
+        "arm": "D",
+        "seed": 1218,
+        "logged_dev": [
+          [
+            250,
+            3.139
+          ],
+          [
+            500,
+            0.45
+          ],
+          [
+            750,
+            0.0093
+          ],
+          [
+            1000,
+            0.0115
+          ]
+        ],
+        "min_logged_dev": 0.0093,
+        "selected_step": 750,
+        "selected_dev": 0.0093,
+        "averaged_dev": 0.0217,
+        "averaged_steps": [
+          500,
+          750,
+          1000
+        ],
+        "selected": {
+          "required1": 0.0417,
+          "conflict": 0.5208,
+          "retained": 0.4896,
+          "choice_given_contact": 1.0
+        },
+        "averaged": {
+          "required1": 0.3958,
+          "conflict": 0.5417,
+          "retained": 0.4271,
+          "choice_given_contact": 1.0
+        },
+        "FC_cosine": 1.0
+      }
+    },
+    "substance": "(1) Averaging hurts, not within: the uniform average of the snapshots at 500 / 750 / 1,000 has a higher dev loss than the selected snapshot in all ten runs (selected 0.006 to 0.013; averaged 0.014 to 1.15, above 0.1 in six of ten) and its required-target-1 conflict route completion is 0.0 in eight runs (0.04 and 0.40 in the other two); the runs whose averaged dev loss stayed low (A3 1216 0.014, X4 1218 0.022, X4 1214 0.063) still read 0.0 / 0.40 / 0.04. Snapshots 250 updates apart at lr 1e-3 are not points of one basin: the within-run dev-loss oscillation is movement between distinct solutions, and a weight average between them is not a solution. (2) The letter's recipe candidate D_averaged is an artifact of the registration: K3 reads 'narrows' there because the reading collapsed (mean 0.09 against the arm C selected baseline's 0.61; the sd 0.155 is the spread of two non-zero values), and K2_Q2_averaged compares it only with the equally collapsed C averaged reading. The candidacy condition lacked a floor on the mean; in substance no reading is a recipe candidate and the replication unit on seeds 1219 to 1223 is not called for. (3) Data scale does not reduce the variance: four times the episodes at the same exposure read 0.54 / 1.00 / 0.02 / 0.52 / 0.04 against 0.17 / 0.92 / 0.27 / 0.83 / 0.85 (mean -0.18, hurts by the letter with two of five positive; sd 0.36 against 0.32); the seeds reorder (1218 0.85 -> 0.04, 1214 0.17 -> 0.54). No run in either arm is a no-trough run (every run reaches a logged dev loss at or below 0.013): the lottery is not whether a run reaches a trough but which solution the trough holds. (4) Arm C selected reproduces the K4 v4 A3 reference exactly on all five seeds (training and evaluation deterministic). (5) Next by the rule's 'K2 hurts under averaging' branch: EMA during training is the follow-up, but a mode-connectivity reading on the stored snapshots comes first (CPU, no GPU): the dev loss along the linear path between consecutive snapshots (750 to 1,000 and 500 to 750) and between the end snapshots of two seeds; barriers between consecutive snapshots mean an EMA over a 250-update horizon would also cross them and the variance belongs to basin selection (model size, objective, or closing to a second task structure); a barrier-free path means a short-horizon EMA is worth one GPU unit.",
+    "reports": {
+      "A3_s1214": {
+        "selected": "2cc394a2344e085bdef7defc95f4742004e64c6b118739ef8e62ae455fe864bb",
+        "averaged": "10eef820c7e919a2a924839622a5c55ad5a7b0089a80234730319e6d25d97e04"
+      },
+      "A3_s1215": {
+        "selected": "7e4a9c667be028b9b80bbb144167b1ea507878e518756bfa1850adce23c8febe",
+        "averaged": "dded9c5171081bbe49ac0c1a06291ef72482183fc278441952703a10f40d3ed7"
+      },
+      "A3_s1216": {
+        "selected": "f81720f673f853f685f05ef0c19c0b3a8e1c42c27e31d9d391150e19f6805c2a",
+        "averaged": "becb3f17882203f6a8583543e32e36747db4bc5a61705dad1f19257402f4cc90"
+      },
+      "A3_s1217": {
+        "selected": "6106791f0f8e4349a075f2b9409dc0ebced98783e66c03f11a64ceb1876e1d0a",
+        "averaged": "36c9f0753f464aaedf575a16195a404fcce97474ef40b1ea5f5df46d0a76874a"
+      },
+      "A3_s1218": {
+        "selected": "e1c3d4922d0d307ab4ff279c3adf7e975d91e65e45ff89ffe83525bd8e7aa69a",
+        "averaged": "3b61d778efe32d9a2065ad427da347be1e35ab4df24742e08ae623769b2d45dc"
+      },
+      "X4_s1214": {
+        "selected": "c8639ce4f1f65895b1262d58be9c088c4e73e8b6c377abb700bfa1516b0fa4bb",
+        "averaged": "d5b78ea3d4fff1a1c78187b3ce75aeafe65e803b40444fff9df7da6fd5be80af"
+      },
+      "X4_s1215": {
+        "selected": "0a13704cdef07265f38125ba2712f9269a5a4756145f5d6a4902b7b810fc2468",
+        "averaged": "55914f6c122d303c998378b30f79c17e2a83c57352497301463e5863133be8e7"
+      },
+      "X4_s1216": {
+        "selected": "3f7e5572d978ea7d2bce5b5d103862fe070e70e00a8be613ef1c5eb5bd40926f",
+        "averaged": "8520d8cfb04d886b14c22398d5b001ccd554d1a8ddc8a8771524f8cb09282694"
+      },
+      "X4_s1217": {
+        "selected": "afb7a858b591585333d463239b4ec79635563dc2f114c79bb1e7c902f427bb6d",
+        "averaged": "7e940b402513e7469c60d7d245716f81bddbc1e7362714f0d8ac00d69234f2ad"
+      },
+      "X4_s1218": {
+        "selected": "b29835c98f457dbd7ac40a8d783021f3f9b4384500fcfb56ec40afd4768350f1",
+        "averaged": "e66aaa423dc6f8d1f4036ffbea2971661b2ec59ee4d744f1f186fadc17c79515"
+      }
+    },
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "sessions": "two G4 sessions (u1a: seven runs, wall exhausted; u1b: three runs plus seven reused from the store), about 33 compute units against the registered 15; P005 spend about 33 of the 200 cap"
+  },
+  "reading_of_record": "K1 troughs: no-trough runs C_selected 0, C_averaged 3, D_selected 0, D_averaged 3. K2 Q1 (arm C averaged minus selected) hurts (-0.1667 / -0.9167 / -0.2708 / -0.8333 / -0.8542, mean -0.6083, signs +0 / -5); K2 Q2 (arm D minus arm C, selected) hurts (0.375 / 0.0833 / -0.25 / -0.3125 / -0.8125, mean -0.1833, signs +2 / -3); averaged D minus averaged C within (mean 0.0875). K3 spread against arm C selected (sd 0.321): C_averaged narrows (sd 0.0), D_selected unchanged (sd 0.3643), D_averaged narrows (sd 0.155). Required-target-1 conflict route completion per seed: C selected 0.1667 / 0.9167 / 0.2708 / 0.8333 / 0.8542; C averaged 0.0 / 0.0 / 0.0 / 0.0 / 0.0; D selected 0.5417 / 1.0 / 0.0208 / 0.5208 / 0.0417; D averaged 0.0417 / 0.0 / 0.0 / 0.0 / 0.3958. recipe candidate(s) ['D_averaged']: one replication unit on five new seeds (1219 to 1223) before the recipe of record and Q3. In substance: (1) Averaging hurts, not within: the uniform average of the snapshots at 500 / 750 / 1,000 has a higher dev loss than the selected snapshot in all ten runs (selected 0.006 to 0.013; averaged 0.014 to 1.15, above 0.1 in six of ten) and its required-target-1 conflict route completion is 0.0 in eight runs (0.04 and 0.40 in the other two); the runs whose averaged dev loss stayed low (A3 1216 0.014, X4 1218 0.022, X4 1214 0.063) still read 0.0 / 0.40 / 0.04. Snapshots 250 updates apart at lr 1e-3 are not points of one basin: the within-run dev-loss oscillation is movement between distinct solutions, and a weight average between them is not a solution. (2) The letter's recipe candidate D_averaged is an artifact of the registration: K3 reads 'narrows' there because the reading collapsed (mean 0.09 against the arm C selected baseline's 0.61; the sd 0.155 is the spread of two non-zero values), and K2_Q2_averaged compares it only with the equally collapsed C averaged reading. The candidacy condition lacked a floor on the mean; in substance no reading is a recipe candidate and the replication unit on seeds 1219 to 1223 is not called for. (3) Data scale does not reduce the variance: four times the episodes at the same exposure read 0.54 / 1.00 / 0.02 / 0.52 / 0.04 against 0.17 / 0.92 / 0.27 / 0.83 / 0.85 (mean -0.18, hurts by the letter with two of five positive; sd 0.36 against 0.32); the seeds reorder (1218 0.85 -> 0.04, 1214 0.17 -> 0.54). No run in either arm is a no-trough run (every run reaches a logged dev loss at or below 0.013): the lottery is not whether a run reaches a trough but which solution the trough holds. (4) Arm C selected reproduces the K4 v4 A3 reference exactly on all five seeds (training and evaluation deterministic). (5) Next by the rule's 'K2 hurts under averaging' branch: EMA during training is the follow-up, but a mode-connectivity reading on the stored snapshots comes first (CPU, no GPU): the dev loss along the linear path between consecutive snapshots (750 to 1,000 and 500 to 750) and between the end snapshots of two seeds; barriers between consecutive snapshots mean an EMA over a 250-update horizon would also cross them and the variance belongs to basin selection (model size, objective, or closing to a second task structure); a barrier-free path means a short-horizon EMA is worth one GPU unit.",
+  "reference_results": [
+    "p004_u4_pilot_20261021_v4.json",
+    "p004_u5_optimizer_20261021.json",
+    "p004_u5_optimizer_20261021_v2.json"
+  ]
+}

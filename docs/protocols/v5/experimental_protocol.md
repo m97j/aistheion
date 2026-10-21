@@ -25,6 +25,7 @@ Free to change, when a unit's evidence asks for it: the averaging form (uniform 
 | Unit | Kind | Question it serves | Readings declared at registration |
 |---|---|---|---|
 | U1 run variance: weight averaging and data scale | GPU, one G4 session: arm C (A3 corpus, the recipe; the selected snapshot and the uniform average of the snapshots at 500 / 750 / 1,000 both evaluated), arm D (the merged four-times corpus, the same recipe and exposure, read on the P001 developer set with the foreign-corpus option; selected and averaged snapshots), seeds 1214 to 1218 | Q1, Q2 | K1 troughs (the no-trough count per arm and reading); K2 competence (required-target-1 conflict route completion per seed, averaged minus selected within C for Q1, D minus C for Q2, the P002 rule); K3 spread (the standard deviation across seeds halved); the next rule in the registration |
+| U1 outcome (2026-10-22) | [record](../../results/p005_u1_run_variance_20261022.json) | Q1, Q2 | K2 hurts for both single changes; the averaged snapshot collapses (snapshots 250 updates apart are not one basin), four times the data reorders the seeds without narrowing the spread; by the letter D_averaged is a candidate (a collapsed reading; the candidacy rule had no floor on the mean), in substance none. Next: a CPU mode-connectivity reading of the stored snapshots before any EMA unit |
 | Confirmatory | GPU, frozen | Q3 | only if U1 (or a follow-up unit) reads a recipe whose seeds agree (K3 narrows with K2 within or helps): the pretraining question re-posed on that recipe with fresh seeds and a sealed final set; designed and frozen before any run; budget decision first |
 
 Units may be added, split or dropped; the table is revised with the reason.
@@ -35,7 +36,7 @@ U1 inherits the P004 pilot readings (the training ledger with the logged dev los
 
 ## 5. Budget and placement
 
-The exploratory cap of P005 is 200 compute units (authorized 2026-10-21): U1 about 15 (ten runs plus twenty evaluations in one session), two or three single-change follow-ups of about 10 each, and a pretraining pilot of about 60 if a recipe emerges; a confirmatory stage is a separate decision. GPU work on the provider's G4 runtimes through the store-resilient pipeline; CPU readings locally or on CPU runtimes.
+The exploratory cap of P005 is 200 compute units (authorized 2026-10-21): U1 about 15 (ten runs plus twenty evaluations in one session; executed 2026-10-22 at about 33 over two sessions, each run taking about 19 min with its probe, two evaluations and the store upload), two or three single-change follow-ups of about 10 each, and a pretraining pilot of about 60 if a recipe emerges; a confirmatory stage is a separate decision. GPU work on the provider's G4 runtimes through the store-resilient pipeline; CPU readings locally or on CPU runtimes.
 
 ## 6. Publication intent
 
