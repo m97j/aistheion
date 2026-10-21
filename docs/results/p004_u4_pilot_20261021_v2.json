@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-21",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U4-K4-pilot",
+  "scope": "scratch_bc_pilot_three_seeds_two_corpora_developer_readings_no_final_access",
+  "registration": {
+    "umbrella": {
+      "id": "po-cue-index-symbol-dense-corpus-v1",
+      "sha256": "0fdbedcf0a46d676f0f51ff4500ab357b15f14428a354da05a836aa2679a1a9a",
+      "key": "GPU, decided after K1 to K3: scratch hybrid behavior cloning (the P002 C0 model overrides: attention_window 6, cue register standardized, temporal hybrid; discretized head; running standardization; lr 1e-3) for 4,000 updates at batch 8 on each corpus (T116 and dense), seeds 1214 to 1216, each policy read on its own developer set with the registered evaluator (full intervention, conflict and retained); key: required-target-1 conflict route completion, dense minus T116 per seed, the P002 rule (mean beyond 15 points with two-thirds sign agreement -> helps / hurts; within otherwise); about 12 compute units",
+      "next_rule": "K1 fails -> the tolerance is revised (a v2 registration) before any collection is used; K2 or K3 fails -> the corpus is not admitted and the failure is recorded; K1 to K3 pass -> the pilot (K4) is called for; K4 helps -> the dense corpus becomes the teacher of record for the next protocol stage and the P003 / P004 pretraining question is re-posed on it; K4 within or hurts -> the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus"
+    },
+    "pilot": {
+      "id": "public-p004u4pilot-t117p1-v1",
+      "sha256": "767e63341290da9dbaa60b2320c554fe09cfaf90ae4acf10a3a539a6e95d23fa",
+      "registered_utc": "2026-10-21T05:03:16Z",
+      "declared_before_outcomes": true,
+      "session": "aistheion-g4-p004u4pilot-t117p1-20261020",
+      "corpora": {
+        "A3": {
+          "dir": "po_cue_index_symbol_20260930_v1",
+          "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+          "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a",
+          "local": "work/data/po_cue_index_symbol_20260930_v1"
+        },
+        "A4": {
+          "dir": "po_cue_index_symbol_dense_20261020_v1",
+          "manifest_sha256": "2f1f79c870a5fc6b6a573650f66ba09d6d55a3adbe6ec206c16738c33edffc00",
+          "family_manifest_file_sha256": "293467e18c59b16f49d82af00b08e567dc256e427528cabbfef894a1e3c8d332",
+          "local": "work/data/po_cue_index_symbol_dense_20261020_v1"
+        }
+      },
+      "model_overrides": [
+        "model.cue_register=true",
+        "model.cue_register_standardize=true"
+      ],
+      "updates": 1000,
+      "seeds": [
+        1214,
+        1215,
+        1216
+      ]
+    }
+  },
+  "readings": {
+    "keys": {
+      "K4_scratch_pilot_decision": "within",
+      "required1_conflict_route_completion": {
+        "A3": {
+          "1214": 0.1667,
+          "1215": 0.9167,
+          "1216": 0.2708
+        },
+        "A4": {
+          "1214": 0.75,
+          "1215": 0.8125,
+          "1216": 0.0
+        }
+      },
+      "deltas_dense_minus_A3": {
+        "1214": 0.5833,
+        "1215": -0.1042,
+        "1216": -0.2708
+      },
+      "mean_delta": 0.0694,
+      "sign_agreement": "2 of 3",
+      "overall_conflict_route_completion": {
+        "A3": {
+          "1214": 0.5729,
+          "1215": 0.9583,
+          "1216": 0.6354
+        },
+        "A4": {
+          "1214": 0.8646,
+          "1215": 0.8125,
+          "1216": 0.0208
+        }
+      },
+      "overall_conflict_S": {
+        "A3": {
+          "1214": 0.5729,
+          "1215": 0.9583,
+          "1216": 0.6354
+        },
+        "A4": {
+          "1214": 0.8646,
+          "1215": 0.8125,
+          "1216": 0.0208
+        }
+      },
+      "choice_given_contact_conflict": {
+        "A3": {
+          "1214": 1.0,
+          "1215": 1.0,
+          "1216": 1.0
+        },
+        "A4": {
+          "1214": 1.0,
+          "1215": 1.0,
+          "1216": 1.0
+        }
+      },
+      "required0_conflict_route_completion": {
+        "A3": {
+          "1214": 0.9792,
+          "1215": 1.0,
+          "1216": 1.0
+        },
+        "A4": {
+          "1214": 0.9792,
+          "1215": 0.8125,
+          "1216": 0.0417
+        }
+      },
+      "next_rule_reading": "K4 within: the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus"
+    },
+    "substance": {
+      "reading": "mixed_off_the_floor",
+      "note": "the T117 recipe leaves the floor on both corpora (five of six policies complete routes; choice-given-contact 1.0 wherever there is contact; first-command cosine 0.99 to 1.0). On the required-target-1 side the dense teacher lifts the weakest A3 seed from 0.17 to 0.75 (1214), keeps 1215 high (0.92 to 0.81), and its seed-1216 run did not learn at all (route 0.0 on every side and treatment; dev behavior-cloning loss 0.40 against 0.009 to 0.03 for the other five): a training-run failure, deterministic for that seed and recipe, that a three-seed pilot cannot separate from a teacher effect. Overall conflict route completion: A3 0.57 / 0.96 / 0.64, dense 0.86 / 0.81 / 0.02",
+      "cause_of_the_within": "the rule's mean (+0.07) is pulled under the 15-point threshold by the failed dense run (-0.27); without it the two readable seeds differ by +0.58 and -0.10",
+      "consequence": "the registered 'within' branch (the teacher's sparsity was not the cause) is not the reading of record on three seeds with one failed run; the proposed follow-up is a five-seed extension of K4 (seeds 1217 and 1218 added on both corpora, the same recipe, rule: mean beyond 15 points with three-of-five sign agreement) as a v3 registration, about 6 compute units; the alternative is to close the teacher line on the letter"
+    },
+    "runs": {
+      "A3_s1214": {
+        "seed": 1214,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.5729,
+            "route_completion": 0.5729,
+            "wrong_first_choices": 0,
+            "deadlines": 41,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 47,
+                "wrong_first": 0,
+                "deadlines": 1,
+                "route_completion": 0.9792,
+                "success_rate": 0.9792
+              },
+              "1": {
+                "n": 48,
+                "success": 8,
+                "wrong_first": 0,
+                "deadlines": 40,
+                "route_completion": 0.1667,
+                "success_rate": 0.1667
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.8229,
+            "route_completion": 0.8229,
+            "wrong_first_choices": 0,
+            "deadlines": 17,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 31,
+                "wrong_first": 0,
+                "deadlines": 17,
+                "route_completion": 0.6458,
+                "success_rate": 0.6458
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9978,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0061,
+          "dev_total": 0.0093
+        },
+        "train_seconds": 449.0,
+        "mean_step_seconds": 0.34131457811788046
+      },
+      "A4_s1214": {
+        "seed": 1214,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.8646,
+            "route_completion": 0.8646,
+            "wrong_first_choices": 0,
+            "deadlines": 13,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 47,
+                "wrong_first": 0,
+                "deadlines": 1,
+                "route_completion": 0.9792,
+                "success_rate": 0.9792
+              },
+              "1": {
+                "n": 48,
+                "success": 36,
+                "wrong_first": 0,
+                "deadlines": 12,
+                "route_completion": 0.75,
+                "success_rate": 0.75
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.9688,
+            "route_completion": 0.9688,
+            "wrong_first_choices": 0,
+            "deadlines": 3,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 45,
+                "wrong_first": 0,
+                "deadlines": 3,
+                "route_completion": 0.9375,
+                "success_rate": 0.9375
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9984,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0077,
+          "dev_total": 0.0121
+        },
+        "train_seconds": 288.2,
+        "mean_step_seconds": 0.22719975892735803
+      },
+      "A3_s1215": {
+        "seed": 1215,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.9583,
+            "route_completion": 0.9583,
+            "wrong_first_choices": 0,
+            "deadlines": 4,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 44,
+                "wrong_first": 0,
+                "deadlines": 4,
+                "route_completion": 0.9167,
+                "success_rate": 0.9167
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.9375,
+            "route_completion": 0.9375,
+            "wrong_first_choices": 0,
+            "deadlines": 6,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 43,
+                "wrong_first": 0,
+                "deadlines": 5,
+                "route_completion": 0.8958,
+                "success_rate": 0.8958
+              },
+              "1": {
+                "n": 48,
+                "success": 47,
+                "wrong_first": 0,
+                "deadlines": 1,
+                "route_completion": 0.9792,
+                "success_rate": 0.9792
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9978,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0064,
+          "dev_total": 0.0086
+        },
+        "train_seconds": 431.0,
+        "mean_step_seconds": 0.333426641461059
+      },
+      "A4_s1215": {
+        "seed": 1215,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.8125,
+            "route_completion": 0.8125,
+            "wrong_first_choices": 0,
+            "deadlines": 18,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 39,
+                "wrong_first": 0,
+                "deadlines": 9,
+                "route_completion": 0.8125,
+                "success_rate": 0.8125
+              },
+              "1": {
+                "n": 48,
+                "success": 39,
+                "wrong_first": 0,
+                "deadlines": 9,
+                "route_completion": 0.8125,
+                "success_rate": 0.8125
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.75,
+            "route_completion": 0.75,
+            "wrong_first_choices": 0,
+            "deadlines": 24,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 39,
+                "wrong_first": 0,
+                "deadlines": 9,
+                "route_completion": 0.8125,
+                "success_rate": 0.8125
+              },
+              "1": {
+                "n": 48,
+                "success": 33,
+                "wrong_first": 0,
+                "deadlines": 15,
+                "route_completion": 0.6875,
+                "success_rate": 0.6875
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9069,
+          "alignment": 0.9978
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0058,
+          "dev_total": 0.0315
+        },
+        "train_seconds": 284.9,
+        "mean_step_seconds": 0.22399378699683248
+      },
+      "A3_s1216": {
+        "seed": 1216,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.6354,
+            "route_completion": 0.6354,
+            "wrong_first_choices": 0,
+            "deadlines": 35,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 13,
+                "wrong_first": 0,
+                "deadlines": 35,
+                "route_completion": 0.2708,
+                "success_rate": 0.2708
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.5417,
+            "route_completion": 0.5417,
+            "wrong_first_choices": 0,
+            "deadlines": 44,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 46,
+                "wrong_first": 0,
+                "deadlines": 2,
+                "route_completion": 0.9583,
+                "success_rate": 0.9583
+              },
+              "1": {
+                "n": 48,
+                "success": 6,
+                "wrong_first": 0,
+                "deadlines": 42,
+                "route_completion": 0.125,
+                "success_rate": 0.125
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9976,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0034,
+          "dev_total": 0.0105
+        },
+        "train_seconds": 431.3,
+        "mean_step_seconds": 0.3341769474842314
+      },
+      "A4_s1216": {
+        "seed": 1216,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.0208,
+            "route_completion": 0.0208,
+            "wrong_first_choices": 0,
+            "deadlines": 94,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 2,
+                "wrong_first": 0,
+                "deadlines": 46,
+                "route_completion": 0.0417,
+                "success_rate": 0.0417
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 0.9889,
+          "pair_ratio": 0.1462,
+          "alignment": 0.854
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0046,
+          "dev_total": 0.3965
+        },
+        "train_seconds": 285.5,
+        "mean_step_seconds": 0.22442836545370723
+      }
+    },
+    "reports": {
+      "A3_s1214": "46a147eef5589047b811ded10bed970f017358922ece2f4a68c023c3395d0293",
+      "A4_s1214": "ade2afb07c8ef99484170d1a9e413b3c38312c75a46e853dc203fb12c9a0dbfb",
+      "A3_s1215": "4f7f242a7a8604df2f4771e5bfd4d78d22868db7c271068ee161b8bee5744e58",
+      "A4_s1215": "6097a82e2fa611e3f38afd7ae5e82c93c757a66fa0ee6f27f93c5c1bd163941a",
+      "A3_s1216": "42f47fcf49745233f047481d7a8bf36baeb770910ef7e77a5cea92eb6e88ce11",
+      "A4_s1216": "ea06b07f22101e73eb6eca71e60aa3917da3d7403d25260f8a019564ab88f6da"
+    },
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "unique_total_parameters": 13016110
+  },
+  "reading_of_record": "K4 within: required-target-1 conflict route completion, dense minus A3 per seed = 0.5833 / -0.1042 / -0.2708 (mean 0.0694, sign agreement 2 of 3); A3 0.1667 / 0.9167 / 0.2708, dense 0.75 / 0.8125 / 0.0; overall conflict route completion A3 0.5729 / 0.9583 / 0.6354, dense 0.8646 / 0.8125 / 0.0208. K4 within: the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus. In substance: mixed_off_the_floor: the T117 recipe leaves the floor on both corpora (five of six policies complete routes; choice-given-contact 1.0 wherever there is contact; first-command cosine 0.99 to 1.0). On the required-target-1 side the dense teacher lifts the weakest A3 seed from 0.17 to 0.75 (1214), keeps 1215 high (0.92 to 0.81), and its seed-1216 run did not learn at all (route 0.0 on every side and treatment; dev behavior-cloning loss 0.40 against 0.009 to 0.03 for the other five): a training-run failure, deterministic for that seed and recipe, that a three-seed pilot cannot separate from a teacher effect. Overall conflict route completion: A3 0.57 / 0.96 / 0.64, dense 0.86 / 0.81 / 0.02. Cause: the rule's mean (+0.07) is pulled under the 15-point threshold by the failed dense run (-0.27); without it the two readable seeds differ by +0.58 and -0.10. the registered 'within' branch (the teacher's sparsity was not the cause) is not the reading of record on three seeds with one failed run; the proposed follow-up is a five-seed extension of K4 (seeds 1217 and 1218 added on both corpora, the same recipe, rule: mean beyond 15 points with three-of-five sign agreement) as a v3 registration, about 6 compute units; the alternative is to close the teacher line on the letter.",
+  "reference_results": [
+    "p004_u4_dense_corpus_20261020.json",
+    "p004_u3_teacher_terminal_20261020.json",
+    "p002_confirmatory_matrix_20261010.json"
+  ]
+}
