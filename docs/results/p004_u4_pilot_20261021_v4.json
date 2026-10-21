@@ -1,0 +1,1103 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-21",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U4-K4-pilot",
+  "scope": "scratch_bc_pilot_three_seeds_two_corpora_developer_readings_no_final_access",
+  "registration": {
+    "umbrella": {
+      "id": "po-cue-index-symbol-dense-corpus-v1",
+      "sha256": "0fdbedcf0a46d676f0f51ff4500ab357b15f14428a354da05a836aa2679a1a9a",
+      "key": "GPU, decided after K1 to K3: scratch hybrid behavior cloning (the P002 C0 model overrides: attention_window 6, cue register standardized, temporal hybrid; discretized head; running standardization; lr 1e-3) for 4,000 updates at batch 8 on each corpus (T116 and dense), seeds 1214 to 1216, each policy read on its own developer set with the registered evaluator (full intervention, conflict and retained); key: required-target-1 conflict route completion, dense minus T116 per seed, the P002 rule (mean beyond 15 points with two-thirds sign agreement -> helps / hurts; within otherwise); about 12 compute units",
+      "next_rule": "K1 fails -> the tolerance is revised (a v2 registration) before any collection is used; K2 or K3 fails -> the corpus is not admitted and the failure is recorded; K1 to K3 pass -> the pilot (K4) is called for; K4 helps -> the dense corpus becomes the teacher of record for the next protocol stage and the P003 / P004 pretraining question is re-posed on it; K4 within or hurts -> the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus"
+    },
+    "pilot": {
+      "id": "public-p004u4pilot-t117s1-v1",
+      "sha256": "0268fb46e5208f88765b8b4e199457cf1a58f87fd5d9eb02302774c748559e7b",
+      "registered_utc": "2026-10-21T07:29:58Z",
+      "declared_before_outcomes": true,
+      "session": "aistheion-g4-p004u4pilot-t117s1-20261020",
+      "corpora": {
+        "A3": {
+          "dir": "po_cue_index_symbol_20260930_v1",
+          "manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+          "family_manifest_file_sha256": "a1945fea698c9628df147d71acc0b173d36f42ce984bf5f31539de9a2038f70a",
+          "local": "work/data/po_cue_index_symbol_20260930_v1"
+        },
+        "A4": {
+          "dir": "po_cue_index_symbol_dense_20261020_v1",
+          "manifest_sha256": "2f1f79c870a5fc6b6a573650f66ba09d6d55a3adbe6ec206c16738c33edffc00",
+          "family_manifest_file_sha256": "293467e18c59b16f49d82af00b08e567dc256e427528cabbfef894a1e3c8d332",
+          "local": "work/data/po_cue_index_symbol_dense_20261020_v1"
+        }
+      },
+      "model_overrides": [
+        "model.cue_register=true",
+        "model.cue_register_standardize=true"
+      ],
+      "updates": 1000,
+      "seeds": [
+        1214,
+        1215,
+        1216,
+        1217,
+        1218
+      ]
+    }
+  },
+  "readings": {
+    "keys": {
+      "K4_scratch_pilot_decision": "within",
+      "required1_conflict_route_completion": {
+        "A3": {
+          "1214": 0.1667,
+          "1215": 0.9167,
+          "1216": 0.2708,
+          "1217": 0.8333,
+          "1218": 0.8542
+        },
+        "A4": {
+          "1214": 0.375,
+          "1215": 0.8125,
+          "1216": 0.0,
+          "1217": 0.7083,
+          "1218": 0.9583
+        }
+      },
+      "deltas_dense_minus_A3": {
+        "1214": 0.2083,
+        "1215": -0.1042,
+        "1216": -0.2708,
+        "1217": -0.125,
+        "1218": 0.1041
+      },
+      "mean_delta": -0.0375,
+      "sign_agreement": "3 of 5",
+      "agreement_required": 3,
+      "floor_runs": [],
+      "overall_conflict_route_completion": {
+        "A3": {
+          "1214": 0.5729,
+          "1215": 0.9583,
+          "1216": 0.6354,
+          "1217": 0.9167,
+          "1218": 0.9271
+        },
+        "A4": {
+          "1214": 0.6875,
+          "1215": 0.8125,
+          "1216": 0.0,
+          "1217": 0.8229,
+          "1218": 0.9792
+        }
+      },
+      "overall_conflict_S": {
+        "A3": {
+          "1214": 0.5729,
+          "1215": 0.9583,
+          "1216": 0.6354,
+          "1217": 0.9167,
+          "1218": 0.9271
+        },
+        "A4": {
+          "1214": 0.6875,
+          "1215": 0.8125,
+          "1216": 0.0,
+          "1217": 0.8229,
+          "1218": 0.9792
+        }
+      },
+      "choice_given_contact_conflict": {
+        "A3": {
+          "1214": 1.0,
+          "1215": 1.0,
+          "1216": 1.0,
+          "1217": 1.0,
+          "1218": 1.0
+        },
+        "A4": {
+          "1214": 1.0,
+          "1215": 1.0,
+          "1216": null,
+          "1217": 1.0,
+          "1218": 1.0
+        }
+      },
+      "required0_conflict_route_completion": {
+        "A3": {
+          "1214": 0.9792,
+          "1215": 1.0,
+          "1216": 1.0,
+          "1217": 1.0,
+          "1218": 1.0
+        },
+        "A4": {
+          "1214": 1.0,
+          "1215": 0.8125,
+          "1216": 0.0,
+          "1217": 0.9375,
+          "1218": 1.0
+        }
+      },
+      "next_rule_reading": "K4 within: the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus"
+    },
+    "substance": {
+      "reading": "within_confirmed_under_selection",
+      "note": "with the freeze-v3 snapshot rule (checkpoints every 250 updates, the lowest logged dev loss evaluated) the lottery of K4 v3 is removed where a low-dev snapshot existed: dense seed 1217 is read at update 500 (dev 0.011) and completes 0.71 of its required-target-1 conflict routes (0.00 at the end snapshot), dense seed 1214 at update 750 (dev 0.0074) reads 0.375 (0.75 at the end snapshot: the coupling of dev loss and route completion is loose at this resolution). Dense seed 1216 never logged a dev loss below 0.27 (its best snapshot, update 250, completes no route): one genuinely failed run of ten, on the dense corpus. Required-target-1 conflict route completion A3 0.17 / 0.92 / 0.27 / 0.83 / 0.85 against dense 0.38 / 0.81 / 0.00 / 0.71 / 0.96; deltas +0.21 / -0.10 / -0.27 / -0.13 / +0.10, mean -0.04, three of five negative: within, and the substance now agrees with the letter",
+      "conclusion": "the teacher's sparse parking leg is not the cause of the weak seeds' route deficit: a dense teacher of the same waypoints, read on its own developer set with dev-loss snapshot selection, leaves required-target-1 completion within 15 points of the sparse teacher on five seeds (and loses one run entirely). The dense corpus remains a valid, cheaper teacher (0.22 against 0.33 s per update; 43k against 73k training transitions) with no claim attached",
+      "consequence": "by the registered next rule the belief / policy side is the next locus. The quantity that recurs across P001 to P004 is run-level variance tied to the oscillating logged dev loss at lr 1e-3 (T123 to T127; here on both corpora, with one run of ten never reaching a low dev loss): the optimizer pilot that T125 asked to pair with the selector has never been run"
+    },
+    "runs": {
+      "A3_s1214": {
+        "seed": 1214,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.5729,
+            "route_completion": 0.5729,
+            "wrong_first_choices": 0,
+            "deadlines": 41,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 47,
+                "wrong_first": 0,
+                "deadlines": 1,
+                "route_completion": 0.9792,
+                "success_rate": 0.9792
+              },
+              "1": {
+                "n": 48,
+                "success": 8,
+                "wrong_first": 0,
+                "deadlines": 40,
+                "route_completion": 0.1667,
+                "success_rate": 0.1667
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.8229,
+            "route_completion": 0.8229,
+            "wrong_first_choices": 0,
+            "deadlines": 17,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 31,
+                "wrong_first": 0,
+                "deadlines": 17,
+                "route_completion": 0.6458,
+                "success_rate": 0.6458
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9978,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0061,
+          "dev_total": 0.0093
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 1000,
+          "selected_dev_total": 0.009256677057219706,
+          "logged": [
+            [
+              250,
+              1.9221881100652265
+            ],
+            [
+              500,
+              0.010648806056683408
+            ],
+            [
+              750,
+              0.025875793105703506
+            ],
+            [
+              1000,
+              0.009256677057219706
+            ]
+          ]
+        },
+        "train_seconds": 452.6,
+        "mean_step_seconds": 0.34410511490631074
+      },
+      "A4_s1214": {
+        "seed": 1214,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.6875,
+            "route_completion": 0.6875,
+            "wrong_first_choices": 0,
+            "deadlines": 30,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 18,
+                "wrong_first": 0,
+                "deadlines": 30,
+                "route_completion": 0.375,
+                "success_rate": 0.375
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.75,
+            "route_completion": 0.75,
+            "wrong_first_choices": 0,
+            "deadlines": 24,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 24,
+                "wrong_first": 0,
+                "deadlines": 24,
+                "route_completion": 0.5,
+                "success_rate": 0.5
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9984,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0077,
+          "dev_total": 0.0121
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 750,
+          "selected_dev_total": 0.007385525709045281,
+          "logged": [
+            [
+              250,
+              2.360508367733206
+            ],
+            [
+              500,
+              0.7939223939505607
+            ],
+            [
+              750,
+              0.007385525709045281
+            ],
+            [
+              1000,
+              0.012144732563230618
+            ]
+          ]
+        },
+        "train_seconds": 288.8,
+        "mean_step_seconds": 0.2272900052842095
+      },
+      "A3_s1215": {
+        "seed": 1215,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.9583,
+            "route_completion": 0.9583,
+            "wrong_first_choices": 0,
+            "deadlines": 4,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 44,
+                "wrong_first": 0,
+                "deadlines": 4,
+                "route_completion": 0.9167,
+                "success_rate": 0.9167
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.9375,
+            "route_completion": 0.9375,
+            "wrong_first_choices": 0,
+            "deadlines": 6,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 43,
+                "wrong_first": 0,
+                "deadlines": 5,
+                "route_completion": 0.8958,
+                "success_rate": 0.8958
+              },
+              "1": {
+                "n": 48,
+                "success": 47,
+                "wrong_first": 0,
+                "deadlines": 1,
+                "route_completion": 0.9792,
+                "success_rate": 0.9792
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9978,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0064,
+          "dev_total": 0.0086
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 1000,
+          "selected_dev_total": 0.008593764559562117,
+          "logged": [
+            [
+              250,
+              0.47852169762493346
+            ],
+            [
+              500,
+              0.38379115713577644
+            ],
+            [
+              750,
+              0.18427361443857937
+            ],
+            [
+              1000,
+              0.008593764559562117
+            ]
+          ]
+        },
+        "train_seconds": 430.8,
+        "mean_step_seconds": 0.33285960995366815
+      },
+      "A4_s1215": {
+        "seed": 1215,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.8125,
+            "route_completion": 0.8125,
+            "wrong_first_choices": 0,
+            "deadlines": 18,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 39,
+                "wrong_first": 0,
+                "deadlines": 9,
+                "route_completion": 0.8125,
+                "success_rate": 0.8125
+              },
+              "1": {
+                "n": 48,
+                "success": 39,
+                "wrong_first": 0,
+                "deadlines": 9,
+                "route_completion": 0.8125,
+                "success_rate": 0.8125
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.75,
+            "route_completion": 0.75,
+            "wrong_first_choices": 0,
+            "deadlines": 24,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 39,
+                "wrong_first": 0,
+                "deadlines": 9,
+                "route_completion": 0.8125,
+                "success_rate": 0.8125
+              },
+              "1": {
+                "n": 48,
+                "success": 33,
+                "wrong_first": 0,
+                "deadlines": 15,
+                "route_completion": 0.6875,
+                "success_rate": 0.6875
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9069,
+          "alignment": 0.9978
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0058,
+          "dev_total": 0.0315
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 1000,
+          "selected_dev_total": 0.031459770975951436,
+          "logged": [
+            [
+              250,
+              0.23525044305108161
+            ],
+            [
+              500,
+              0.11895978967606345
+            ],
+            [
+              750,
+              0.08369451689195272
+            ],
+            [
+              1000,
+              0.031459770975951436
+            ]
+          ]
+        },
+        "train_seconds": 283.7,
+        "mean_step_seconds": 0.222555832586314
+      },
+      "A3_s1216": {
+        "seed": 1216,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.6354,
+            "route_completion": 0.6354,
+            "wrong_first_choices": 0,
+            "deadlines": 35,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 13,
+                "wrong_first": 0,
+                "deadlines": 35,
+                "route_completion": 0.2708,
+                "success_rate": 0.2708
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.5417,
+            "route_completion": 0.5417,
+            "wrong_first_choices": 0,
+            "deadlines": 44,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 46,
+                "wrong_first": 0,
+                "deadlines": 2,
+                "route_completion": 0.9583,
+                "success_rate": 0.9583
+              },
+              "1": {
+                "n": 48,
+                "success": 6,
+                "wrong_first": 0,
+                "deadlines": 42,
+                "route_completion": 0.125,
+                "success_rate": 0.125
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9976,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0034,
+          "dev_total": 0.0105
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 1000,
+          "selected_dev_total": 0.010487116133684622,
+          "logged": [
+            [
+              250,
+              0.29419191316792775
+            ],
+            [
+              500,
+              0.3464087536010672
+            ],
+            [
+              750,
+              0.016010848986779284
+            ],
+            [
+              1000,
+              0.010487116133684622
+            ]
+          ]
+        },
+        "train_seconds": 429.2,
+        "mean_step_seconds": 0.3316715012547205
+      },
+      "A4_s1216": {
+        "seed": 1216,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.0,
+            "route_completion": 0.0,
+            "wrong_first_choices": 0,
+            "deadlines": 96,
+            "choice_given_contact": null,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 0,
+                "deadlines": 48,
+                "route_completion": 0.0,
+                "success_rate": 0.0
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.0104,
+            "route_completion": 0.0208,
+            "wrong_first_choices": 1,
+            "deadlines": 94,
+            "choice_given_contact": 0.5,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 1,
+                "wrong_first": 0,
+                "deadlines": 47,
+                "route_completion": 0.0208,
+                "success_rate": 0.0208
+              },
+              "1": {
+                "n": 48,
+                "success": 0,
+                "wrong_first": 1,
+                "deadlines": 47,
+                "route_completion": 0.0208,
+                "success_rate": 0.0
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 0.5668,
+          "pair_ratio": 0.2343,
+          "alignment": 0.7304
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0046,
+          "dev_total": 0.3965
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 250,
+          "selected_dev_total": 0.27457031596357406,
+          "logged": [
+            [
+              250,
+              0.27457031596357406
+            ],
+            [
+              500,
+              0.3158735238269237
+            ],
+            [
+              750,
+              1.5898840230970626
+            ],
+            [
+              1000,
+              0.39654772346693395
+            ]
+          ]
+        },
+        "train_seconds": 283.6,
+        "mean_step_seconds": 0.2221170856210512
+      },
+      "A3_s1217": {
+        "seed": 1217,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.9167,
+            "route_completion": 0.9167,
+            "wrong_first_choices": 0,
+            "deadlines": 8,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 40,
+                "wrong_first": 0,
+                "deadlines": 8,
+                "route_completion": 0.8333,
+                "success_rate": 0.8333
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.9896,
+            "route_completion": 0.9896,
+            "wrong_first_choices": 0,
+            "deadlines": 1,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 47,
+                "wrong_first": 0,
+                "deadlines": 1,
+                "route_completion": 0.9792,
+                "success_rate": 0.9792
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9976,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.005,
+          "dev_total": 0.0081
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 1000,
+          "selected_dev_total": 0.008119976480420697,
+          "logged": [
+            [
+              250,
+              0.9417628595495925
+            ],
+            [
+              500,
+              0.47234781196012215
+            ],
+            [
+              750,
+              2.4183714944942323
+            ],
+            [
+              1000,
+              0.008119976480420697
+            ]
+          ]
+        },
+        "train_seconds": 428.9,
+        "mean_step_seconds": 0.3313518668494716
+      },
+      "A4_s1217": {
+        "seed": 1217,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.8229,
+            "route_completion": 0.8229,
+            "wrong_first_choices": 0,
+            "deadlines": 17,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 45,
+                "wrong_first": 0,
+                "deadlines": 3,
+                "route_completion": 0.9375,
+                "success_rate": 0.9375
+              },
+              "1": {
+                "n": 48,
+                "success": 34,
+                "wrong_first": 0,
+                "deadlines": 14,
+                "route_completion": 0.7083,
+                "success_rate": 0.7083
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.6875,
+            "route_completion": 0.6875,
+            "wrong_first_choices": 0,
+            "deadlines": 30,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 18,
+                "wrong_first": 0,
+                "deadlines": 30,
+                "route_completion": 0.375,
+                "success_rate": 0.375
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.998,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0047,
+          "dev_total": 2.5158
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 500,
+          "selected_dev_total": 0.010680335553726236,
+          "logged": [
+            [
+              250,
+              0.38157670129833193
+            ],
+            [
+              500,
+              0.010680335553726236
+            ],
+            [
+              750,
+              0.10734468580564249
+            ],
+            [
+              1000,
+              2.515833237311571
+            ]
+          ]
+        },
+        "train_seconds": 283.2,
+        "mean_step_seconds": 0.22138731114419083
+      },
+      "A3_s1218": {
+        "seed": 1218,
+        "corpus": "A3",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.9271,
+            "route_completion": 0.9271,
+            "wrong_first_choices": 0,
+            "deadlines": 7,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 41,
+                "wrong_first": 0,
+                "deadlines": 7,
+                "route_completion": 0.8542,
+                "success_rate": 0.8542
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.9271,
+            "route_completion": 0.9271,
+            "wrong_first_choices": 0,
+            "deadlines": 7,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 41,
+                "wrong_first": 0,
+                "deadlines": 7,
+                "route_completion": 0.8542,
+                "success_rate": 0.8542
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.995,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.009,
+          "dev_total": 0.0126
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 1000,
+          "selected_dev_total": 0.012572910407256773,
+          "logged": [
+            [
+              250,
+              3.174519413242153
+            ],
+            [
+              500,
+              0.10353237212471225
+            ],
+            [
+              750,
+              0.041792546061105
+            ],
+            [
+              1000,
+              0.012572910407256773
+            ]
+          ]
+        },
+        "train_seconds": 427.5,
+        "mean_step_seconds": 0.3299231960221081
+      },
+      "A4_s1218": {
+        "seed": 1218,
+        "corpus": "A4",
+        "eval": {
+          "conflict": {
+            "n": 96,
+            "S": 0.9792,
+            "route_completion": 0.9792,
+            "wrong_first_choices": 0,
+            "deadlines": 2,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 46,
+                "wrong_first": 0,
+                "deadlines": 2,
+                "route_completion": 0.9583,
+                "success_rate": 0.9583
+              }
+            }
+          },
+          "retained": {
+            "n": 96,
+            "S": 0.9792,
+            "route_completion": 0.9792,
+            "wrong_first_choices": 0,
+            "deadlines": 2,
+            "choice_given_contact": 1.0,
+            "by_required_target": {
+              "0": {
+                "n": 48,
+                "success": 48,
+                "wrong_first": 0,
+                "deadlines": 0,
+                "route_completion": 1.0,
+                "success_rate": 1.0
+              },
+              "1": {
+                "n": 48,
+                "success": 46,
+                "wrong_first": 0,
+                "deadlines": 2,
+                "route_completion": 0.9583,
+                "success_rate": 0.9583
+              }
+            }
+          }
+        },
+        "FC": {
+          "cosine": 1.0,
+          "pair_ratio": 0.9989,
+          "alignment": 1.0
+        },
+        "ledger_end": {
+          "step": 1000,
+          "total": 0.0059,
+          "dev_total": 0.0077
+        },
+        "selection": {
+          "rule": "argmin logged dev loss over the saved snapshots",
+          "selected_step": 1000,
+          "selected_dev_total": 0.007661562716877184,
+          "logged": [
+            [
+              250,
+              0.3905399037431473
+            ],
+            [
+              500,
+              1.563264242511772
+            ],
+            [
+              750,
+              0.034209246935875334
+            ],
+            [
+              1000,
+              0.007661562716877184
+            ]
+          ]
+        },
+        "train_seconds": 275.1,
+        "mean_step_seconds": 0.21280628102945467
+      }
+    },
+    "reports": {
+      "A3_s1214": "a6ce147201bb7baa6c29cba9d80431c0e5540c276079328b32ae33a50a4b1020",
+      "A4_s1214": "377aabc85f3eb104c3a6e25118a460c3c1b6b885c1296e16872c4b276bc1322d",
+      "A3_s1215": "b81f3f8562960bfe5984e4ad0bb06325153ca19f139cf64dffbce1cd0437cc5a",
+      "A4_s1215": "1c9ed3ce28e564e7c0815ea36c1ffefcb2ebb268e6ee719a635537b1a3cfe96a",
+      "A3_s1216": "c2a8a7a3c1d0837c26d443f274f4ad3bd97c983d483aa51e5365cf11b8861b1e",
+      "A4_s1216": "9f5adb1d51cac0e10bc8e792765f3b2c7da8bd1d356e47cd9b9fb9ec024b00fc",
+      "A3_s1217": "3880b3de4f3e8743cbcfa27d02478c2d568aa4122414c3b33311b8c44efd205d",
+      "A4_s1217": "0b60283110554f4387614afcb2926ec61ab96624e86685c2641cdc195ee62a04",
+      "A3_s1218": "c7e471db26444da7838f80fe6c9297ec63245821c7e82d54e41acd63ccd9a735",
+      "A4_s1218": "b572bc3e18be65e4e813eb5ec8c351060df14d8252ac3127c6b2949373fc9737"
+    },
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "unique_total_parameters": 13016110
+  },
+  "reading_of_record": "K4 within: required-target-1 conflict route completion, dense minus A3 per seed = 0.2083 / -0.1042 / -0.2708 (mean -0.0375, sign agreement 3 of 5); A3 0.1667 / 0.9167 / 0.2708, dense 0.375 / 0.8125 / 0.0; overall conflict route completion A3 0.5729 / 0.9583 / 0.6354, dense 0.6875 / 0.8125 / 0.0. K4 within: the teacher's sparsity was not the weak seeds' cause and the belief / policy side is the next locus. In substance: within_confirmed_under_selection: with the freeze-v3 snapshot rule (checkpoints every 250 updates, the lowest logged dev loss evaluated) the lottery of K4 v3 is removed where a low-dev snapshot existed: dense seed 1217 is read at update 500 (dev 0.011) and completes 0.71 of its required-target-1 conflict routes (0.00 at the end snapshot), dense seed 1214 at update 750 (dev 0.0074) reads 0.375 (0.75 at the end snapshot: the coupling of dev loss and route completion is loose at this resolution). Dense seed 1216 never logged a dev loss below 0.27 (its best snapshot, update 250, completes no route): one genuinely failed run of ten, on the dense corpus. Required-target-1 conflict route completion A3 0.17 / 0.92 / 0.27 / 0.83 / 0.85 against dense 0.38 / 0.81 / 0.00 / 0.71 / 0.96; deltas +0.21 / -0.10 / -0.27 / -0.13 / +0.10, mean -0.04, three of five negative: within, and the substance now agrees with the letter. Cause: the teacher's sparse parking leg is not the cause of the weak seeds' route deficit: a dense teacher of the same waypoints, read on its own developer set with dev-loss snapshot selection, leaves required-target-1 completion within 15 points of the sparse teacher on five seeds (and loses one run entirely). The dense corpus remains a valid, cheaper teacher (0.22 against 0.33 s per update; 43k against 73k training transitions) with no claim attached. by the registered next rule the belief / policy side is the next locus. The quantity that recurs across P001 to P004 is run-level variance tied to the oscillating logged dev loss at lr 1e-3 (T123 to T127; here on both corpora, with one run of ten never reaching a low dev loss): the optimizer pilot that T125 asked to pair with the selector has never been run.",
+  "reference_results": [
+    "p004_u4_dense_corpus_20261020.json",
+    "p004_u3_teacher_terminal_20261020.json",
+    "p002_confirmatory_matrix_20261010.json"
+  ]
+}

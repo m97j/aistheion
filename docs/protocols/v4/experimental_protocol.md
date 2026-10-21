@@ -39,7 +39,7 @@ U1 inherits the P003 probes (the pool probe over the stage-1 snapshots and the s
 
 ## 5. Budget and placement
 
-Compute units are shared with another project; about 1,280 of the account's units have gone to P001 to P003. The CPU pre-read uses a CPU runtime of the provider (no units). The GPU pilot is three resumable G4 sessions of about 2.4 GPU hours each (about 64 units at 8.9 per hour, plus about 10 units per continuation attempt if a runtime vanishes). The exploratory cap of P004 was set on 2026-10-14 at 150 compute units (after the U1 pre-read); no GPU runs before a unit's gate passes.
+Compute units are shared with another project; about 1,280 of the account's units have gone to P001 to P003. The CPU pre-read uses a CPU runtime of the provider (no units). The GPU pilot is three resumable G4 sessions of about 2.4 GPU hours each (about 64 units at 8.9 per hour, plus about 10 units per continuation attempt if a runtime vanishes). The exploratory cap of P004 was set on 2026-10-14 at 150 compute units (after the U1 pre-read) and raised on 2026-10-21 to 250 (about 135 spent by then: the U1 pilot 64, the U1b smoke 3, the U4 K4 pilots about 68 including two lost sessions); no GPU runs before a unit's gate passes.
 
 ## 6. Publication intent
 
