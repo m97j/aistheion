@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-21",
+  "protocol": "aistheion-p004",
+  "unit_label": "P004-U5-optimizer-stability",
+  "scope": "scratch_bc_pilot_five_seeds_single_change_developer_readings_no_final_access",
+  "registration": {
+    "id": "aistheion-p004-u5-optimizer-stability-v2",
+    "sha256": "7582be6ecc05e8a737269bd29e64c435c2090e1587b822b06c9db61782847fa5",
+    "registered_utc": "2026-10-21T10:19:35Z",
+    "declared_before_outcomes": true,
+    "approval": "2026-10-21: approved U5 (the first-ranked candidate after U4 closed); the P004 cap had been raised to 250 compute units (about 148 spent)",
+    "amends": {
+      "registration": "registration_v1.json",
+      "sha256": "a509f74c043542eddff050d8dbb9f0aa44f163e838a478d91cdf3ab392cea029",
+      "v1_interpretation_sha256": "0cce3cbc7258f628f4b7761c1e80b7cf3eb8fbf1f1914666a9ae4a94fe031a76",
+      "v1_record": "docs/results/p004_u5_optimizer_20261021.json",
+      "reason": "v1 read K1 stabilizes (median max-over-min of the logged dev loss 45 against 208; the lr 3e-4 curves descend instead of oscillating), K2 hurts (required-target-1 conflict route completion -0.13 / -0.44 / -0.21 / -0.60 / -0.08 against the control, mean -0.29, five of five negative; the lr 3e-4 runs end at dev 0.024 to 0.075 against 0.008 to 0.013, still descending) and K3 unchanged: by the registered next rule the 1,000-update exposure confounds the step size with convergence, so the exposure-matched variant runs before any conclusion",
+      "spent_on_v1": "about 8 compute units"
+    }
+  },
+  "question": "Does a lower peak learning rate (3e-4) remove the within-run oscillation of the logged dev loss and the runs that never reach a trough, and does it change the policies' required-target-1 route completion and its spread across seeds, under the same snapshot rule?",
+  "single_change": "optimizer.lr 1e-3 -> 3e-4 with the exposure doubled to 2,000 updates (cosine with 50 warmup updates to a tenth over the 2,000; checkpoints and evaluations every 250); the control stays the K4 v4 A3 arm (lr 1e-3, 1,000 updates)",
+  "design": {
+    "kind": "gpu_scratch_bc_pilot",
+    "corpus": "A3 (work/data/po_cue_index_symbol_20260930_v1)",
+    "recipe": "T117 with the dev-loss snapshot rule (K4 v4)",
+    "updates": 2000,
+    "batch_size": 8,
+    "seeds": [
+      1214,
+      1215,
+      1216,
+      1217,
+      1218
+    ],
+    "treatment_primary": "conflict",
+    "intervention": "full",
+    "treatment_arm": {
+      "lr": 0.0003,
+      "updates": 2000,
+      "store_prefix": "records/p004/u5opt/t117-2000-sel-lr3e-4-v2",
+      "runs": 5
+    },
+    "control_arm": {
+      "lr": 0.001,
+      "source": "K4 v4 A3 runs reused from records/p004/u4pilot/t117-1000-sel-v4 (not retrained)",
+      "runs": {
+        "A3_s1214": {
+          "selected_step": 1000,
+          "selected_dev_total": 0.009256677057219706,
+          "logged_dev": [
+            [
+              250,
+              1.9221881100652265
+            ],
+            [
+              500,
+              0.010648806056683408
+            ],
+            [
+              750,
+              0.025875793105703506
+            ],
+            [
+              1000,
+              0.009256677057219706
+            ]
+          ],
+          "required1_conflict_route": 0.1667,
+          "conflict_route": 0.5729
+        },
+        "A3_s1215": {
+          "selected_step": 1000,
+          "selected_dev_total": 0.008593764559562117,
+          "logged_dev": [
+            [
+              250,
+              0.47852169762493346
+            ],
+            [
+              500,
+              0.38379115713577644
+            ],
+            [
+              750,
+              0.18427361443857937
+            ],
+            [
+              1000,
+              0.008593764559562117
+            ]
+          ],
+          "required1_conflict_route": 0.9167,
+          "conflict_route": 0.9583
+        },
+        "A3_s1216": {
+          "selected_step": 1000,
+          "selected_dev_total": 0.010487116133684622,
+          "logged_dev": [
+            [
+              250,
+              0.29419191316792775
+            ],
+            [
+              500,
+              0.3464087536010672
+            ],
+            [
+              750,
+              0.016010848986779284
+            ],
+            [
+              1000,
+              0.010487116133684622
+            ]
+          ],
+          "required1_conflict_route": 0.2708,
+          "conflict_route": 0.6354
+        },
+        "A3_s1217": {
+          "selected_step": 1000,
+          "selected_dev_total": 0.008119976480420697,
+          "logged_dev": [
+            [
+              250,
+              0.9417628595495925
+            ],
+            [
+              500,
+              0.47234781196012215
+            ],
+            [
+              750,
+              2.4183714944942323
+            ],
+            [
+              1000,
+              0.008119976480420697
+            ]
+          ],
+          "required1_conflict_route": 0.8333,
+          "conflict_route": 0.9167
+        },
+        "A3_s1218": {
+          "selected_step": 1000,
+          "selected_dev_total": 0.012572910407256773,
+          "logged_dev": [
+            [
+              250,
+              3.174519413242153
+            ],
+            [
+              500,
+              0.10353237212471225
+            ],
+            [
+              750,
+              0.041792546061105
+            ],
+            [
+              1000,
+              0.012572910407256773
+            ]
+          ],
+          "required1_conflict_route": 0.8542,
+          "conflict_route": 0.9271
+        }
+      }
+    },
+    "evaluation": "scripts/evaluate_po_policy.py on the A3 developer split (full intervention, free horizon 200, cpu) at the selected snapshot; scripts/probe_first_command.py on the same snapshot",
+    "note_on_exposure": "the comparison is not exposure-matched in updates (2,000 against 1,000) but in the position on the schedule (both arms read at their best logged dev loss after their own full cosine schedule); the lr 1e-3 arm's 1,000-update convergence is the reference the rule names"
+  },
+  "decision_keys": {
+    "K1_oscillation": "stabilizes if the treatment arm's median max-over-min ratio of the logged dev loss is at most half the control arm's and its no-trough count (min logged dev above 0.1) does not exceed the control's; unchanged otherwise",
+    "K2_competence": "required-target-1 conflict route completion at the selected snapshot, treatment minus control per seed, the P002 rule on five seeds (mean beyond 15 points with three-of-five sign agreement -> helps / hurts; within otherwise)",
+    "K3_spread": "narrows if the treatment arm's standard deviation of required-target-1 conflict route completion across the five seeds is at most half the control's; unchanged otherwise",
+    "next_rule": "K1 stabilizes and K2 in {within, helps} -> lr 3e-4 with the snapshot rule becomes the scratch behavior-cloning recipe of record and the weak-seed phenomenon of P002 to P004 is read as an optimization artifact at lr 1e-3 (a closure statement for P004); K1 unchanged -> the step size is not the source of the variance: weight averaging (EMA) or a longer exposure is the next single change, one more pilot before closure; K2 hurts -> 3e-4 underfits at 1,000 updates: an exposure-matched variant (2,000 updates at 3e-4) before any conclusion; K3 narrows without K1 -> the spread and the oscillation are separate quantities, both reported"
+  },
+  "thresholds": {
+    "ratio_halving": 0.5,
+    "no_trough_dev": 0.1,
+    "route_points": 15,
+    "sign_agreement": "three of five",
+    "spread_halving": 0.5
+  },
+  "boundaries": [
+    "developer readings only; no final access; five seeds: a pilot reading, not a confirmatory one",
+    "the control arm is not retrained: its trajectories are deterministic and recorded",
+    "one single change; no sweep"
+  ],
+  "readings": {
+    "keys": {
+      "K1_oscillation": "unchanged",
+      "K2_competence": "hurts",
+      "K3_spread": "unchanged",
+      "next_rule_reading": "K1 unchanged (and K2 hurts under the longer exposure): the step size is not the source of the variance; weight averaging (EMA) is the remaining single change named by the rule, one more pilot before closure"
+    },
+    "arms": {
+      "treatment": {
+        "median_ratio": 36.58,
+        "median_log10_ratio": 1.563,
+        "no_trough_runs": 2,
+        "required1_mean": 0.1917,
+        "required1_sd": 0.3015,
+        "conflict_mean": 0.4187
+      },
+      "control": {
+        "median_ratio": 207.65,
+        "median_log10_ratio": 2.317,
+        "no_trough_runs": 0,
+        "required1_mean": 0.6083,
+        "required1_sd": 0.321,
+        "conflict_mean": 0.8021
+      },
+      "deltas": {
+        "1214": 0.625,
+        "1215": -0.9167,
+        "1216": -0.25,
+        "1217": -0.7708,
+        "1218": -0.7709
+      },
+      "mean_delta": -0.4167,
+      "signs": "+1 / -4"
+    },
+    "per_seed": {
+      "treatment": {
+        "1214": {
+          "logged_dev": [
+            [
+              250,
+              0.8255
+            ],
+            [
+              500,
+              0.7017
+            ],
+            [
+              750,
+              0.6631
+            ],
+            [
+              1000,
+              0.0213
+            ],
+            [
+              1250,
+              0.0951
+            ],
+            [
+              1500,
+              3.256
+            ],
+            [
+              1750,
+              0.0651
+            ],
+            [
+              2000,
+              0.2218
+            ]
+          ],
+          "ratio": 152.65,
+          "min_dev": 0.0213,
+          "selected_step": 1000,
+          "selected_dev": 0.0213,
+          "required1_conflict_route": 0.7917,
+          "conflict_route": 0.8958,
+          "retained_route": 0.7708,
+          "choice_given_contact": 1.0,
+          "FC_cosine": 1.0
+        },
+        "1215": {
+          "logged_dev": [
+            [
+              250,
+              2.8674
+            ],
+            [
+              500,
+              1.2749
+            ],
+            [
+              750,
+              0.4148
+            ],
+            [
+              1000,
+              0.3511
+            ],
+            [
+              1250,
+              0.1932
+            ],
+            [
+              1500,
+              0.2032
+            ],
+            [
+              1750,
+              0.2316
+            ],
+            [
+              2000,
+              0.1858
+            ]
+          ],
+          "ratio": 15.43,
+          "min_dev": 0.1858,
+          "selected_step": 2000,
+          "selected_dev": 0.1858,
+          "required1_conflict_route": 0.0,
+          "conflict_route": 0.0208,
+          "retained_route": 0.1667,
+          "choice_given_contact": 1.0,
+          "FC_cosine": 0.9929
+        },
+        "1216": {
+          "logged_dev": [
+            [
+              250,
+              1.5456
+            ],
+            [
+              500,
+              0.1827
+            ],
+            [
+              750,
+              0.2162
+            ],
+            [
+              1000,
+              0.2659
+            ],
+            [
+              1250,
+              0.5796
+            ],
+            [
+              1500,
+              1.0636
+            ],
+            [
+              1750,
+              0.3196
+            ],
+            [
+              2000,
+              0.1518
+            ]
+          ],
+          "ratio": 10.18,
+          "min_dev": 0.1518,
+          "selected_step": 2000,
+          "selected_dev": 0.1518,
+          "required1_conflict_route": 0.0208,
+          "conflict_route": 0.2188,
+          "retained_route": 0.7083,
+          "choice_given_contact": 0.9524,
+          "FC_cosine": 0.9993
+        },
+        "1217": {
+          "logged_dev": [
+            [
+              250,
+              2.4997
+            ],
+            [
+              500,
+              3.0946
+            ],
+            [
+              750,
+              0.8964
+            ],
+            [
+              1000,
+              0.7955
+            ],
+            [
+              1250,
+              0.25
+            ],
+            [
+              1500,
+              0.1571
+            ],
+            [
+              1750,
+              0.0763
+            ],
+            [
+              2000,
+              0.0276
+            ]
+          ],
+          "ratio": 112.09,
+          "min_dev": 0.0276,
+          "selected_step": 2000,
+          "selected_dev": 0.0276,
+          "required1_conflict_route": 0.0625,
+          "conflict_route": 0.4375,
+          "retained_route": 0.4688,
+          "choice_given_contact": 1.0,
+          "FC_cosine": 1.0
+        },
+        "1218": {
+          "logged_dev": [
+            [
+              250,
+              2.3958
+            ],
+            [
+              500,
+              0.3814
+            ],
+            [
+              750,
+              0.3393
+            ],
+            [
+              1000,
+              0.3418
+            ],
+            [
+              1250,
+              0.5889
+            ],
+            [
+              1500,
+              0.2863
+            ],
+            [
+              1750,
+              0.1658
+            ],
+            [
+              2000,
+              0.0655
+            ]
+          ],
+          "ratio": 36.58,
+          "min_dev": 0.0655,
+          "selected_step": 2000,
+          "selected_dev": 0.0655,
+          "required1_conflict_route": 0.0833,
+          "conflict_route": 0.5208,
+          "retained_route": 0.5104,
+          "choice_given_contact": 1.0,
+          "FC_cosine": 1.0
+        }
+      },
+      "control": {
+        "1214": {
+          "logged_dev": [
+            [
+              250,
+              1.9222
+            ],
+            [
+              500,
+              0.0106
+            ],
+            [
+              750,
+              0.0259
+            ],
+            [
+              1000,
+              0.0093
+            ]
+          ],
+          "ratio": 207.65,
+          "min_dev": 0.0093,
+          "selected_step": 1000,
+          "selected_dev": 0.0093,
+          "required1_conflict_route": 0.1667,
+          "conflict_route": 0.5729
+        },
+        "1215": {
+          "logged_dev": [
+            [
+              250,
+              0.4785
+            ],
+            [
+              500,
+              0.3838
+            ],
+            [
+              750,
+              0.1843
+            ],
+            [
+              1000,
+              0.0086
+            ]
+          ],
+          "ratio": 55.68,
+          "min_dev": 0.0086,
+          "selected_step": 1000,
+          "selected_dev": 0.0086,
+          "required1_conflict_route": 0.9167,
+          "conflict_route": 0.9583
+        },
+        "1216": {
+          "logged_dev": [
+            [
+              250,
+              0.2942
+            ],
+            [
+              500,
+              0.3464
+            ],
+            [
+              750,
+              0.016
+            ],
+            [
+              1000,
+              0.0105
+            ]
+          ],
+          "ratio": 33.03,
+          "min_dev": 0.0105,
+          "selected_step": 1000,
+          "selected_dev": 0.0105,
+          "required1_conflict_route": 0.2708,
+          "conflict_route": 0.6354
+        },
+        "1217": {
+          "logged_dev": [
+            [
+              250,
+              0.9418
+            ],
+            [
+              500,
+              0.4723
+            ],
+            [
+              750,
+              2.4184
+            ],
+            [
+              1000,
+              0.0081
+            ]
+          ],
+          "ratio": 297.83,
+          "min_dev": 0.0081,
+          "selected_step": 1000,
+          "selected_dev": 0.0081,
+          "required1_conflict_route": 0.8333,
+          "conflict_route": 0.9167
+        },
+        "1218": {
+          "logged_dev": [
+            [
+              250,
+              3.1745
+            ],
+            [
+              500,
+              0.1035
+            ],
+            [
+              750,
+              0.0418
+            ],
+            [
+              1000,
+              0.0126
+            ]
+          ],
+          "ratio": 252.49,
+          "min_dev": 0.0126,
+          "selected_step": 1000,
+          "selected_dev": 0.0126,
+          "required1_conflict_route": 0.8542,
+          "conflict_route": 0.9271
+        }
+      }
+    },
+    "substance": "with the schedule lengthened to 2,000 updates at lr 3e-4 the oscillation returns (seed 1214: dev 0.021 at 1,000, 3.26 at 1,500; seed 1216: 1.06 at 1,500) and two runs never log a dev loss below 0.1 (1215 min 0.19, 1216 min 0.15), so K1 reads unchanged despite the halved median ratio; the selected snapshots complete fewer required-target-1 routes than the lr 1e-3 control on four of five seeds (mean -0.42; seed 1214 +0.63 at its update-1,000 snapshot). The step size is therefore not the source of the run-level variance: the dev landscape of scratch behavior cloning on the 600-episode corpus is rugged at both peak rates, and a lower rate trades oscillation for slower, incomplete convergence. By the registered next rule the remaining single change before closure is weight averaging (EMA); the longer exposure named in the same branch has now been tried",
+    "reports": {
+      "A3_s1214": "ea5849e11e89339ab7986c62551450c448b922a8da908cba1f24df303bfbb635",
+      "A3_s1215": "96ef905fb0e5bc351acd5dc3c8154da817382bbd3402c11deb242f6b88d7ede1",
+      "A3_s1216": "b887252cbd0d720571578ad94d6580531b5f5f2129620613af1bda25a39a1e2d",
+      "A3_s1217": "a7c5ac9060d378cc7a98527b5bef33183325464305044e64e15f1a9739ea10be",
+      "A3_s1218": "17056cb820b6b16a7c780d7d1783f5aedc913cb03e7b3df0b03ffe2f52a0b471"
+    },
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  },
+  "reading_of_record": "K1 unchanged (median max-over-min of the logged dev loss 36.58 against 207.65; no-trough runs 2 against 0), K2 hurts (required-target-1 conflict route completion treatment minus control 0.625 / -0.9167 / -0.25 / -0.7708 / -0.7709, mean -0.4167, signs +1 / -4), K3 unchanged (sd 0.3015 against 0.321). K1 unchanged (and K2 hurts under the longer exposure): the step size is not the source of the variance; weight averaging (EMA) is the remaining single change named by the rule, one more pilot before closure. In substance: with the schedule lengthened to 2,000 updates at lr 3e-4 the oscillation returns (seed 1214: dev 0.021 at 1,000, 3.26 at 1,500; seed 1216: 1.06 at 1,500) and two runs never log a dev loss below 0.1 (1215 min 0.19, 1216 min 0.15), so K1 reads unchanged despite the halved median ratio; the selected snapshots complete fewer required-target-1 routes than the lr 1e-3 control on four of five seeds (mean -0.42; seed 1214 +0.63 at its update-1,000 snapshot). The step size is therefore not the source of the run-level variance: the dev landscape of scratch behavior cloning on the 600-episode corpus is rugged at both peak rates, and a lower rate trades oscillation for slower, incomplete convergence. By the registered next rule the remaining single change before closure is weight averaging (EMA); the longer exposure named in the same branch has now been tried",
+  "reference_results": [
+    "p004_u4_pilot_20261021_v4.json"
+  ]
+}
