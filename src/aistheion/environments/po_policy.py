@@ -37,9 +37,18 @@ class StreamingPOPolicy:
     the explicit bounded-command clipping step; clipping is counted.
     """
     def __init__(self, model, *, normalization, normalize_proprio=False,
-                 normalize_actions=False, device="cpu"):
+                 normalize_actions=False, device="cpu", execution="first"):
         if type(normalize_proprio) is not bool or type(normalize_actions) is not bool:
             raise ValueError("normalization flags must be explicit booleans")
+        # Amendment A6: a chunked head executes its first action (``first``) or the weighted average of every stored
+        # chunk's prediction for the current tick (``ensemble``, weights exp(-decay * age), the oldest prediction first).
+        if execution not in ("first", "ensemble"):
+            raise ValueError("execution must be first or ensemble")
+        if execution == "ensemble" and getattr(model.config, "policy_chunk", 1) < 2:
+            raise ValueError("ensemble execution requires a chunked head")
+        self.execution = execution
+        self.chunk = int(getattr(model.config, "policy_chunk", 1))
+        self.ensemble_decay = float(getattr(model.config, "policy_ensemble_decay", 0.01))
         self.model = model.to(device).eval()
         self.device = torch.device(device)
         self.normalize_proprio, self.normalize_actions = normalize_proprio, normalize_actions
@@ -58,10 +67,21 @@ class StreamingPOPolicy:
         self.next_tick = 0
         self.memory_clears = 0
         self.clipped_commands = 0
+        self.chunks = []  # (tick predicted at, decoded chunk [chunk, action_dim]) of the current episode
 
     def clear_memory(self):
         self.caches = None
         self.memory_clears += 1
+        self.chunks = []
+
+    def _ensembled(self, tick, chunk):
+        """The ACT temporal ensemble: every stored chunk whose span covers ``tick`` contributes its prediction for it."""
+        self.chunks.append((tick, chunk))
+        self.chunks = [(t, c) for t, c in self.chunks if t > tick - self.chunk]
+        rows = [c[tick - t] for t, c in self.chunks]  # oldest first
+        weights = np.exp(-self.ensemble_decay * np.arange(len(rows), dtype=np.float64))
+        weights = weights / weights.sum()
+        return (np.stack(rows).astype(np.float64) * weights[:, None]).sum(axis=0).astype(np.float32)
 
     @torch.inference_mode()
     def observe(self, rgb, proprio, previous_action, *, step_id):
@@ -86,11 +106,19 @@ class StreamingPOPolicy:
             previous = (previous - mean) / std
         def tensor(value):
             return torch.from_numpy(np.ascontiguousarray(value)).to(self.device).unsqueeze(0).unsqueeze(0)
-        _, actions, caches = self.model.observe(tensor(rgb.astype(np.float32) / 255),
-            tensor(prop), tensor(previous), self.caches)
-        if actions.shape != (1, 1, c.action_dim) or not torch.isfinite(actions).all():
-            raise FloatingPointError("policy produced an invalid command")
-        action = actions[0, 0].float().cpu().numpy().copy()
+        if self.chunk > 1:
+            _, chunk_actions, caches = self.model.observe(tensor(rgb.astype(np.float32) / 255),
+                tensor(prop), tensor(previous), self.caches, return_chunk=True)
+            if chunk_actions.shape != (1, 1, self.chunk, c.action_dim) or not torch.isfinite(chunk_actions).all():
+                raise FloatingPointError("policy produced an invalid action chunk")
+            chunk = chunk_actions[0, 0].float().cpu().numpy().copy()
+            action = self._ensembled(step_id, chunk) if self.execution == "ensemble" else chunk[0].copy()
+        else:
+            _, actions, caches = self.model.observe(tensor(rgb.astype(np.float32) / 255),
+                tensor(prop), tensor(previous), self.caches)
+            if actions.shape != (1, 1, c.action_dim) or not torch.isfinite(actions).all():
+                raise FloatingPointError("policy produced an invalid command")
+            action = actions[0, 0].float().cpu().numpy().copy()
         if self.normalize_actions:
             mean, std = self.statistics["actions"]
             action = action * std + mean

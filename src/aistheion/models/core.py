@@ -122,16 +122,21 @@ class DiscretizedPolicyHead(nn.Module):
     logits into bounded actions. Registered as the action-distribution adapter alternative to the
     deterministic regression head; not a diffusion or flow policy.
     """
-    def __init__(self, width, action_dim, bins):
+    def __init__(self, width, action_dim, bins, chunk=1):
         super().__init__()
         if type(bins) is not int or bins < 3:
             raise ValueError("bins must be an integer of at least 3")
-        self.action_dim, self.bins = action_dim, bins
-        self.net = nn.Sequential(nn.Linear(width, width), nn.SiLU(), nn.Linear(width, action_dim * bins))
+        if type(chunk) is not int or chunk < 1:
+            raise ValueError("chunk must be a positive integer")
+        self.action_dim, self.bins, self.chunk = action_dim, bins, chunk
+        self.net = nn.Sequential(nn.Linear(width, width), nn.SiLU(), nn.Linear(width, chunk * action_dim * bins))
         self.register_buffer("centers", torch.linspace(-1., 1., bins))
 
     def forward(self, belief):
-        return self.net(belief).reshape(*belief.shape[:-1], self.action_dim, self.bins)
+        """Logits [..., action_dim, bins] for a one-step head; [..., chunk, action_dim, bins] for a chunked head (A6)."""
+        if self.chunk == 1:
+            return self.net(belief).reshape(*belief.shape[:-1], self.action_dim, self.bins)
+        return self.net(belief).reshape(*belief.shape[:-1], self.chunk, self.action_dim, self.bins)
 
     def decode(self, logits):
         return (logits.float().softmax(dim=-1) * self.centers).sum(dim=-1).to(logits.dtype)
@@ -153,7 +158,7 @@ class AistheionModel(nn.Module):
         self.backbone = TemporalBackbone(c)
         self.belief_norm = RMSNorm(c.width)
         if c.policy_head == "discretized":
-            self.policy = DiscretizedPolicyHead(c.width, c.action_dim, c.policy_bins)
+            self.policy = DiscretizedPolicyHead(c.width, c.action_dim, c.policy_bins, c.policy_chunk)
         else:
             self.policy = nn.Sequential(nn.Linear(c.width, c.width), nn.SiLU(),
                                         nn.Linear(c.width, c.action_dim), nn.Tanh())
@@ -423,8 +428,17 @@ class AistheionModel(nn.Module):
         interface see; the logits exist only for the discretized head's objective."""
         raw = self.policy(belief)
         if self.config.policy_head == "discretized":
-            return self.policy.decode(raw), raw
+            decoded = self.policy.decode(raw)
+            return (decoded[..., 0, :] if self.config.policy_chunk > 1 else decoded), raw
         return raw, None
+
+    def policy_chunk(self, belief):
+        """The decoded action chunk [..., chunk, action_dim] of a chunked head (A6); a one-step head gives chunk 1."""
+        raw = self.policy(belief)
+        if self.config.policy_head != "discretized":
+            return raw.unsqueeze(-2)
+        decoded = self.policy.decode(raw)
+        return decoded if self.config.policy_chunk > 1 else decoded.unsqueeze(-2)
 
     def forward_policy(self, rgb, proprio, actions, *, observation_mask=None):
         """Teacher-forced BC from reset; current actions never enter their actor output.
@@ -480,7 +494,7 @@ class AistheionModel(nn.Module):
                 visual = visual + self.register_proj(register)
         return self.fusion(visual, proprio, previous_actions, tokens), register
 
-    def observe(self, rgb, proprio, previous_actions, caches=None, *, observation_mask=None):
+    def observe(self, rgb, proprio, previous_actions, caches=None, *, observation_mask=None, return_chunk=False):
         """Only observations <=t and actions <t belong in this interface.
 
         Full training windows reset state. Streaming caller resets caches per
@@ -504,6 +518,8 @@ class AistheionModel(nn.Module):
         if self.register_proj is not None:
             next_caches = {"backbone": next_caches, "cue_register": register}
         belief = self.belief_norm(x)
+        if return_chunk:
+            return belief, self.policy_chunk(belief), next_caches
         return belief, self.policy_outputs(belief)[0], next_caches
 
     def imagine(self, belief, candidate_actions):

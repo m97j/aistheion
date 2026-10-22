@@ -141,8 +141,8 @@ def run(args):
         sequence = config["sequence_contract"]
         policy = StreamingPOPolicy(model, normalization=config["normalization"],
             normalize_proprio=sequence["normalize_proprio"],
-            normalize_actions=sequence["normalize_actions"], device=args.device)
-        report.update(status="running", bindings=bindings,
+            normalize_actions=sequence["normalize_actions"], device=args.device, execution=args.execution)
+        report.update(status="running", bindings=bindings, execution=args.execution, policy_chunk=int(getattr(model.config, "policy_chunk", 1)),
             family_manifest_sha256=family_manifest["manifest_sha256"],
             model_parameters=unique_parameters(model), checkpoint_step=bindings["snapshot"]["step"],
             policy_optimization_weight=config.get("policy_weight"), sequence_contract=sequence,
@@ -201,6 +201,7 @@ def main():
     parser.add_argument("--free-horizon", type=int, default=174)
     parser.add_argument("--interventions", nargs="+", choices=INTERVENTIONS, default=["full", "reset_at_decision"])
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--execution", choices=("first", "ensemble"), default="first", help="amendment A6: a chunked head executes its first action or the temporal ensemble of the stored chunks")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--allow-foreign-corpus", action="store_true",
                         help="score a checkpoint on a corpus it was not trained on (the registered final set); recorded in the report")

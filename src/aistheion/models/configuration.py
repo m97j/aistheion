@@ -46,6 +46,11 @@ class ModelConfig:
     # discretized head (policy_bins uniform bins on [-1, 1], cross-entropy, expectation decode).
     policy_head: str = "deterministic"
     policy_bins: int = 21
+    # Action chunking (amendment A6): the discretized head predicts policy_chunk future actions from every belief;
+    # the executed action is the first unless the streaming executor ensembles the overlapping chunks with weights
+    # exp(-policy_ensemble_decay * age) (the ACT form). 1 keeps the one-step head exactly.
+    policy_chunk: int = 1
+    policy_ensemble_decay: float = 0.01
     cue_readout: bool = False
     cue_classes: int = 2
     cue_register: bool = False
@@ -70,6 +75,12 @@ class ModelConfig:
             raise ValueError("policy_head must be deterministic/discretized")
         if type(self.policy_bins) is not int or self.policy_bins < 3:
             raise ValueError("policy_bins must be an integer of at least 3")
+        if type(self.policy_chunk) is not int or self.policy_chunk < 1:
+            raise ValueError("policy_chunk must be a positive integer")
+        if self.policy_chunk > 1 and self.policy_head != "discretized":
+            raise ValueError("policy_chunk above 1 requires the discretized head")
+        if type(self.policy_ensemble_decay) not in (int, float) or not math.isfinite(self.policy_ensemble_decay) or self.policy_ensemble_decay < 0:
+            raise ValueError("policy_ensemble_decay must be a finite nonnegative number")
         if self.latent_partition is not None:
             if isinstance(self.latent_partition, (list, tuple)):
                 object.__setattr__(self, "latent_partition", tuple(int(v) if isinstance(v, (int, float)) and float(v).is_integer() else v for v in self.latent_partition))

@@ -637,6 +637,28 @@ def policy_loss(model, out, batch, mask, decision_tick_weight=1.0):
     if logits is None:
         term = mse if decision_tick_weight == 1 else (per_tick_mse[mask] * weights).sum() / weights.sum()
         return term, mse, decision_error
+    if logits.ndim == 5:
+        # Chunked head (A6): the logits at tick t cover the actions at t .. t + chunk - 1; a target exists where that tick
+        # lies in the window and is selected; the first element carries the decision-tick weight, the rest weight one.
+        chunk = logits.shape[2]
+        if logits.shape[:2] != mask.shape or logits.shape[3] != actions.shape[-1]:
+            raise ValueError("policy logits, actions and loss mask shapes disagree")
+        bins_targets = model.policy.targets(actions)
+        terms, chunk_weights = [], []
+        for offset in range(chunk):
+            valid = torch.zeros_like(mask)
+            valid[:, :mask.shape[1] - offset] = mask[:, offset:]
+            if not valid.any():
+                continue
+            shifted = torch.zeros_like(bins_targets)
+            shifted[:, :mask.shape[1] - offset] = bins_targets[:, offset:]
+            picked = logits[:, :, offset][valid].float(); target = shifted[valid]
+            ce = F.cross_entropy(picked.reshape(-1, logits.shape[-1]), target.reshape(-1), reduction="none").reshape(target.shape).mean(dim=-1)
+            w = torch.where(decision, torch.full_like(per_tick_mse, float(decision_tick_weight)), torch.ones_like(per_tick_mse))[valid] if offset == 0 else torch.ones_like(ce)
+            terms.append(ce); chunk_weights.append(w)
+        ce_all, w_all = torch.cat(terms), torch.cat(chunk_weights)
+        term = ce_all.mean() if decision_tick_weight == 1 else (ce_all * w_all).sum() / w_all.sum()
+        return term, mse, decision_error
     if logits.shape[:2] != mask.shape or logits.shape[2] != actions.shape[-1]:
         raise ValueError("policy logits, actions and loss mask shapes disagree")
     targets = model.policy.targets(actions)[mask]
