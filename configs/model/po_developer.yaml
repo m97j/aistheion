@@ -35,6 +35,8 @@ latent_partition: null
 block_partition_via_head: false
 policy_head: deterministic
 policy_bins: 21
+policy_chunk: 1
+policy_ensemble_decay: 0.01
 cue_readout: false
 cue_classes: 2
 cue_register: false
