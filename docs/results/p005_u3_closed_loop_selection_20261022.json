@@ -1,0 +1,1108 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-10-22",
+  "protocol": "aistheion-p005",
+  "unit_label": "P005-U3-closed-loop-selection",
+  "scope": "local_closed_loop_selection_pilot_five_seeds_split_developer_families_no_final_access",
+  "registration": {
+    "id": "aistheion-p005-u3-closed-loop-selection-v1",
+    "sha256": "f618b6406472c85fc3f3101ec14d6ae1cdd3b5e665ca5a2968a7c7eb2005ec80",
+    "registered_utc": "2026-10-22T01:27:19Z",
+    "declared_before_outcomes": true,
+    "approval": "2026-10-22: approved candidate 1 after U2 (closed-loop developer selection among nearby candidate weights, with the split-family rule and a mean floor); it was described as about 12 to 15 compute units on a G4 session and runs instead on the local CPU (the native overlay) at no compute cost, since every step is a closed-loop evaluation"
+  },
+  "origin": {
+    "u2_record": "docs/results/p005_u2_mode_connectivity_20261022.json",
+    "u2_record_sha256": "5869e815fcb9a6633f18d760aa5dcf0bc7fc0bd53f6f83b4fbea42ba853107b7",
+    "u2_interpretation_sha256": "8e25da0cc161850701f50c5a16fa6b558169488431a1d8509ab02583ddedbb3f",
+    "u2_finding": "no dev-loss barrier on 750 -> 1,000 on any seed, yet the midpoints read required-target-1 conflict route 0.71 / 0.83 / 0.0 / 0.0 / 0.69 against the selected snapshots' 0.17 / 0.92 / 0.27 / 0.85 / 0.85 at dev-loss differences of 0.001 to 0.003 (seed 1217's midpoint still descending): the closed-loop reading is sensitive to weight displacements the developer loss does not resolve"
+  },
+  "question": "Does selecting among nearby candidate weights by their closed-loop developer reading (instead of the developer loss) reduce the spread of required-target-1 conflict route completion across five seeds on held-out developer families without lowering its mean?",
+  "single_change": "the selector: closed-loop required-target-1 conflict route completion on one half of the developer families, in place of the lowest logged dev loss; the training runs (U2's retrained arm C), the candidate weights and the evaluator are unchanged",
+  "design": {
+    "kind": "local_cpu_closed_loop_selection_reading",
+    "seeds": [
+      1214,
+      1215,
+      1216,
+      1217,
+      1218
+    ],
+    "runs": "the U2 retrained arm C runs (A3, T117 recipe with the snapshot rule); weights from the store at records/p005/u2/t117-1000-connectivity-v1/snapshots/<run>/step_00000750 and step_00001000 (hashes checked against the stored manifests)",
+    "candidates": [
+      {
+        "name": "s750",
+        "weights": "snapshot 750"
+      },
+      {
+        "name": "a025",
+        "weights": "0.75 snapshot 750 + 0.25 snapshot 1000"
+      },
+      {
+        "name": "a050",
+        "weights": "0.5 / 0.5 (the U2 midpoint)"
+      },
+      {
+        "name": "a075",
+        "weights": "0.25 snapshot 750 + 0.75 snapshot 1000"
+      },
+      {
+        "name": "s1000",
+        "weights": "snapshot 1000 (the dev-loss selection on all five seeds)"
+      }
+    ],
+    "interpolation": "every floating-point tensor (parameters and buffers) as in U2; non-floating buffers from the nearer endpoint; each candidate re-exported locally as an inference snapshot",
+    "evaluation": "scripts/evaluate_po_policy.py on the A3 developer split (full intervention, conflict and retained, free horizon 200, device cpu, the native overlay, four threads, two evaluations in parallel); one report per candidate and seed (25 reports)",
+    "family_split": {
+      "rule": "the 48 developer families sorted by family id; even positions (0, 2, ...) form half A (selection), odd positions half B (report); each family contributes one required-target-1 conflict episode, so each half reads on 24 episodes per seed (resolution 0.0417)",
+      "half_a": [
+        "vertical-push-ext-011",
+        "vertical-push-ext-018",
+        "vertical-push-ext-031",
+        "vertical-push-ext-041",
+        "vertical-push-ext-052",
+        "vertical-push-ext-059",
+        "vertical-push-ext-074",
+        "vertical-push-ext-084",
+        "vertical-push-ext-089",
+        "vertical-push-ext-097",
+        "vertical-push-ext-101",
+        "vertical-push-ext-117",
+        "vertical-push-ext-134",
+        "vertical-push-ext-142",
+        "vertical-push-ext-157",
+        "vertical-push-ext-161",
+        "vertical-push-ext-166",
+        "vertical-push-ext-175",
+        "vertical-push-ext-180",
+        "vertical-push-ext-188",
+        "vertical-push-ext-197",
+        "vertical-push-ext-200",
+        "vertical-push-ext-209",
+        "vertical-push-ext-234"
+      ],
+      "half_b": [
+        "vertical-push-ext-017",
+        "vertical-push-ext-028",
+        "vertical-push-ext-035",
+        "vertical-push-ext-046",
+        "vertical-push-ext-057",
+        "vertical-push-ext-064",
+        "vertical-push-ext-082",
+        "vertical-push-ext-085",
+        "vertical-push-ext-094",
+        "vertical-push-ext-100",
+        "vertical-push-ext-108",
+        "vertical-push-ext-121",
+        "vertical-push-ext-137",
+        "vertical-push-ext-156",
+        "vertical-push-ext-160",
+        "vertical-push-ext-165",
+        "vertical-push-ext-172",
+        "vertical-push-ext-177",
+        "vertical-push-ext-181",
+        "vertical-push-ext-191",
+        "vertical-push-ext-198",
+        "vertical-push-ext-203",
+        "vertical-push-ext-223",
+        "vertical-push-ext-237"
+      ]
+    },
+    "selection_rule": "per seed, the candidate with the highest required-target-1 conflict route completion on half A; ties broken by the overall conflict route completion on half A, then by proximity to the dev-loss selection (s1000, a075, a050, a025, s750)",
+    "comparison": "the dev-loss selection is s1000 read on half B (the same report split the same way); the closed-loop selection is the selected candidate read on half B",
+    "reference": {
+      "u2_midpoint_full_split": {
+        "1214": 0.7083,
+        "1215": 0.8333,
+        "1216": 0.0,
+        "1217": 0.0,
+        "1218": 0.6875
+      },
+      "u2_selected_full_split": {
+        "1214": 0.1667,
+        "1215": 0.9167,
+        "1216": 0.2708,
+        "1217": 0.8542,
+        "1218": 0.8542
+      }
+    }
+  },
+  "decision_keys": {
+    "K1_spread": "the standard deviation across the five seeds of the half-B required-target-1 conflict route completion: closed-loop selection against dev-loss selection; 'narrows' if at most half",
+    "K2_competence": "half-B required-target-1 conflict route completion, closed-loop selection minus dev-loss selection per seed, the P002 rule on five seeds (mean beyond 15 points with three-of-five sign agreement -> helps / hurts; within otherwise)",
+    "candidacy": "the closed-loop selector is a recipe candidate if K1 narrows, K2 is helps or within, and the half-B mean under closed-loop selection is not below the dev-loss selection's half-B mean (the floor)",
+    "next_rule": "candidate -> one replication unit on five new seeds (1219 to 1223) with the closed-loop selection built into the training pipeline (GPU, about 15 to 20 compute units: training plus five closed-loop candidate readings per seed), before it becomes the recipe of record and Q3 is re-posed on it; not a candidate (K1 unchanged, or K2 hurts, or the floor fails) -> the selector cannot exploit the sensitivity at this candidate density: the next single change is a robustness form of training (the U2 candidate 2) or P005 closes to a second task structure (a separate decision); R1 unequal -> recorded as an evaluator-determinism finding; the keys are read on local reports only"
+  },
+  "thresholds": {
+    "spread_halving": 0.5,
+    "route_points": 15,
+    "sign_agreement": "three of five",
+    "mean_floor": "closed-loop half-B mean >= dev-loss half-B mean"
+  },
+  "boundaries": [
+    "developer readings only; no final access; selection on half A, keys on half B, never on the same episodes",
+    "five seeds, one candidate family (five points of one segment): a pilot of the selector, not a confirmatory reading",
+    "the candidate density is a design choice; a negative reading does not exclude denser candidates or other segments",
+    "half-B readings are 24 episodes per seed: single-episode changes are 0.0417"
+  ],
+  "readings": {
+    "keys": {
+      "K1_spread": {
+        "verdict": "unchanged",
+        "sd_closed_loop_B": 0.2351,
+        "sd_dev_loss_B": 0.3057,
+        "closed_loop_B": {
+          "1214": 0.7083,
+          "1215": 0.9583,
+          "1216": 0.2917,
+          "1217": 0.8333,
+          "1218": 0.875
+        },
+        "dev_loss_B": {
+          "1214": 0.25,
+          "1215": 0.9583,
+          "1216": 0.2917,
+          "1217": 0.8333,
+          "1218": 0.875
+        }
+      },
+      "K2_competence": {
+        "verdict": "within",
+        "deltas": {
+          "1214": 0.4583,
+          "1215": 0.0,
+          "1216": 0.0,
+          "1217": 0.0,
+          "1218": 0.0
+        },
+        "mean": 0.0917,
+        "signs": "+1 / -0"
+      },
+      "candidacy": {
+        "candidate": false,
+        "mean_closed_loop_B": 0.7333,
+        "mean_dev_loss_B": 0.6417,
+        "floor_holds": true
+      },
+      "R1_cross_host": {
+        "1214": false,
+        "1215": true,
+        "1216": true,
+        "1217": true,
+        "1218": true
+      },
+      "R3_selection": {
+        "1214": {
+          "selected": "a050",
+          "A": 0.6667,
+          "B": 0.7083,
+          "gap": -0.0416
+        },
+        "1215": {
+          "selected": "s1000",
+          "A": 0.875,
+          "B": 0.9583,
+          "gap": -0.0833
+        },
+        "1216": {
+          "selected": "s1000",
+          "A": 0.25,
+          "B": 0.2917,
+          "gap": -0.0417
+        },
+        "1217": {
+          "selected": "s1000",
+          "A": 0.875,
+          "B": 0.8333,
+          "gap": 0.0417
+        },
+        "1218": {
+          "selected": "s1000",
+          "A": 0.8333,
+          "B": 0.875,
+          "gap": -0.0417
+        }
+      },
+      "R4_full_split": {
+        "closed_loop": {
+          "1214": 0.6875,
+          "1215": 0.9167,
+          "1216": 0.2708,
+          "1217": 0.8542,
+          "1218": 0.8542
+        },
+        "dev_loss": {
+          "1214": 0.1667,
+          "1215": 0.9167,
+          "1216": 0.2708,
+          "1217": 0.8542,
+          "1218": 0.8542
+        }
+      },
+      "next_rule_reading": "not a candidate: the selector cannot exploit the sensitivity at this candidate density; the next single change is a robustness form of training or P005 closes to a second task structure (a separate decision); R1 unequal on some seeds: recorded as an evaluator-determinism finding (keys read on local reports only)"
+    },
+    "runs": {
+      "A3_s1214": {
+        "seed": 1214,
+        "candidates": {
+          "s750": {
+            "A": {
+              "required1": 0.375,
+              "conflict": 0.6667,
+              "retained": 0.7083,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.4167,
+              "conflict": 0.7083,
+              "retained": 0.6667,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.3958,
+              "conflict": 0.6875,
+              "retained": 0.6875,
+              "n_required1": 48
+            }
+          },
+          "a025": {
+            "A": {
+              "required1": 0.6667,
+              "conflict": 0.8125,
+              "retained": 0.8125,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.7083,
+              "conflict": 0.8542,
+              "retained": 0.9583,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.6875,
+              "conflict": 0.8333,
+              "retained": 0.8854,
+              "n_required1": 48
+            }
+          },
+          "a050": {
+            "A": {
+              "required1": 0.6667,
+              "conflict": 0.8125,
+              "retained": 0.8333,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.7083,
+              "conflict": 0.8542,
+              "retained": 0.8542,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.6875,
+              "conflict": 0.8333,
+              "retained": 0.8438,
+              "n_required1": 48
+            }
+          },
+          "a075": {
+            "A": {
+              "required1": 0.5833,
+              "conflict": 0.7917,
+              "retained": 0.875,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.7917,
+              "conflict": 0.875,
+              "retained": 0.9167,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.6875,
+              "conflict": 0.8333,
+              "retained": 0.8958,
+              "n_required1": 48
+            }
+          },
+          "s1000": {
+            "A": {
+              "required1": 0.0833,
+              "conflict": 0.5417,
+              "retained": 0.7917,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.25,
+              "conflict": 0.6042,
+              "retained": 0.8542,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.1667,
+              "conflict": 0.5729,
+              "retained": 0.8229,
+              "n_required1": 48
+            }
+          }
+        },
+        "selected": "a050",
+        "closed_loop": {
+          "A": 0.6667,
+          "B": 0.7083,
+          "full": 0.6875,
+          "conflict_B": 0.8542,
+          "retained_full": 0.8438
+        },
+        "dev_loss": {
+          "B": 0.25,
+          "full": 0.1667,
+          "A": 0.0833
+        },
+        "selection_gap_A_minus_B": -0.0416,
+        "R1_cross_host": {
+          "local_a050_full": [
+            0.6875,
+            0.8333
+          ],
+          "runtime_u2_midpoint_full": [
+            0.7083,
+            0.8438
+          ],
+          "equal": false
+        }
+      },
+      "A3_s1215": {
+        "seed": 1215,
+        "candidates": {
+          "s750": {
+            "A": {
+              "required1": 0.2083,
+              "conflict": 0.1042,
+              "retained": 0.0417,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.2083,
+              "conflict": 0.1042,
+              "retained": 0.0625,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.2083,
+              "conflict": 0.1042,
+              "retained": 0.0521,
+              "n_required1": 48
+            }
+          },
+          "a025": {
+            "A": {
+              "required1": 0.2083,
+              "conflict": 0.25,
+              "retained": 0.5,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0417,
+              "conflict": 0.1875,
+              "retained": 0.4792,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.125,
+              "conflict": 0.2188,
+              "retained": 0.4896,
+              "n_required1": 48
+            }
+          },
+          "a050": {
+            "A": {
+              "required1": 0.8333,
+              "conflict": 0.7917,
+              "retained": 0.6667,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.8333,
+              "conflict": 0.75,
+              "retained": 0.5833,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.8333,
+              "conflict": 0.7708,
+              "retained": 0.625,
+              "n_required1": 48
+            }
+          },
+          "a075": {
+            "A": {
+              "required1": 0.7917,
+              "conflict": 0.8542,
+              "retained": 0.9167,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.625,
+              "conflict": 0.75,
+              "retained": 0.9167,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.7083,
+              "conflict": 0.8021,
+              "retained": 0.9167,
+              "n_required1": 48
+            }
+          },
+          "s1000": {
+            "A": {
+              "required1": 0.875,
+              "conflict": 0.9375,
+              "retained": 0.875,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.9583,
+              "conflict": 0.9792,
+              "retained": 1.0,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.9167,
+              "conflict": 0.9583,
+              "retained": 0.9375,
+              "n_required1": 48
+            }
+          }
+        },
+        "selected": "s1000",
+        "closed_loop": {
+          "A": 0.875,
+          "B": 0.9583,
+          "full": 0.9167,
+          "conflict_B": 0.9792,
+          "retained_full": 0.9375
+        },
+        "dev_loss": {
+          "B": 0.9583,
+          "full": 0.9167,
+          "A": 0.875
+        },
+        "selection_gap_A_minus_B": -0.0833,
+        "R1_cross_host": {
+          "local_a050_full": [
+            0.8333,
+            0.7708
+          ],
+          "runtime_u2_midpoint_full": [
+            0.8333,
+            0.7708
+          ],
+          "equal": true
+        }
+      },
+      "A3_s1216": {
+        "seed": 1216,
+        "candidates": {
+          "s750": {
+            "A": {
+              "required1": 0.0,
+              "conflict": 0.4792,
+              "retained": 0.5,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0417,
+              "conflict": 0.5208,
+              "retained": 0.4583,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.0208,
+              "conflict": 0.5,
+              "retained": 0.4792,
+              "n_required1": 48
+            }
+          },
+          "a025": {
+            "A": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.4792,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.4375,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.4583,
+              "n_required1": 48
+            }
+          },
+          "a050": {
+            "A": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.5,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.4167,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.4583,
+              "n_required1": 48
+            }
+          },
+          "a075": {
+            "A": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.5,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.4375,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.0,
+              "conflict": 0.5,
+              "retained": 0.4688,
+              "n_required1": 48
+            }
+          },
+          "s1000": {
+            "A": {
+              "required1": 0.25,
+              "conflict": 0.625,
+              "retained": 0.5208,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.2917,
+              "conflict": 0.6458,
+              "retained": 0.5625,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.2708,
+              "conflict": 0.6354,
+              "retained": 0.5417,
+              "n_required1": 48
+            }
+          }
+        },
+        "selected": "s1000",
+        "closed_loop": {
+          "A": 0.25,
+          "B": 0.2917,
+          "full": 0.2708,
+          "conflict_B": 0.6458,
+          "retained_full": 0.5417
+        },
+        "dev_loss": {
+          "B": 0.2917,
+          "full": 0.2708,
+          "A": 0.25
+        },
+        "selection_gap_A_minus_B": -0.0417,
+        "R1_cross_host": {
+          "local_a050_full": [
+            0.0,
+            0.5
+          ],
+          "runtime_u2_midpoint_full": [
+            0.0,
+            0.5
+          ],
+          "equal": true
+        }
+      },
+      "A3_s1217": {
+        "seed": 1217,
+        "candidates": {
+          "s750": {
+            "A": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 48
+            }
+          },
+          "a025": {
+            "A": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 48
+            }
+          },
+          "a050": {
+            "A": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 48
+            }
+          },
+          "a075": {
+            "A": {
+              "required1": 0.0,
+              "conflict": 0.0208,
+              "retained": 0.0,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.0,
+              "conflict": 0.0,
+              "retained": 0.0,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.0,
+              "conflict": 0.0104,
+              "retained": 0.0,
+              "n_required1": 48
+            }
+          },
+          "s1000": {
+            "A": {
+              "required1": 0.875,
+              "conflict": 0.9375,
+              "retained": 1.0,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.8333,
+              "conflict": 0.9167,
+              "retained": 0.9792,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.8542,
+              "conflict": 0.9271,
+              "retained": 0.9896,
+              "n_required1": 48
+            }
+          }
+        },
+        "selected": "s1000",
+        "closed_loop": {
+          "A": 0.875,
+          "B": 0.8333,
+          "full": 0.8542,
+          "conflict_B": 0.9167,
+          "retained_full": 0.9896
+        },
+        "dev_loss": {
+          "B": 0.8333,
+          "full": 0.8542,
+          "A": 0.875
+        },
+        "selection_gap_A_minus_B": 0.0417,
+        "R1_cross_host": {
+          "local_a050_full": [
+            0.0,
+            0.0
+          ],
+          "runtime_u2_midpoint_full": [
+            0.0,
+            0.0
+          ],
+          "equal": true
+        }
+      },
+      "A3_s1218": {
+        "seed": 1218,
+        "candidates": {
+          "s750": {
+            "A": {
+              "required1": 0.375,
+              "conflict": 0.3125,
+              "retained": 0.75,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.5833,
+              "conflict": 0.4375,
+              "retained": 0.8125,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.4792,
+              "conflict": 0.375,
+              "retained": 0.7812,
+              "n_required1": 48
+            }
+          },
+          "a025": {
+            "A": {
+              "required1": 0.625,
+              "conflict": 0.4792,
+              "retained": 0.8125,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.625,
+              "conflict": 0.5,
+              "retained": 0.8542,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.625,
+              "conflict": 0.4896,
+              "retained": 0.8333,
+              "n_required1": 48
+            }
+          },
+          "a050": {
+            "A": {
+              "required1": 0.625,
+              "conflict": 0.7917,
+              "retained": 0.8542,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.75,
+              "conflict": 0.875,
+              "retained": 0.8542,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.6875,
+              "conflict": 0.8333,
+              "retained": 0.8542,
+              "n_required1": 48
+            }
+          },
+          "a075": {
+            "A": {
+              "required1": 0.75,
+              "conflict": 0.8542,
+              "retained": 1.0,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.7083,
+              "conflict": 0.8333,
+              "retained": 0.9792,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.7292,
+              "conflict": 0.8438,
+              "retained": 0.9896,
+              "n_required1": 48
+            }
+          },
+          "s1000": {
+            "A": {
+              "required1": 0.8333,
+              "conflict": 0.9167,
+              "retained": 0.9167,
+              "n_required1": 24
+            },
+            "B": {
+              "required1": 0.875,
+              "conflict": 0.9375,
+              "retained": 0.9375,
+              "n_required1": 24
+            },
+            "full": {
+              "required1": 0.8542,
+              "conflict": 0.9271,
+              "retained": 0.9271,
+              "n_required1": 48
+            }
+          }
+        },
+        "selected": "s1000",
+        "closed_loop": {
+          "A": 0.8333,
+          "B": 0.875,
+          "full": 0.8542,
+          "conflict_B": 0.9375,
+          "retained_full": 0.9271
+        },
+        "dev_loss": {
+          "B": 0.875,
+          "full": 0.8542,
+          "A": 0.8333
+        },
+        "selection_gap_A_minus_B": -0.0417,
+        "R1_cross_host": {
+          "local_a050_full": [
+            0.6875,
+            0.8333
+          ],
+          "runtime_u2_midpoint_full": [
+            0.6875,
+            0.8333
+          ],
+          "equal": true
+        }
+      }
+    },
+    "substance": "(1) The selector does what it can and no harm: on seed 1214 it picks the midpoint (half B 0.71 against the dev-loss selection's 0.25; whole split 0.69 against 0.17) and on the other four seeds it picks the dev-loss selection itself, which was the best candidate there; the selection gaps (half A minus half B) are -0.08 to +0.04, so selecting on 24 episodes did not overfit. The half-B mean rises from 0.64 to 0.73 (whole split 0.61 to 0.72) and the floor holds. (2) It is not a candidate by the letter because the spread does not halve (sd 0.235 against 0.306): the floor of the five seeds stays at seed 1216 (0.29), where every other candidate on the 750 -> 1,000 path reads 0.0 required-target-1 routes (s750 0.02, the three path points 0.0) while the endpoint reads 0.27. Seed 1217 is the same shape (all path points 0.0, the endpoint 0.85). On those seeds the competent weights form a small region around the final snapshot that one line of five points does not sample; on 1214 and 1218 the whole segment is competent (0.4 to 0.8) and the selector can choose. (3) Reading: closed-loop selection is a free improvement of the recipe (no training cost; it recovers the run whose dev-loss selection was worst) but it does not remove the run-level variance, which on the weak seeds is the smallness of the competent region rather than a mis-selection along the path. The sensitivity found in U2 is confirmed from the other side: 1216 and 1217 lose all routes within a quarter of the segment from the end, 1214 keeps them across the segment. (4) Cross-host evaluator determinism: the same midpoint weights read identically on the runtime and locally on four seeds and differ by one conflict episode on seed 1214 (0.7083 / 0.8438 on the runtime against 0.6875 / 0.8333 locally): the closed-loop evaluator is reproducible to one episode in 48 across hosts, the same caveat as the training drift in U2. (5) Next by the rule: not a candidate -> a robustness form of training or closure. In substance the robustness lever should target the closed-loop sensitivity itself (compounding error under small policy perturbations), i.e. the data side: a noise-injected teacher corpus in the DART form (the teacher executes perturbed commands while the clean command is the label), read with the closed-loop selection kept; a denser candidate set (checkpoints every 50 updates, more segments) would only tell whether the weak seeds have any competent neighbour and is second; model capacity has no mechanism behind it here.",
+    "reports": {
+      "A3_s1214/s750": "ecd73556ba1de47e7863adb07cd27c3346671500e98d59c66ca57e619ceac632",
+      "A3_s1214/a025": "aaf5f281968ed022a640babd78a2450606a07cfc095d25bb89066acc4440362d",
+      "A3_s1214/a050": "3a78bb4a5c5086184f9100a1b1207aeeb8beacd0251c4c1feefd90d5bc8ee715",
+      "A3_s1214/a075": "04ebff997cc7ef66d3eec1a4761ae27776f68a61eab63d41a01904d270af4b25",
+      "A3_s1214/s1000": "f6a9ab24c1d3273d7f96bf44ee5d65641cba1b930fcfe44b156fac14386625ed",
+      "A3_s1215/s750": "c88e329fbd5bc77287a0008e043fbbbd128bb7f4d23d416e38cd7a646e8d8c7c",
+      "A3_s1215/a025": "acbd2cfe50068a03794076d74f28ca32f6fe0e7e821ca59b29bbc8dbb2e20df8",
+      "A3_s1215/a050": "5f68e26a9c323aa2c9a0bd9740c49d5180d984f30fe6e0d80eb3e831104d6bf0",
+      "A3_s1215/a075": "be3b19c58e4f2d934c26d929c1843b4daa9a7242ac547d8835ca0fc4e7956e1c",
+      "A3_s1215/s1000": "3098bff1fe32fdb48b9f08ea5d6214346935bc9494f0583ebe726aa51bdc1d82",
+      "A3_s1216/s750": "fe1b52f907cd7e32cb076e92e8ab353211583b9faf060f0d4f1c5273a6ca344f",
+      "A3_s1216/a025": "36efb28c7b7a5c5b11a5511601cc6dad7de1d989c78348079dba6cbfa16b5498",
+      "A3_s1216/a050": "5b1fc66e539e269f33fddc21b34d2a62c0b0b0b0c0e600cefdae49d1dfd0de1d",
+      "A3_s1216/a075": "e517f47bb8704fa61a99a5e844f2be9165a19014466dafd11a74fba01fa70767",
+      "A3_s1216/s1000": "680566b34c6069b55e0a643611fe5ede14825654df1858aec9a4c3740037988a",
+      "A3_s1217/s750": "8ef597cc0a501ef72a87229e7a2562581c83c6f5e2a7784d5671f429973e14ef",
+      "A3_s1217/a025": "2136f1df455c04676770bd1c750f9a79009da61ed8bfb643b242cd622a532b0f",
+      "A3_s1217/a050": "24deb13e7ebef1cc8947be4183d7c31309561e23d385f2dca6925cb480ee9ebb",
+      "A3_s1217/a075": "6d8a77232dc63accc86398b6149ef33fb95f4244bc5d55c0c9cc277d0798f52a",
+      "A3_s1217/s1000": "f3e06fac1c05ee5055500d77760c384930d4b9ca905cfc6126a7cf99ef5038ae",
+      "A3_s1218/s750": "d54a0bde9c7ee635ee418651e7735be9633344c369f50b946ae79b08ea5ab20c",
+      "A3_s1218/a025": "dfc30f38dc70bee238a675f6e4ed7aa51bcc9974209c627fc3844bea3e68a4d1",
+      "A3_s1218/a050": "c5accb81a55178795622d4ac0c9ff1da9744d22e7e58583cc3aa90cfafa35ad7",
+      "A3_s1218/a075": "e7e5158e2d6e57f1b271657c17990c900d63d01845db652122e0f02c96b9bb23",
+      "A3_s1218/s1000": "70b66df5cb49e4d64f788a60062ead0194cc05d16bf17792c006d255e00e613a"
+    },
+    "provenance": {
+      "A3_s1214/s750": {
+        "alpha": 0.0,
+        "weights_750_sha256": "02f829145c1e33927a42aea07d241e5b17007510d6593afba78ceb52095107b7",
+        "weights_1000_sha256": "4ada2bbba9c8a1a28816adee7223c8c79a27f2be3766ea6dd38f6dfa3c59ea53",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1214/s750/step_00001000",
+        "export_weights_sha256": "02f829145c1e33927a42aea07d241e5b17007510d6593afba78ceb52095107b7"
+      },
+      "A3_s1214/a025": {
+        "alpha": 0.25,
+        "weights_750_sha256": "02f829145c1e33927a42aea07d241e5b17007510d6593afba78ceb52095107b7",
+        "weights_1000_sha256": "4ada2bbba9c8a1a28816adee7223c8c79a27f2be3766ea6dd38f6dfa3c59ea53",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1214/a025/step_00001000",
+        "export_weights_sha256": "6fffbf81f0483764e68e9217a7496094cbc19782ad6c1dde7fe5a0f6b2b60b00"
+      },
+      "A3_s1214/a050": {
+        "alpha": 0.5,
+        "weights_750_sha256": "02f829145c1e33927a42aea07d241e5b17007510d6593afba78ceb52095107b7",
+        "weights_1000_sha256": "4ada2bbba9c8a1a28816adee7223c8c79a27f2be3766ea6dd38f6dfa3c59ea53",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1214/a050/step_00001000",
+        "export_weights_sha256": "a5c3c3adf87725263b1cd04bbc9deea5452625314079319f18517db0d72d1eff"
+      },
+      "A3_s1214/a075": {
+        "alpha": 0.75,
+        "weights_750_sha256": "02f829145c1e33927a42aea07d241e5b17007510d6593afba78ceb52095107b7",
+        "weights_1000_sha256": "4ada2bbba9c8a1a28816adee7223c8c79a27f2be3766ea6dd38f6dfa3c59ea53",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1214/a075/step_00001000",
+        "export_weights_sha256": "2164d59803c4c6261ebe11d5912b4f038feb6f87cb137a1299a1759a9f93d940"
+      },
+      "A3_s1214/s1000": {
+        "alpha": 1.0,
+        "weights_750_sha256": "02f829145c1e33927a42aea07d241e5b17007510d6593afba78ceb52095107b7",
+        "weights_1000_sha256": "4ada2bbba9c8a1a28816adee7223c8c79a27f2be3766ea6dd38f6dfa3c59ea53",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1214/s1000/step_00001000",
+        "export_weights_sha256": "4ada2bbba9c8a1a28816adee7223c8c79a27f2be3766ea6dd38f6dfa3c59ea53"
+      },
+      "A3_s1215/s750": {
+        "alpha": 0.0,
+        "weights_750_sha256": "c37060b2f07c59f2abebf2ea141dad69ecc2367aec4b3c46020fd83b7e8e04b3",
+        "weights_1000_sha256": "c9e96ee0a0a97aa00f260d3aa3debf350f8ed1723fed3b1292f5cf9c3d0c2183",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1215/s750/step_00001000",
+        "export_weights_sha256": "c37060b2f07c59f2abebf2ea141dad69ecc2367aec4b3c46020fd83b7e8e04b3"
+      },
+      "A3_s1215/a025": {
+        "alpha": 0.25,
+        "weights_750_sha256": "c37060b2f07c59f2abebf2ea141dad69ecc2367aec4b3c46020fd83b7e8e04b3",
+        "weights_1000_sha256": "c9e96ee0a0a97aa00f260d3aa3debf350f8ed1723fed3b1292f5cf9c3d0c2183",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1215/a025/step_00001000",
+        "export_weights_sha256": "21455ff47353cfe7fc755a161e1769c2101b466821c214c5223961a322aaf068"
+      },
+      "A3_s1215/a050": {
+        "alpha": 0.5,
+        "weights_750_sha256": "c37060b2f07c59f2abebf2ea141dad69ecc2367aec4b3c46020fd83b7e8e04b3",
+        "weights_1000_sha256": "c9e96ee0a0a97aa00f260d3aa3debf350f8ed1723fed3b1292f5cf9c3d0c2183",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1215/a050/step_00001000",
+        "export_weights_sha256": "7349c01224abd8598a98bb75ba2e91f76d1680d1b07f5de8882dc1b98d05a7c0"
+      },
+      "A3_s1215/a075": {
+        "alpha": 0.75,
+        "weights_750_sha256": "c37060b2f07c59f2abebf2ea141dad69ecc2367aec4b3c46020fd83b7e8e04b3",
+        "weights_1000_sha256": "c9e96ee0a0a97aa00f260d3aa3debf350f8ed1723fed3b1292f5cf9c3d0c2183",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1215/a075/step_00001000",
+        "export_weights_sha256": "6ec5fef8295967e2a7c5138276f52921953c9130dd16504451bc7a50585797da"
+      },
+      "A3_s1215/s1000": {
+        "alpha": 1.0,
+        "weights_750_sha256": "c37060b2f07c59f2abebf2ea141dad69ecc2367aec4b3c46020fd83b7e8e04b3",
+        "weights_1000_sha256": "c9e96ee0a0a97aa00f260d3aa3debf350f8ed1723fed3b1292f5cf9c3d0c2183",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1215/s1000/step_00001000",
+        "export_weights_sha256": "c9e96ee0a0a97aa00f260d3aa3debf350f8ed1723fed3b1292f5cf9c3d0c2183"
+      },
+      "A3_s1216/s750": {
+        "alpha": 0.0,
+        "weights_750_sha256": "23a1dfc319cd5155637986f16c8bc08260e76d7e9281b4c6f59fef6d1d2fa582",
+        "weights_1000_sha256": "1d070fe02dda864b5c40149960f8d98323f11d9ee5e4b10ae249f3b3de2ab714",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1216/s750/step_00001000",
+        "export_weights_sha256": "23a1dfc319cd5155637986f16c8bc08260e76d7e9281b4c6f59fef6d1d2fa582"
+      },
+      "A3_s1216/a025": {
+        "alpha": 0.25,
+        "weights_750_sha256": "23a1dfc319cd5155637986f16c8bc08260e76d7e9281b4c6f59fef6d1d2fa582",
+        "weights_1000_sha256": "1d070fe02dda864b5c40149960f8d98323f11d9ee5e4b10ae249f3b3de2ab714",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1216/a025/step_00001000",
+        "export_weights_sha256": "0ea5bd747951a04d88d80c4015c969a9920960a0cedc7ccb4c7f3bd208d6c38f"
+      },
+      "A3_s1216/a050": {
+        "alpha": 0.5,
+        "weights_750_sha256": "23a1dfc319cd5155637986f16c8bc08260e76d7e9281b4c6f59fef6d1d2fa582",
+        "weights_1000_sha256": "1d070fe02dda864b5c40149960f8d98323f11d9ee5e4b10ae249f3b3de2ab714",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1216/a050/step_00001000",
+        "export_weights_sha256": "ce8ac30c0b543e50f2dd48f06260ea4f231ea5d29bb8bcfb45dc528315b85a5a"
+      },
+      "A3_s1216/a075": {
+        "alpha": 0.75,
+        "weights_750_sha256": "23a1dfc319cd5155637986f16c8bc08260e76d7e9281b4c6f59fef6d1d2fa582",
+        "weights_1000_sha256": "1d070fe02dda864b5c40149960f8d98323f11d9ee5e4b10ae249f3b3de2ab714",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1216/a075/step_00001000",
+        "export_weights_sha256": "fb53c21c61dcf53432de94ebc6795958aa88699f54959cb2833b1fbe6c478210"
+      },
+      "A3_s1216/s1000": {
+        "alpha": 1.0,
+        "weights_750_sha256": "23a1dfc319cd5155637986f16c8bc08260e76d7e9281b4c6f59fef6d1d2fa582",
+        "weights_1000_sha256": "1d070fe02dda864b5c40149960f8d98323f11d9ee5e4b10ae249f3b3de2ab714",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1216/s1000/step_00001000",
+        "export_weights_sha256": "1d070fe02dda864b5c40149960f8d98323f11d9ee5e4b10ae249f3b3de2ab714"
+      },
+      "A3_s1217/s750": {
+        "alpha": 0.0,
+        "weights_750_sha256": "c50b2d13ea610a674be549fb85bdba02ae7d3abad8dca94a32206f11024ac83a",
+        "weights_1000_sha256": "e2f7c20c54162a2be90b958b2aba1d7e87f039406f0c66df50f8910fdf421885",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1217/s750/step_00001000",
+        "export_weights_sha256": "c50b2d13ea610a674be549fb85bdba02ae7d3abad8dca94a32206f11024ac83a"
+      },
+      "A3_s1217/a025": {
+        "alpha": 0.25,
+        "weights_750_sha256": "c50b2d13ea610a674be549fb85bdba02ae7d3abad8dca94a32206f11024ac83a",
+        "weights_1000_sha256": "e2f7c20c54162a2be90b958b2aba1d7e87f039406f0c66df50f8910fdf421885",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1217/a025/step_00001000",
+        "export_weights_sha256": "5c21aed48a7a98712f880bb907845622ece7c6f814f964c6a6ec313870348562"
+      },
+      "A3_s1217/a050": {
+        "alpha": 0.5,
+        "weights_750_sha256": "c50b2d13ea610a674be549fb85bdba02ae7d3abad8dca94a32206f11024ac83a",
+        "weights_1000_sha256": "e2f7c20c54162a2be90b958b2aba1d7e87f039406f0c66df50f8910fdf421885",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1217/a050/step_00001000",
+        "export_weights_sha256": "1fa83cfbb07df3c21b3c1dca74ed1cd7a04f562e6daf0cc0bffac112ff526822"
+      },
+      "A3_s1217/a075": {
+        "alpha": 0.75,
+        "weights_750_sha256": "c50b2d13ea610a674be549fb85bdba02ae7d3abad8dca94a32206f11024ac83a",
+        "weights_1000_sha256": "e2f7c20c54162a2be90b958b2aba1d7e87f039406f0c66df50f8910fdf421885",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1217/a075/step_00001000",
+        "export_weights_sha256": "657594669bbe00b36d365d2eda6b70e3ca833dd15f08337f936200cb9b6bba6e"
+      },
+      "A3_s1217/s1000": {
+        "alpha": 1.0,
+        "weights_750_sha256": "c50b2d13ea610a674be549fb85bdba02ae7d3abad8dca94a32206f11024ac83a",
+        "weights_1000_sha256": "e2f7c20c54162a2be90b958b2aba1d7e87f039406f0c66df50f8910fdf421885",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1217/s1000/step_00001000",
+        "export_weights_sha256": "e2f7c20c54162a2be90b958b2aba1d7e87f039406f0c66df50f8910fdf421885"
+      },
+      "A3_s1218/s750": {
+        "alpha": 0.0,
+        "weights_750_sha256": "3cdc3c076dc46f8be148b7eae31ffce69839422fad6447961ce7be32d02dc3c1",
+        "weights_1000_sha256": "051ef3e1a8fb230afe1b10b1d72f0582c06eee39bbead4b75b00af725aae263e",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1218/s750/step_00001000",
+        "export_weights_sha256": "3cdc3c076dc46f8be148b7eae31ffce69839422fad6447961ce7be32d02dc3c1"
+      },
+      "A3_s1218/a025": {
+        "alpha": 0.25,
+        "weights_750_sha256": "3cdc3c076dc46f8be148b7eae31ffce69839422fad6447961ce7be32d02dc3c1",
+        "weights_1000_sha256": "051ef3e1a8fb230afe1b10b1d72f0582c06eee39bbead4b75b00af725aae263e",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1218/a025/step_00001000",
+        "export_weights_sha256": "7905593ecd43a5d7757a24c16173e93a50c078de8f5d856e6d73078729638142"
+      },
+      "A3_s1218/a050": {
+        "alpha": 0.5,
+        "weights_750_sha256": "3cdc3c076dc46f8be148b7eae31ffce69839422fad6447961ce7be32d02dc3c1",
+        "weights_1000_sha256": "051ef3e1a8fb230afe1b10b1d72f0582c06eee39bbead4b75b00af725aae263e",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1218/a050/step_00001000",
+        "export_weights_sha256": "d8506b1d608815202e1289008cabdb9ac19238d95f1dbbb233e32d0785671041"
+      },
+      "A3_s1218/a075": {
+        "alpha": 0.75,
+        "weights_750_sha256": "3cdc3c076dc46f8be148b7eae31ffce69839422fad6447961ce7be32d02dc3c1",
+        "weights_1000_sha256": "051ef3e1a8fb230afe1b10b1d72f0582c06eee39bbead4b75b00af725aae263e",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1218/a075/step_00001000",
+        "export_weights_sha256": "c627b6f4c898b7b8ffba0b9c6566686d49d825fd11d6a538aa7a5e9e12026892"
+      },
+      "A3_s1218/s1000": {
+        "alpha": 1.0,
+        "weights_750_sha256": "3cdc3c076dc46f8be148b7eae31ffce69839422fad6447961ce7be32d02dc3c1",
+        "weights_1000_sha256": "051ef3e1a8fb230afe1b10b1d72f0582c06eee39bbead4b75b00af725aae263e",
+        "export": "work/evidence/p005_u3_closed_loop_selection/candidates/A3_s1218/s1000/step_00001000",
+        "export_weights_sha256": "051ef3e1a8fb230afe1b10b1d72f0582c06eee39bbead4b75b00af725aae263e"
+      }
+    },
+    "note": "local CPU only (25 closed-loop evaluations, about 1 h 45 min); no compute units; P005 spend unchanged at about 43 of 200"
+  },
+  "reading_of_record": "K1 unchanged (half-B required-target-1 conflict route completion sd 0.2351 under closed-loop selection against 0.3057 under dev-loss selection; per seed 0.7083 / 0.9583 / 0.2917 / 0.8333 / 0.875 against 0.25 / 0.9583 / 0.2917 / 0.8333 / 0.875). K2 within (closed-loop minus dev-loss on half B, mean 0.0917, signs +1 / -0). Candidacy fails (half-B means 0.7333 against 0.6417; floor holds). Selected candidates a050 / s1000 / s1000 / s1000 / s1000; selection gaps (half A minus half B) -0.0416 / -0.0833 / -0.0417 / 0.0417 / -0.0417. Whole split: closed-loop 0.6875 / 0.9167 / 0.2708 / 0.8542 / 0.8542 against dev-loss 0.1667 / 0.9167 / 0.2708 / 0.8542 / 0.8542. R1 cross-host evaluator determinism unequal on 1214. not a candidate: the selector cannot exploit the sensitivity at this candidate density; the next single change is a robustness form of training or P005 closes to a second task structure (a separate decision); R1 unequal on some seeds: recorded as an evaluator-determinism finding (keys read on local reports only). In substance: (1) The selector does what it can and no harm: on seed 1214 it picks the midpoint (half B 0.71 against the dev-loss selection's 0.25; whole split 0.69 against 0.17) and on the other four seeds it picks the dev-loss selection itself, which was the best candidate there; the selection gaps (half A minus half B) are -0.08 to +0.04, so selecting on 24 episodes did not overfit. The half-B mean rises from 0.64 to 0.73 (whole split 0.61 to 0.72) and the floor holds. (2) It is not a candidate by the letter because the spread does not halve (sd 0.235 against 0.306): the floor of the five seeds stays at seed 1216 (0.29), where every other candidate on the 750 -> 1,000 path reads 0.0 required-target-1 routes (s750 0.02, the three path points 0.0) while the endpoint reads 0.27. Seed 1217 is the same shape (all path points 0.0, the endpoint 0.85). On those seeds the competent weights form a small region around the final snapshot that one line of five points does not sample; on 1214 and 1218 the whole segment is competent (0.4 to 0.8) and the selector can choose. (3) Reading: closed-loop selection is a free improvement of the recipe (no training cost; it recovers the run whose dev-loss selection was worst) but it does not remove the run-level variance, which on the weak seeds is the smallness of the competent region rather than a mis-selection along the path. The sensitivity found in U2 is confirmed from the other side: 1216 and 1217 lose all routes within a quarter of the segment from the end, 1214 keeps them across the segment. (4) Cross-host evaluator determinism: the same midpoint weights read identically on the runtime and locally on four seeds and differ by one conflict episode on seed 1214 (0.7083 / 0.8438 on the runtime against 0.6875 / 0.8333 locally): the closed-loop evaluator is reproducible to one episode in 48 across hosts, the same caveat as the training drift in U2. (5) Next by the rule: not a candidate -> a robustness form of training or closure. In substance the robustness lever should target the closed-loop sensitivity itself (compounding error under small policy perturbations), i.e. the data side: a noise-injected teacher corpus in the DART form (the teacher executes perturbed commands while the clean command is the label), read with the closed-loop selection kept; a denser candidate set (checkpoints every 50 updates, more segments) would only tell whether the weak seeds have any competent neighbour and is second; model capacity has no mechanism behind it here.",
+  "reference_results": [
+    "p005_u2_mode_connectivity_20261022.json",
+    "p005_u1_run_variance_20261022.json"
+  ]
+}
