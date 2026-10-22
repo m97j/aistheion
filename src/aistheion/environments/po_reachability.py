@@ -70,12 +70,18 @@ ENVELOPES = {
 }
 
 
-def candidate_recipe(*, block_x=256., block_y=200., ticks_per_waypoint=24, envelope="inspected", advance_tolerance=None):
+def candidate_recipe(*, block_x=256., block_y=200., ticks_per_waypoint=24, envelope="inspected", advance_tolerance=None,
+                     execution_noise=None):
     """A small translated upright-T family, explicitly not final task coverage.
 
     ``advance_tolerance`` (native units) makes the route advance to its next waypoint as soon as the agent is within
     that distance of the current one (the dwell of ``ticks_per_waypoint`` becomes a cap): a dense route without the
     idle tail that the fixed dwell leaves at every waypoint (task amendment A4). None keeps the fixed-dwell routes.
+
+    ``execution_noise`` (a standard deviation in command units) makes the teacher execute its waypoint command plus
+    Gaussian noise per tick (clipped to the action limit) while the clean waypoint command stays the recorded label
+    (task amendment A5, the DART form): the corpus then covers the states a slightly-off policy reaches, with the
+    teacher's correction from each of them. None keeps the exact execution.
 
     ``envelope`` names the registered candidate box; the inspected box keeps the
     original recipe identity, the extended box adds its name to the recipe so that
@@ -90,6 +96,8 @@ def candidate_recipe(*, block_x=256., block_y=200., ticks_per_waypoint=24, envel
         raise ValueError("waypoint duration must be an integer in 16..40")
     if advance_tolerance is not None and (type(advance_tolerance) is not float or not 0 < advance_tolerance <= 50):
         raise ValueError("advance tolerance must be a float in (0, 50] native units")
+    if execution_noise is not None and (type(execution_noise) is not float or not 0 < execution_noise <= .5):
+        raise ValueError("execution noise must be a float standard deviation in (0, 0.5] command units")
     x, y = float(block_x), float(block_y)
     initial = np.array([x, y + 170, x, y, 0., 0., 0.])
     park = [x - 140, y + 170]
@@ -107,6 +115,9 @@ def candidate_recipe(*, block_x=256., block_y=200., ticks_per_waypoint=24, envel
     if advance_tolerance is not None:
         recipe["advance_tolerance"] = float(advance_tolerance)
         recipe["waypoint_advance"] = "on_arrival_within_tolerance_with_the_block_at_rest_or_at_the_dwell_cap; the last waypoint keeps the full dwell"
+    if execution_noise is not None:
+        recipe["execution_noise"] = float(execution_noise)
+        recipe["execution_noise_form"] = "gaussian_per_tick_added_to_the_executed_command_then_clipped_to_the_action_limit; the clean waypoint command is the recorded label"
     return recipe
 
 
@@ -134,6 +145,9 @@ def discover_targets(adapter, recipe, *, seed, identity_prefix, progress=None):
     targets, routes, records = [], [], []
     result = {"recipe": recipe, "seed": seed, "targets": targets, "commands": routes,
               "discovery": records, "construction_only": True, "trained_policy": False}
+    noise = recipe.get("execution_noise")
+    if noise is not None:
+        result["labels"] = []
     if progress is not None:
         progress.update(result)
     for route_index, waypoints in enumerate(recipe["routes"]):
@@ -143,6 +157,12 @@ def discover_targets(adapter, recipe, *, seed, identity_prefix, progress=None):
             raise ValueError("candidate initial state changed during native reset")
         commands, route_records = [], []
         routes.append(commands)
+        labels = None
+        if noise is not None:
+            # One registered stream per family seed and route: the executed command and its clean label are both recorded.
+            labels = []
+            result["labels"].append(labels)
+            stream = np.random.default_rng([int(seed), route_index, 0xA5])
         route_record = {"route_index": route_index, "records": route_records, "status": "running"}
         records.append(route_record)
         tolerance = recipe.get("advance_tolerance")
@@ -154,6 +174,9 @@ def discover_targets(adapter, recipe, *, seed, identity_prefix, progress=None):
             spent = 0
             for _ in range(recipe["ticks_per_waypoint"]):
                 command = waypoint_command(actor.proprio, waypoint, action_limit=recipe["action_limit"])
+                if labels is not None:
+                    labels.append(command.tolist())
+                    command = np.clip(command + stream.normal(0., noise, size=2), -recipe["action_limit"], recipe["action_limit"]).astype(np.float32)
                 output = adapter.step(command)
                 commands.append(command.tolist())
                 route_records.append(_source_transition(output, adapter))
@@ -178,6 +201,8 @@ def discover_targets(adapter, recipe, *, seed, identity_prefix, progress=None):
                              "registered_target": target.tolist(),
                              "target_transformation": "agent_velocity_set_to_zero; position_and_angle_unchanged",
                              "commands_sha256": canonical_hash(commands)})
+        if labels is not None:
+            route_record["labels_sha256"] = canonical_hash(labels)
     result["target_sha256"] = canonical_hash(targets)
     if progress is not None:
         progress.update(result)
@@ -220,6 +245,12 @@ def validate_constructed_family(family, *, expected_recipe, expected_seed):
     routes, discoveries = family.get("commands", []), family.get("discovery", [])
     if len(routes) != 2 or len(discoveries) != 2:
         raise ValueError("exactly two complete physical routes are required")
+    noisy = expected_recipe.get("execution_noise") is not None
+    label_routes = family.get("labels")
+    if noisy and (not isinstance(label_routes, list) or len(label_routes) != 2):
+        raise ValueError("execution-noise construction requires one clean label route per physical route")
+    if not noisy and label_routes is not None:
+        raise ValueError("labels are only recorded under an execution-noise recipe")
     for index, (commands, discovery) in enumerate(zip(routes, discoveries)):
         waypoints = len(expected_recipe["routes"][index])
         if expected_recipe.get("advance_tolerance") is None:
@@ -238,6 +269,12 @@ def validate_constructed_family(family, *, expected_recipe, expected_seed):
             raise ValueError("construction route is incomplete")
         if discovery.get("commands_sha256") != canonical_hash(commands):
             raise ValueError("constructed command hash changed")
+        if noisy:
+            label_array = np.asarray(label_routes[index])
+            if label_array.shape != array.shape or not np.isfinite(label_array).all() or np.any(abs(label_array) > expected_recipe["action_limit"]):
+                raise ValueError("clean labels must match the executed route in length and respect the action limit")
+            if discovery.get("labels_sha256") != canonical_hash(label_routes[index]):
+                raise ValueError("constructed label hash changed")
         rows = discovery.get("records", [])
         if len(rows) != expected_length:
             raise ValueError("construction transition record is incomplete")

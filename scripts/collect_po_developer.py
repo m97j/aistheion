@@ -227,14 +227,18 @@ def collect_episode(adapter, family, descriptor, *, contract, plan, cues, witnes
     commands = [record["applied_command"] for record in prefix_records]
     endings = [{"terminated": False, "truncated": False} for _ in commands]
     route = witness["commands"][descriptor["required_target"]]
+    # Task amendment A5: the executed route carries the teacher's noise; the clean command is the recorded label.
+    labels = witness["labels"][descriptor["required_target"]] if witness.get("labels") is not None else None
+    if labels is not None and len(labels) != len(route):
+        raise ValueError("clean labels must align with the executed route")
     scorer = FirstChoiceEvaluator(family["targets"], required_target=descriptor["required_target"],
                                   decision_tick=contract.decision_tick, free_horizon=len(route))
     free_records = []
-    for command in route:
+    for tick, command in enumerate(route):
         output = adapter.step(command)
         scored = scorer.score(output.evaluator["state"], control_tick=output.actor.step_id)
         reconcile_first_choice_ending(output, scored)
-        commands.append(output.trace["applied_command"])
+        commands.append(output.trace["applied_command"] if labels is None else labels[tick])
         endings.append(scored)
         packets.append(model_packet(output.actor, rendered_rgb=compose_cue_panel(output.actor.rgb, None,
             panel_height=64), previous_action=np.asarray(output.trace["applied_command"], dtype=np.float32)))
@@ -247,7 +251,7 @@ def collect_episode(adapter, family, descriptor, *, contract, plan, cues, witnes
         raise ValueError("registered scripted teacher failed its required first-choice target")
     audit = {"descriptor": descriptor, "explicit_plan": asdict(plan), "reset_evidence": reset,
              "prefix_transitions": prefix_records, "free_records": free_records,
-             "teacher": "evaluator_selected_recorded_correct_route", "trained_policy": False,
+             "teacher": "evaluator_selected_recorded_correct_route" if labels is None else "evaluator_selected_recorded_correct_route_noisy_execution_clean_labels", "trained_policy": False,
              "memory_requirement_validated": False}
     return episode_arrays(packets, commands, endings), frames, audit
 
