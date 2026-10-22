@@ -645,7 +645,7 @@ def policy_loss(model, out, batch, mask, decision_tick_weight=1.0):
             raise ValueError("policy logits, actions and loss mask shapes disagree")
         bins_targets = model.policy.targets(actions)
         terms, chunk_weights = [], []
-        for offset in range(chunk):
+        for offset in range(min(chunk, mask.shape[1])):  # offsets beyond the window have no target
             valid = torch.zeros_like(mask)
             valid[:, :mask.shape[1] - offset] = mask[:, offset:]
             if not valid.any():

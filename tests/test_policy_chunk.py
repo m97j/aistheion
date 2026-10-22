@@ -74,6 +74,11 @@ def test_chunked_interfaces_and_objective():
                     ce = torch.nn.functional.cross_entropy(logits[b, t, j].float(), targets[b, t + j], reduction="none").mean()
                     rows.append(ce)
     torch.testing.assert_close(term, torch.stack(rows).mean())
+    # A chunk longer than the window only uses the offsets that have a target.
+    long = AistheionModel(ModelConfig(**BASE, policy_head="discretized", policy_bins=11, policy_chunk=9))
+    total_long, metrics_long = loss_terms(long, data, prediction_weight=0., policy_weight=1.)
+    assert float(metrics_long["bc"]) > 0
+    total_long.backward()
 
 
 def _normalization():
