@@ -44,4 +44,4 @@ Every run is logged; every protocol gets a protocol document and a closure recor
 
 - `P001` (protocol v1) is closed with [its closure record](v1/CLOSURE.md); its protocol-level report of record is [sensorimotor_v1_main_stage_report.md](../results/sensorimotor_v1_main_stage_report.md).
 - No release has been cut. The repository, its records and the private store are the protocol archive; `Aistheion v1` will be the first milestone release, cut when the criteria above are met.
-- `P002` ([closure](v2/CLOSURE.md)), `P003` ([closure](v3/CLOSURE.md)) and `P004` ([closure](v4/CLOSURE.md), no claim) are closed; `P005` is the open protocol ([P005 scope](v5/README.md)).
+- `P002` ([closure](v2/CLOSURE.md)), `P003` ([closure](v3/CLOSURE.md)) `P004` ([closure](v4/CLOSURE.md), no claim) and `P005` ([closure](v5/CLOSURE.md), no claim) are closed; no protocol is open (the P005 closure lists the candidates for `P006`).

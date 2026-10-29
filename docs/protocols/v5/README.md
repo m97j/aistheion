@@ -1,6 +1,6 @@
-# Protocol P005 (`aistheion-p005`, opened 2026-10-21)
+# Protocol P005 (`aistheion-p005`, opened 2026-10-21, closed 2026-10-29)
 
-Living protocol: [experimental_protocol.md](experimental_protocol.md). Executed units: [P005 units](../../training/p005_units.md). Protocol numbers are independent of release numbers ([lifecycle](../LIFECYCLE.md)); P005 does not imply a release.
+Closure record: [CLOSURE.md](CLOSURE.md) (no claim; the recipe of record and the ensemble mechanism recorded). Protocol: [experimental_protocol.md](experimental_protocol.md). Executed units: [P005 units](../../training/p005_units.md). Protocol numbers are independent of release numbers ([lifecycle](../LIFECYCLE.md)); P005 does not imply a release.
 
 P005 is the fifth research cycle, after P001 ([closure](../v1/CLOSURE.md)), P002 ([closure](../v2/CLOSURE.md)), P003 ([closure](../v3/CLOSURE.md)) and P004 ([closure](../v4/CLOSURE.md)). Nothing is frozen at the opening; a freeze precedes only a confirmatory stage, if the exploratory units put a claim on the table.
 

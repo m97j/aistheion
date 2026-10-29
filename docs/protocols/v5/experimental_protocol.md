@@ -1,6 +1,6 @@
 # Protocol P005: the run-level variance of scratch behavior cloning
 
-Identifier `aistheion-p005`. Revision draft-2026-10-21.1. Status: **open, exploratory** (nothing frozen). Scope page: [README](README.md). Executed units and outcomes: [P005 units](../../training/p005_units.md).
+Identifier `aistheion-p005`. Revision draft-2026-10-21.1. Status: **closed 2026-10-29, no claim** ([closure](CLOSURE.md)); exploratory throughout, nothing frozen. Scope page: [README](README.md). Executed units and outcomes: [P005 units](../../training/p005_units.md).
 
 ## 1. Question
 
