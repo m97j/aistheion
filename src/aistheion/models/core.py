@@ -166,6 +166,12 @@ class AistheionModel(nn.Module):
                                         nn.SiLU(), nn.Linear(c.width * 2, c.width))
         if c.pixel_head == "conv":
             self.pixel_head = ConvPixelDecoder(c.width, c.image_shape)
+        elif c.pixel_head == "none":
+            # P006: no pixel head is kept (behavior cloning never executes it; at width 512 the linear head alone would
+            # hold 99 M parameters). The linear head is drawn and discarded so that every module built after it keeps
+            # the seeded initialization of the linear-head model.
+            nn.Linear(c.width, 3 * c.image_shape[1] * c.image_shape[2])
+            self.pixel_head = None
         else:
             self.pixel_head = nn.Linear(c.width, 3 * c.image_shape[1] * c.image_shape[2])
         self.proprio_head = nn.Linear(c.width, c.proprio_dim)
@@ -533,6 +539,8 @@ class AistheionModel(nn.Module):
             states.append(h)
         states = torch.stack(states, 1)
         c = self.config
+        if self.pixel_head is None:
+            raise ValueError("this model keeps no pixel head (model.pixel_head='none'); imagined frames are unavailable")
         pixels = self.pixel_head(states).sigmoid().reshape(*states.shape[:2], *c.image_shape)
         return {"belief": states, "rgb": pixels, "proprio": self.proprio_head(states)}
 

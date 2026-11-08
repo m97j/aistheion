@@ -705,6 +705,8 @@ def latent_loss_terms(model, batch, prediction_weight, policy_weight, objective,
         # model's pixel head: an external visual target that contains every object,
         # not only the quantity the proprioception target names.
         rolled = out["rolled"]
+        if model.pixel_head is None:
+            raise ValueError("objective.pixel_weight needs a pixel head (model.pixel_head is 'none')")
         pixels = model.pixel_head(rolled).sigmoid().reshape(*rolled.shape[:2], *model.config.image_shape)
         if objective.pixel_weighting == "cue_region":
             # The cue panel's pixels carry a registered share of the next-frame error (P002 U2).
@@ -718,6 +720,8 @@ def latent_loss_terms(model, batch, prediction_weight, policy_weight, objective,
         # through the pixel head: a visual target that reaches the encoder without
         # passing through the belief path, which can learn to ignore what it lacks.
         pooled = out["pooled"]
+        if model.pixel_head is None:
+            raise ValueError("objective.reconstruction_weight needs a pixel head (model.pixel_head is 'none')")
         rendered = model.pixel_head(pooled).sigmoid().reshape(*pooled.shape[:2], *model.config.image_shape)
         if objective.reconstruction_weighting == "foreground":
             # Objects, not the background or its static texture, carry the loss.

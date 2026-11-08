@@ -4,7 +4,7 @@ Exact resume is scoped to this eager, single-worker execution path and identical
 software/device. DDP/FSDP, compiled and paid GPU runs require separate evidence.
 """
 from contextlib import nullcontext
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import hashlib
 import json
 import math
@@ -161,13 +161,67 @@ def restore_rng(state):
         torch.cuda.set_rng_state_all(state["cuda"])
 
 
+def width_lr_multipliers(model, base_width):
+    """Per-parameter Adam learning-rate multipliers of the width-transfer rule (P006).
+
+    The rule is the Adam learning-rate part of the maximal-update parametrization (Yang et al., Tensor Programs V, 2022)
+    applied to the weight matrices only: every ``nn.Linear`` weight whose fan-in differs from the fan-in of the same
+    weight in the model built at ``base_width`` (all other configuration fields equal) gets ``base_fan_in / fan_in``;
+    every other parameter (patch projection, fixed-fan-in input maps, biases, norms, positional embeddings and queries)
+    keeps 1. Initialization and attention scaling stay standard. At ``model.config.width == base_width`` the rule is the
+    identity. The base model is built on the meta device with the random state restored, so no random number is consumed.
+    """
+    if type(base_width) is not int or base_width <= 0:
+        raise ValueError("base_width must be a positive integer")
+    config = model.config
+    if config.width == base_width:
+        return {}
+    state = torch.random.get_rng_state()
+    try:
+        with torch.device("meta"):
+            base = type(model)(replace(config, width=base_width))
+    finally:
+        torch.random.set_rng_state(state)
+    base_linear = {name: module for name, module in base.named_modules() if isinstance(module, torch.nn.Linear)}
+    multipliers = {}
+    for name, module in model.named_modules():
+        if not isinstance(module, torch.nn.Linear):
+            continue
+        if name not in base_linear:
+            raise ValueError(f"the base-width model has no module {name!r}")
+        if base_linear[name].in_features != module.in_features:
+            multipliers[name + ".weight"] = base_linear[name].in_features / module.in_features
+    return multipliers
+
+
+def width_scaled_groups(model, groups, lr, base_width):
+    """Split optimizer parameter groups by the width-transfer multipliers; the unscaled groups come first, so that the
+    first group (whose rate the step metrics log) keeps the base schedule. Returns (groups, summary)."""
+    multipliers = width_lr_multipliers(model, base_width)
+    names = {id(p): n for n, p in model.named_parameters()}
+    groups = [dict(g, params=list(g["params"])) for g in groups]
+    base, scaled = [], []
+    for group in groups:
+        base.append({**group, "params": [p for p in group["params"] if names[id(p)] not in multipliers]})
+        by_factor = {}
+        for p in group["params"]:
+            if names[id(p)] in multipliers:
+                by_factor.setdefault(multipliers[names[id(p)]], []).append(p)
+        for factor in sorted(by_factor):
+            scaled.append({**group, "params": by_factor[factor], "lr": lr * factor})
+    summary = {"base_width": base_width, "width": model.config.width,
+               "scaled_tensors": len(multipliers), "scaled_parameters": sum(p.numel() for n, p in model.named_parameters() if n in multipliers),
+               "factors": sorted({round(f, 6) for f in multipliers.values()})}
+    return [g for i, g in enumerate(base) if i == 0 or g["params"]] + scaled, summary
+
+
 class Trainer:
     def __init__(self, model, dataset, *, seed=0, batch_size=4, lr=3e-4,
                  weight_decay=.01, device="cpu", precision="fp32",
                  prediction_weight=1.0, policy_weight=1.0, clip_norm=1.0,
                  accumulation_steps=1, scheduler="constant", warmup_steps=0,
                  total_steps=None, min_lr_ratio=.1, grouped_weight_decay=False, objective=None,
-                 amp_init_scale=65536., amp_max_retries=16, paired=False):
+                 amp_init_scale=65536., amp_max_retries=16, paired=False, width_lr_base=None):
         if type(clip_norm) not in (int,float) or not math.isfinite(clip_norm) or clip_norm<=0:
             raise ValueError("clip_norm must be finite and positive")
         if type(accumulation_steps) is not int or accumulation_steps < 1:
@@ -204,6 +258,10 @@ class Trainer:
             for name, p in model.named_parameters():
                 (no_decay if p.ndim < 2 or any(w in name for w in ("position", "query", "queries")) else decay).append(p)
             params = [{"params":decay,"weight_decay":weight_decay}, {"params":no_decay,"weight_decay":0.}]
+        width_rule = None
+        if width_lr_base is not None:
+            # P006 width-transfer rule: the hidden and output weight matrices take lr * base_fan_in / fan_in.
+            params, width_rule = width_scaled_groups(model, params if isinstance(params, list) else [{"params": list(params)}], lr, width_lr_base)
         self.optimizer = torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay)
         def lr_factor(step):
             if scheduler == "constant": return 1.
@@ -235,6 +293,9 @@ class Trainer:
         if hasattr(dataset, "cache_stats"):
             self.contract["loader_cache_max_bytes"] = dataset.cache_stats["max_bytes"]
         self.contract["paired_batches"] = paired
+        if width_rule is not None:
+            # Recorded only when set, so that earlier contracts (and their exact resume) are unchanged.
+            self.contract["width_lr_rule"] = width_rule
         if hasattr(dataset, "rgb_transport"):
             # Transport only: the model's inputs are identical under either transport.
             self.contract["loader_rgb_transport"] = dataset.rgb_transport

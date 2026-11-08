@@ -37,6 +37,9 @@ class ModelConfig:
     vision_standardization_momentum: float = 0.1
     fusion_normalization: str = "none"
     prediction_horizon: int = 1
+    # "linear" / "conv": the next-frame pixel head. "none" (P006): no pixel head is kept; the linear head's
+    # initialization draws are still consumed, so every module built after it keeps its seeded initialization and a
+    # model that never reads the head (behavior cloning) is the linear-head model without that module.
     pixel_head: str = "linear"
     embedding_proprio_head: bool = False
     block_head: bool = False
@@ -127,8 +130,8 @@ class ModelConfig:
             raise ValueError("fusion_normalization must be none/rms")
         if type(self.prediction_horizon) is not int or self.prediction_horizon < 1:
             raise ValueError("prediction_horizon must be a positive integer")
-        if self.pixel_head not in {"linear", "conv"}:
-            raise ValueError("pixel_head must be linear/conv")
+        if self.pixel_head not in {"linear", "conv", "none"}:
+            raise ValueError("pixel_head must be linear/conv/none")
         if self.pixel_head == "conv" and (self.image_shape[1] % 16 or self.image_shape[2] % 16):
             raise ValueError("the convolutional pixel head needs image sides divisible by 16")
         if type(self.latent_dim) is not int or self.latent_dim < 0:

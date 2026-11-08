@@ -81,6 +81,12 @@ def validate_config(cfg):
         raise ValueError("debug stages require pixel objective; choose an explicit latent stage")
     if objective.name == "latent_sigreg" and weights[0] > 0 and cfg["train"]["batch_size"] < 2:
         raise ValueError("latent_sigreg requires microbatch >= 2")
+    if cfg["model"].get("pixel_head") == "none" and ((weights[0] > 0 and objective.name == "pixel")
+                                                     or objective.pixel_weight or objective.reconstruction_weight):
+        raise ValueError("model.pixel_head='none' keeps no pixel head: pixel prediction and reconstruction terms need one")
+    width_lr_base = cfg["optimizer"].get("width_lr_base")
+    if width_lr_base is not None and (type(width_lr_base) is not int or width_lr_base <= 0):
+        raise ValueError("optimizer.width_lr_base must be null or a positive integer (the base width of the learning-rate rule)")
     for name in ("steps","batch_size","accumulation_steps","eval_every","checkpoint_every","eval_batches"):
         if type(cfg["train"][name]) is not int or cfg["train"][name]<=0:
             raise ValueError(f"train.{name} must be a positive integer")
@@ -112,7 +118,8 @@ def developer_metrics_of_snapshot(cfg, snapshot):
        warmup_steps=cfg["scheduler"]["warmup_steps"],total_steps=cfg["train"]["steps"],
        min_lr_ratio=cfg["scheduler"]["min_lr_ratio"],device=cfg["device"],precision=cfg["precision"],
        prediction_weight=cfg["stage"]["prediction_weight"],policy_weight=cfg["stage"]["policy_weight"],
-       objective=cfg.get("objective"), paired=bool(cfg["train"].get("paired_batches", False)))
+       objective=cfg.get("objective"), paired=bool(cfg["train"].get("paired_batches", False)),
+       width_lr_base=cfg["optimizer"].get("width_lr_base"))
     load_weights(snapshot,trainer.model)
     metrics=evaluate_developer(trainer,dev,max_batches=cfg["train"]["eval_batches"],batch_size=cfg["train"]["batch_size"])
     return {**metrics,"recomputed_from_snapshot":str(snapshot),"eval_batches":cfg["train"]["eval_batches"],"batch_size":cfg["train"]["batch_size"]}
@@ -191,7 +198,7 @@ def run_experiment(cfg, output_dir=None):
        min_lr_ratio=cfg["scheduler"]["min_lr_ratio"],device=cfg["device"],precision=cfg["precision"],
        prediction_weight=cfg["stage"]["prediction_weight"],policy_weight=cfg["stage"]["policy_weight"],
        objective=cfg.get("objective"), paired=bool(cfg["train"].get("paired_batches", False)), amp_init_scale=cfg.get("amp", {}).get("init_scale", 65536.),
-       amp_max_retries=cfg.get("amp", {}).get("max_retries", 16))
+       amp_max_retries=cfg.get("amp", {}).get("max_retries", 16), width_lr_base=cfg["optimizer"].get("width_lr_base"))
     trainer.contract["stage"]=cfg["stage"]["name"]
     trainer.contract["selection"]={"split":"dev","dataset_hash":dev.manifest_hash,
        "window_index_hash":digest_json([(r["episode_id"],s) for r,s in dev.windows]),
