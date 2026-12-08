@@ -53,3 +53,5 @@ The exploratory cap of P005 is 200 compute units (authorized 2026-10-21): U1 abo
 ## 6. Publication intent
 
 A recipe whose seeds agree, with the measurement rules above, is the methodological result P002 to P004 lacked; the Q3 reading on it is the scientific one. Developer readings only until a freeze.
+
+Correction (2026-12-05): the wording above (left as written) calls the P005 U6 ensemble effect (+0.43) an effect on identical weights. +0.43 is the mean half-B difference between the candidates each execution selected for itself on half A (the two executions selected different candidates on three of five seeds); on identical weights the effect is +0.20 at the fixed final snapshot (almost all from seed 1215) and +0.21 averaged over the 25 candidates. The P005 records are unchanged; the values are recomputed from the P005 U6 record in the P006 U3 record ([p006_u3_chunk_capacity_20261205.json](../../results/p006_u3_chunk_capacity_20261205.json)). The same sentence's half-B values are per-execution-selected: there the first action reads 0.17 on seed 1217 (its own candidate s750); on identical weights at s1000 it completes none on all five seeds.

@@ -1,0 +1,2029 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-12-05",
+  "protocol": "aistheion-p006",
+  "unit_label": "P006-U2-R6-convergence",
+  "scope": "local_cpu_convergence_readings_75_candidates_15_initializations_three_widths_developer_split_no_training_no_final_access",
+  "registration": {
+    "sha256": "333c5065d78a3a1016f3ad57cd763b1b3d905c6a15eecbbc0aa415993dd69ea6",
+    "registered_utc": "2026-12-04T12:50:59Z",
+    "declared_before_outcomes": true,
+    "before": "any U2 probe (the first probe completed at 2026-12-04T13:31:31Z)",
+    "parent": {
+      "unit": "P006-U2-capacity",
+      "registration_sha256": "70a75b570373f9a41c1ed0c4f27839a4214dc6a7a2236a6d81af19e4088483df",
+      "reading": "R6_convergence",
+      "registered_text": "secondary readings with the U1 instruments, frozen by U1 (R2 0.81, R3 1.0): (a) the training-induced alignment per width = the mean calibrated mutual-kNN alignment (belief) of the ten seed pairs of the closed-loop-selected candidates minus that of the ten pairs of the random-init references at the same width; the capacity reading is its change from width 64 to 256 to 512 (the Platonic Representation Hypothesis predicts an increase); (b) the same for the pooled feature; (c) the on-manifold commutation error per width: the cue swap at the decision slot, a ridge map fitted on half-A observational rows and read on half B, averaged over both directions and the ten seed pairs; (d) descriptive: the cue swap along the route and the cue removal (off-manifold); (e) the Anna Karenina statistic of U1 K1 within each width over its 25 candidates with the exact seed-level permutation; (f) the W64 x W512 pairs of selected candidates (descriptive)",
+      "prediction": "training-induced alignment rises with width (the capacity hypothesis of the Platonic Representation Hypothesis), read against the random-initialization alignment at the same width"
+    },
+    "instruments_frozen_by": {
+      "unit": "P006-U1-convergence-preread",
+      "registration_sha256": "7bc3d3e8ed7816ecd3782a359bfc6280424c22b2a441375672106290df925963"
+    },
+    "approval": "2026-12-04: R6 approved on the local CPU together with the download of the 30 stored snapshots; the registration fixes, before any probe, four settings left open at approval",
+    "settings_fixed_before_outcomes": {
+      "a_selected_weights_for_no_score_runs": "the recorded closed-loop selection is the value of record; for the four runs where no candidate scored (W256_s1222, W512_s1220, W512_s1221, W512_s1222; selection fell to proximity to s1000) the readings (a), (b), (c) and (f) are repeated with s750 and reported as a sensitivity reading",
+      "b_initializations": "the fifteen random-init references are regenerated as in U1 (the seed generator, then the model from the run's stored configuration); each is drawn twice in-process and must be bit-identical by state hash, else the run stops; initial weights were never stored, so this is the only binding",
+      "c_R6e_W256_W512": "reported as computed; where ten or more of the 25 candidates have zero competence (W512: 18) the record notes that the seed-level null takes few distinct values and barely discriminates",
+      "d_R6f_pairs": "all 25 W64 x W512 pairs of selected candidates, descriptive; the 5 same-seed pairs (shared batch order, a confound) and the 20 cross-seed pairs reported separately"
+    },
+    "notes_added_2026_12_05": {
+      "a": "s750 is the P005 U3 tie-break (proximity to the dev-loss selection, whose argmin is update 750 for all four runs); the U2 registration's letter breaks the tie by proximity to s1000, which stays the value of record",
+      "c": "see post_hoc.notes.e_caution and readings_note"
+    }
+  },
+  "question": "Q3 (secondary): does the training-induced representational alignment between independently trained runs grow with width (the capacity reading of the Platonic Representation Hypothesis), and do competent runs resemble each other more than failing ones within a width?",
+  "instruments": {
+    "sha256": "7bc3d3e8ed7816ecd3782a359bfc6280424c22b2a441375672106290df925963",
+    "probe": {
+      "episodes": "the 192 developer episodes (48 families x conflict / retained x two sides), ordered by family, pair, side",
+      "feed": "teacher-forced from the reset: recorded frames, train-moment normalized proprioception, previous actions shifted (zero at reset), evaluation mode, fp32, CPU",
+      "slots": [
+        2,
+        6,
+        12,
+        18,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64
+      ],
+      "slot_groups": {
+        "cue": [
+          2,
+          6
+        ],
+        "decision": [
+          18
+        ],
+        "route": [
+          24,
+          32,
+          40,
+          48,
+          56,
+          64
+        ]
+      },
+      "conditions": {
+        "obs": "the recorded episode",
+        "blank": "the cue panel (region [0, 64, 0, 64]) of every cue frame (half-open cue windows) replaced by the panel of a frame outside the cue windows",
+        "swap": "the cue panel of every cue frame replaced by the other side's panel at the same tick (up to the decision the input then equals the other side's recorded history; afterwards a counterfactual history)"
+      },
+      "representations": {
+        "belief": "primary (the policy state after the belief norm)",
+        "pooled": "secondary (the frame's pooled visual feature)"
+      },
+      "script": "scripts/extract_convergence_probe.py"
+    },
+    "k": 10,
+    "permutations": 200,
+    "alpha": 0.05,
+    "effect_floor": 0.01,
+    "halves": "families sorted, even positions = half A (as in U1)",
+    "maps": "ridge maps fitted on half-A observational rows over all slots; commutation errors read on half B"
+  },
+  "decision_rules": {
+    "a": "per width: mean calibrated mutual-kNN alignment (belief, recorded input) of the ten seed pairs of the selected candidates minus that of the ten random-init pairs; the capacity reading is the change from width 64 to 256 to 512 (the Platonic Representation Hypothesis predicts an increase); descriptive, no test registered",
+    "b": "the same for the pooled feature",
+    "c": "per width: the commutation error of the cue swap at the decision slot (18), both directions, mean over the ten seed pairs; readable pairs (both effects >= 0.01) counted; the random-init pairs' mean shown as context",
+    "d": "descriptive: commutation errors of the cue swap at the cue, along the route and decision+route, and of the cue removal (off-manifold) at the same groups",
+    "e": "per width over its 25 candidates: Spearman rho of the cross-seed calibrated alignment against the pair's minimum competence (required1, full developer split, first-action execution), exact seed-level permutation (120); supported if p <= 0.05 and rho > 0, contradicted if p <= 0.05 and rho < 0, otherwise not resolved",
+    "f": "descriptive: the 25 W64 x W512 pairs of selected candidates: calibrated alignment (belief, pooled) and the swap-at-decision commutation error"
+  },
+  "inputs": {
+    "snapshots": {
+      "runs": [
+        "W64_s1219",
+        "W64_s1220",
+        "W64_s1221",
+        "W64_s1222",
+        "W64_s1223",
+        "W256_s1219",
+        "W256_s1220",
+        "W256_s1221",
+        "W256_s1222",
+        "W256_s1223",
+        "W512_s1219",
+        "W512_s1220",
+        "W512_s1221",
+        "W512_s1222",
+        "W512_s1223"
+      ],
+      "steps": [
+        750,
+        1000
+      ],
+      "binding": "each weights file equals the sha256 in its stored manifest"
+    },
+    "candidates": "the 25 candidates per width (five per run), regenerated from the snapshots and checked against the U2 reading records",
+    "selection_and_competence": "p006_u2_capacity_20261205.json (closed-loop selection on half A; competence = full developer split required-target-1 conflict route completion under the first action)",
+    "corpus": {
+      "name": "po_cue_index_symbol_20260930_v1",
+      "episode_manifest_sha256": "ee88a8fd0e59a3e3f9e83e876b53281748f3b39be8cf76980d2ecdd74cb84658",
+      "family_manifest_sha256": "ee00794a059d16028eff2c0de35bdf5b207f5f95e42f06865e20f30b8e388964"
+    }
+  },
+  "execution": {
+    "placement": "local CPU, one process, four threads (fp32, evaluation mode); the registered order: width 512 seed 1219 first (its five candidates and its initialization), then widths 64, 256 and 512 by seed",
+    "probes": 90,
+    "first_probe_completed_utc": "2026-12-04T13:31:31Z",
+    "last_probe_completed_utc": "2026-12-05T07:35:48Z",
+    "elapsed_hours": {
+      "value": 18.5,
+      "definition": "the sum of the 90 probe processes' wall-clock times; one process at a time, each with four threads"
+    },
+    "seconds_per_probe_median": {
+      "W64": 118,
+      "W256": 473,
+      "W512": 1535
+    },
+    "seconds_per_probe_range": {
+      "W64": [
+        113,
+        131
+      ],
+      "W256": [
+        421,
+        580
+      ],
+      "W512": [
+        1169,
+        2417
+      ]
+    },
+    "peak_memory": "the runner's peak-memory field reads the launcher process on this host, not the interpreter it spawns, so it is no memory reading; a manual reading of the first width-512 probe's working set was about 4.5 GB",
+    "candidate_regeneration": {
+      "checked": 75,
+      "equal_to_u2_reading_record": 75,
+      "rule": "each of the 75 candidates (snapshots 750 and 1,000 and the three linear path points between them) regenerated from the stored snapshots by the P005 U3 interpolation rule; its exported weights must equal the hash bound in the candidate's U2 reading record, else the run stops"
+    },
+    "initializations": {
+      "checked": 15,
+      "bit_identical_twice": 15,
+      "rule": "each random-init reference regenerated as in U1 (the seed generator, then the model from the run's stored configuration), drawn twice in one process and compared by state hash, else the run stops; initial weights were never stored, so this is the only binding"
+    },
+    "source": {
+      "tree_sha256": "102ccc58ba00ff72e7761160cea79d486eedd2718ae1d062d053bc47c7536a7f",
+      "files": 100,
+      "equal_to_working_copy_at": "7075e39e30eaee0ac2dae918d0782ee4204713bd",
+      "tree_rule": "sha256 over one line per file, the relative path, a NUL byte, the file's sha256 and a newline, in the listing order: the 99 files under src/ sorted by path, then scripts/extract_convergence_probe.py",
+      "note": "R6 ran from a frozen copy of src/ and the probe script, so tracked files could change while it ran. The copy equals the working-tree bytes at that commit, and the tree hash is computed over those bytes (tree_rule); the convergence library and the probe script are byte-equal to the commit"
+    },
+    "tool_sha256": {
+      "extraction_runner": "8d4a3692e44782689ae94bb5f05517377f70ca3183a56a9161c0756e4460c768",
+      "readings": "4581dfa135eb0190e56bb8b97fce366c8faa3c889b071a4596223be388f70404",
+      "candidate_provenance": "7c1d5d5566882982dc458e7e2485db99a4ded98875dca7f29297d15faf9403c4"
+    },
+    "readings_computed": "2026-12-05 16:37 to 16:51 KST, after all 90 probes existed",
+    "readings_sha256": "31226066a4c58f69ccd847c00027a037c6f74acac76e0d524c8a4fa528433641"
+  },
+  "selection": {
+    "W64_s1219": {
+      "selected": "s750",
+      "decided_by": "half-A required1"
+    },
+    "W64_s1220": {
+      "selected": "s1000",
+      "decided_by": "half-A required1"
+    },
+    "W64_s1221": {
+      "selected": "s1000",
+      "decided_by": "half-A required1"
+    },
+    "W64_s1222": {
+      "selected": "a050",
+      "decided_by": "half-A required1"
+    },
+    "W64_s1223": {
+      "selected": "a025",
+      "decided_by": "half-A required1"
+    },
+    "W256_s1219": {
+      "selected": "a075",
+      "decided_by": "half-A required1"
+    },
+    "W256_s1220": {
+      "selected": "a050",
+      "decided_by": "half-A overall conflict"
+    },
+    "W256_s1221": {
+      "selected": "a075",
+      "decided_by": "half-A required1"
+    },
+    "W256_s1222": {
+      "selected": "s1000",
+      "decided_by": "proximity to s1000"
+    },
+    "W256_s1223": {
+      "selected": "a075",
+      "decided_by": "half-A required1"
+    },
+    "W512_s1219": {
+      "selected": "a025",
+      "decided_by": "half-A required1"
+    },
+    "W512_s1220": {
+      "selected": "s1000",
+      "decided_by": "proximity to s1000"
+    },
+    "W512_s1221": {
+      "selected": "s1000",
+      "decided_by": "proximity to s1000"
+    },
+    "W512_s1222": {
+      "selected": "s1000",
+      "decided_by": "proximity to s1000"
+    },
+    "W512_s1223": {
+      "selected": "s1000",
+      "decided_by": "half-A required1"
+    }
+  },
+  "no_score_runs": [
+    "W256_s1222",
+    "W512_s1220",
+    "W512_s1221",
+    "W512_s1222"
+  ],
+  "readings_note": "the readings block reproduces the hashed readings output verbatim (execution.readings_sha256). Its readings.e.W256.note is the registered caution of setting c, attached as computed; its premise does not hold at width 256 (120 distinct null values; post_hoc.e_null_premise). Differences and ratios quoted in the reading of record are computed from unrounded values and then rounded.",
+  "readings": {
+    "a": {
+      "recorded": {
+        "per_width": {
+          "W64": {
+            "selected": {
+              "1219": "s750",
+              "1220": "s1000",
+              "1221": "s1000",
+              "1222": "a050",
+              "1223": "a025"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.5536929460580913,
+              "1219-1221": 0.5582424879641414,
+              "1219-1222": 0.5585012176223157,
+              "1219-1223": 0.5490641267028463,
+              "1220-1221": 0.5562873588665043,
+              "1220-1222": 0.5218329736011955,
+              "1220-1223": 0.518487767076276,
+              "1221-1222": 0.543936293756567,
+              "1221-1223": 0.4940753045404208,
+              "1222-1223": 0.5048140770252324
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.8713732004429678,
+              "1219-1221": 0.8157851010800332,
+              "1219-1222": 0.8727232464153242,
+              "1219-1223": 0.8554410460992907,
+              "1220-1221": 0.8650609080841639,
+              "1220-1222": 0.8982788200785876,
+              "1220-1223": 0.8835870467755327,
+              "1221-1222": 0.8686074828425946,
+              "1221-1223": 0.8877884136557295,
+              "1222-1223": 0.891754288876591
+            },
+            "trained_mean": 0.535893455321359,
+            "init_mean": 0.8710399554350816,
+            "training_induced": -0.3351465001137226,
+            "raw_trained_mean": 0.5632343750000001,
+            "raw_init_mean": 0.8786822916666667,
+            "trained_fraction_p_le_0.05": 1.0
+          },
+          "W256": {
+            "selected": {
+              "1219": "a075",
+              "1220": "a050",
+              "1221": "a075",
+              "1222": "s1000",
+              "1223": "a075"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.5312828456049125,
+              "1219-1221": 0.5893420397321676,
+              "1219-1222": 0.5330274722237577,
+              "1219-1223": 0.5140977443609022,
+              "1220-1221": 0.5761615044247786,
+              "1220-1222": 0.5966563330380867,
+              "1220-1223": 0.5471186815617741,
+              "1221-1222": 0.5801881571665745,
+              "1221-1223": 0.5709541731237547,
+              "1222-1223": 0.5916389811738648
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.9314355338945504,
+              "1219-1221": 0.9063002161023992,
+              "1219-1222": 0.9311891054030115,
+              "1219-1223": 0.913055524770032,
+              "1220-1221": 0.9186748656584123,
+              "1220-1222": 0.9489479512735326,
+              "1220-1223": 0.9038046187074263,
+              "1221-1222": 0.9044956261765031,
+              "1221-1223": 0.9233922339777323,
+              "1222-1223": 0.8924201317756492
+            },
+            "trained_mean": 0.5630467932410573,
+            "init_mean": 0.9173715807739249,
+            "training_induced": -0.35432478753286756,
+            "raw_trained_mean": 0.5886354166666667,
+            "raw_init_mean": 0.922296875,
+            "trained_fraction_p_le_0.05": 1.0
+          },
+          "W512": {
+            "selected": {
+              "1219": "a025",
+              "1220": "s1000",
+              "1221": "s1000",
+              "1222": "s1000",
+              "1223": "s1000"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.46292097550185257,
+              "1219-1221": 0.543727499307671,
+              "1219-1222": 0.5059480993747579,
+              "1219-1223": 0.4775367931835786,
+              "1220-1221": 0.5000830334901744,
+              "1220-1222": 0.5440411641031315,
+              "1220-1223": 0.4523466902811601,
+              "1221-1222": 0.5689846085704794,
+              "1221-1223": 0.5067013735046523,
+              "1222-1223": 0.42827097631171135
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.9144186561790284,
+              "1219-1221": 0.92306840210468,
+              "1219-1222": 0.9251135482441563,
+              "1219-1223": 0.927780239255649,
+              "1220-1221": 0.9223403077604341,
+              "1220-1222": 0.913012181616833,
+              "1220-1223": 0.9071531391872442,
+              "1221-1222": 0.9218845153075348,
+              "1221-1223": 0.9101073840363113,
+              "1222-1223": 0.942512184315463
+            },
+            "trained_mean": 0.4990561213629169,
+            "init_mean": 0.9207390558007335,
+            "training_induced": -0.42168293443781657,
+            "raw_trained_mean": 0.5285885416666666,
+            "raw_init_mean": 0.9254479166666666,
+            "trained_fraction_p_le_0.05": 1.0
+          }
+        },
+        "training_induced": {
+          "W64": -0.3351465001137226,
+          "W256": -0.35432478753286756,
+          "W512": -0.42168293443781657
+        },
+        "change_64_to_256": -0.019178287419144957,
+        "change_256_to_512": -0.06735814690494901,
+        "change_64_to_512": -0.08653643432409397,
+        "increases_with_width": false
+      },
+      "s750_for_no_score_runs": {
+        "per_width": {
+          "W64": {
+            "selected": {
+              "1219": "s750",
+              "1220": "s1000",
+              "1221": "s1000",
+              "1222": "a050",
+              "1223": "a025"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.5536929460580913,
+              "1219-1221": 0.5582424879641414,
+              "1219-1222": 0.5585012176223157,
+              "1219-1223": 0.5490641267028463,
+              "1220-1221": 0.5562873588665043,
+              "1220-1222": 0.5218329736011955,
+              "1220-1223": 0.518487767076276,
+              "1221-1222": 0.543936293756567,
+              "1221-1223": 0.4940753045404208,
+              "1222-1223": 0.5048140770252324
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.8713732004429678,
+              "1219-1221": 0.8157851010800332,
+              "1219-1222": 0.8727232464153242,
+              "1219-1223": 0.8554410460992907,
+              "1220-1221": 0.8650609080841639,
+              "1220-1222": 0.8982788200785876,
+              "1220-1223": 0.8835870467755327,
+              "1221-1222": 0.8686074828425946,
+              "1221-1223": 0.8877884136557295,
+              "1222-1223": 0.891754288876591
+            },
+            "trained_mean": 0.535893455321359,
+            "init_mean": 0.8710399554350816,
+            "training_induced": -0.3351465001137226,
+            "raw_trained_mean": 0.5632343750000001,
+            "raw_init_mean": 0.8786822916666667,
+            "trained_fraction_p_le_0.05": 1.0
+          },
+          "W256": {
+            "selected": {
+              "1219": "a075",
+              "1220": "a050",
+              "1221": "a075",
+              "1222": "s750",
+              "1223": "a075"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.5312828456049125,
+              "1219-1221": 0.5893420397321676,
+              "1219-1222": 0.5080444518162216,
+              "1219-1223": 0.5140977443609022,
+              "1220-1221": 0.5761615044247786,
+              "1220-1222": 0.5812821505614248,
+              "1220-1223": 0.5471186815617741,
+              "1221-1222": 0.576178358043815,
+              "1221-1223": 0.5709541731237547,
+              "1222-1223": 0.5882678472606531
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.9314355338945504,
+              "1219-1221": 0.9063002161023992,
+              "1219-1222": 0.9311891054030115,
+              "1219-1223": 0.913055524770032,
+              "1220-1221": 0.9186748656584123,
+              "1220-1222": 0.9489479512735326,
+              "1220-1223": 0.9038046187074263,
+              "1221-1222": 0.9044956261765031,
+              "1221-1223": 0.9233922339777323,
+              "1222-1223": 0.8924201317756492
+            },
+            "trained_mean": 0.5582729796490404,
+            "init_mean": 0.9173715807739249,
+            "training_induced": -0.35909860112488445,
+            "raw_trained_mean": 0.5840833333333333,
+            "raw_init_mean": 0.922296875,
+            "trained_fraction_p_le_0.05": 1.0
+          },
+          "W512": {
+            "selected": {
+              "1219": "a025",
+              "1220": "s750",
+              "1221": "s750",
+              "1222": "s750",
+              "1223": "s1000"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.5127538316826205,
+              "1219-1221": 0.5650345781466114,
+              "1219-1222": 0.5382826772961301,
+              "1219-1223": 0.4775367931835786,
+              "1220-1221": 0.5517165005537099,
+              "1220-1222": 0.5480210351508443,
+              "1220-1223": 0.46600974313551813,
+              "1221-1222": 0.6004869411243914,
+              "1221-1223": 0.49770146773746876,
+              "1222-1223": 0.4107518547226221
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.9144186561790284,
+              "1219-1221": 0.92306840210468,
+              "1219-1222": 0.9251135482441563,
+              "1219-1223": 0.927780239255649,
+              "1220-1221": 0.9223403077604341,
+              "1220-1222": 0.913012181616833,
+              "1220-1223": 0.9071531391872442,
+              "1221-1222": 0.9218845153075348,
+              "1221-1223": 0.9101073840363113,
+              "1222-1223": 0.942512184315463
+            },
+            "trained_mean": 0.5168295422733495,
+            "init_mean": 0.9207390558007335,
+            "training_induced": -0.4039095135273839,
+            "raw_trained_mean": 0.5453645833333333,
+            "raw_init_mean": 0.9254479166666666,
+            "trained_fraction_p_le_0.05": 1.0
+          }
+        },
+        "training_induced": {
+          "W64": -0.3351465001137226,
+          "W256": -0.35909860112488445,
+          "W512": -0.4039095135273839
+        },
+        "change_64_to_256": -0.023952101011161853,
+        "change_256_to_512": -0.04481091240249946,
+        "change_64_to_512": -0.06876301341366131,
+        "increases_with_width": false
+      }
+    },
+    "b": {
+      "recorded": {
+        "per_width": {
+          "W64": {
+            "selected": {
+              "1219": "s750",
+              "1220": "s1000",
+              "1221": "s1000",
+              "1222": "a050",
+              "1223": "a025"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.3191748244013052,
+              "1219-1221": 0.2838905775075988,
+              "1219-1222": 0.3367990266563433,
+              "1219-1223": 0.34526117542790674,
+              "1220-1221": 0.3548529981728587,
+              "1220-1222": 0.36267020923281296,
+              "1220-1223": 0.3605540166204986,
+              "1221-1222": 0.3530454042081949,
+              "1221-1223": 0.31878599911386796,
+              "1222-1223": 0.34012625982943845
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.4531163511568693,
+              "1219-1221": 0.4516789290258339,
+              "1219-1222": 0.4584209943527849,
+              "1219-1223": 0.4249169435215947,
+              "1220-1221": 0.4474062603694281,
+              "1220-1222": 0.43255813953488376,
+              "1220-1223": 0.421469301887837,
+              "1221-1222": 0.45644830832272,
+              "1221-1223": 0.3891625615763546,
+              "1222-1223": 0.391953959382436
+            },
+            "trained_mean": 0.3375160491170826,
+            "init_mean": 0.4327131749130742,
+            "training_induced": -0.0951971257959916,
+            "raw_trained_mean": 0.376625,
+            "raw_init_mean": 0.46619791666666666,
+            "trained_fraction_p_le_0.05": 1.0
+          },
+          "W256": {
+            "selected": {
+              "1219": "a075",
+              "1220": "a050",
+              "1221": "a075",
+              "1222": "s1000",
+              "1223": "a075"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.41385415513998,
+              "1219-1221": 0.40383124792381797,
+              "1219-1222": 0.3635911327325999,
+              "1219-1223": 0.4178964240313932,
+              "1220-1221": 0.4185466437558894,
+              "1220-1222": 0.40910601528747087,
+              "1220-1223": 0.3941945490804342,
+              "1221-1222": 0.40462235983633743,
+              "1221-1223": 0.40297183410955867,
+              "1222-1223": 0.3994243330012177
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.6669619131975199,
+              "1219-1221": 0.6623261483903141,
+              "1219-1222": 0.6503380250471018,
+              "1219-1223": 0.6614788147327608,
+              "1220-1221": 0.6692328994738299,
+              "1220-1222": 0.6824096118708819,
+              "1220-1223": 0.6838952972493345,
+              "1221-1222": 0.6225913621262458,
+              "1221-1223": 0.6627159946832079,
+              "1222-1223": 0.6321877248325862
+            },
+            "trained_mean": 0.40280386948987,
+            "init_mean": 0.6594137791603784,
+            "training_induced": -0.25660990967050834,
+            "raw_trained_mean": 0.43809375,
+            "raw_init_mean": 0.6797291666666666,
+            "trained_fraction_p_le_0.05": 1.0
+          },
+          "W512": {
+            "selected": {
+              "1219": "a025",
+              "1220": "s1000",
+              "1221": "s1000",
+              "1222": "s1000",
+              "1223": "s1000"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.3927820214768072,
+              "1219-1221": 0.4460208379516737,
+              "1219-1222": 0.44838656113355846,
+              "1219-1223": 0.43664155959237927,
+              "1220-1221": 0.4162144202015728,
+              "1220-1222": 0.4659952409938576,
+              "1220-1223": 0.41108033240997227,
+              "1221-1222": 0.481833766521042,
+              "1221-1223": 0.4697061915564653,
+              "1222-1223": 0.4252351964582181
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.7630835686991193,
+              "1219-1221": 0.7632965448394432,
+              "1219-1222": 0.7518709462830534,
+              "1219-1223": 0.7508309328606249,
+              "1220-1221": 0.7626178591236827,
+              "1220-1222": 0.7458575782765309,
+              "1220-1223": 0.7316410796430749,
+              "1221-1222": 0.7666943751731783,
+              "1221-1223": 0.7580797161705195,
+              "1222-1223": 0.7673928710017185
+            },
+            "trained_mean": 0.43938961282955463,
+            "init_mean": 0.7561365472070947,
+            "training_induced": -0.31674693437754003,
+            "raw_trained_mean": 0.4725729166666667,
+            "raw_init_mean": 0.7708437499999999,
+            "trained_fraction_p_le_0.05": 1.0
+          }
+        },
+        "training_induced": {
+          "W64": -0.0951971257959916,
+          "W256": -0.25660990967050834,
+          "W512": -0.31674693437754003
+        },
+        "change_64_to_256": -0.16141278387451674,
+        "change_256_to_512": -0.060137024707031694,
+        "change_64_to_512": -0.22154980858154844,
+        "increases_with_width": false
+      },
+      "s750_for_no_score_runs": {
+        "per_width": {
+          "W64": {
+            "selected": {
+              "1219": "s750",
+              "1220": "s1000",
+              "1221": "s1000",
+              "1222": "a050",
+              "1223": "a025"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.3191748244013052,
+              "1219-1221": 0.2838905775075988,
+              "1219-1222": 0.3367990266563433,
+              "1219-1223": 0.34526117542790674,
+              "1220-1221": 0.3548529981728587,
+              "1220-1222": 0.36267020923281296,
+              "1220-1223": 0.3605540166204986,
+              "1221-1222": 0.3530454042081949,
+              "1221-1223": 0.31878599911386796,
+              "1222-1223": 0.34012625982943845
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.4531163511568693,
+              "1219-1221": 0.4516789290258339,
+              "1219-1222": 0.4584209943527849,
+              "1219-1223": 0.4249169435215947,
+              "1220-1221": 0.4474062603694281,
+              "1220-1222": 0.43255813953488376,
+              "1220-1223": 0.421469301887837,
+              "1221-1222": 0.45644830832272,
+              "1221-1223": 0.3891625615763546,
+              "1222-1223": 0.391953959382436
+            },
+            "trained_mean": 0.3375160491170826,
+            "init_mean": 0.4327131749130742,
+            "training_induced": -0.0951971257959916,
+            "raw_trained_mean": 0.376625,
+            "raw_init_mean": 0.46619791666666666,
+            "trained_fraction_p_le_0.05": 1.0
+          },
+          "W256": {
+            "selected": {
+              "1219": "a075",
+              "1220": "a050",
+              "1221": "a075",
+              "1222": "s750",
+              "1223": "a075"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.41385415513998,
+              "1219-1221": 0.40383124792381797,
+              "1219-1222": 0.361760964548421,
+              "1219-1223": 0.4178964240313932,
+              "1220-1221": 0.4185466437558894,
+              "1220-1222": 0.4185441461389427,
+              "1220-1223": 0.3941945490804342,
+              "1221-1222": 0.4164177453258104,
+              "1221-1223": 0.40297183410955867,
+              "1222-1223": 0.411732122084972
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.6669619131975199,
+              "1219-1221": 0.6623261483903141,
+              "1219-1222": 0.6503380250471018,
+              "1219-1223": 0.6614788147327608,
+              "1220-1221": 0.6692328994738299,
+              "1220-1222": 0.6824096118708819,
+              "1220-1223": 0.6838952972493345,
+              "1221-1222": 0.6225913621262458,
+              "1221-1223": 0.6627159946832079,
+              "1222-1223": 0.6321877248325862
+            },
+            "trained_mean": 0.4059749832139219,
+            "init_mean": 0.6594137791603784,
+            "training_induced": -0.25343879594645646,
+            "raw_trained_mean": 0.44113541666666667,
+            "raw_init_mean": 0.6797291666666666,
+            "trained_fraction_p_le_0.05": 1.0
+          },
+          "W512": {
+            "selected": {
+              "1219": "a025",
+              "1220": "s750",
+              "1221": "s750",
+              "1222": "s750",
+              "1223": "s1000"
+            },
+            "trained_pairs_calibrated": {
+              "1219-1220": 0.4084616236571049,
+              "1219-1221": 0.4397560299417799,
+              "1219-1222": 0.45752393602302277,
+              "1219-1223": 0.43664155959237927,
+              "1220-1221": 0.41841143236955797,
+              "1220-1222": 0.46033327797154405,
+              "1220-1223": 0.4399955695852025,
+              "1221-1222": 0.46910096818810515,
+              "1221-1223": 0.4782368231845584,
+              "1222-1223": 0.42441184611126476
+            },
+            "init_pairs_calibrated": {
+              "1219-1220": 0.7630835686991193,
+              "1219-1221": 0.7632965448394432,
+              "1219-1222": 0.7518709462830534,
+              "1219-1223": 0.7508309328606249,
+              "1220-1221": 0.7626178591236827,
+              "1220-1222": 0.7458575782765309,
+              "1220-1223": 0.7316410796430749,
+              "1221-1222": 0.7666943751731783,
+              "1221-1223": 0.7580797161705195,
+              "1222-1223": 0.7673928710017185
+            },
+            "trained_mean": 0.443287306662452,
+            "init_mean": 0.7561365472070947,
+            "training_induced": -0.3128492405446427,
+            "raw_trained_mean": 0.47631249999999997,
+            "raw_init_mean": 0.7708437499999999,
+            "trained_fraction_p_le_0.05": 1.0
+          }
+        },
+        "training_induced": {
+          "W64": -0.0951971257959916,
+          "W256": -0.25343879594645646,
+          "W512": -0.3128492405446427
+        },
+        "change_64_to_256": -0.15824167015046486,
+        "change_256_to_512": -0.05941044459818623,
+        "change_64_to_512": -0.2176521147486511,
+        "increases_with_width": false
+      }
+    },
+    "c": {
+      "recorded": {
+        "W64": {
+          "ce_mean_ten_pairs": 0.2006557020829534,
+          "pairs": {
+            "1219-1220": {
+              "ce": 0.14046717964867667,
+              "forward": 0.14276377930216075,
+              "backward": 0.1381705799951926,
+              "readable": true
+            },
+            "1219-1221": {
+              "ce": 0.08030414716330472,
+              "forward": 0.08070353807622285,
+              "backward": 0.0799047562503866,
+              "readable": true
+            },
+            "1219-1222": {
+              "ce": 0.07908385011291777,
+              "forward": 0.07644835524933297,
+              "backward": 0.08171934497650256,
+              "readable": true
+            },
+            "1219-1223": {
+              "ce": 0.36790129687224904,
+              "forward": 0.2874928047918749,
+              "backward": 0.44830978895262324,
+              "readable": true
+            },
+            "1220-1221": {
+              "ce": 0.11583274860594882,
+              "forward": 0.06929356026659034,
+              "backward": 0.1623719369453073,
+              "readable": true
+            },
+            "1220-1222": {
+              "ce": 0.05645358597171327,
+              "forward": 0.05615492314615784,
+              "backward": 0.05675224879726871,
+              "readable": true
+            },
+            "1220-1223": {
+              "ce": 0.40822121285324997,
+              "forward": 0.2610762990419808,
+              "backward": 0.5553661266645191,
+              "readable": true
+            },
+            "1221-1222": {
+              "ce": 0.06263732982837453,
+              "forward": 0.06634705536090495,
+              "backward": 0.058927604295844094,
+              "readable": true
+            },
+            "1221-1223": {
+              "ce": 0.31253288260277123,
+              "forward": 0.22658112747013098,
+              "backward": 0.39848463773541143,
+              "readable": true
+            },
+            "1222-1223": {
+              "ce": 0.38312278717032777,
+              "forward": 0.292223804727526,
+              "backward": 0.47402176961312953,
+              "readable": true
+            }
+          },
+          "readable_pairs": 10,
+          "ce_mean_readable": 0.2006557020829534,
+          "descriptive_init_pairs_mean": 2.0343098036319596
+        },
+        "W256": {
+          "ce_mean_ten_pairs": 0.03475463527095558,
+          "pairs": {
+            "1219-1220": {
+              "ce": 0.03363559405831126,
+              "forward": 0.0356714335723457,
+              "backward": 0.03159975454427683,
+              "readable": true
+            },
+            "1219-1221": {
+              "ce": 0.031916064769477274,
+              "forward": 0.03449640018204145,
+              "backward": 0.0293357293569131,
+              "readable": true
+            },
+            "1219-1222": {
+              "ce": 0.04656420221477808,
+              "forward": 0.06744458042009296,
+              "backward": 0.02568382400946321,
+              "readable": true
+            },
+            "1219-1223": {
+              "ce": 0.03176363656852422,
+              "forward": 0.03456304260569044,
+              "backward": 0.028964230531358,
+              "readable": true
+            },
+            "1220-1221": {
+              "ce": 0.01721182769153109,
+              "forward": 0.01629849616608291,
+              "backward": 0.01812515921697927,
+              "readable": true
+            },
+            "1220-1222": {
+              "ce": 0.05701051955638556,
+              "forward": 0.08403948737124056,
+              "backward": 0.02998155174153055,
+              "readable": true
+            },
+            "1220-1223": {
+              "ce": 0.026789275843426323,
+              "forward": 0.028354067732120493,
+              "backward": 0.02522448395473215,
+              "readable": true
+            },
+            "1221-1222": {
+              "ce": 0.04477162620080971,
+              "forward": 0.06455232428250043,
+              "backward": 0.024990928119118985,
+              "readable": true
+            },
+            "1221-1223": {
+              "ce": 0.030298096736207383,
+              "forward": 0.03118298799132005,
+              "backward": 0.02941320548109472,
+              "readable": true
+            },
+            "1222-1223": {
+              "ce": 0.02758550907010485,
+              "forward": 0.016054708580094446,
+              "backward": 0.039116309560115255,
+              "readable": true
+            }
+          },
+          "readable_pairs": 10,
+          "ce_mean_readable": 0.03475463527095558,
+          "descriptive_init_pairs_mean": 0.032909970560162996
+        },
+        "W512": {
+          "ce_mean_ten_pairs": 0.058930353158705914,
+          "pairs": {
+            "1219-1220": {
+              "ce": 0.07687035915673995,
+              "forward": 0.03602635979571796,
+              "backward": 0.11771435851776194,
+              "readable": true
+            },
+            "1219-1221": {
+              "ce": 0.018404249451464218,
+              "forward": 0.02873627942983506,
+              "backward": 0.008072219473093377,
+              "readable": true
+            },
+            "1219-1222": {
+              "ce": 0.09606501664281365,
+              "forward": 0.038303958024376694,
+              "backward": 0.1538260752612506,
+              "readable": true
+            },
+            "1219-1223": {
+              "ce": 0.024989286644626744,
+              "forward": 0.0406768997223347,
+              "backward": 0.009301673566918786,
+              "readable": true
+            },
+            "1220-1221": {
+              "ce": 0.045395963844054824,
+              "forward": 0.07711914765974377,
+              "backward": 0.013672780028365876,
+              "readable": true
+            },
+            "1220-1222": {
+              "ce": 0.023598238665209856,
+              "forward": 0.011037539565006015,
+              "backward": 0.0361589377654137,
+              "readable": true
+            },
+            "1220-1223": {
+              "ce": 0.08232708514088738,
+              "forward": 0.13590350411656035,
+              "backward": 0.028750666165214413,
+              "readable": true
+            },
+            "1221-1222": {
+              "ce": 0.06080747840266425,
+              "forward": 0.01778227055837937,
+              "backward": 0.10383268624694912,
+              "readable": true
+            },
+            "1221-1223": {
+              "ce": 0.03926244462655381,
+              "forward": 0.044239768677420126,
+              "backward": 0.03428512057568749,
+              "readable": true
+            },
+            "1222-1223": {
+              "ce": 0.1215834090120445,
+              "forward": 0.20822883949775767,
+              "backward": 0.03493797852633131,
+              "readable": true
+            }
+          },
+          "readable_pairs": 10,
+          "ce_mean_readable": 0.058930353158705914,
+          "descriptive_init_pairs_mean": 0.008439740315406003
+        }
+      },
+      "s750_for_no_score_runs": {
+        "W64": {
+          "ce_mean_ten_pairs": 0.2006557020829534,
+          "pairs": {
+            "1219-1220": {
+              "ce": 0.14046717964867667,
+              "forward": 0.14276377930216075,
+              "backward": 0.1381705799951926,
+              "readable": true
+            },
+            "1219-1221": {
+              "ce": 0.08030414716330472,
+              "forward": 0.08070353807622285,
+              "backward": 0.0799047562503866,
+              "readable": true
+            },
+            "1219-1222": {
+              "ce": 0.07908385011291777,
+              "forward": 0.07644835524933297,
+              "backward": 0.08171934497650256,
+              "readable": true
+            },
+            "1219-1223": {
+              "ce": 0.36790129687224904,
+              "forward": 0.2874928047918749,
+              "backward": 0.44830978895262324,
+              "readable": true
+            },
+            "1220-1221": {
+              "ce": 0.11583274860594882,
+              "forward": 0.06929356026659034,
+              "backward": 0.1623719369453073,
+              "readable": true
+            },
+            "1220-1222": {
+              "ce": 0.05645358597171327,
+              "forward": 0.05615492314615784,
+              "backward": 0.05675224879726871,
+              "readable": true
+            },
+            "1220-1223": {
+              "ce": 0.40822121285324997,
+              "forward": 0.2610762990419808,
+              "backward": 0.5553661266645191,
+              "readable": true
+            },
+            "1221-1222": {
+              "ce": 0.06263732982837453,
+              "forward": 0.06634705536090495,
+              "backward": 0.058927604295844094,
+              "readable": true
+            },
+            "1221-1223": {
+              "ce": 0.31253288260277123,
+              "forward": 0.22658112747013098,
+              "backward": 0.39848463773541143,
+              "readable": true
+            },
+            "1222-1223": {
+              "ce": 0.38312278717032777,
+              "forward": 0.292223804727526,
+              "backward": 0.47402176961312953,
+              "readable": true
+            }
+          },
+          "readable_pairs": 10,
+          "ce_mean_readable": 0.2006557020829534,
+          "descriptive_init_pairs_mean": 2.0343098036319596
+        },
+        "W256": {
+          "ce_mean_ten_pairs": 0.026967510323205674,
+          "pairs": {
+            "1219-1220": {
+              "ce": 0.03363559405831126,
+              "forward": 0.0356714335723457,
+              "backward": 0.03159975454427683,
+              "readable": true
+            },
+            "1219-1221": {
+              "ce": 0.031916064769477274,
+              "forward": 0.03449640018204145,
+              "backward": 0.0293357293569131,
+              "readable": true
+            },
+            "1219-1222": {
+              "ce": 0.033892636926834425,
+              "forward": 0.04750959283381257,
+              "backward": 0.020275681019856284,
+              "readable": true
+            },
+            "1219-1223": {
+              "ce": 0.03176363656852422,
+              "forward": 0.03456304260569044,
+              "backward": 0.028964230531358,
+              "readable": true
+            },
+            "1220-1221": {
+              "ce": 0.01721182769153109,
+              "forward": 0.01629849616608291,
+              "backward": 0.01812515921697927,
+              "readable": true
+            },
+            "1220-1222": {
+              "ce": 0.02242294366144349,
+              "forward": 0.03060104031945245,
+              "backward": 0.014244847003434528,
+              "readable": true
+            },
+            "1220-1223": {
+              "ce": 0.026789275843426323,
+              "forward": 0.028354067732120493,
+              "backward": 0.02522448395473215,
+              "readable": true
+            },
+            "1221-1222": {
+              "ce": 0.025966480038102834,
+              "forward": 0.0380511714427449,
+              "backward": 0.013881788633460766,
+              "readable": true
+            },
+            "1221-1223": {
+              "ce": 0.030298096736207383,
+              "forward": 0.03118298799132005,
+              "backward": 0.02941320548109472,
+              "readable": true
+            },
+            "1222-1223": {
+              "ce": 0.01577854693819843,
+              "forward": 0.01116389358439406,
+              "backward": 0.0203932002920028,
+              "readable": true
+            }
+          },
+          "readable_pairs": 10,
+          "ce_mean_readable": 0.026967510323205674,
+          "descriptive_init_pairs_mean": 0.032909970560162996
+        },
+        "W512": {
+          "ce_mean_ten_pairs": 0.030101685740756834,
+          "pairs": {
+            "1219-1220": {
+              "ce": 0.023660853586941415,
+              "forward": 0.021152116152834983,
+              "backward": 0.02616959102104785,
+              "readable": true
+            },
+            "1219-1221": {
+              "ce": 0.011509450464598194,
+              "forward": 0.01452050028053056,
+              "backward": 0.00849840064866583,
+              "readable": true
+            },
+            "1219-1222": {
+              "ce": 0.02766777885738101,
+              "forward": 0.03652041959490363,
+              "backward": 0.018815138119858393,
+              "readable": true
+            },
+            "1219-1223": {
+              "ce": 0.024989286644626744,
+              "forward": 0.0406768997223347,
+              "backward": 0.009301673566918786,
+              "readable": true
+            },
+            "1220-1221": {
+              "ce": 0.013456696356477598,
+              "forward": 0.017507842585921342,
+              "backward": 0.009405550127033854,
+              "readable": true
+            },
+            "1220-1222": {
+              "ce": 0.028129323235232026,
+              "forward": 0.02986776745301386,
+              "backward": 0.026390879017450197,
+              "readable": true
+            },
+            "1220-1223": {
+              "ce": 0.042638987453843674,
+              "forward": 0.06908713652961514,
+              "backward": 0.016190838378072205,
+              "readable": true
+            },
+            "1221-1222": {
+              "ce": 0.03736595981700648,
+              "forward": 0.031781822004269,
+              "backward": 0.04295009762974395,
+              "readable": true
+            },
+            "1221-1223": {
+              "ce": 0.03676144511877589,
+              "forward": 0.051047917545348674,
+              "backward": 0.0224749726922031,
+              "readable": true
+            },
+            "1222-1223": {
+              "ce": 0.05483707587268533,
+              "forward": 0.07952511801142331,
+              "backward": 0.030149033733947353,
+              "readable": true
+            }
+          },
+          "readable_pairs": 10,
+          "ce_mean_readable": 0.030101685740756834,
+          "descriptive_init_pairs_mean": 0.008439740315406003
+        }
+      }
+    },
+    "d": {
+      "recorded": {
+        "W64": {
+          "swap/cue": {
+            "ce_mean_ten_pairs": 0.14325048596786055,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/route": {
+            "ce_mean_ten_pairs": 2.4780722309264087,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/decision_route": {
+            "ce_mean_ten_pairs": 0.5853836811163801,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "blank/cue": {
+            "ce_mean_ten_pairs": 6.720672601481785,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision": {
+            "ce_mean_ten_pairs": 6.0260439408540085,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/route": {
+            "ce_mean_ten_pairs": 6.199499296514743,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision_route": {
+            "ce_mean_ten_pairs": 6.158378720990217,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          }
+        },
+        "W256": {
+          "swap/cue": {
+            "ce_mean_ten_pairs": 0.041636157381356266,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/route": {
+            "ce_mean_ten_pairs": 1.250613294594739,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/decision_route": {
+            "ce_mean_ten_pairs": 0.3134579433371865,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "blank/cue": {
+            "ce_mean_ten_pairs": 11.649947896862082,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision": {
+            "ce_mean_ten_pairs": 11.22202364433717,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/route": {
+            "ce_mean_ten_pairs": 11.968617519649953,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision_route": {
+            "ce_mean_ten_pairs": 11.847947445373283,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          }
+        },
+        "W512": {
+          "swap/cue": {
+            "ce_mean_ten_pairs": 0.03424922900573766,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/route": {
+            "ce_mean_ten_pairs": 0.6310486449404246,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/decision_route": {
+            "ce_mean_ten_pairs": 0.24892421094041714,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "blank/cue": {
+            "ce_mean_ten_pairs": 5.2475617133833286,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision": {
+            "ce_mean_ten_pairs": 4.994865255301309,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/route": {
+            "ce_mean_ten_pairs": 5.625278242647704,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision_route": {
+            "ce_mean_ten_pairs": 5.519249574781506,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          }
+        }
+      },
+      "s750_for_no_score_runs": {
+        "W64": {
+          "swap/cue": {
+            "ce_mean_ten_pairs": 0.14325048596786055,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/route": {
+            "ce_mean_ten_pairs": 2.4780722309264087,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/decision_route": {
+            "ce_mean_ten_pairs": 0.5853836811163801,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "blank/cue": {
+            "ce_mean_ten_pairs": 6.720672601481785,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision": {
+            "ce_mean_ten_pairs": 6.0260439408540085,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/route": {
+            "ce_mean_ten_pairs": 6.199499296514743,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision_route": {
+            "ce_mean_ten_pairs": 6.158378720990217,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          }
+        },
+        "W256": {
+          "swap/cue": {
+            "ce_mean_ten_pairs": 0.040132747352270286,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/route": {
+            "ce_mean_ten_pairs": 1.1991262177652182,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/decision_route": {
+            "ce_mean_ten_pairs": 0.2855240385996072,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "blank/cue": {
+            "ce_mean_ten_pairs": 8.560417782757854,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision": {
+            "ce_mean_ten_pairs": 8.269765124367984,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/route": {
+            "ce_mean_ten_pairs": 8.676848507592622,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision_route": {
+            "ce_mean_ten_pairs": 8.610637818370012,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          }
+        },
+        "W512": {
+          "swap/cue": {
+            "ce_mean_ten_pairs": 0.02628430441298592,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/route": {
+            "ce_mean_ten_pairs": 0.6293302236789982,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "swap/decision_route": {
+            "ce_mean_ten_pairs": 0.22557780239654962,
+            "readable_pairs": 10,
+            "manifold": "on (cue swapped)"
+          },
+          "blank/cue": {
+            "ce_mean_ten_pairs": 9.226852336293732,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision": {
+            "ce_mean_ten_pairs": 8.761438749435655,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/route": {
+            "ce_mean_ten_pairs": 9.82408400359186,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          },
+          "blank/decision_route": {
+            "ce_mean_ten_pairs": 9.645951665953632,
+            "readable_pairs": 10,
+            "manifold": "off (cue removed)"
+          }
+        }
+      }
+    },
+    "e": {
+      "W64": {
+        "rho": 0.2368662675729523,
+        "p_two_sided": 0.35833333333333334,
+        "permutations": 120,
+        "distinct_null_values": 120,
+        "undefined_null_draws": 0,
+        "pairs": 250,
+        "verdict": "not resolved",
+        "contrast": {
+          "both_at_least_0.5": {
+            "pairs": 5,
+            "mean": 0.5528273762341488
+          },
+          "both_below_0.25": {
+            "pairs": 59,
+            "mean": 0.5132368773169566
+          },
+          "mixed": {
+            "pairs": 186,
+            "mean": 0.5380389441816353
+          }
+        },
+        "zero_competence_candidates": 6,
+        "candidates": 25,
+        "note": null
+      },
+      "W256": {
+        "rho": -0.1551486808588697,
+        "p_two_sided": 0.38333333333333336,
+        "permutations": 120,
+        "distinct_null_values": 120,
+        "undefined_null_draws": 0,
+        "pairs": 250,
+        "verdict": "not resolved",
+        "contrast": {
+          "both_at_least_0.5": {
+            "pairs": 8,
+            "mean": 0.562987707402691
+          },
+          "both_below_0.25": {
+            "pairs": 141,
+            "mean": 0.5658971407273832
+          },
+          "mixed": {
+            "pairs": 101,
+            "mean": 0.560094163534333
+          }
+        },
+        "zero_competence_candidates": 14,
+        "candidates": 25,
+        "note": "computed as registered; with many zero-competence candidates the seed-level null takes few distinct values and barely discriminates"
+      },
+      "W512": {
+        "rho": -0.2387831168834055,
+        "p_two_sided": 0.3,
+        "permutations": 120,
+        "distinct_null_values": 20,
+        "undefined_null_draws": 0,
+        "pairs": 250,
+        "verdict": "not resolved",
+        "contrast": {
+          "both_at_least_0.5": {
+            "pairs": 4,
+            "mean": 0.47876877254762523
+          },
+          "both_below_0.25": {
+            "pairs": 138,
+            "mean": 0.5328476208185982
+          },
+          "mixed": {
+            "pairs": 108,
+            "mean": 0.5069184255782174
+          }
+        },
+        "zero_competence_candidates": 18,
+        "candidates": 25,
+        "note": "computed as registered; with many zero-competence candidates the seed-level null takes few distinct values and barely discriminates"
+      }
+    },
+    "f": {
+      "recorded": {
+        "pairs": {
+          "W64_s1219xW512_s1219": {
+            "same_seed": true,
+            "belief_calibrated": 0.6089314371091806,
+            "pooled_calibrated": 0.39131396957123094,
+            "swap_decision_ce": 0.04044427688320251
+          },
+          "W64_s1219xW512_s1220": {
+            "same_seed": false,
+            "belief_calibrated": 0.4306339196813808,
+            "pooled_calibrated": 0.3444382955174322,
+            "swap_decision_ce": 0.16429564513020112
+          },
+          "W64_s1219xW512_s1221": {
+            "same_seed": false,
+            "belief_calibrated": 0.5196105548487027,
+            "pooled_calibrated": 0.3613770963635357,
+            "swap_decision_ce": 0.14439021027633203
+          },
+          "W64_s1219xW512_s1222": {
+            "same_seed": false,
+            "belief_calibrated": 0.5114013725924287,
+            "pooled_calibrated": 0.36821726865423965,
+            "swap_decision_ce": 0.24520281267541466
+          },
+          "W64_s1219xW512_s1223": {
+            "same_seed": false,
+            "belief_calibrated": 0.43164591977869987,
+            "pooled_calibrated": 0.3569491337798195,
+            "swap_decision_ce": 0.0876094405869251
+          },
+          "W64_s1220xW512_s1219": {
+            "same_seed": false,
+            "belief_calibrated": 0.5368147369585661,
+            "pooled_calibrated": 0.370005534034311,
+            "swap_decision_ce": 0.029580839317062478
+          },
+          "W64_s1220xW512_s1220": {
+            "same_seed": true,
+            "belief_calibrated": 0.4583494555303742,
+            "pooled_calibrated": 0.4314007523788449,
+            "swap_decision_ce": 0.194324672391117
+          },
+          "W64_s1220xW512_s1221": {
+            "same_seed": false,
+            "belief_calibrated": 0.5182582715502932,
+            "pooled_calibrated": 0.4214720531267294,
+            "swap_decision_ce": 0.09904049844070482
+          },
+          "W64_s1220xW512_s1222": {
+            "same_seed": false,
+            "belief_calibrated": 0.4774954326523834,
+            "pooled_calibrated": 0.39767699115044247,
+            "swap_decision_ce": 0.21481198041131067
+          },
+          "W64_s1220xW512_s1223": {
+            "same_seed": false,
+            "belief_calibrated": 0.43442668289175285,
+            "pooled_calibrated": 0.3512915537363792,
+            "swap_decision_ce": 0.0726643561858076
+          },
+          "W64_s1221xW512_s1219": {
+            "same_seed": false,
+            "belief_calibrated": 0.5584185789328173,
+            "pooled_calibrated": 0.36645275503429964,
+            "swap_decision_ce": 0.03068474065043311
+          },
+          "W64_s1221xW512_s1220": {
+            "same_seed": false,
+            "belief_calibrated": 0.46955607217978507,
+            "pooled_calibrated": 0.37250124591616374,
+            "swap_decision_ce": 0.18187900557969183
+          },
+          "W64_s1221xW512_s1221": {
+            "same_seed": true,
+            "belief_calibrated": 0.5360066371681417,
+            "pooled_calibrated": 0.4001441161798126,
+            "swap_decision_ce": 0.16018604440305578
+          },
+          "W64_s1221xW512_s1222": {
+            "same_seed": false,
+            "belief_calibrated": 0.5143347354438788,
+            "pooled_calibrated": 0.35354988655857444,
+            "swap_decision_ce": 0.21034294151162566
+          },
+          "W64_s1221xW512_s1223": {
+            "same_seed": false,
+            "belief_calibrated": 0.45905720925085763,
+            "pooled_calibrated": 0.3924850365772556,
+            "swap_decision_ce": 0.06085569775277015
+          },
+          "W64_s1222xW512_s1219": {
+            "same_seed": false,
+            "belief_calibrated": 0.5465508657409968,
+            "pooled_calibrated": 0.4337449471177806,
+            "swap_decision_ce": 0.025898886497968388
+          },
+          "W64_s1222xW512_s1220": {
+            "same_seed": false,
+            "belief_calibrated": 0.47734574055610945,
+            "pooled_calibrated": 0.40962187897912866,
+            "swap_decision_ce": 0.1434524140430182
+          },
+          "W64_s1222xW512_s1221": {
+            "same_seed": false,
+            "belief_calibrated": 0.521799269669138,
+            "pooled_calibrated": 0.40777666999003,
+            "swap_decision_ce": 0.10232773409103794
+          },
+          "W64_s1222xW512_s1222": {
+            "same_seed": true,
+            "belief_calibrated": 0.5132831525348683,
+            "pooled_calibrated": 0.4958746331469074,
+            "swap_decision_ce": 0.19071621234184372
+          },
+          "W64_s1222xW512_s1223": {
+            "same_seed": false,
+            "belief_calibrated": 0.4986169506527993,
+            "pooled_calibrated": 0.39408375803235096,
+            "swap_decision_ce": 0.058600173194207676
+          },
+          "W64_s1223xW512_s1219": {
+            "same_seed": false,
+            "belief_calibrated": 0.5175084361343143,
+            "pooled_calibrated": 0.3578184634105868,
+            "swap_decision_ce": 0.26153095366756046
+          },
+          "W64_s1223xW512_s1220": {
+            "same_seed": false,
+            "belief_calibrated": 0.4423810313380865,
+            "pooled_calibrated": 0.417192167275141,
+            "swap_decision_ce": 0.1166420229111784
+          },
+          "W64_s1223xW512_s1221": {
+            "same_seed": false,
+            "belief_calibrated": 0.5890069744271005,
+            "pooled_calibrated": 0.40359811790755606,
+            "swap_decision_ce": 0.1547706703379349
+          },
+          "W64_s1223xW512_s1222": {
+            "same_seed": false,
+            "belief_calibrated": 0.5396878113583528,
+            "pooled_calibrated": 0.4105472857063804,
+            "swap_decision_ce": 0.12265103087633289
+          },
+          "W64_s1223xW512_s1223": {
+            "same_seed": true,
+            "belief_calibrated": 0.41105888858169765,
+            "pooled_calibrated": 0.41944767280978473,
+            "swap_decision_ce": 0.23630207208404977
+          }
+        },
+        "all_25": {
+          "belief_calibrated": 0.5008872055025083,
+          "pooled_calibrated": 0.39315925131818874,
+          "swap_decision_ce": 0.1339682132896315
+        },
+        "same_seed_5": {
+          "belief_calibrated": 0.5055259141848525,
+          "pooled_calibrated": 0.42763622881731617,
+          "swap_decision_ce": 0.16439465562065375
+        },
+        "cross_seed_20": {
+          "belief_calibrated": 0.49972752833192224,
+          "pooled_calibrated": 0.38454000694340695,
+          "swap_decision_ce": 0.1263616027068759
+        },
+        "note": "same-seed pairs share the seed's batch order: a confound, so they are marked and not pooled into a claim"
+      },
+      "s750_for_no_score_runs": {
+        "pairs": {
+          "W64_s1219xW512_s1219": {
+            "same_seed": true,
+            "belief_calibrated": 0.6089314371091806,
+            "pooled_calibrated": 0.39131396957123094,
+            "swap_decision_ce": 0.04044427688320251
+          },
+          "W64_s1219xW512_s1220": {
+            "same_seed": false,
+            "belief_calibrated": 0.485646329996128,
+            "pooled_calibrated": 0.3329644793626203,
+            "swap_decision_ce": 0.09562239801735473
+          },
+          "W64_s1219xW512_s1221": {
+            "same_seed": false,
+            "belief_calibrated": 0.5574051542970911,
+            "pooled_calibrated": 0.35658142366877005,
+            "swap_decision_ce": 0.11377385078328558
+          },
+          "W64_s1219xW512_s1222": {
+            "same_seed": false,
+            "belief_calibrated": 0.5505779547591395,
+            "pooled_calibrated": 0.3569135392449906,
+            "swap_decision_ce": 0.11480610996298365
+          },
+          "W64_s1219xW512_s1223": {
+            "same_seed": false,
+            "belief_calibrated": 0.43164591977869987,
+            "pooled_calibrated": 0.3569491337798195,
+            "swap_decision_ce": 0.0876094405869251
+          },
+          "W64_s1220xW512_s1219": {
+            "same_seed": false,
+            "belief_calibrated": 0.5368147369585661,
+            "pooled_calibrated": 0.370005534034311,
+            "swap_decision_ce": 0.029580839317062478
+          },
+          "W64_s1220xW512_s1220": {
+            "same_seed": true,
+            "belief_calibrated": 0.47626416137054445,
+            "pooled_calibrated": 0.43591163279995576,
+            "swap_decision_ce": 0.0872931653772516
+          },
+          "W64_s1220xW512_s1221": {
+            "same_seed": false,
+            "belief_calibrated": 0.535036778939218,
+            "pooled_calibrated": 0.41056595414774605,
+            "swap_decision_ce": 0.08683273775402586
+          },
+          "W64_s1220xW512_s1222": {
+            "same_seed": false,
+            "belief_calibrated": 0.49670670282836105,
+            "pooled_calibrated": 0.3819509765949205,
+            "swap_decision_ce": 0.13596365891493872
+          },
+          "W64_s1220xW512_s1223": {
+            "same_seed": false,
+            "belief_calibrated": 0.43442668289175285,
+            "pooled_calibrated": 0.3512915537363792,
+            "swap_decision_ce": 0.0726643561858076
+          },
+          "W64_s1221xW512_s1219": {
+            "same_seed": false,
+            "belief_calibrated": 0.5584185789328173,
+            "pooled_calibrated": 0.36645275503429964,
+            "swap_decision_ce": 0.03068474065043311
+          },
+          "W64_s1221xW512_s1220": {
+            "same_seed": false,
+            "belief_calibrated": 0.5025728987993139,
+            "pooled_calibrated": 0.38135311704130226,
+            "swap_decision_ce": 0.08754156870245985
+          },
+          "W64_s1221xW512_s1221": {
+            "same_seed": true,
+            "belief_calibrated": 0.5536079623997787,
+            "pooled_calibrated": 0.4014962593516209,
+            "swap_decision_ce": 0.11741716456014321
+          },
+          "W64_s1221xW512_s1222": {
+            "same_seed": false,
+            "belief_calibrated": 0.5267002379503072,
+            "pooled_calibrated": 0.34747922437673134,
+            "swap_decision_ce": 0.09170463582837082
+          },
+          "W64_s1221xW512_s1223": {
+            "same_seed": false,
+            "belief_calibrated": 0.45905720925085763,
+            "pooled_calibrated": 0.3924850365772556,
+            "swap_decision_ce": 0.06085569775277015
+          },
+          "W64_s1222xW512_s1219": {
+            "same_seed": false,
+            "belief_calibrated": 0.5465508657409968,
+            "pooled_calibrated": 0.4337449471177806,
+            "swap_decision_ce": 0.025898886497968388
+          },
+          "W64_s1222xW512_s1220": {
+            "same_seed": false,
+            "belief_calibrated": 0.5094924447888415,
+            "pooled_calibrated": 0.40990866316080815,
+            "swap_decision_ce": 0.060363505430510486
+          },
+          "W64_s1222xW512_s1221": {
+            "same_seed": false,
+            "belief_calibrated": 0.5344951590594744,
+            "pooled_calibrated": 0.4098088113050707,
+            "swap_decision_ce": 0.07062129008361882
+          },
+          "W64_s1222xW512_s1222": {
+            "same_seed": true,
+            "belief_calibrated": 0.5190434012400355,
+            "pooled_calibrated": 0.48431014444628934,
+            "swap_decision_ce": 0.0979985118592217
+          },
+          "W64_s1222xW512_s1223": {
+            "same_seed": false,
+            "belief_calibrated": 0.4986169506527993,
+            "pooled_calibrated": 0.39408375803235096,
+            "swap_decision_ce": 0.058600173194207676
+          },
+          "W64_s1223xW512_s1219": {
+            "same_seed": false,
+            "belief_calibrated": 0.5175084361343143,
+            "pooled_calibrated": 0.3578184634105868,
+            "swap_decision_ce": 0.26153095366756046
+          },
+          "W64_s1223xW512_s1220": {
+            "same_seed": false,
+            "belief_calibrated": 0.4639739197701404,
+            "pooled_calibrated": 0.416555998229305,
+            "swap_decision_ce": 0.12295882464913828
+          },
+          "W64_s1223xW512_s1221": {
+            "same_seed": false,
+            "belief_calibrated": 0.6035198406109911,
+            "pooled_calibrated": 0.4134205131046711,
+            "swap_decision_ce": 0.19195997883850158
+          },
+          "W64_s1223xW512_s1222": {
+            "same_seed": false,
+            "belief_calibrated": 0.5478284923928078,
+            "pooled_calibrated": 0.41229186258781875,
+            "swap_decision_ce": 0.14335690682988816
+          },
+          "W64_s1223xW512_s1223": {
+            "same_seed": true,
+            "belief_calibrated": 0.41105888858169765,
+            "pooled_calibrated": 0.41944767280978473,
+            "swap_decision_ce": 0.23630207208404977
+          }
+        },
+        "all_25": {
+          "belief_calibrated": 0.5146360458093542,
+          "pooled_calibrated": 0.3914042169410568,
+          "swap_decision_ce": 0.1008954297764672
+        },
+        "same_seed_5": {
+          "belief_calibrated": 0.5137811701402474,
+          "pooled_calibrated": 0.4264959357957763,
+          "swap_decision_ce": 0.11589103815277375
+        },
+        "cross_seed_20": {
+          "belief_calibrated": 0.5148497647266309,
+          "pooled_calibrated": 0.38263128722737694,
+          "swap_decision_ce": 0.09714652768239057
+        },
+        "note": "same-seed pairs share the seed's batch order: a confound, so they are marked and not pooled into a claim"
+      }
+    }
+  },
+  "post_hoc": {
+    "status": "post hoc, computed on 2026-12-05 after the registered readings with the same probes, halves, slots and frozen library; not registered readings, and no registered value changes",
+    "readability_of_the_context_values_of_c": {
+      "question": "whether the random-init pairs shown as context in (c) pass the registered readability floor (both effects at least 0.01)",
+      "swap_effect_at_decision": {
+        "W64": {
+          "init_range": [
+            1.8900809275588683e-05,
+            0.00017421772157441464
+          ],
+          "init_pairs_readable": 0,
+          "init_pairs": 10,
+          "selected_range_recorded": [
+            1.8025609737723258,
+            3.7813877782129977
+          ]
+        },
+        "W256": {
+          "init_range": [
+            4.7403628356048014e-05,
+            9.246106703051134e-05
+          ],
+          "init_pairs_readable": 0,
+          "init_pairs": 10,
+          "selected_range_recorded": [
+            1.3399878760945916,
+            3.6811625276765976
+          ]
+        },
+        "W512": {
+          "init_range": [
+            6.230519750727992e-05,
+            0.00011790352602171121
+          ],
+          "init_pairs_readable": 0,
+          "init_pairs": 10,
+          "selected_range_recorded": [
+            0.8370159997700686,
+            3.772172072431593
+          ]
+        }
+      },
+      "effect_definition": "intervention_effect: the squared change of the belief under the cue swap over its squared deviation from the mean, half-B rows at slot 18"
+    },
+    "w64_under_u1_definition": {
+      "definition": "U1 R1: the s1000 snapshots of the five runs against their initializations",
+      "trained_mean": 0.5313770196784846,
+      "init_mean": 0.8710399554350816,
+      "training_induced": -0.339662935756597,
+      "u1_value": -0.3264
+    },
+    "e_null_premise": {
+      "W64": {
+        "zero_competence_candidates": 6,
+        "distinct_seed_profiles": 5,
+        "all_zero_seeds": [],
+        "distinct_null_values_upper_bound": 120,
+        "smallest_attainable_p": 0.0083
+      },
+      "W256": {
+        "zero_competence_candidates": 14,
+        "distinct_seed_profiles": 5,
+        "all_zero_seeds": [
+          1222
+        ],
+        "distinct_null_values_upper_bound": 120,
+        "smallest_attainable_p": 0.0083
+      },
+      "W512": {
+        "zero_competence_candidates": 18,
+        "distinct_seed_profiles": 3,
+        "all_zero_seeds": [
+          1220,
+          1221,
+          1222
+        ],
+        "distinct_null_values_upper_bound": 20,
+        "smallest_attainable_p": 0.05
+      }
+    },
+    "notes": {
+      "d_extra_groups": "the readings also give the cue removal at the decision slot alone and repeat (d) under the s750 sensitivity; the registration names neither, so both are unregistered descriptive additions",
+      "e_caution": "the registered caution (setting c) is attached wherever ten or more of the 25 candidates score zero; it holds at width 512 (three all-zero seeds, 20 distinct null values, smallest attainable p 0.05) and its premise does not hold at width 256 (one all-zero seed, all 120 null values distinct, smallest attainable p 1/120, as at width 64)"
+    }
+  },
+  "probe_sha256": {
+    "probe_a025_W256_s1219.npz": "58341d2831b0cc9b35af94fdcacf04c48068cfc42bcff75ce95b828edb011ee2",
+    "probe_a025_W256_s1220.npz": "6c2791cf33fadf7e226661670f3790f2017714b48ad37298569cfe0af1047778",
+    "probe_a025_W256_s1221.npz": "68ebfe141bda31ae7904ca888e06f522a45934142eabbf5f6a4da4d1dd1311cc",
+    "probe_a025_W256_s1222.npz": "8f244d027a8a9e8ec7d4193ad40c8ecbf78d616c1160ed5477cb73b9722fc4fe",
+    "probe_a025_W256_s1223.npz": "de70320dbe5af09ac2f2fd8820be110f09de5995989216fd686e01d29a1fbcb3",
+    "probe_a025_W512_s1219.npz": "b70dc9af587389d430775cbe7eb260e0b57cd7976c192adb88d5297cdc40ad76",
+    "probe_a025_W512_s1220.npz": "c8b97e32c5fa53982e047a3554d57717d06b015f55a152e036384616d0d35014",
+    "probe_a025_W512_s1221.npz": "efbcf6e48f540e51053c06d96b4d443dd600ce5fbf46a75a4bf5c650bde5cf76",
+    "probe_a025_W512_s1222.npz": "291d984cfb39dfb528580eff1c56a6847bfce2342ada97a6b2f7ed661685799e",
+    "probe_a025_W512_s1223.npz": "e4e8ef0f521996b17556b4e5fcc8b33b60ca35b4e427306be8d595b4cf7b3030",
+    "probe_a025_W64_s1219.npz": "26bd5362ec086b908a9bc8a87c2fe6f96efa925e5be8cc6d05f776c520408d2c",
+    "probe_a025_W64_s1220.npz": "b9f59770b8537cff4a9d73c794fc2dcc09e2df0bfa6239d1de6ec7495416083a",
+    "probe_a025_W64_s1221.npz": "d740f2c5085d12d8fbdb29ea77367508f892adef7aab5145a42b5a7357a2f596",
+    "probe_a025_W64_s1222.npz": "eb7c5dcb0962be9d020dd4ef6548f90b2b0a7592be4a039afe6b03ed2c11eeb2",
+    "probe_a025_W64_s1223.npz": "f15bcb4e1461cf583f864b4e5f86e1def96a8cb6e0b96d957f6a05aba999976a",
+    "probe_a050_W256_s1219.npz": "90fbf6b66b79dc9c550d8b504b66471fb8efb8cf9e51c099d0f6ace00ff5dc58",
+    "probe_a050_W256_s1220.npz": "3b8c262ccdf5b04d2afd9f701b8919587dea31b3014be23d3521c51ed067d9ed",
+    "probe_a050_W256_s1221.npz": "d368ca0eb9b4c0b08e49c49e4b7156eda1ede85e16d78c440b9a1861b3c60087",
+    "probe_a050_W256_s1222.npz": "17c19c0e7b61e1bfcc78fe45d9eed6ed6b9cc47b10705f5a569f3168c0f44c8f",
+    "probe_a050_W256_s1223.npz": "b54528d008027dde1a310c8ec32d6595878d877b97bfb7248a10f47bda0705ce",
+    "probe_a050_W512_s1219.npz": "e46b632b2138e16eeb7db00f81678608a244e5aaa37a71a35e9645870f7519ac",
+    "probe_a050_W512_s1220.npz": "ef6bf8c11b951ce431c6574f5ff0f981476bdd3d2100f50624920484466266d6",
+    "probe_a050_W512_s1221.npz": "d5c0b829afda0ab9e6aba39ee58ada75cdfb7d9c6635f91bb1a89fffe331e423",
+    "probe_a050_W512_s1222.npz": "9f4f9e25c62be9964a187653b9ae66eb187782450b62e213c0fe3c3994e30420",
+    "probe_a050_W512_s1223.npz": "8a0c31a629bc8dc0e946120133f975485a3b3d86d917ba39c0bb1cc5ae96f384",
+    "probe_a050_W64_s1219.npz": "c3901575d712035c0cc285fc414fbf2c282b5dc269a659956dd8d563051c6b24",
+    "probe_a050_W64_s1220.npz": "4496a14b734ad3450516a7e5bd9826ddbdd7cf1317b6781dbd84961a2ea3b2bc",
+    "probe_a050_W64_s1221.npz": "9bf47e26377c3805112eb0e7d4c584193007c9ce6fd9e71ff7bbd0b1f3688caa",
+    "probe_a050_W64_s1222.npz": "0117b5a0e7b6088db948de2d79688a3b3caa544316fe5c6b73aef15d26f4c5e7",
+    "probe_a050_W64_s1223.npz": "4172b4be4276be586297f5f4c2f03dd27adf6484d2800ea3ad0fc6cedbf48870",
+    "probe_a075_W256_s1219.npz": "c220671aa93b4d5f376d2a5f3adb9f5694b7f94bd13c062289606603b2280878",
+    "probe_a075_W256_s1220.npz": "e49729e3cac5fc7492014114817c3bb9875b823fb2fbc5534d21ada3c8424132",
+    "probe_a075_W256_s1221.npz": "3a8f10a360c76f0568208f1e26e47de936235bade8cf8b81215ecc66dd9d3bcb",
+    "probe_a075_W256_s1222.npz": "f1abf51f877f5becda3356665bfdb97d2f672ed9c77786fa0eff31c3a4227982",
+    "probe_a075_W256_s1223.npz": "d7dbc0cd840b8d96d531d2b98619afe556678ab4cda8a463a6abfb2e33602a9f",
+    "probe_a075_W512_s1219.npz": "413864dfdab92d031a7f6b9ea0e8806a1ad421382227485e94aa77b7bb204fab",
+    "probe_a075_W512_s1220.npz": "2aa6372c5a88262c2f3f9bb4e822a8cb08bd87922c07e632819301631d99d954",
+    "probe_a075_W512_s1221.npz": "c32096c53b687edaf4f3b553e37bccc8f3ebf76bb1b1869814ae1342cd6977fd",
+    "probe_a075_W512_s1222.npz": "df2e5c0795479d34705e1fedc9e362cad2c08dc92a15de7b61c7edeb4804d99b",
+    "probe_a075_W512_s1223.npz": "530808ba4291d71c3938b38fffd0bfdba603eb8164b9879b0debb748142a529e",
+    "probe_a075_W64_s1219.npz": "1d278153d4e662e85a065bfc501b777b3b15f3e35c4ffbff64bab4565c7269b7",
+    "probe_a075_W64_s1220.npz": "a9b613bd933eb5674f47fcfcd4e23917374722b2b87d67ec9f70591b5e5236e9",
+    "probe_a075_W64_s1221.npz": "ae1cc12bef527fe8d84caf364880289727ecc022cb5fdcb242776020399cf4f2",
+    "probe_a075_W64_s1222.npz": "397fee3aba1207f5e5212857f1bb06e716d2b796f5196424d292678c73605ce9",
+    "probe_a075_W64_s1223.npz": "71458b839428fc68290714aa8ab468fd719ba7cad48ff285ef95e5d7f7990448",
+    "probe_init_W256_s1219.npz": "376131e01daba7641f46a67ea346192066b9782e7921b21a26e0c57c7ec98b76",
+    "probe_init_W256_s1220.npz": "2320b46c94db2aeb644f8c1621d6854d093464e2bbdcf2b46b0a65b6550d89ef",
+    "probe_init_W256_s1221.npz": "25f9feb118b66e0245aaf8e18079583d2b983253814af84b047741c7239b2797",
+    "probe_init_W256_s1222.npz": "8d641b7e169fd16875776d50e0b8a4e4fa30a4f2d28747023120792843d3984b",
+    "probe_init_W256_s1223.npz": "b82d4b58538ea00ce17ab0a251663e0e590398e9e4a1a42bc237d3d48ad4b879",
+    "probe_init_W512_s1219.npz": "46134ee749dd4a82b199fdf23274a56ac83f55b51fbb6c2a3d9f12ef696f06ff",
+    "probe_init_W512_s1220.npz": "5495456dba8ad055d9264a41ba621ec0bffcaa084d595f4fb4538b60c111c541",
+    "probe_init_W512_s1221.npz": "c36c58dc5ca8395cc667e19989a5b914acf267cb9a44393a1e91a9227e0a7072",
+    "probe_init_W512_s1222.npz": "4a40bf5cc699da194275844f92561acd7baedecca8288cd69ee139b260de4ac7",
+    "probe_init_W512_s1223.npz": "f8989ce10a04806064930fabba172d18698918a550d9d0ab9b75ad83dde5c435",
+    "probe_init_W64_s1219.npz": "758c4fac7a5baa7819a102123e17903ff0df32fc994cc5263118f6d1594dcb12",
+    "probe_init_W64_s1220.npz": "e4f311f34a2a99b32065877e62b5fb527c0557de0604e283464bd0ab3127bc62",
+    "probe_init_W64_s1221.npz": "00d58e3f89590c6fad214403f84f8219b281f39f41c60e4730b1ced51d68df8c",
+    "probe_init_W64_s1222.npz": "c54bbc806199bc01367b7d368cf0c16b8ce8ccae4192ed0fca266565961894e2",
+    "probe_init_W64_s1223.npz": "83e3924811815482256e6ad58004a2eb3dca3ed12996f312a3ddb9d6db4f32ec",
+    "probe_s1000_W256_s1219.npz": "371d0050af9933b7530206c015dd4f487ee62e8681d578b3960bfe36e16b9e26",
+    "probe_s1000_W256_s1220.npz": "45dec61df28d0c0ea2cae14c351b723cbe9c1fc707bd5d87c09f0d15c1cfe277",
+    "probe_s1000_W256_s1221.npz": "5934d2d485b612a1165522e6330afed72eab139fd86fadfa05b96345ab7c7fc4",
+    "probe_s1000_W256_s1222.npz": "f6a021e2cd3a789b29f4511197026c53cb8c056e168738ac093107521d24c6ed",
+    "probe_s1000_W256_s1223.npz": "cfd180ab97c58498531291affe547aaff24b252e30a299e71667688852272ad4",
+    "probe_s1000_W512_s1219.npz": "af7c0ced3f76d46d078950877b12955b76ff2cd4459a7a05dc393cf9bc94c1b8",
+    "probe_s1000_W512_s1220.npz": "57340635dd9ffd41422aa04cfca43816464d03e05896b548414b99f4eb39e825",
+    "probe_s1000_W512_s1221.npz": "27e909aa5b3f2459af2f6a60efef5c6723755f1e3bc5449fba042629e3a9a546",
+    "probe_s1000_W512_s1222.npz": "c44b3b77f88530b9b484bf9e398568a4179d0f03d45d9f0854d53a72db8909a8",
+    "probe_s1000_W512_s1223.npz": "a30761b6589e4f46fd98db0d5635319e07fb97934b665aae45008b80537648c7",
+    "probe_s1000_W64_s1219.npz": "c752e147ed899f71baac11046e65693f112a49f64961e27e549ff8d3db527c72",
+    "probe_s1000_W64_s1220.npz": "78670fbc9ef1f983057b747b3a384878feaf6d178a570cb89939f18cb416b216",
+    "probe_s1000_W64_s1221.npz": "2f123292e8f7084149836e38437cf104952d3af0b113793d2cc19dc1000012b4",
+    "probe_s1000_W64_s1222.npz": "1383295e170489d9d3dc520bcf4a650d5485f032a1c8997b9229e589105dc386",
+    "probe_s1000_W64_s1223.npz": "e2aa7cd1dff3d44ce41a7c8b4d1b63a4d6296bdcd56e76f06f534e9251a3e680",
+    "probe_s750_W256_s1219.npz": "2469adaa3ceb7587bffd4410ff3818fe027273ed4d6821cff6afcdf8de1b430f",
+    "probe_s750_W256_s1220.npz": "bee5f99ddc1a6082f726b482351f180bc78b10ebdf8b715bff29bbdd82215c2d",
+    "probe_s750_W256_s1221.npz": "ad70c8132b57e0f4da244bd829197fd66493d87332b1cb3d4d8961f52a694539",
+    "probe_s750_W256_s1222.npz": "01315b43f57a3cf72e5af05292a46730af3903281d27610431dafa630e125cc8",
+    "probe_s750_W256_s1223.npz": "9653d2df37e75df033e1b18df57aa0d6f3c245c9e99ff550ed58e082924264c9",
+    "probe_s750_W512_s1219.npz": "f844d07a0e6c48f1077c8143890aa14eaaed9fe65ecfe85551f2bab6babf1e15",
+    "probe_s750_W512_s1220.npz": "489741a297933495a0bef9d13537aa4ac3b71f212c7c514cd6e6cd96b481a04f",
+    "probe_s750_W512_s1221.npz": "3d652669af2c9dd7f14b4eafb2e23e632b5f047e1013e64a84ba4a95e026bbc7",
+    "probe_s750_W512_s1222.npz": "59654703cb7f997cf9cbd52e6bd6f273c93e2cf3dc4f073c3208245cff581e8a",
+    "probe_s750_W512_s1223.npz": "bfbd8ff41345baef4a25b685b10e43ae485895647c25e2eb58ab5208d6315e6a",
+    "probe_s750_W64_s1219.npz": "34ee2bf3464417a563b7029cebef3639a0828ff22c6ead60c48d6cada372db9f",
+    "probe_s750_W64_s1220.npz": "a40f88412b7e1fa8b1277f0c14a1d42ebc0c549fe6bb8846256dae85007362b0",
+    "probe_s750_W64_s1221.npz": "daa49a36e9a57ccaf6bfa35281e1a26f67a737f106c1708cded5de68ae1251d1",
+    "probe_s750_W64_s1222.npz": "4a1ad2e9affd9e8b8bf4eb1626e563084111c3abcf0a9cf867e9887468557455",
+    "probe_s750_W64_s1223.npz": "65619adb9347f8644ee398333657254fe0857eff4d6a1787cd3713f5c2b5b2f5"
+  },
+  "reading_of_record": "(a) Training-induced alignment of the belief (mean calibrated mutual-kNN alignment of the ten seed pairs of the selected candidates minus that of the ten random-init pairs at the same width): W64 -0.335, W256 -0.354, W512 -0.422; it falls with width (change 64 to 256 -0.019, 256 to 512 -0.067), against the predicted increase (trained 0.536, 0.563, 0.499; initializations 0.871, 0.917, 0.921). (b) The pooled feature: -0.095, -0.257, -0.317, falling with width (trained 0.338, 0.403, 0.439; initializations 0.433, 0.659, 0.756). (c) Commutation error of the cue swap at the decision slot (ridge maps on half-A observational rows, read on half B, both directions, ten seed pairs per width, all readable): 0.201, 0.035, 0.059; the no-effect level is 1. The random-init pairs, shown as context (2.034, 0.033, 0.008), are not readable at any width: at initialization the swap moves the decision belief by 1.9e-5 to 1.7e-4 of its between-episode variance, against the floor 0.01 (post hoc). (d) Descriptive: the cue swap at the cue 0.14, 0.04, 0.03, along the route 2.48, 1.25, 0.63 and at the decision and route 0.59, 0.31, 0.25; the cue removal (off the training inputs) 5.2 to 12.0 over the registered slot groups. (e) Anna Karenina within each width over its 25 candidates: not resolved at any width (rho +0.237, -0.155, -0.239; exact seed-level p 0.358, 0.383, 0.300; zero-competence candidates 6, 14, 18); the registered caution about few distinct null values holds at width 512 (20 values) and not at width 256 (all 120 values; post hoc). (f) W64 x W512 selected candidates: the 20 cross-seed pairs read belief 0.500, pooled 0.385, swap-at-decision error 0.126; the 5 same-seed pairs (shared batch order) 0.506, 0.428, 0.164. Sensitivity (s750 for the four runs whose selection fell to proximity): (a) -0.335, -0.359, -0.404, (b) -0.095, -0.253, -0.313, (c) 0.201, 0.027, 0.030, (f) cross-seed 0.515, 0.383, 0.097; the directions of (a) to (c) are unchanged. In substance: (1) The capacity reading of the Platonic Representation Hypothesis is not borne out at these widths: the training-induced alignment falls with width for the belief and for the pooled feature. Both terms of the difference move. The initializations grow more alike with width (belief +0.050, pooled +0.323 from width 64 to 512), consistent with wide random networks approaching a common kernel. The trained runs' belief alignment rises from width 64 to 256 (+0.027) and falls from 256 to 512 (-0.064, while the initializations' alignment changes by +0.003), and their pooled alignment rises less than the initializations' (+0.102 against +0.323). The width-64 value repeats U1's on five new seeds: -0.335 for the closed-loop-selected candidates and -0.340 at the s1000 snapshots, U1's definition (post hoc), against -0.326 in U1. (2) The cue swap at the decision is carried by the observational maps at every width (errors 0.201, 0.035, 0.059; post hoc, the selected candidates' swap effects are 0.84 to 3.78). The random-init pairs give no comparison: at initialization the swap barely reaches the decision belief (post hoc: effects 1.9e-5 to 1.7e-4, below the floor for every pair), so their small errors at widths 256 and 512 cannot tell whether the trained runs' agreement is architectural or learned. (3) The cue removal, an input the runs never saw, is not carried at any width (errors 5.2 to 12.0 against the no-effect level of 1), and along the counterfactual route the swap is carried in part only at width 512 (0.631). (4) The Anna Karenina reading is not resolved at any width; at width 512, 18 of the 25 candidates score zero and the null takes 20 distinct values, so the test can barely discriminate there. (5) Across widths the selected candidates (cross-seed pairs) align at about the width-512 level (belief 0.500 against 0.499) and below width 64 (0.536); with s750 for the no-score runs 0.515, again about the width-512 level (0.517) and below width 64 (0.536). These readings are secondary (Q3): (a) to (d) and (f) are descriptive and the Anna Karenina test (e) is not resolved; they set no P006 step.",
+  "references": {
+    "calibration": "Groeger, Wen and Brbic, Revisiting the Platonic Representation Hypothesis: An Aristotelian View (ICML 2026, arXiv 2602.14486)",
+    "gallery_size": "Koepke, Zverev, Ginosar and Efros, Back into Plato's Cave (arXiv 2604.18572)",
+    "hypothesis": "Huh, Cheung, Wang and Isola, The Platonic Representation Hypothesis (ICML 2024, arXiv 2405.07987)"
+  },
+  "reference_results": [
+    "p006_u1_convergence_preread_20261108.json",
+    "p006_u2_capacity_20261205.json"
+  ]
+}
