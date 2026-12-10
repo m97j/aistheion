@@ -8,6 +8,9 @@
 # Local workspace notes are not public project documentation.
 /NOTES.md
 
+# Editor settings.
+/.vscode/
+
 # Secrets and local environment configuration.
 .env
 .env.*
