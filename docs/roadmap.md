@@ -1,99 +1,174 @@
 # Aistheion Research Roadmap
 
-Status: proposed research directions; not a new protocol, experiment registration,
-completed result, or replacement for the current registered experiment lineage.
+Revised 2026-12-08. Status: research roadmap at protocol level, giving directions, questions, sequencing principles and status labels; it is not a protocol, a registration, a progress log or a results report, and it does not authorize any run. The protocol documents, unit records and closure records reachable from the [protocol index](protocols/README.md) are the record.
+
+| Label | Meaning in this roadmap |
+|---|---|
+| Closed | The protocol has a closure record, which states its outcome. |
+| Open | The protocol has no closure record yet; each of its units is registered before its outcome. |
+| Planned | A step this roadmap places in its sequence; nothing of it is registered yet. |
+| Planned (conditional) | A step this roadmap places in its sequence only under a stated condition that does not hold yet; nothing of it is registered yet. |
+| Candidate | A question kept for later; neither registered nor scheduled. |
+| Conditional | A direction whose entry conditions do not hold today. |
 
 ## Research identity
 
-Aistheion studies how a model learns grounded representations from observations,
-maintains useful state under partial observability, predicts the consequences of
-actions, and uses those predictions for behavior. Representation quality must be
-tested by prediction, intervention and control, not by similarity or rendering
-quality alone.
+Aistheion studies how a model learns grounded representations from observations, maintains useful state under partial observability, predicts the consequences of actions, and uses those predictions for behavior. Representation quality is tested by prediction, intervention and control, not by similarity or rendering quality alone.
 
-The current scratch multimodal pipeline is a specific experimental commitment.
-It does not imply that every future experiment must reject pretrained encoders,
-teacher models, or alternative architectures. Such changes require separate
-protocols and matched controls; they never silently replace a frozen arm.
+The protocol claims so far rest on small scratch models on one partially observed pushing task family with a visual cue; P001's development also ran predictive pilots on public Push-T demonstrations and evaluated a released LeWorldModel checkpoint. The scratch pipeline is a specific experimental commitment, not a rule against pretrained encoders, teacher models or other architectures: such changes need their own protocols and matched controls, and they never silently replace a frozen arm. The project makes no foundation-model claim; its claims are the readings of its protocols on this task family.
 
-## 1. Resolve the current learning and behavior question
+## Where the record stands
 
-Follow the current registered protocol and dated development records. Diagnose
-observation availability, retention, decision use, action sensitivity, and actual
-control separately. A feature probe passing is not evidence that the policy uses
-that feature. A task-side cue change is a task amendment, not an improvement on
-the unchanged task.
+Outcomes are paraphrased from the closure records, which govern.
 
-Close the current study with its supported result, including a bounded negative
-result if necessary. Do not make an indefinite sequence of architectural changes
-a prerequisite for publishing an honest experimental record.
+| Protocol | Question | Status | Outcome of record |
+|---|---|---|---|
+| P001 (`sensorimotor-v1`) | Does predictive representation learning interact with a persistent belief to improve closed-loop control under partial observation? | Closed 2026-10-04 ([closure](protocols/v1/CLOSURE.md)) | A valid, bounded negative result (`main_effects_only`): predictive pretraining under the latent-prediction objective lowered the first-choice rate on both memory forms; the persistent hybrid belief did not improve over attention history; no interaction. |
+| P002 | Why did predictive pretraining hurt the cue-conditioned first choice, and when does it stop hurting? | Closed 2026-10-10 ([closure](protocols/v2/CLOSURE.md)) | Claim confirmed on a sealed final set: cue-preserving next-frame pretraining (P16) does not improve the cue-conditioned first choice over scratch behavior cloning at matched exposure (primary key `within`) and costs arrival and route completion; the memory mechanism emerges from cloning given data. Paper intent needs a second task structure. |
+| P003 | Is the single-query visual pool the locus of the pretrained arm's cue loss and route deficit? | Closed 2026-10-14 ([closure](protocols/v3/CLOSURE.md)) | Confirmatory claim refuted (primary key `hurts`): explicit block-centroid targets repair the pretrained policy but do not bring it to the scratch level on route completion. Mechanistic result: the pool is a near-uniform mean pool and a capacity contest between the cue, the block code and next-frame rendering. |
+| P004 | Does reserving pool capacity for the cue panel remove the seed-dependent cue loss and the route deficit? | Closed 2026-10-21, no claim ([closure](protocols/v4/CLOSURE.md)) | The reserved channel keeps the cue in its slice, but the route deficit is not removed; the teacher's sparse routes and the step size are excluded as causes. What remains is run-level variance of scratch behavior cloning. |
+| P005 | Is that run-level variance reduced by weight averaging or data scale? | Closed 2026-10-29, no claim ([closure](protocols/v5/CLOSURE.md)) | Neither reduces it; the variance is closed-loop sensitivity on a connected loss landscape, not basin selection. Recipe of record: the T117 scratch recipe with the developer-loss snapshot rule and closed-loop developer selection. The temporal ensemble of a chunked head is recorded as a mechanism pilot without replication. The pretraining question was not readable, because no recipe whose seeds agree exists on this task at this model size. |
+| P006 | Does more width narrow the run-level spread at the recipe of record, and does the ensemble effect replicate? | Open since 2026-11-07 ([scope](protocols/v6/README.md)) | U1 (convergence pre-read), U2 (capacity) and U3 (the chunked head at capacity) recorded, U2's convergence readings included; U4 registered before outcomes and not run. |
 
-## 2. Grounded dynamics and intervention transfer
+None of P001 to P005 is a release milestone, and no release has been cut. Protocol and release numbers are independent ([lifecycle](protocols/LIFECYCLE.md)).
 
-Candidate questions include:
+**Reading of the record.** For one task structure, at one data and exposure point, P002 settles that predictive pretraining does not help a memory-dependent, cue-conditioned policy relative to scratch cloning at matched exposure, and that the memory mechanism emerges from cloning given data. Predictive pretraining on the same episodes as the cloning stage lowered the first choice in P001; in its cue-preserving form it left the cue-conditioned choice unchanged where the policy arrived but cost arrival and route completion (P002); the pool mechanism named on the way was real but not the whole deficit (P003, P004). Every comparison on this task is read through the run-level variance of scratch behavior cloning, which P005 located in closed-loop sensitivity; the recipe of record removes the worst outcomes by selection but does not reduce the spread, and the one positive effect so far acts at execution. Three questions follow, in the order of the sequence below: whether more capacity reduces that variance (P006), whether changes at execution reduce it rather than select around it (the next protocol), and whether the findings hold on a second task structure (the protocol after next).
 
-- Do action-conditioned predictions improve decisions over persistence,
-  action-blind prediction, direct behavior cloning and an appropriate planner?
-- Which aspects of learned state transfer across unseen initial conditions,
-  observation changes and mechanism changes?
-- Can uncertainty identify observations or interventions that distinguish two
-  otherwise plausible models of the environment?
+## Sequence
 
-Keep these variation axes separate. Use oracle state only for explicitly labelled
-controls or evaluation. Report observation and simulator access, training and
-inference budgets, failures, and uncertainty calibration.
+1. **Open.** Complete P006: the closure record, which names the next protocol. No further unit runs in P006; the closure records the follow-up that U2's registered next rule calls as registered and not run, with the reason.
+2. **Planned.** The next protocol: generative action heads and decision-time selection under partial observability. Its design page and its code may be prepared before the P006 closure record; nothing of it is registered or run before that record.
+3. **Planned.** A second task structure, as the protocol after next. Its design page is a deliverable of the next protocol, and it remains the condition for paper intent on the P002 claim.
+4. **Planned milestone.** The first release, `Aistheion v1`, is cut when a release criterion holds, whatever the protocol number.
+5. **Candidate or Conditional.** The later lines below; each opens only with its own registration.
 
-## 3. Optional connection to executable hypotheses
+## Current protocol: P006 (Open)
 
-Axiom-World may propose explicit hypotheses and candidate experiments. Aistheion
-may estimate state and predict observable consequences; an external environment
-executes the selected experiment. This is a proposed interface, not an implemented
-integration or a requirement to share weights.
+P006 ([protocol](protocols/v6/experimental_protocol.md), [units](training/p006_units.md)) asks three questions at the recipe of record:
 
-Start with typed observations, actions, predictions and uncertainty. Compare the
-combined system with each component alone, a text/structured-state interface, and
-a simple system-identification or active-learning baseline. Privileged state and
-hidden mechanisms must not enter the actor through an adapter.
+- **Q1, capacity.** Do widths 256 and 512, with a width-transfer learning-rate rule, narrow the run-level spread of closed-loop route completion against width 64 and raise its mean?
+- **Q2, the ensemble at capacity.** Does the temporal-ensemble effect of a chunked head (the execution scheme of ACT, Zhao et al.) replicate on new seeds, and does capacity let the chunk objective settle?
+- **Q3, convergence (secondary readings).** Do independently trained runs converge in their representations, beyond what their initializations share, as width grows?
 
-## 4. Optional visual and spatial representations
+Capacity was moved ahead of a second task structure because it is the one training-side explanation of the variance that the protocols had not excluded, and a second task structure would otherwise inherit an untested model size.
 
-Introduce richer images, language grounding, three-dimensional geometry, or
-Gaussian representations only when a specific question needs them. Change the
-representation independently of dynamics, controller and task difficulty where
-the causal comparison requires it.
+**Status.** U1, U2 and U3 are recorded, U2's convergence readings included; U4 is registered before outcomes and is not run; the closure record follows.
 
-2D Gaussian Splatting represents surfaces with oriented disks in three-dimensional
-space; it is not a synonym for a two-dimensional game. 4D Gaussian Splatting models
-dynamic scene appearance over time. Neither, by itself, establishes physical
-dynamics, causal identification, or prediction under unseen actions. Evaluate any
-adoption against simpler representations at matched total cost and with actual
-intervention/control outcomes in addition to image quality.
+**How P006 closes.** No further unit runs: the closure record follows the recorded units. The closure records U4, whose first part is the 2,000-update follow-up that U2's registered next rule calls before any conclusion, as registered and not run, with the reason. It states no capacity conclusion and records the clause of U2's rule that calls the width-transfer rule into question at width 512, which U4's second part would test. No width narrowed the spread in U2 (K1 unchanged at widths 256 and 512) and no further unit runs, so the recipe of record stays at width 64. No freeze or confirmatory stage is planned inside P006; the next protocol's first unit reads the chunked head under temporal ensembling again, on fresh seeds. What the closure reports about capacity is descriptive, since it draws no capacity conclusion, and bounded: widths 64 to 512 under the width-transfer learning-rate rule and the width-512 bracket without it, the seeds and the exposure tested, with its power; it extends to no other width, rule, exposure or task. The closure record names the next protocol; where that departs from the order the P006 protocol gave, it records the departure as a deviation, with its reason.
 
-## 5. Conditional representation alignment
+## Next protocol: generative action heads and decision-time selection under partial observability (Planned)
 
-Progress from independent models and explicit interfaces to small frozen-model
-adapters only if the interface is an observed bottleneck. Shared subspaces may
-coexist with model-specific representations. Joint training or distillation is a
-later experimental option, not a predetermined unification milestone.
+The P006 protocol names a second task structure as the next protocol if capacity is ruled out, with its design planned on the CPU in parallel. This revision places the protocol below before the second task structure, for the reason that follows; the P006 closure record names the next protocol and states the reorder.
 
-Require held-out transfer benefits, causal intervention checks, retention on the
-original tasks, negative-transfer analysis and the full alignment/data cost. A
-shared coordinate system is not evidence of shared semantics or generality.
+**Why this before a second task structure.** The P005 closure locates the run-level variance downstream of the loss: the closed loop amplifies small differences in the one-step command map into large differences in route completion, and the one intervention that acted on the closed loop, temporal ensembling of a chunked head, moved the reading; the chunked head that provides it has an objective that does not settle at the recipe's schedule. That closure records the ensemble effect as a pilot without replication, lists a chunked head with a settling objective under the temporal ensemble among its next-protocol candidates, and names capacity as the one training-side lever not yet tested; P006 tests capacity, and P006 U3, the registered replication of the ensemble effect, replicated it on five new seeds, with the chunked head at width 64 under the ensemble meeting the candidacy by the letter while the matched otherwise branch of the registered rule keeps the ensemble a mechanism without a recipe. The P002 closure records the cue-conditioned choice itself as learned, so this protocol targets execution rather than the choice; decision-side failures are still reported where they occur. A continuous head would also lift the resolution limit that confounded the test of the closed noisy-teacher branch (task amendment A5; P005 U4). A second task structure would inherit the execution-side limits, the argument by which P006 put capacity first.
 
-## Ownership and sequence
+- **First unit (Planned).** A flow-matching chunk head, which samples a chunk of continuous commands, is trained on fresh seeds beside the recipe of record's one-step discretized head and the chunked discretized head, the latter both at the recipe's schedule and at the setting the P005 closure named for settling it, untested so far (a lower learning rate, 3e-4, or a shorter chunk, 5), and optionally beside a two-step regression policy, the control by which Pan et al. separate iterative computation and injected noise from multimodality. Every run also keeps a per-step exponential moving average of its weights, read beside its selected snapshot: Block et al. report that an exponential moving average of the iterates reduces the error amplification of behavior cloning, with which P005's closed-loop sensitivity is consistent, so a gain from the flow head or from selection is read against it. The chunked heads are read under several executions of the same trained weights, one snapshot per run selected once and applied to every execution, with the statistic that selects a snapshot separately for each execution reported beside it and labelled: the chunked discretized head by its first action and under temporal ensembling, the baseline to beat; the flow head by its first action, in receding horizon, and with decision-time selection among sampled chunks, from choosing the best-scoring sample to steering the samples by resampling across the denoising steps. Questions: does the flow objective settle on more seeds than the chunk objective does at the recipe's schedule and at that setting; does receding-horizon or selected execution match or exceed temporal ensembling in the mean and the spread of route completion; does the chunked head under temporal ensembling narrow the spread against the recipe of record; does any gain from the flow head or from selection exceed that of the weight average; and what inference compute per decision (samples times denoising steps, and the latency on the CPU) does each execution cost?
+- **Admissible potentials only.** The target regions are hidden from the policy; only the task generator, the scripted teacher and the evaluator use them, so no potential reads them. Selection and steering use consistency with the chunk being executed (Y. Liu et al.), staying within the head's own support (Bodmer et al.), or a critic trained on training families only.
+- **Second unit (Planned (conditional)).** An action-conditioned diffusion world model of the same task, trained on the task's corpora and on simulator play data and kept apart from the policy, so that its objective does not compete with the policy's codes at a shared feature (the capacity contest of P003). Its question, to be registered before any outcome: does a denoising (diffusion) objective keep the transient cue that the latent-prediction objective (P001; P002 U1) and the deterministic next-frame objective (P16; P002, P003) lost at the encoder on some seeds? It is read for multi-step prediction error, block trajectory error, action sensitivity (counterfactual actions must change the predicted rollout) and cue persistence. Only a world model that keeps the cue and responds to actions then serves as a separate ranking potential: it predicts the consequences of a frozen policy's sampled chunks, and those predictions are scored only with admissible potentials. Readings with the world model in the loop need a GPU, a placement declared at the protocol's opening. Condition: the second unit runs only if the first unit yields no candidate change to the recipe of record from any of its comparisons, the chunked head under temporal ensembling included; a candidate goes first to a freeze and a confirmatory stage on a sealed final set, and the second unit waits. The exact rule will be registered with the first unit.
+- **Order.** A design page with a prior-art section before any registration; code tested and marked "implemented, not run" before any run. A pre-read on stored evaluation traces, registered before it is computed, asks whether the discretized head issues intermediate commands where the teacher's burst-and-idle command stream (P004) switches, and whether such commands precede failures; this is an untested hypothesis, and the P004 closure already excluded the stream's sparsity itself as the cause of the weak seeds' deficit. Baselines are retrained in the same session as the new arms, because retraining across sessions did not reproduce runs bit for bit (P005). The design page of the second task structure is a deliverable of this protocol.
+- **Prior work.** Generative action heads (Chi et al.), selection among sampled action chunks (Y. Liu et al.), inference-time steering of frozen robot diffusion policies (Bodmer et al.), particle steering of diffusion models (Singhal et al.), world models that rank a policy's proposals (Qi et al.), action-conditioned world models that plan on Push-T (Zhou et al.; Maes et al., whose next-embedding prediction with SIGReg is implemented by P001's latent-prediction objective, and whose released model this project's [baseline audit](baselines/lewm.md) loads and evaluates), diffusion world models (Alonso et al.) and joint video-action models (Li et al.) are published, several of them on Push-T, which this task modifies with two hidden goal regions and a transient cue that identifies the one to reach; Pan et al. attribute the advantage of generative heads to iterative computation and injected noise rather than to multimodality. Work from 2026 reports that joint-embedding predictive objectives can discard fast-changing or exogenous features that matter for control (C. Liu et al.; Karmann et al.; Pendharkar); the prior-art search places the cue loss of P002 to P004 and the second unit's question against that work. What this protocol adds, pending that search, is the partially observed cue task and multi-seed evaluation registered before outcomes against a characterized run-level variance. It is framed as replication and extension of that work, and a completed prior-art search comes before any novelty wording.
+- **Scale.** One GPU: the policies stay at the width P006 leaves, and the world model would hold tens of millions of parameters.
 
-- Aistheion owns learned perceptual/state representations and learned dynamics.
-- Axiom-World owns explicit hypotheses, executable specifications, reasoning
-  experiments and its own authoritative world/verifier semantics.
-- PraxWorld may supply neutral execution and evidence adapters. It does not own
-  the learned model or determine scientific validity by itself.
+## A second task structure (Planned, after the next protocol)
 
-These are functional ownership boundaries, not a permanent text/vision or
-pretrained/scratch split. Repository names can remain useful while architectures
-change. Review scope after completed studies; a ten-year commitment to one model
-or a scheduled merger is not required.
+Every claim so far holds for one task structure. The P002 closure makes a second structure the condition for paper intent, and the P003 to P005 closures list it among their next-protocol candidates. P003 to P006 each explained why its own question came first, and this revision defers the structure once more; to bound the deferral, its design page is a deliverable of the next protocol, and it is the protocol after next. The design page has not been written yet. It may show the actor a permitted goal observation within the cue window only, so that the memory-separating contract holds and an admissible task potential can read the goal from the actor's own state; a goal visible throughout would remove the memory requirement and could not carry the P002 claim.
+
+- **Questions.** Does the P002 result hold on a second structure under the same memory-separating contract: no gain from predictive pretraining for a memory-dependent, cue-conditioned policy at matched exposure, and a cost in arrival and route completion? Do the location of the variance in closed-loop sensitivity and the execution-side levers that the next protocol reads transfer?
+- **Order.** A design page before any corpus; the task contract, generator, split and failure rules fixed before policy training; developer families separated from the start; a sealed final set built only for a confirmatory stage.
+- **Reference policy.** The recipe of record as P006 and the next protocol leave it.
+
+## Publication and release path
+
+Protocols, releases and papers are three axes, numbered independently ([lifecycle](protocols/LIFECYCLE.md)).
+
+- **Protocol level.** Each protocol has a protocol document and unit records in `docs/`, and a closure record once it closes. With the private checkpoint store they form the protocol archive; they are not a release.
+- **Release level (Planned milestone, undated).** `Aistheion v1` is cut only when the accumulated protocols give at least one of: a reproducible positive mechanism finding of external interest, a task family or benchmark with baselines others can use, or a trained artifact worth using. It ships under one version a technical report, model and dataset cards, release notes, a reproduction package (code tag, configs, hashes, commands, expected values) and the public artifacts. Internal checkpoints stay private and are cited by content hash. Public artifacts are append-only.
+- **Archival platforms.** Only a release's technical report and a claim's paper or preprint go to an archival platform; the [lifecycle](protocols/LIFECYCLE.md) ties the first to a release and the second to its claim, not to a protocol. Protocol- and unit-level accounts stay in `docs/`.
+- **Paper level.** A coherent claim across protocols, with a frozen confirmatory stage and a sealed final set; for the P002 claim this includes the second task structure.
+- **Before the first release.** Licenses and cards for the released models and datasets, public hosting of the released checkpoints and corpora, a reproduction package covering every included protocol, and a completed prior-art search that places each result.
+
+## Later lines
+
+The following questions are kept for later. None is registered or scheduled; each would start with its own registration before outcomes.
+
+### Iterate averaging on the recipe of record (Candidate)
+
+Block et al. report that behavior-cloning policies trained with minibatch SGD show sharp swings in long-horizon reward while the cloning loss barely changes, and that an exponential moving average of the iterates reduces them. P005's location of the variance in closed-loop sensitivity is consistent with that report, but P005 dropped its planned EMA unit by U2's registered next rule (K2 hurts), and its U2 reading expected averaging, EMA included, to move toward points the loss prefers rather than points that complete routes; the per-step average is therefore read as a control, not as an expected gain. The next protocol's first unit takes it up in one form: every run, the recipe of record's included, keeps a per-step exponential moving average of its weights, read beside its selected snapshot. A standalone unit on the recipe of record remains a candidate. Per-step averaging differs from the snapshot averaging that P005 excluded, which averaged a few saved checkpoints.
+
+### Mechanism line (Candidate)
+
+What the trained encoder, cue register, belief and policy head carry at the decision, and how small weight differences change the one-step command map that the closed loop amplifies. Activation-level interventions on retained checkpoints come first, on the CPU, before any new training. The line is framed as replication and extension of published analysis methods.
+
+### Pretraining with an information advantage (Candidate)
+
+The predictive pretraining tested in P001 to P004 saw only the episodes the cloning stage also saw, so it had no data advantage over cloning. A fair re-test gives the pretraining stage interaction data the cloning stage does not see, such as unlabelled play episodes from the simulator, then the same cloning, compared with scratch cloning at matched cloning exposure and with the pretraining data and compute accounted. It follows P006, at the width P006 leaves, and its comparison must hold against the run-level variance P005 characterized; the P004 closure defers the pretraining question to a recipe whose seeds agree, and the P005 closure records it as not readable because no such recipe exists on this task at this model size. The next protocol takes up part of it: the simulator play corpus that its conditional second unit would collect is data of this kind, and that unit's cue-retention reading bears on the choice of a pretraining objective.
+
+### Convergence and intervention diversity (Candidate)
+
+Whether more diverse interventions in the training data raise the cross-seed alignment that training induces, read with the convergence instruments fixed in P006 (definitions and sources in its protocol). It pairs with the previous line, whose play data can vary intervention diversity by design.
+
+### Grounded dynamics and intervention transfer (Candidate questions)
+
+- Do action-conditioned predictions improve decisions over persistence, action-blind prediction, direct behavior cloning and an appropriate planner?
+- Which aspects of learned state transfer across unseen initial conditions, observation changes and mechanism changes?
+- Can uncertainty identify observations or interventions that distinguish two otherwise plausible models of the environment?
+
+The protocols' arm comparisons so far (the P001 matrix and P002 to P004) tested prediction only as a pretraining stage for a cloned policy. P001's development also planned with the learned predictor, in registered units: planning on the belief-path heads met the position-goal usefulness criterion; the block goal proved planner-bound and reach-limited, and a chained block-goal evaluation then met the developer criterion by the letter with an effect of about one canvas unit ([project record](project_record.md), section 3; [latent control](latent_control.md)). The recipe of record has no prediction term, so its action-conditioned predictor is not trained. The next protocol takes up the first question in one form: its conditional second unit trains a separate action-conditioned world model, reads its action sensitivity and, if it keeps the cue, uses it to rank a frozen policy's proposals. The other questions, and any use of a policy's own dynamics path, need a model whose dynamics path is trained under a recipe whose seeds agree, and the transfer question needs more than one task family. Keep the variation axes separate, use oracle state only in labelled controls or evaluation, and report observation and simulator access, training and inference budgets, failures and uncertainty calibration.
+
+### Visual, spatial and language representations (Candidate, question-driven)
+
+Richer images, language grounding, three-dimensional geometry or Gaussian representations enter only when a specific question needs them; the representation then changes independently of dynamics, controller and task difficulty where the causal comparison requires it. One candidate here: a small text decoder trained on the frozen, text-free latent, compared with an end-to-end model trained with text at matched cost, to test what the latent carries without language in training.
+
+2D Gaussian Splatting represents surfaces with oriented disks in three-dimensional space; it is not a synonym for a two-dimensional game. 4D Gaussian Splatting models dynamic scene appearance over time. Neither, by itself, establishes physical dynamics, causal identification or prediction under unseen actions. Any adoption is evaluated against simpler representations at matched total cost, with intervention and control outcomes in addition to image quality.
+
+### Bridge to executable hypotheses (Conditional)
+
+Axiom-World may propose explicit hypotheses and candidate experiments; Aistheion may estimate state and predict observable consequences; an external environment executes the selected experiment. The question would be whether learned action-conditioned dynamics agree, under intervention, with an explicit executable specification of the same world. It has two entry conditions: on this side, action-conditioned latent dynamics trained under a recipe whose seeds agree; on the Axiom-World side, a completed closed-loop study in its explicitly specified worlds. The first does not hold (no recipe whose seeds agree; P005 closure); whether the second holds is for that project to record, not this repository. Until both hold, this is a proposed interface, not current work, an implemented integration or a plan to share weights.
+
+If it opens, it starts with typed observations, actions, predictions and uncertainty, and compares the combined system with each component alone, a text or structured-state interface, and a simple system-identification or active-learning baseline. Privileged state and hidden mechanisms never enter the actor through an adapter.
+
+### Representation alignment across models (Conditional)
+
+Independent models and explicit interfaces come first; small frozen-model adapters only if the interface is an observed bottleneck; joint training or distillation is a later experimental option, not a planned unification step. Shared subspaces may coexist with model-specific representations. Any such step requires held-out transfer benefits, causal intervention checks, retention on the original tasks, negative-transfer analysis and the full alignment and data cost. A shared coordinate system is not evidence of shared semantics or generality. P006 reads convergence across seeds and widths within one model family as secondary readings; alignment across different models remains conditional. One latent with several heads in one physical domain, as in joint video-action models (Li et al.), is a conditional question after the cue-retention check of the next protocol's world model; no cross-domain shared latent is planned at this scale.
+
+## Principles that carry across protocols
+
+- **Diagnosis.** Diagnose observation availability, retention, decision use, action sensitivity and actual control separately. A probe that reads a feature is not evidence that the policy uses it. A task-side cue change is a task amendment, not an improvement on the unchanged task.
+- **Measurement.** From P005 on: at least five seeds; snapshots selected by developer loss; runs that never reach a loss trough reported. Under the recipe of record (P005 closure), exploratory units select on half of the developer families and report on the other half. A freeze and a sealed final set are reserved for confirmatory stages. Letter and substance readings are kept apart. From this revision on, a null is reported with its power and bounded to the range and exposure tested.
+- **Records.** Every unit is registered before its outcome; registrations are hashed and never edited; pre-outcome changes are amendments, kept in the unit record; post-outcome corrections are errata, kept in the unit's record or, once a record is sealed, as dated correction notes beside it or in a later unit's record, the sealed record left unchanged. "Registered" means recorded in the project's own records before outcomes, not filed with an external registry.
+- **Closure.** Each study closes with its supported result, bounded negatives included. Further architecture changes are not a prerequisite for publishing an honest record.
+- **Prior work.** A completed prior-art search comes before any novelty wording. Where earlier work reports a phenomenon, the result is framed as a replication or extension and cites it. Internal reviews are not peer review.
+
+## Scope
+
+The models in this line fit one GPU: the policy paths in the P006 design hold about 0.35 to 18.8 million parameters (widths 64 to 512, the chunked heads included), and the world model planned for the next protocol would hold tens of millions. Parallel work runs across seeds and readings, not inside a model; distributed or multi-GPU training is not part of this roadmap at this scale. A question that needs a larger scale would be a separate protocol with its own reason.
+
+## Ownership and boundaries
+
+- Aistheion owns learned perceptual and state representations, learned dynamics and their model-side evaluation.
+- Axiom-World owns explicit hypotheses, executable specifications, reasoning experiments and its own authoritative world and verifier semantics.
+- A neutral execution and evidence layer, if one is adopted, may supply environment adapters and traces; it does not own the learned model and does not decide scientific validity by itself.
+
+These are functional boundaries, not a permanent split between text and vision or between pretrained and scratch models. Repository names can stay while architectures change. Scope is reviewed after each closed protocol; no long-term commitment to one model and no scheduled merger is implied.
 
 ## References
 
-- [2D Gaussian Splatting](https://surfsplatting.github.io/)
-- [4D Gaussian Splatting](https://wuguanjun0627.github.io/4dgs/)
+- A. Block, D. J. Foster, A. Krishnamurthy, M. Simchowitz and C. Zhang, *Butterfly Effects of SGD Noise: Error Amplification in Behavior Cloning and Autoregression* (ICLR 2024), [arXiv:2310.11428](https://arxiv.org/abs/2310.11428).
+- T. Z. Zhao, V. Kumar, S. Levine and C. Finn, *Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware* (2023; action chunking with temporal ensembling), [arXiv:2304.13705](https://arxiv.org/abs/2304.13705).
+- C. Chi et al., *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion* (RSS 2023; the arXiv version is the extended journal paper), [arXiv:2303.04137](https://arxiv.org/abs/2303.04137).
+- C. Pan et al., *Much Ado About Noising: Dispelling the Myths of Generative Robotic Control* (ICLR 2026), [arXiv:2512.01809](https://arxiv.org/abs/2512.01809).
+- Y. Liu et al., *Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling* (2024), [arXiv:2408.17355](https://arxiv.org/abs/2408.17355).
+- S. Bodmer, R. Rickenbach, R. Zurbrügg, M. N. Zeilinger and C. Jones, *MOSAIC: Mode- and Support-Aware Inference-Time Control of Robot Diffusion Models* (2026), [arXiv:2610.17001](https://arxiv.org/abs/2610.17001).
+- R. Singhal et al., *A General Framework for Inference-time Scaling and Steering of Diffusion Models* (2025; Feynman-Kac steering), [arXiv:2501.06848](https://arxiv.org/abs/2501.06848).
+- H. Qi, H. Yin, A. Zhu, Y. Du and H. Yang, *Inference-Time Enhancement of Generative Robot Policies via Predictive World Modeling* (2025; IEEE Robotics and Automation Letters; generative predictive control), [arXiv:2502.00622](https://arxiv.org/abs/2502.00622).
+- G. Zhou, H. Pan, Y. LeCun and L. Pinto, *DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning* (2024), [arXiv:2411.04983](https://arxiv.org/abs/2411.04983).
+- L. Maes, Q. Le Lidec, D. Scieur, Y. LeCun and R. Balestriero, *LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels* (2026), [arXiv:2603.19312](https://arxiv.org/abs/2603.19312).
+- E. Alonso et al., *Diffusion for World Modeling: Visual Details Matter in Atari* (NeurIPS 2024; DIAMOND), [arXiv:2405.12399](https://arxiv.org/abs/2405.12399).
+- S. Li, Y. Gao, D. Sadigh and S. Song, *Unified Video Action Model* (2025), [arXiv:2503.00200](https://arxiv.org/abs/2503.00200).
+- C. Liu et al., *Temporally Centered SIGReg Improves LeWorldModel Representations for Robot Policy Learning* (2026), [arXiv:2607.26924](https://arxiv.org/abs/2607.26924).
+- M. Karmann et al., *MotionJEPA: Preventing Temporal Feature Collapse by Capturing Visual Changes in Latent Space* (2026), [arXiv:2609.23881](https://arxiv.org/abs/2609.23881).
+- A. Pendharkar, *Predictive Objectives Discard Exogenous Control-Relevant Features: A Controlled Mechanistic Study* (2026), [arXiv:2606.30068](https://arxiv.org/abs/2606.30068).
+- B. Huang, Z. Yu, A. Chen, A. Geiger and S. Gao, *2D Gaussian Splatting for Geometrically Accurate Radiance Fields* (SIGGRAPH 2024), [arXiv:2403.17888](https://arxiv.org/abs/2403.17888).
+- G. Wu et al., *4D Gaussian Splatting for Real-Time Dynamic Scene Rendering* (CVPR 2024), [arXiv:2310.08528](https://arxiv.org/abs/2310.08528).
+
+The P001 and P006 protocol documents cite their sources, for example the width-scaling rule and the convergence instruments of P006; citations for P002 to P005 follow the completed prior-art search, which starts from the 2026 work on predictive objectives listed above, and the next protocol's design page will cite the sources behind its design.
