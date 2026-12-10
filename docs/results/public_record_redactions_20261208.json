@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-12-08",
+  "scope": "history_rewrite_before_first_publication",
+  "rule": "Before the repository was first published, its history was rewritten once: line endings were restored to the bytes the files were written with, and wording was edited, in files and in commit messages. Readings, numbers, decisions and registration hashes are unchanged. Hashes recorded inside sealed records are left as written. Where the file version that a recorded hash names changed, pins gives the hash of the published version; this includes a recorded hash over a set of files whose members changed (changed_members). Commit ids changed; commit_map gives the published id of each earlier commit id that a record cites.",
+  "pins": [
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001.yaml",
+      "named_path": "docs/results/po_bc_reveal_control_20261001.json",
+      "value_as_written": "57f2747e5c0bbed089cdb12a1eca97cd20178d4859d1f7ad1cb47326116e09b6",
+      "value_now": "f0b55879e82eebe10fb6f004bda612331aa71cfe3fa388c84864d7c5271a2d1d"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001.yaml",
+      "named_path": "docs/results/po_cue_index_symbol_corpus_20260930.json",
+      "value_as_written": "682c36ff136affa160555596be1898b6178663d636586b547a940007438f051c",
+      "value_now": "fa8623457956c69e81c44cb6ca54e549c53d6f68ad7e7e789b5e8609831601b0"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001.yaml",
+      "named_path": "docs/results/profiling_20261001.json",
+      "value_as_written": "ea16ca23683523932c28b0ae0731fe7ee85bbdb3622f21bc80641c9f7f829633",
+      "value_now": "e5bd551e4702f243cc8153e40542859a9d738bc10df76bc4066e1fc382518a67"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001.yaml",
+      "named_path": "docs/results/unique_job_ledger_20261001.json",
+      "value_as_written": "442d1ff443da21bb9739dddaa2a4b4b851c43fb535bcc389d2c63ad8c2608e7e",
+      "value_now": "a2d707a1b75cff9040e70fea69a6cf01de1761ad1536e67ca156b8a31f3a2184"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v2.yaml",
+      "named_path": "docs/results/po_bc_reveal_control_20261001.json",
+      "value_as_written": "57f2747e5c0bbed089cdb12a1eca97cd20178d4859d1f7ad1cb47326116e09b6",
+      "value_now": "f0b55879e82eebe10fb6f004bda612331aa71cfe3fa388c84864d7c5271a2d1d"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v2.yaml",
+      "named_path": "docs/results/po_cue_index_symbol_corpus_20260930.json",
+      "value_as_written": "682c36ff136affa160555596be1898b6178663d636586b547a940007438f051c",
+      "value_now": "fa8623457956c69e81c44cb6ca54e549c53d6f68ad7e7e789b5e8609831601b0"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v2.yaml",
+      "named_path": "docs/results/profiling_20261001.json",
+      "value_as_written": "ea16ca23683523932c28b0ae0731fe7ee85bbdb3622f21bc80641c9f7f829633",
+      "value_now": "e5bd551e4702f243cc8153e40542859a9d738bc10df76bc4066e1fc382518a67"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v2.yaml",
+      "named_path": "docs/results/unique_job_ledger_20261001.json",
+      "value_as_written": "442d1ff443da21bb9739dddaa2a4b4b851c43fb535bcc389d2c63ad8c2608e7e",
+      "value_now": "a2d707a1b75cff9040e70fea69a6cf01de1761ad1536e67ca156b8a31f3a2184"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "named_path": "docs/results/dense_dev_loss_selection_20261002.json",
+      "value_as_written": "4fbb95aeea223f004e10c015f1d9656d691f92cba7883e0eec208e729cabc128",
+      "value_now": "d164a4847847f543a6f8f7e23af154cb9fcd7af9dd3279ef2e8c346227e0bec6"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "named_path": "docs/results/po_bc_reveal_control_20261001.json",
+      "value_as_written": "57f2747e5c0bbed089cdb12a1eca97cd20178d4859d1f7ad1cb47326116e09b6",
+      "value_now": "f0b55879e82eebe10fb6f004bda612331aa71cfe3fa388c84864d7c5271a2d1d"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "named_path": "docs/results/po_cue_index_symbol_corpus_20260930.json",
+      "value_as_written": "682c36ff136affa160555596be1898b6178663d636586b547a940007438f051c",
+      "value_now": "fa8623457956c69e81c44cb6ca54e549c53d6f68ad7e7e789b5e8609831601b0"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "named_path": "docs/results/profiling_20261001.json",
+      "value_as_written": "ea16ca23683523932c28b0ae0731fe7ee85bbdb3622f21bc80641c9f7f829633",
+      "value_now": "e5bd551e4702f243cc8153e40542859a9d738bc10df76bc4066e1fc382518a67"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "named_path": "docs/results/snapshot_stability_20261002.json",
+      "value_as_written": "17e03e3d45da1280d1e3a28beb62e80822990b872fb08b66f92f36104b2b1525",
+      "value_now": "53fb8399668c2c05c87bbec4385df4389d77940978f8cad206b4ee32d8309997"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "named_path": "docs/results/stage2_learning_rate_20261002.json",
+      "value_as_written": "4113ca94a9826f858e3f499dea93d74f65403334b402dd5e5c594cb1b0a6bce7",
+      "value_now": "0ce43ae07e40d1bcf30c9069068b7891f0242109bfa8727e0eb320999d6a8339"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "named_path": "docs/results/stage2_second_cycle_20261003.json",
+      "value_as_written": "0af95b5ba58e0658394c0587ed26366a4c0c30a618a323d749938ad0cd9e3b85",
+      "value_now": "b86bc51de1ba0cc854c8202a6893ddc9943463fcefb3cbabd66a249a0104c484"
+    },
+    {
+      "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001_v3.yaml",
+      "named_path": "docs/results/unique_job_ledger_20261001.json",
+      "value_as_written": "442d1ff443da21bb9739dddaa2a4b4b851c43fb535bcc389d2c63ad8c2608e7e",
+      "value_now": "a2d707a1b75cff9040e70fea69a6cf01de1761ad1536e67ca156b8a31f3a2184"
+    },
+    {
+      "pinning_path": "docs/protocols/v2/freeze/aistheion-p002_freeze_20261009.yaml",
+      "named_path": "docs/protocols/v2/confirmatory_design.md",
+      "value_as_written": "e3fc3835fb0e49ceb6c052fb9181eb7048a9f5b01367c03dc6b3ba8ceb2aa360",
+      "value_now": "c19e68c350bb189a75aae1141331ecb6660b823512fa003cee3c284c5770dff8"
+    },
+    {
+      "pinning_path": "docs/results/block_dynamics_20260913.json",
+      "named_path": "scripts/hf_client.py",
+      "value_as_written": "079c5088c5dcfec0699cb0e682a0ad3871599137cbb37dcd3a1fef101888e5be",
+      "value_now": "d119aa0586048688ec47a81aea3d022579c5c90529fce7b528374a6d7d6527fd"
+    },
+    {
+      "pinning_path": "docs/results/block_dynamics_20260913.json",
+      "named_path": "src/aistheion/remote/bundle.py",
+      "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
+      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+    },
+    {
+      "pinning_path": "docs/results/block_goal_readout_20260913.json",
+      "named_path": "scripts/hf_client.py",
+      "value_as_written": "079c5088c5dcfec0699cb0e682a0ad3871599137cbb37dcd3a1fef101888e5be",
+      "value_now": "d119aa0586048688ec47a81aea3d022579c5c90529fce7b528374a6d7d6527fd"
+    },
+    {
+      "pinning_path": "docs/results/block_goal_readout_20260913.json",
+      "named_path": "src/aistheion/remote/bundle.py",
+      "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
+      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+    },
+    {
+      "pinning_path": "docs/results/contact_dynamics_20260913.json",
+      "named_path": "src/aistheion/remote/bundle.py",
+      "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
+      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+    },
+    {
+      "pinning_path": "docs/results/control_cost_diagnostic_20260913.json",
+      "named_path": "src/aistheion/remote/bundle.py",
+      "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
+      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+    },
+    {
+      "pinning_path": "docs/results/final_access_20261004.json",
+      "named_path": "docs/results/dense_dev_loss_selection_20261002.json",
+      "value_as_written": "4fbb95aeea223f004e10c015f1d9656d691f92cba7883e0eec208e729cabc128",
+      "value_now": "d164a4847847f543a6f8f7e23af154cb9fcd7af9dd3279ef2e8c346227e0bec6"
+    },
+    {
+      "pinning_path": "docs/results/final_access_20261004.json",
+      "named_path": "docs/results/snapshot_stability_20261002.json",
+      "value_as_written": "17e03e3d45da1280d1e3a28beb62e80822990b872fb08b66f92f36104b2b1525",
+      "value_now": "53fb8399668c2c05c87bbec4385df4389d77940978f8cad206b4ee32d8309997"
+    },
+    {
+      "pinning_path": "docs/results/final_access_20261004.json",
+      "named_path": "docs/results/stage2_learning_rate_20261002.json",
+      "value_as_written": "4113ca94a9826f858e3f499dea93d74f65403334b402dd5e5c594cb1b0a6bce7",
+      "value_now": "0ce43ae07e40d1bcf30c9069068b7891f0242109bfa8727e0eb320999d6a8339"
+    },
+    {
+      "pinning_path": "docs/results/final_access_20261004.json",
+      "named_path": "docs/results/stage2_second_cycle_20261003.json",
+      "value_as_written": "0af95b5ba58e0658394c0587ed26366a4c0c30a618a323d749938ad0cd9e3b85",
+      "value_now": "b86bc51de1ba0cc854c8202a6893ddc9943463fcefb3cbabd66a249a0104c484"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001.json",
+      "named_path": "docs/results/po_bc_reveal_control_20261001.json",
+      "value_as_written": "57f2747e5c0bbed089cdb12a1eca97cd20178d4859d1f7ad1cb47326116e09b6",
+      "value_now": "f0b55879e82eebe10fb6f004bda612331aa71cfe3fa388c84864d7c5271a2d1d"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001.json",
+      "named_path": "docs/results/po_cue_index_symbol_corpus_20260930.json",
+      "value_as_written": "682c36ff136affa160555596be1898b6178663d636586b547a940007438f051c",
+      "value_now": "fa8623457956c69e81c44cb6ca54e549c53d6f68ad7e7e789b5e8609831601b0"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001.json",
+      "named_path": "docs/results/profiling_20261001.json",
+      "value_as_written": "ea16ca23683523932c28b0ae0731fe7ee85bbdb3622f21bc80641c9f7f829633",
+      "value_now": "e5bd551e4702f243cc8153e40542859a9d738bc10df76bc4066e1fc382518a67"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001.json",
+      "named_path": "docs/results/unique_job_ledger_20261001.json",
+      "value_as_written": "442d1ff443da21bb9739dddaa2a4b4b851c43fb535bcc389d2c63ad8c2608e7e",
+      "value_now": "a2d707a1b75cff9040e70fea69a6cf01de1761ad1536e67ca156b8a31f3a2184"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v2.json",
+      "named_path": "docs/results/po_bc_reveal_control_20261001.json",
+      "value_as_written": "57f2747e5c0bbed089cdb12a1eca97cd20178d4859d1f7ad1cb47326116e09b6",
+      "value_now": "f0b55879e82eebe10fb6f004bda612331aa71cfe3fa388c84864d7c5271a2d1d"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v2.json",
+      "named_path": "docs/results/po_cue_index_symbol_corpus_20260930.json",
+      "value_as_written": "682c36ff136affa160555596be1898b6178663d636586b547a940007438f051c",
+      "value_now": "fa8623457956c69e81c44cb6ca54e549c53d6f68ad7e7e789b5e8609831601b0"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v2.json",
+      "named_path": "docs/results/profiling_20261001.json",
+      "value_as_written": "ea16ca23683523932c28b0ae0731fe7ee85bbdb3622f21bc80641c9f7f829633",
+      "value_now": "e5bd551e4702f243cc8153e40542859a9d738bc10df76bc4066e1fc382518a67"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v2.json",
+      "named_path": "docs/results/unique_job_ledger_20261001.json",
+      "value_as_written": "442d1ff443da21bb9739dddaa2a4b4b851c43fb535bcc389d2c63ad8c2608e7e",
+      "value_now": "a2d707a1b75cff9040e70fea69a6cf01de1761ad1536e67ca156b8a31f3a2184"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v3.json",
+      "named_path": "docs/results/dense_dev_loss_selection_20261002.json",
+      "value_as_written": "4fbb95aeea223f004e10c015f1d9656d691f92cba7883e0eec208e729cabc128",
+      "value_now": "d164a4847847f543a6f8f7e23af154cb9fcd7af9dd3279ef2e8c346227e0bec6"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v3.json",
+      "named_path": "docs/results/po_bc_reveal_control_20261001.json",
+      "value_as_written": "57f2747e5c0bbed089cdb12a1eca97cd20178d4859d1f7ad1cb47326116e09b6",
+      "value_now": "f0b55879e82eebe10fb6f004bda612331aa71cfe3fa388c84864d7c5271a2d1d"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v3.json",
+      "named_path": "docs/results/po_cue_index_symbol_corpus_20260930.json",
+      "value_as_written": "682c36ff136affa160555596be1898b6178663d636586b547a940007438f051c",
+      "value_now": "fa8623457956c69e81c44cb6ca54e549c53d6f68ad7e7e789b5e8609831601b0"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v3.json",
+      "named_path": "docs/results/profiling_20261001.json",
+      "value_as_written": "ea16ca23683523932c28b0ae0731fe7ee85bbdb3622f21bc80641c9f7f829633",
+      "value_now": "e5bd551e4702f243cc8153e40542859a9d738bc10df76bc4066e1fc382518a67"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v3.json",
+      "named_path": "docs/results/snapshot_stability_20261002.json",
+      "value_as_written": "17e03e3d45da1280d1e3a28beb62e80822990b872fb08b66f92f36104b2b1525",
+      "value_now": "53fb8399668c2c05c87bbec4385df4389d77940978f8cad206b4ee32d8309997"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v3.json",
+      "named_path": "docs/results/stage2_learning_rate_20261002.json",
+      "value_as_written": "4113ca94a9826f858e3f499dea93d74f65403334b402dd5e5c594cb1b0a6bce7",
+      "value_now": "0ce43ae07e40d1bcf30c9069068b7891f0242109bfa8727e0eb320999d6a8339"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v3.json",
+      "named_path": "docs/results/stage2_second_cycle_20261003.json",
+      "value_as_written": "0af95b5ba58e0658394c0587ed26366a4c0c30a618a323d749938ad0cd9e3b85",
+      "value_now": "b86bc51de1ba0cc854c8202a6893ddc9943463fcefb3cbabd66a249a0104c484"
+    },
+    {
+      "pinning_path": "docs/results/freeze_20261001_v3.json",
+      "named_path": "docs/results/unique_job_ledger_20261001.json",
+      "value_as_written": "442d1ff443da21bb9739dddaa2a4b4b851c43fb535bcc389d2c63ad8c2608e7e",
+      "value_now": "a2d707a1b75cff9040e70fea69a6cf01de1761ad1536e67ca156b8a31f3a2184"
+    },
+    {
+      "pinning_path": "docs/results/goal_contact_audit_20260913.json",
+      "named_path": "src/aistheion/remote/bundle.py",
+      "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
+      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+    },
+    {
+      "pinning_path": "docs/results/latent_control_embpos10_eval_20260913.json",
+      "named_path": "src/aistheion/remote/bundle.py",
+      "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
+      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+    },
+    {
+      "pinning_path": "docs/results/matrix_v3_20261003.json",
+      "named_path": "docs/results/dense_dev_loss_selection_20261002.json",
+      "value_as_written": "4fbb95aeea223f004e10c015f1d9656d691f92cba7883e0eec208e729cabc128",
+      "value_now": "d164a4847847f543a6f8f7e23af154cb9fcd7af9dd3279ef2e8c346227e0bec6"
+    },
+    {
+      "pinning_path": "docs/results/matrix_v3_20261003.json",
+      "named_path": "docs/results/snapshot_stability_20261002.json",
+      "value_as_written": "17e03e3d45da1280d1e3a28beb62e80822990b872fb08b66f92f36104b2b1525",
+      "value_now": "53fb8399668c2c05c87bbec4385df4389d77940978f8cad206b4ee32d8309997"
+    },
+    {
+      "pinning_path": "docs/results/matrix_v3_20261003.json",
+      "named_path": "docs/results/stage2_learning_rate_20261002.json",
+      "value_as_written": "4113ca94a9826f858e3f499dea93d74f65403334b402dd5e5c594cb1b0a6bce7",
+      "value_now": "0ce43ae07e40d1bcf30c9069068b7891f0242109bfa8727e0eb320999d6a8339"
+    },
+    {
+      "pinning_path": "docs/results/matrix_v3_20261003.json",
+      "named_path": "docs/results/stage2_second_cycle_20261003.json",
+      "value_as_written": "0af95b5ba58e0658394c0587ed26366a4c0c30a618a323d749938ad0cd9e3b85",
+      "value_now": "b86bc51de1ba0cc854c8202a6893ddc9943463fcefb3cbabd66a249a0104c484"
+    },
+    {
+      "pinning_path": "docs/results/p002_freeze_20261009.json",
+      "named_path": "docs/protocols/v2/confirmatory_design.md",
+      "value_as_written": "e3fc3835fb0e49ceb6c052fb9181eb7048a9f5b01367c03dc6b3ba8ceb2aa360",
+      "value_now": "c19e68c350bb189a75aae1141331ecb6660b823512fa003cee3c284c5770dff8"
+    },
+    {
+      "pinning_path": "docs/results/p004_u4_dense_corpus_20261020.json",
+      "named_path": "docs/results/p004_u3_teacher_terminal_20261020.json",
+      "value_as_written": "36a3fab3878e9ec00e3faaaccbcca6efec437b0efe6a4e8497595324190ac390",
+      "value_now": "b4b17c2b5423764e870f5929afedc5dd78efeb49012184e00f49f7369297f068"
+    },
+    {
+      "pinning_path": "docs/results/p005_u1_run_variance_20261022.json",
+      "named_path": "docs/protocols/v4/CLOSURE.md",
+      "value_as_written": "e277512ef7bc101a286d414ef02b423c75cc62b85b2d5d40c41620cc830cb2cb",
+      "value_now": "7da953b51aa4dfa601a5f543ca1411443f0360f8751940179a351ac6f94508aa"
+    },
+    {
+      "pinning_path": "docs/results/p005_u2_mode_connectivity_20261022.json",
+      "named_path": "docs/results/p005_u1_run_variance_20261022.json",
+      "value_as_written": "2f773e782d02b89673b2be57becf1a0d0a67dbf069bd124e88800c5935dd29b8",
+      "value_now": "d2f0df1cb2ec0c4fc7e336c0f189b97b9c79fc3b960328a39ebf53376bf726e2"
+    },
+    {
+      "pinning_path": "docs/results/p005_u3_closed_loop_selection_20261022.json",
+      "named_path": "docs/results/p005_u2_mode_connectivity_20261022.json",
+      "value_as_written": "5869e815fcb9a6633f18d760aa5dcf0bc7fc0bd53f6f83b4fbea42ba853107b7",
+      "value_now": "6c63e15b35f71810a658505ed371c0e865ff89e8e5bfa9a69677801f86b53e9c"
+    },
+    {
+      "pinning_path": "docs/results/p005_u4_noisy_teacher_20261022.json",
+      "named_path": "docs/results/p005_u3_closed_loop_selection_20261022.json",
+      "value_as_written": "e49af40b4a851b8bd94d91a1f0db33373ef6e29d082b86e3b3e3e3e2c591d019",
+      "value_now": "519f87ac72d7be12ed935c48feee697a1b7fe4cad324bb77b8ad9c3e644db809"
+    },
+    {
+      "pinning_path": "docs/results/p005_u5_noisy_teacher_002_20261023.json",
+      "named_path": "docs/results/p005_u4_noisy_teacher_20261022.json",
+      "value_as_written": "afed667c43904c1fbfc9bc707a5824f3544222394f1c90cc7849aff7e4cf2474",
+      "value_now": "cab18fe9f8b4be459253165a628345936b246d42f5f8c3c9203534a2dc26ef5e"
+    },
+    {
+      "pinning_path": "docs/results/p005_u6_action_chunk_20261023.json",
+      "named_path": "docs/results/p005_u5_noisy_teacher_002_20261023.json",
+      "value_as_written": "bc805bbf49fb47d7129b435bc526788020fb9f41d2323422d58836eb0c110ada",
+      "value_now": "1a8a6d6e2bf0102ca0c1b6742206fbb3b66452ae18afc66024911a7232b59c60"
+    },
+    {
+      "pinning_path": "docs/results/p005_u7_action_chunk_2000_20261029.json",
+      "named_path": "docs/results/p005_u6_action_chunk_20261023.json",
+      "value_as_written": "f9b1efcb2a53c8e74d20cc0d18e448426838cab2776d689c423cddd03cd52c93",
+      "value_now": "99bedb89fc02292d0142b7fe7873d9a9a66db33e002eb12bd720c78665ceb214"
+    },
+    {
+      "pinning_path": "docs/results/p006_u2_r6_convergence_20261205.json",
+      "named_path": "the source tree under the record's tree_rule (the files under src/ and scripts/extract_convergence_probe.py at the commit the record cites)",
+      "value_as_written": "102ccc58ba00ff72e7761160cea79d486eedd2718ae1d062d053bc47c7536a7f",
+      "value_now": "2beb051cade7ad30ad6a02bd420b3915f275d76d46642f40c052e6b3aa413f0b",
+      "changed_members": [
+        "src/aistheion/remote/bundle.py"
+      ]
+    },
+    {
+      "pinning_path": "docs/results/public_record_redactions_20261004.json",
+      "named_path": "docs/results/action_information_20260912.json",
+      "value_as_written": "9ecf22c6cce2b8e85f9c3b4f20566ca58c7f343685114297a2e382db9d403146",
+      "value_now": "cdd9288434f78c7e1bef35325f2032567cf5ee7ee6af65470a36f434d39987bd"
+    },
+    {
+      "pinning_path": "docs/results/public_record_redactions_20261004.json",
+      "named_path": "docs/results/action_latency_20260912.json",
+      "value_as_written": "457e8b590e567e3f93e2c90d6abfee43fd1225ea3aec996d8aa99c517306a15a",
+      "value_now": "1e7c5dc0cf686f6162f9074ac2a251f0557d4bda752cfdf2cefb3f6f9422d4c6"
+    },
+    {
+      "pinning_path": "docs/results/public_record_redactions_20261004.json",
+      "named_path": "docs/results/target_content_probe_20260912.json",
+      "value_as_written": "f311a81fc3c218de63a053ec29826621b16f1d33b49e417d2b35dd2c092e343f",
+      "value_now": "e847131634441124b1d5a9488c4c32df98a04f6d0a1fdf48ec719a2f405fa7a6"
+    },
+    {
+      "pinning_path": "docs/results/replication_package_20261004.json",
+      "named_path": "docs/results/final_access_20261004.json",
+      "value_as_written": "82ae4d4b53fb80f1c6a35bacbac7946af4f93c4a73d5761ffc798ca1b444cbc6",
+      "value_now": "92cd19aa5bc508bd3c098184b4d83636c7c5b0521907d4f2b556868f2c5e8600"
+    }
+  ],
+  "commit_map": [
+    {
+      "old": "d5842b20d764a2736c62d77b01e0aa180c36f2b8",
+      "new": "0ba9847992e92f51249f2e53d2a4b1f82805f124"
+    },
+    {
+      "old": "827b8371a35bd972b16683fff49e56bf61b61b30",
+      "new": "6b256fb5bf66a06a9b4818cd9de0a7816b3c0f14"
+    },
+    {
+      "old": "d3c83bf7acf51ec035abcae6c15c66f35c06edf5",
+      "new": "554bff7cb3e607e11a46e11da90551be1670cb8d"
+    },
+    {
+      "old": "96a048e47a5d00502e43fac92b05ccd6f3b2dce5",
+      "new": "2991708f7062d7c89d4f2c394a4a24326a796e61"
+    },
+    {
+      "old": "7075e39e30eaee0ac2dae918d0782ee4204713bd",
+      "new": "923f9b131b6b59f8fc5d751f3c3aaf3b93707c1e"
+    }
+  ]
+}
