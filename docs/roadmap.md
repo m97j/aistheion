@@ -1,6 +1,6 @@
 # Aistheion Research Roadmap
 
-Revised 2026-12-08. Status: research roadmap at protocol level, giving directions, questions, sequencing principles and status labels; it is not a protocol, a registration, a progress log or a results report, and it does not authorize any run. The protocol documents, unit records and closure records reachable from the [protocol index](protocols/README.md) are the record.
+Revised 2026-12-15. Status: research roadmap at protocol level, giving directions, questions, sequencing principles and status labels; it is not a protocol, a registration, a progress log or a results report, and it does not authorize any run. The protocol documents, unit records and closure records reachable from the [protocol index](protocols/README.md) are the record.
 
 | Label | Meaning in this roadmap |
 |---|---|
@@ -28,21 +28,21 @@ Outcomes are paraphrased from the closure records, which govern.
 | P003 | Is the single-query visual pool the locus of the pretrained arm's cue loss and route deficit? | Closed 2026-10-14 ([closure](protocols/v3/CLOSURE.md)) | Confirmatory claim refuted (primary key `hurts`): explicit block-centroid targets repair the pretrained policy but do not bring it to the scratch level on route completion. Mechanistic result: the pool is a near-uniform mean pool and a capacity contest between the cue, the block code and next-frame rendering. |
 | P004 | Does reserving pool capacity for the cue panel remove the seed-dependent cue loss and the route deficit? | Closed 2026-10-21, no claim ([closure](protocols/v4/CLOSURE.md)) | The reserved channel keeps the cue in its slice, but the route deficit is not removed; the teacher's sparse routes and the step size are excluded as causes. What remains is run-level variance of scratch behavior cloning. |
 | P005 | Is that run-level variance reduced by weight averaging or data scale? | Closed 2026-10-29, no claim ([closure](protocols/v5/CLOSURE.md)) | Neither reduces it; the variance is closed-loop sensitivity on a connected loss landscape, not basin selection. Recipe of record: the T117 scratch recipe with the developer-loss snapshot rule and closed-loop developer selection. The temporal ensemble of a chunked head is recorded as a mechanism pilot without replication. The pretraining question was not readable, because no recipe whose seeds agree exists on this task at this model size. |
-| P006 | Does more width narrow the run-level spread at the recipe of record, and does the ensemble effect replicate? | Open since 2026-11-07 ([scope](protocols/v6/README.md)) | U1 (convergence pre-read), U2 (capacity) and U3 (the chunked head at capacity) recorded, U2's convergence readings included; U4 registered before outcomes and not run. |
+| P006 | Does more width narrow the run-level spread at the recipe of record, and does the ensemble effect replicate? | Closed 2026-12-15, no claim ([closure](protocols/v6/CLOSURE.md)) | U1, U2 (including R6 convergence) and U3 recorded; U4 registered before outcomes and not run. No capacity conclusion (recipe stays width 64); temporal-ensemble mechanism replicated on five new seeds (+0.52 per-execution, +0.43 identical weights at s1000, five of five positive); training-induced alignment falls with width. |
 
-None of P001 to P005 is a release milestone, and no release has been cut. Protocol and release numbers are independent ([lifecycle](protocols/LIFECYCLE.md)).
+None of P001 to P006 is a release milestone, and no release has been cut. Protocol and release numbers are independent ([lifecycle](protocols/LIFECYCLE.md)).
 
 **Reading of the record.** For one task structure, at one data and exposure point, P002 settles that predictive pretraining does not help a memory-dependent, cue-conditioned policy relative to scratch cloning at matched exposure, and that the memory mechanism emerges from cloning given data. Predictive pretraining on the same episodes as the cloning stage lowered the first choice in P001; in its cue-preserving form it left the cue-conditioned choice unchanged where the policy arrived but cost arrival and route completion (P002); the pool mechanism named on the way was real but not the whole deficit (P003, P004). Every comparison on this task is read through the run-level variance of scratch behavior cloning, which P005 located in closed-loop sensitivity; the recipe of record removes the worst outcomes by selection but does not reduce the spread, and the one positive effect so far acts at execution. Three questions follow, in the order of the sequence below: whether more capacity reduces that variance (P006), whether changes at execution reduce it rather than select around it (the next protocol), and whether the findings hold on a second task structure (the protocol after next).
 
 ## Sequence
 
-1. **Open.** Complete P006: the closure record, which names the next protocol. No further unit runs in P006; the closure records the follow-up that U2's registered next rule calls as registered and not run, with the reason.
-2. **Planned.** The next protocol: generative action heads and decision-time selection under partial observability. Its design page and its code may be prepared before the P006 closure record; nothing of it is registered or run before that record.
+1. **Closed.** P006 ([closure](protocols/v6/CLOSURE.md)): U1 to U3 and U2 R6 recorded; U4 registered and not run; names the next protocol below.
+2. **Planned.** The next protocol: generative action heads and decision-time selection under partial observability. Its design page, prior-art section and code precede registration and any run.
 3. **Planned.** A second task structure, as the protocol after next. Its design page is a deliverable of the next protocol, and it remains the condition for paper intent on the P002 claim.
 4. **Planned milestone.** The first release, `Aistheion v1`, is cut when a release criterion holds, whatever the protocol number.
 5. **Candidate or Conditional.** The later lines below; each opens only with its own registration.
 
-## Current protocol: P006 (Open)
+## Recently closed protocol: P006 (Closed 2026-12-15)
 
 P006 ([protocol](protocols/v6/experimental_protocol.md), [units](training/p006_units.md)) asks three questions at the recipe of record:
 
@@ -52,9 +52,9 @@ P006 ([protocol](protocols/v6/experimental_protocol.md), [units](training/p006_u
 
 Capacity was moved ahead of a second task structure because it is the one training-side explanation of the variance that the protocols had not excluded, and a second task structure would otherwise inherit an untested model size.
 
-**Status.** U1, U2 and U3 are recorded, U2's convergence readings included; U4 is registered before outcomes and is not run; the closure record follows.
+**Status.** Closed 2026-12-15 ([closure](protocols/v6/CLOSURE.md)). U1, U2 (including R6 convergence) and U3 are recorded; U4 was registered before outcomes and not run.
 
-**How P006 closes.** No further unit runs: the closure record follows the recorded units. The closure records U4, whose first part is the 2,000-update follow-up that U2's registered next rule calls before any conclusion, as registered and not run, with the reason. It states no capacity conclusion and records the clause of U2's rule that calls the width-transfer rule into question at width 512, which U4's second part would test. No width narrowed the spread in U2 (K1 unchanged at widths 256 and 512) and no further unit runs, so the recipe of record stays at width 64. No freeze or confirmatory stage is planned inside P006; the next protocol's first unit reads the chunked head under temporal ensembling again, on fresh seeds. What the closure reports about capacity is descriptive, since it draws no capacity conclusion, and bounded: widths 64 to 512 under the width-transfer learning-rate rule and the width-512 bracket without it, the seeds and the exposure tested, with its power; it extends to no other width, rule, exposure or task. The closure record names the next protocol; where that departs from the order the P006 protocol gave, it records the departure as a deviation, with its reason.
+**Closure summary.** No further unit ran in P006; the closure record ([CLOSURE.md](protocols/v6/CLOSURE.md)) records U4 (whose first part is the 2,000-update follow-up called by U2's registered next rule) as registered and not run, with the reason. It draws no capacity conclusion and records the clause of U2's rule that calls the width-transfer rule into question at width 512, which U4's second part would test. No width narrowed the spread in U2 (K1 unchanged at widths 256 and 512), so the recipe of record stays at width 64. No freeze or confirmatory stage ran inside P006; the next protocol's first unit reads the chunked head under temporal ensembling again, on fresh seeds. What the closure reports about capacity is descriptive and bounded to widths 64 to 512 under the width-transfer learning-rate rule and the width-512 bracket without it, the seeds and the exposure tested, with its power; it extends to no other width, rule, exposure or task. The closure record names the next protocol below and records the reorder relative to P006 section 1 with its reason.
 
 ## Next protocol: generative action heads and decision-time selection under partial observability (Planned)
 

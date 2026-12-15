@@ -1,6 +1,6 @@
 # Protocol P006: capacity and the run-level variance of the recipe of record
 
-Identifier `aistheion-p006`. Revision draft-2026-11-07.1. Status: **open** (exploratory; nothing frozen). Scope page: [README](README.md). Executed units and outcomes: [P006 units](../../training/p006_units.md).
+Identifier `aistheion-p006`. Revision draft-2026-11-07.1. Status: **closed 2026-12-15** ([closure](CLOSURE.md); exploratory throughout, nothing frozen). Scope page: [README](README.md). Executed units and outcomes: [P006 units](../../training/p006_units.md).
 
 ## 1. Question
 

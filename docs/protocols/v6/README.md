@@ -1,6 +1,6 @@
-# Protocol P006 (`aistheion-p006`, opened 2026-11-07)
+# Protocol P006 (`aistheion-p006`, opened 2026-11-07, closed 2026-12-15)
 
-Living protocol: [experimental_protocol.md](experimental_protocol.md). Executed units: [P006 units](../../training/p006_units.md). Protocol numbers are independent of release numbers ([lifecycle](../LIFECYCLE.md)); P006 does not imply a release.
+Protocol document: [experimental_protocol.md](experimental_protocol.md). Closure record: [CLOSURE.md](CLOSURE.md). Executed units: [P006 units](../../training/p006_units.md). Protocol numbers are independent of release numbers ([lifecycle](../LIFECYCLE.md)); P006 does not imply a release.
 
 P006 is the sixth research cycle, after P001 ([closure](../v1/CLOSURE.md)), P002 ([closure](../v2/CLOSURE.md)), P003 ([closure](../v3/CLOSURE.md)), P004 ([closure](../v4/CLOSURE.md)) and P005 ([closure](../v5/CLOSURE.md)). Nothing is frozen at the opening; a freeze precedes only a confirmatory stage, if the exploratory units put a claim on the table.
 
