@@ -136,6 +136,6 @@ positions or choose a mask based on model outcomes. This is a reusable observati
 contract and an engineering check. Broader geometry, stronger controls, useful
 learning and a valid main task distribution remain separate work.
 
-The portfolio value comes from a demonstrated data-to-model-to-interaction chain,
+The value of this line of work comes from a demonstrated data-to-model-to-interaction chain,
 credible controls, failure analysis and reproducibility. Repository count and
 simulator size are not substitutes for those results.

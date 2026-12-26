@@ -2,7 +2,7 @@
   "schema_version": 1,
   "evidence_date": "2026-12-08",
   "scope": "history_rewrite_before_first_publication",
-  "rule": "Before the repository was first published, its history was rewritten once: line endings were restored to the bytes the files were written with, and wording was edited, in files and in commit messages. Readings, numbers, decisions and registration hashes are unchanged. Hashes recorded inside sealed records are left as written. Where the file version that a recorded hash names changed, pins gives the hash of the published version; this includes a recorded hash over a set of files whose members changed (changed_members). Commit ids changed; commit_map gives the published id of each earlier commit id that a record cites.",
+  "rule": "Before the repository was first published, its history was rewritten: line endings were restored to the bytes the files were written with, wording was edited, in files and in commit messages, and private workspace paths were given the neutral working-directory name `work` in every file version. Readings, numbers, decisions and registration hashes are unchanged. Hashes recorded inside sealed records are left as written. Where the file version that a recorded hash names changed, pins gives the hash of the published version; this includes a recorded hash over a set of files whose members changed (changed_members). Commit ids changed; commit_map gives the published id of each earlier commit id that a record cites.",
   "pins": [
     {
       "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001.yaml",
@@ -116,7 +116,7 @@
       "pinning_path": "docs/results/block_dynamics_20260913.json",
       "named_path": "src/aistheion/remote/bundle.py",
       "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
-      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+      "value_now": "c50e9f6b39dd7e6b0762e0c77629a50e1a2bd35619ddaad69db6fae72ecdbe06"
     },
     {
       "pinning_path": "docs/results/block_goal_readout_20260913.json",
@@ -128,19 +128,19 @@
       "pinning_path": "docs/results/block_goal_readout_20260913.json",
       "named_path": "src/aistheion/remote/bundle.py",
       "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
-      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+      "value_now": "c50e9f6b39dd7e6b0762e0c77629a50e1a2bd35619ddaad69db6fae72ecdbe06"
     },
     {
       "pinning_path": "docs/results/contact_dynamics_20260913.json",
       "named_path": "src/aistheion/remote/bundle.py",
       "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
-      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+      "value_now": "c50e9f6b39dd7e6b0762e0c77629a50e1a2bd35619ddaad69db6fae72ecdbe06"
     },
     {
       "pinning_path": "docs/results/control_cost_diagnostic_20260913.json",
       "named_path": "src/aistheion/remote/bundle.py",
       "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
-      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+      "value_now": "c50e9f6b39dd7e6b0762e0c77629a50e1a2bd35619ddaad69db6fae72ecdbe06"
     },
     {
       "pinning_path": "docs/results/final_access_20261004.json",
@@ -266,13 +266,13 @@
       "pinning_path": "docs/results/goal_contact_audit_20260913.json",
       "named_path": "src/aistheion/remote/bundle.py",
       "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
-      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+      "value_now": "c50e9f6b39dd7e6b0762e0c77629a50e1a2bd35619ddaad69db6fae72ecdbe06"
     },
     {
       "pinning_path": "docs/results/latent_control_embpos10_eval_20260913.json",
       "named_path": "src/aistheion/remote/bundle.py",
       "value_as_written": "c36cf4d52340d72679396605c1b8bca19dc4544f5fa09984456b447f1c2bd33b",
-      "value_now": "7ee1f61b4973b8ab8a97402118cd08a3aed657a0edb2aff1bae5981c117e2cea"
+      "value_now": "c50e9f6b39dd7e6b0762e0c77629a50e1a2bd35619ddaad69db6fae72ecdbe06"
     },
     {
       "pinning_path": "docs/results/matrix_v3_20261003.json",
@@ -308,31 +308,31 @@
       "pinning_path": "docs/results/p004_u4_dense_corpus_20261020.json",
       "named_path": "docs/results/p004_u3_teacher_terminal_20261020.json",
       "value_as_written": "36a3fab3878e9ec00e3faaaccbcca6efec437b0efe6a4e8497595324190ac390",
-      "value_now": "b4b17c2b5423764e870f5929afedc5dd78efeb49012184e00f49f7369297f068"
+      "value_now": "8ea7b23940f98512de7a07ab0a85dfa87a0ff86331af061190a31776602638f3"
     },
     {
       "pinning_path": "docs/results/p005_u1_run_variance_20261022.json",
       "named_path": "docs/protocols/v4/CLOSURE.md",
       "value_as_written": "e277512ef7bc101a286d414ef02b423c75cc62b85b2d5d40c41620cc830cb2cb",
-      "value_now": "7da953b51aa4dfa601a5f543ca1411443f0360f8751940179a351ac6f94508aa"
+      "value_now": "fc1c898f3d6f4b08c6ef832747f77f09ad94da571cc2eafa14bf901fcf594694"
     },
     {
       "pinning_path": "docs/results/p005_u2_mode_connectivity_20261022.json",
       "named_path": "docs/results/p005_u1_run_variance_20261022.json",
       "value_as_written": "2f773e782d02b89673b2be57becf1a0d0a67dbf069bd124e88800c5935dd29b8",
-      "value_now": "d2f0df1cb2ec0c4fc7e336c0f189b97b9c79fc3b960328a39ebf53376bf726e2"
+      "value_now": "85423b34d082c6231912f48147ee1f8b61d39e1c08c0a1f13768cd2c766faadb"
     },
     {
       "pinning_path": "docs/results/p005_u3_closed_loop_selection_20261022.json",
       "named_path": "docs/results/p005_u2_mode_connectivity_20261022.json",
       "value_as_written": "5869e815fcb9a6633f18d760aa5dcf0bc7fc0bd53f6f83b4fbea42ba853107b7",
-      "value_now": "6c63e15b35f71810a658505ed371c0e865ff89e8e5bfa9a69677801f86b53e9c"
+      "value_now": "caf52c30260a49c5d794a87ddc5e83d2b8bccd82a8f71a1e89ddad39a455dbcf"
     },
     {
       "pinning_path": "docs/results/p005_u4_noisy_teacher_20261022.json",
       "named_path": "docs/results/p005_u3_closed_loop_selection_20261022.json",
       "value_as_written": "e49af40b4a851b8bd94d91a1f0db33373ef6e29d082b86e3b3e3e3e2c591d019",
-      "value_now": "519f87ac72d7be12ed935c48feee697a1b7fe4cad324bb77b8ad9c3e644db809"
+      "value_now": "567ce4c7b704069effdbd8806c67e9e9d5f252c2cb0d6f5b8c6d979576451b3c"
     },
     {
       "pinning_path": "docs/results/p005_u5_noisy_teacher_002_20261023.json",
@@ -350,13 +350,13 @@
       "pinning_path": "docs/results/p005_u7_action_chunk_2000_20261029.json",
       "named_path": "docs/results/p005_u6_action_chunk_20261023.json",
       "value_as_written": "f9b1efcb2a53c8e74d20cc0d18e448426838cab2776d689c423cddd03cd52c93",
-      "value_now": "99bedb89fc02292d0142b7fe7873d9a9a66db33e002eb12bd720c78665ceb214"
+      "value_now": "3ff3d3026e0b4745197d6cc4405aed2b99374147f73d80868e5df6e253965d26"
     },
     {
       "pinning_path": "docs/results/p006_u2_r6_convergence_20261205.json",
       "named_path": "the source tree under the record's tree_rule (the files under src/ and scripts/extract_convergence_probe.py at the commit the record cites)",
       "value_as_written": "102ccc58ba00ff72e7761160cea79d486eedd2718ae1d062d053bc47c7536a7f",
-      "value_now": "2beb051cade7ad30ad6a02bd420b3915f275d76d46642f40c052e6b3aa413f0b",
+      "value_now": "7319ff6d8b14922486d570002850be86ce399c157f1d3a28359f9faa24366664",
       "changed_members": [
         "src/aistheion/remote/bundle.py"
       ]
@@ -384,28 +384,82 @@
       "named_path": "docs/results/final_access_20261004.json",
       "value_as_written": "82ae4d4b53fb80f1c6a35bacbac7946af4f93c4a73d5761ffc798ca1b444cbc6",
       "value_now": "92cd19aa5bc508bd3c098184b4d83636c7c5b0521907d4f2b556868f2c5e8600"
+    },
+    {
+      "pinning_path": "docs/results/contact_dynamics_20260913.json",
+      "named_path": "configs/data/pusht206_learning.yaml",
+      "value_as_written": "57be8cae37c0628bc960d9a45f01fdb4625afdabfb7bb76452422896b3a62f37",
+      "value_now": "3ef2c77710b9074222d28dd3ab0df406072757576761250427afc6c24e5257f5"
+    },
+    {
+      "pinning_path": "docs/results/contact_dynamics_20260913.json",
+      "named_path": "configs/data/pusht_local.yaml",
+      "value_as_written": "1e6f3050406a41662df8dc9a2aae126c7693ad85b8aa2d86b452280a228a1012",
+      "value_now": "9e5016d91aae3c83c88b8c6c7770335a535249fb09d087fb1189a4556b631df2"
+    },
+    {
+      "pinning_path": "docs/results/control_cost_diagnostic_20260913.json",
+      "named_path": "configs/data/pusht206_learning.yaml",
+      "value_as_written": "57be8cae37c0628bc960d9a45f01fdb4625afdabfb7bb76452422896b3a62f37",
+      "value_now": "3ef2c77710b9074222d28dd3ab0df406072757576761250427afc6c24e5257f5"
+    },
+    {
+      "pinning_path": "docs/results/control_cost_diagnostic_20260913.json",
+      "named_path": "configs/data/pusht_local.yaml",
+      "value_as_written": "1e6f3050406a41662df8dc9a2aae126c7693ad85b8aa2d86b452280a228a1012",
+      "value_now": "9e5016d91aae3c83c88b8c6c7770335a535249fb09d087fb1189a4556b631df2"
+    },
+    {
+      "pinning_path": "docs/results/goal_contact_audit_20260913.json",
+      "named_path": "configs/data/pusht206_learning.yaml",
+      "value_as_written": "57be8cae37c0628bc960d9a45f01fdb4625afdabfb7bb76452422896b3a62f37",
+      "value_now": "3ef2c77710b9074222d28dd3ab0df406072757576761250427afc6c24e5257f5"
+    },
+    {
+      "pinning_path": "docs/results/goal_contact_audit_20260913.json",
+      "named_path": "configs/data/pusht_local.yaml",
+      "value_as_written": "1e6f3050406a41662df8dc9a2aae126c7693ad85b8aa2d86b452280a228a1012",
+      "value_now": "9e5016d91aae3c83c88b8c6c7770335a535249fb09d087fb1189a4556b631df2"
+    },
+    {
+      "pinning_path": "docs/results/public_record_redactions_20261004.json",
+      "named_path": "configs/evaluation/contact_correction_v1.json",
+      "value_as_written": "32164da4867fa5a9b25cb16d2ea99ae4b4099a09e92a2893ac32f993b353aad6",
+      "value_now": "c3043720d9d578158129776777a673d5911d5c5617de014fa77de5bb404088f4"
+    },
+    {
+      "pinning_path": "docs/results/public_record_redactions_20261004.json",
+      "named_path": "configs/evaluation/tangential_correction_v1.json",
+      "value_as_written": "cbd723f9a5ead7a84e46f8ec067ce3096d3551c375d9cad5495014bb6938e98b",
+      "value_now": "fc7af2f639e2c9ca47fa484e52dcf1ae0703d932ab999c89136a59722fdd132e"
+    },
+    {
+      "pinning_path": "docs/results/public_record_redactions_20261004.json",
+      "named_path": "tests/test_image_centroid_targets.py",
+      "value_as_written": "636699c052beaac4282ddf9629707c4babf5d99198f94b71a5c4dcc821108bbb",
+      "value_now": "88837d8776175bc5ee6f755c2e1f58487f6d94d1ff30eb1b97a6d031ceafd464"
     }
   ],
   "commit_map": [
     {
       "old": "d5842b20d764a2736c62d77b01e0aa180c36f2b8",
-      "new": "0ba9847992e92f51249f2e53d2a4b1f82805f124"
+      "new": "41bb27032864f984285407483fde588314beaeaa"
     },
     {
       "old": "827b8371a35bd972b16683fff49e56bf61b61b30",
-      "new": "6b256fb5bf66a06a9b4818cd9de0a7816b3c0f14"
+      "new": "fb330ce78ad87598eba3839a0ae134b2829e0d66"
     },
     {
       "old": "d3c83bf7acf51ec035abcae6c15c66f35c06edf5",
-      "new": "554bff7cb3e607e11a46e11da90551be1670cb8d"
+      "new": "2de991a89bdac9ff864a79f9ebefe4b426459f77"
     },
     {
       "old": "96a048e47a5d00502e43fac92b05ccd6f3b2dce5",
-      "new": "2991708f7062d7c89d4f2c394a4a24326a796e61"
+      "new": "1699e06383bea14c6d5021f4d111907f152c5664"
     },
     {
       "old": "7075e39e30eaee0ac2dae918d0782ee4204713bd",
-      "new": "923f9b131b6b59f8fc5d751f3c3aaf3b93707c1e"
+      "new": "db0e7a4cf7545ff22e04f746ebef9624a1536620"
     }
   ]
 }

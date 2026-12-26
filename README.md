@@ -31,7 +31,7 @@ pip install -e .[test,train]
 pytest -q
 ```
 
-Data lives outside the repository (the documented local workspace is `work/`, which is ignored). The data path documents start from a public PushT intake ([data](docs/data.md)) and the partially observed task corpus ([task contract](docs/data/po_cue_first_choice_corpus.md)). Training and evaluation entry points are described in [training](docs/training.md); remote sessions and checkpoint receipts in [remote execution](docs/remote_execution.md).
+Data and run outputs live outside version control, in the ignored working directory `work/`. The data path documents start from a public PushT intake ([data](docs/data.md)) and the partially observed task corpus ([task contract](docs/data/po_cue_first_choice_corpus.md)). Training and evaluation entry points are described in [training](docs/training.md); remote sessions and checkpoint receipts in [remote execution](docs/remote_execution.md).
 
 ## Conventions
 

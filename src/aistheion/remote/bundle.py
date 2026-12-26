@@ -73,6 +73,8 @@ def allowed_source(name):
     parts = name.split("/")
     if any(part.lower() in BLOCKED_PARTS or part.startswith(".") for part in parts):
         return False
+    if any(part.startswith("_") for part in parts[:-1]):  # underscore-prefixed folders hold private working files
+        return False
     leaf = PurePosixPath(name)
     if leaf.suffix.lower() in WEIGHT_SUFFIXES or leaf.stem.lower() in {"secret", "secrets", "credentials", "token", "id_rsa", "id_ed25519"}:
         return False

@@ -37,7 +37,7 @@ def built(repo, tmp_path):
 
 
 def test_reproducible_bundle_excludes_private_and_weight_files(repo, tmp_path):
-    excluded = ["work/research/notes.py", ".git/config", "src/example/.env", "configs/secrets.yaml",
+    excluded = ["work/research/notes.py", "src/_scratch/notes.py", ".git/config", "src/example/.env", "configs/secrets.yaml",
                 "scripts/model.pt", "src/example/optimizer.safetensors", "data/private.npz",
                 "src/example/__pycache__/model.pyc", "scripts/archive.zip"]
     for name in excluded:

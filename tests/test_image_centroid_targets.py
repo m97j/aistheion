@@ -1,4 +1,5 @@
 """Image-derived object-centroid targets: geometry, validity and agreement with the numpy locator."""
+import os
 import sys
 from pathlib import Path
 
@@ -61,36 +62,52 @@ def test_uint8_and_float_inputs_agree_and_gradients_are_cut():
     assert not a.requires_grad
 
 
-def test_matches_the_registered_numpy_locator_on_corpus_frames():
-    manifest = ROOT / "work/data/pusht206_rgb96_learning_20260911/manifest.json"
-    locator = ROOT / "work/evidence/render_locate/render_locate.py"
-    if not manifest.exists() or not locator.exists():
-        pytest.skip("developer corpus or registered locator not available")
-    import importlib.util
-    import json
-    spec = importlib.util.spec_from_file_location("render_locate", locator)
-    module = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, str(locator.parent))
-    try:
-        spec.loader.exec_module(module)
-    except Exception as exc:  # the locator imports the native overlay; skip when that is unavailable
-        pytest.skip(f"registered locator not importable here: {exc}")
-    episode = json.loads(manifest.read_text(encoding="utf-8"))["episodes"][0]
-    frames = np.load(manifest.parent / episode["path"])["rgb"][:24]
-    pos, found, _ = module.locate(frames, list(BLOCK_COLOR), sigma=0.08, min_mass=3)
+WORK = ROOT / os.environ.get("AISTHEION_WORKDIR", "work")  # ignored working directory holding data and evidence
+CORPUS = WORK / "data/pusht206_rgb96_learning_20260911/manifest.json"
+
+
+def numpy_locate(frames, color, *, sigma, min_mass, canvas=512.0):
+    """NumPy reference of the registered locator: a Gaussian weight on each pixel's RGB distance to the colour,
+    the weighted mean of pixel centres in canvas units, and a found flag where the total weight reaches the floor."""
+    x = frames.astype(np.float64) / 255.0 if frames.dtype == np.uint8 else frames.astype(np.float64)
+    ref = np.asarray(color, dtype=np.float64).reshape(1, 3, 1, 1) / 255.0
+    weight = np.exp(-((x - ref) ** 2).sum(1) / (2 * sigma ** 2))  # [N, H, W]
+    mass = weight.sum(axis=(1, 2))
+    height, width = weight.shape[1:]
+    rows, cols = np.mgrid[0:height, 0:width]
+    cx = (weight * cols).sum(axis=(1, 2)) / np.maximum(mass, 1e-12)
+    cy = (weight * rows).sum(axis=(1, 2)) / np.maximum(mass, 1e-12)
+    return np.stack([(cx + 0.5) * canvas / width, (cy + 0.5) * canvas / height], axis=1), mass >= min_mass
+
+
+def assert_matches_numpy_locator(frames):
+    pos, found = numpy_locate(frames, list(BLOCK_COLOR), sigma=0.08, min_mass=3)
     target, valid = image_centroid_targets(torch.from_numpy(frames)[None], BLOCK_COLOR)
     assert bool(valid.all()) and found.all()
     torch.testing.assert_close(target[0], torch.from_numpy(pos).float() / 256 - 1, atol=2e-3, rtol=0)
 
 
+def test_matches_the_numpy_locator_on_synthetic_frames():
+    boxes = [(10, 20, 30, 50), (40, 60, 20, 40), (70, 90, 5, 25), (0, 12, 80, 96)]
+    frames = torch.stack([frame_with_square(BLOCK_COLOR, *box) for box in boxes])
+    assert_matches_numpy_locator((frames * 255).round().to(torch.uint8).numpy())
+
+
+def test_matches_the_numpy_locator_on_corpus_frames():
+    if not CORPUS.exists():
+        pytest.skip("developer corpus not available")
+    import json
+    episode = json.loads(CORPUS.read_text(encoding="utf-8"))["episodes"][0]
+    assert_matches_numpy_locator(np.load(CORPUS.parent / episode["path"])["rgb"][:24])
+
+
 def test_palette_centroid_reproduces_the_registered_hard_block_label_on_corpus_frames():
-    manifest = ROOT / "work/data/pusht206_rgb96_learning_20260911/manifest.json"
-    labels = ROOT / "work/evidence/block_support_t44/run_v1/labels.npz"
-    if not manifest.exists() or not labels.exists():
+    labels = WORK / "evidence/block_support_t44/run_v1/labels.npz"
+    if not CORPUS.exists() or not labels.exists():
         pytest.skip("developer corpus or the registered label cache not available")
     import json
-    episode = json.loads(manifest.read_text(encoding="utf-8"))["episodes"][0]
-    frames = np.load(manifest.parent / episode["path"])["rgb"]
+    episode = json.loads(CORPUS.read_text(encoding="utf-8"))["episodes"][0]
+    frames = np.load(CORPUS.parent / episode["path"])["rgb"]
     cache = np.load(labels)
     hard, hard_valid = cache[f"{episode['episode_id']}_centroid"], cache[f"{episode['episode_id']}_valid"]
     target, valid = image_centroid_targets(torch.from_numpy(frames)[None])  # default palette

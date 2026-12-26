@@ -1,5 +1,6 @@
 # Private workspace records, historical evidence, and generated runs.
 /work/
+/_*/
 /artifacts/
 /evidence/
 /experiments/

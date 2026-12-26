@@ -33,9 +33,9 @@ The source allowlist is intentionally small:
 - text/lock files beneath `requirements/`, when present;
 - root `pyproject.toml` and `LICENSE`, when present.
 
-`work`, Git metadata, hidden files, virtual environments,
-caches, credentials, dataset binaries, weights, optimizer state and archives are
-excluded. Symlink/junction inputs in selected source paths are rejected. Public
+The working directory `work`, folders whose names begin with an underscore, Git
+metadata, hidden files, virtual environments, caches, credentials, dataset
+binaries, weights, optimizer state and archives are excluded. Symlink/junction inputs in selected source paths are rejected. Public
 source must be UTF-8 text and pass a credential-literal check. That check is defense
 in depth; review the explicit manifest before uploading. It does not prove that
 arbitrary code contains no sensitive information.
