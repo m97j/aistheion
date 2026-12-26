@@ -7,6 +7,8 @@ pixel/proprioception debug heads. This is an implemented controller adapter with
 local correctness tests, not evidence of learned control success or a faithful
 reproduction of LeWorldModel's planning system.
 
+The documents and records of the development units cited on this page are kept in the private workspace and are named here without links.
+
 ## Goal and rollout contract
 
 The caller supplies one permitted goal image, with the same resolution and pixel
@@ -121,7 +123,7 @@ treating this adapter as a research result. The first such evaluation follows.
 
 A registered CPU evaluation ([latent_control_eval_20260912.json](results/latent_control_eval_20260912.json))
 ran this planner on the checkpoints of the explicit-position-target pilot and its
-seed-1212 replication (see the [single-treatment pilots](training/single_treatment_pilots.md)),
+seed-1212 replication (see the single-treatment pilots),
 using the pinned native PushT adapter (`swm-pusht-live-v1`, 96-pixel renders with the fixed
 goal T as in the corpus). The task is agent-position reaching: 32 native reset states, each
 with a goal state that keeps the block pose and moves the agent by 50 canvas units in a
@@ -187,7 +189,7 @@ block readout cannot prove that block information is absent. Whole-latent goal c
 approach/contact planning, transition fidelity and the short search horizon remain
 alternative explanations. The goal preserves the agent's starting position, the
 24-tick episode exceeds the 16-tick training context, and the scripted pusher is a
-limited feasibility reference. The [later interpretation review](training/embedding_position_control.md#interpretation-corrections)
+limited feasibility reference. The later interpretation review
 supersedes the earlier categorical inference that the representation, rather than
 the planner, must explain this result.
 
@@ -195,7 +197,7 @@ the planner, must explain this result.
 ### Reconstruction checkpoints on both tasks
 
 After the render-and-locate diagnostic found the block position held by the reconstruction
-checkpoints' pooled feature (see the [information diagnostic](training/latent_information_diagnostics.md)),
+checkpoints' pooled feature (see the information diagnostic),
 both registered procedures were rerun unchanged, same scripts, same pairs and control arms, on
 the uniform and foreground-weighted reconstruction checkpoints and their shared untrained
 snapshot ([latent_control_recon_eval_20260913.json](results/latent_control_recon_eval_20260913.json)).
@@ -238,7 +240,7 @@ procedures, and the same task boundaries as above; no gate is declared and nothi
 
 The same procedures were executed on T35 (head weight 1) and T36 (weight 10).
 Their initial weights are identical, and the head weight is the only resolved
-configuration difference. The [complete evaluation and interpretation review](training/embedding_position_control.md)
+configuration difference. The complete evaluation and interpretation review
 contains paired intervals, integrity checks and the boundaries on causal interpretation.
 
 | Arm | Block goal: final distance | Block within 20 | Position goal: final distance | Agent within 20 |
@@ -257,7 +259,7 @@ weight tuning. [Machine-readable result](results/latent_control_embpos10_eval_20
 
 ### Cost-ranking and contact diagnosis
 
-[T38 diagnostics](evaluation/control_cost_diagnostics.md) now separate predicted
+T38 diagnostics now separate predicted
 cost ranking, realized goal-cost ranking and native physical outcomes on the
 same developer resets. Position-goal costs are generally informative for T36;
 most block cases lack contact in the four-tick candidate bank. Projected features
@@ -267,7 +269,7 @@ control usefulness. Contact-containing evaluation is the next bounded unit.
 
 ### Contact-containing developer evaluation
 
-[T39](evaluation/contact_dynamics.md) supplies contact and outcome variation in
+T39 supplies contact and outcome variation in
 24/24 registered cases, with complete approach history where applicable. T35
 achieves mean block distance 16.65 and T36 27.00. A separately registered visual
 reference correction reaches 2.14; its original failure is retained. Neither
@@ -323,12 +325,12 @@ The head-space planner unit left the block goal planner-bound. The registered ca
 parameterization anchors every absolute target of a plan at the current agent position with
 radius 40, so a plan's reach is 40 canvas units whatever its horizon, while the block-goal resets
 place the agent at least 60 units from the block (mean 205 at reset), and the
-[cost-ranking diagnostic](evaluation/control_cost_diagnostics.md) found contact in 3 of 32 banks. This
+cost-ranking diagnostic found contact in 3 of 32 banks. This
 unit crosses the imagination horizon (4, 8) with the target parameterization (anchored, the
 registered form; chained, cumulative targets whose reach is 40 x H, a declared evaluation
 adaptation) on the same 32 block cases, replays every candidate natively with the contact witness,
 and reads whether the head-space block cost orders the moving candidates where the bank reaches
-the block ([block_reach_20260928.json](results/block_reach_20260928.json); the coupled pilot and the
+the block (block_reach_20260928.json; the coupled pilot and the
 via-head seed-1212 checkpoints). The reading is that the block failure is the planner's reach: chained targets bring contact into most banks and the head-space block cost orders the moving candidates there (`reach_limited_and_rankable`).
 
 | Configuration | Cases with any contact | Cases with an improvable bank | Mean contact fraction | Mean moving fraction | Infeasible candidates |
@@ -388,7 +390,7 @@ every tick, horizon 4, 128 candidates) with the imagined targets chained (a plan
 units instead of 40; the executed command stays the first relative step), under the head-space block
 cost and, as the attribution arm, under the whole-latent cost, on the coupled pilot and the via-head
 seed-1212 checkpoints at steps 0 and 1,000
-([chained_block_goal_20260928.json](results/chained_block_goal_20260928.json)). The anchored arms of the
+(chained_block_goal_20260928.json). The anchored arms of the
 same checkpoints and costs on the same pairs are the parity comparators. The reading is that with chained targets and the head-space block cost the closed-loop planner meets the block-goal usefulness criterion by the letter, with a mean effect of about one canvas unit (median unchanged; the criterion carries no minimal effect size)
 (`criterion_met`).
 

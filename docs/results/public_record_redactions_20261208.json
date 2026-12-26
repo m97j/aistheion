@@ -2,7 +2,7 @@
   "schema_version": 1,
   "evidence_date": "2026-12-08",
   "scope": "history_rewrite_before_first_publication",
-  "rule": "Before the repository was first published, its history was rewritten: line endings were restored to the bytes the files were written with, wording was edited, in files and in commit messages, and private workspace paths were given the neutral working-directory name `work` in every file version. Readings, numbers, decisions and registration hashes are unchanged. Hashes recorded inside sealed records are left as written. Where the file version that a recorded hash names changed, pins gives the hash of the published version; this includes a recorded hash over a set of files whose members changed (changed_members). Commit ids changed; commit_map gives the published id of each earlier commit id that a record cites.",
+  "rule": "Before the repository was first published, its history was rewritten: line endings were restored to the bytes the files were written with, wording was edited, in files and in commit messages, and private workspace paths were given the neutral working-directory name `work` in every file version; documents and records of the P001 development line that no public record cites were withdrawn to the private workspace. Readings, numbers, decisions and registration hashes are unchanged. Hashes recorded inside sealed records are left as written. Where the file version that a recorded hash names changed, pins gives the hash of the published version; this includes a recorded hash over a set of files whose members changed (changed_members). Commit ids changed; commit_map gives the published id of each earlier commit id that a record cites.",
   "pins": [
     {
       "pinning_path": "docs/protocols/v1/freeze/sensorimotor-v1_freeze_20261001.yaml",
@@ -443,23 +443,23 @@
   "commit_map": [
     {
       "old": "d5842b20d764a2736c62d77b01e0aa180c36f2b8",
-      "new": "41bb27032864f984285407483fde588314beaeaa"
+      "new": "571f18f64111a6916f4e8c6112e4407fa93f141a"
     },
     {
       "old": "827b8371a35bd972b16683fff49e56bf61b61b30",
-      "new": "fb330ce78ad87598eba3839a0ae134b2829e0d66"
+      "new": "3f0785bb06ca788a112081dbb7972060249c277f"
     },
     {
       "old": "d3c83bf7acf51ec035abcae6c15c66f35c06edf5",
-      "new": "2de991a89bdac9ff864a79f9ebefe4b426459f77"
+      "new": "d21df824f9897e449123611851ede41a7cee5972"
     },
     {
       "old": "96a048e47a5d00502e43fac92b05ccd6f3b2dce5",
-      "new": "1699e06383bea14c6d5021f4d111907f152c5664"
+      "new": "c64f089fb6ec03707030982d433eda892ab90e7e"
     },
     {
       "old": "7075e39e30eaee0ac2dae918d0782ee4204713bd",
-      "new": "db0e7a4cf7545ff22e04f746ebef9624a1536620"
+      "new": "6c3774f916fce3a4b80f18e0671df6b98a1bfc54"
     }
   ]
 }

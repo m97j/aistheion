@@ -21,6 +21,8 @@ Later versions of a file are ordinary commits. Apart from file versions older th
 
 Neither redaction changed a reading, a number, a decision or a registration hash.
 
+Before the first publication, the documents and records of the P001 development line before the main stage (2026-09-11 to 2026-09-28) that no protocol claim and no public record rests on were withdrawn to the private workspace, in every file version. The [project record](project_record.md) summarizes that line and names those documents without links.
+
 ## Timing
 
 Commit dates are author-set metadata, and the history was rewritten before the first publication, so the version history alone does not prove when a registration was written relative to its outcome. Registrations bind their sources, data and readings by content hash; the protocol and unit records state the order in which registrations and outcomes were produced.

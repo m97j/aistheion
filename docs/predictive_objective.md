@@ -133,7 +133,7 @@ target carries almost no candidate-specific information; its registered pilot
 at four ticks predicted 2.6 times better than four-tick persistence and let the
 packed candidate actions enter the prediction measurably but weakly (error
 ratios 1.13 and 1.06 under zeroing and shuffling); see the
-[single-treatment pilots](training/single_treatment_pilots.md). It is an
+single-treatment pilots. It is an
 explicit, separately registered treatment, not part of the default objective.
 
 ## Explicit proprioception target
@@ -147,7 +147,7 @@ The option exists because a registered CPU probe found that the online latent
 target encodes the agent position only to about four pixels of the training
 frame, coarser than the four-tick displacement the actions produce, and that a
 detached target encodes it not at all; see the
-[single-treatment pilots](training/single_treatment_pilots.md). The
+single-treatment pilots. The
 information diagnostic reports the position prediction against the current
 position as persistence and under the same candidate-action interventions.
 It is an explicit, separately registered treatment, not part of the default
@@ -168,7 +168,7 @@ because a registered stage-wise readout on native renders found that the
 visual tokens of every trained checkpoint carry the block position no better
 than random features while carrying the agent, that is, the encoder learned
 only the quantity an objective term had asked for; see the
-[information diagnostic](training/latent_information_diagnostics.md). The
+information diagnostic. The
 information diagnostic reports the pixel prediction against the current frame
 as persistence and under the same candidate-action interventions. The weight
 is a registered choice calibrated on the untrained model; the pixel mean
@@ -177,7 +177,7 @@ sets the gradient share, not the loss share. It is an explicit, separately
 registered treatment, not part of the default objective. In its first registered
 pilot the linear pixel head collapsed to the mean frame (its mean-squared-error
 optimum once objects cannot be rendered sharply) and the term's gradient
-vanished; see the [single-treatment pilots](training/single_treatment_pilots.md).
+vanished; see the single-treatment pilots.
 `model.pixel_head=conv` replaces that head by a small transposed-convolution
 decoder with shared spatial filters (see [the architecture options](architecture.md)),
 which has no bias-image optimum for a moving object. Fed from the rolled belief at
@@ -207,7 +207,7 @@ the pooled feature (weight 2,800), the decoder rendered per-frame content and th
 pooled feature's rank rose from 7 to 25, but the block readout moved only to 44 to 52
 canvas units and the position and latent readings degraded: the autoencoding code
 displaced the position-organized code rather than adding to it; see the
-[single-treatment pilots](training/single_treatment_pilots.md).
+single-treatment pilots.
 `objective.reconstruction_weighting=foreground` weights each pixel of the
 reconstruction error by its frame's channel-mean absolute deviation from the batch
 mean frame, normalized to a mean of one over the valid pixels, so that the objects
@@ -216,7 +216,7 @@ rather than the background and any static or compression texture carry the loss;
 reports the reconstruction under both weightings. In its first registered pilot the
 weighting made the decoder render the objects (weighted error at a quarter of its
 mean-frame reference) without changing any position readout of the pooled feature or
-embedding; see the [single-treatment pilots](training/single_treatment_pilots.md).
+embedding; see the single-treatment pilots.
 
 ## Explicit block-centroid targets on the rolled belief and the projected embedding
 
@@ -241,7 +241,7 @@ against the block centroid H ticks ahead with the current frame's centroid as pe
 and the same eight input interventions as the proprioception section, the embedding head
 against the batch mean centroid, and both gradient terms. The two registered pilots of this
 option (variance-matched weights 14 and 27, then the agent pair's weights 1 and 10) are
-described in the [single-treatment pilots](training/single_treatment_pilots.md): the
+described in the single-treatment pilots: the
 rolled head became action-conditioned for the block and the embedding read the block,
 while the whole-latent prediction and its rank fell at either weight.
 
@@ -275,7 +275,7 @@ each negative's summed distance to the positive's (and their minimum); the infor
 diagnostic adds the three rotated command sequences as candidate interventions of the
 latent prediction and reports the term's gradient separately. Its one registered pilot
 (weight 1 on the variance-matched block-centroid recipe) is described in the
-[single-treatment pilots](training/single_treatment_pilots.md): the term stayed at its
+single-treatment pilots: the term stayed at its
 trivial value for the whole schedule and its negatives never separated
 (rotation interventions 1.06 / 1.14 / 1.08). With the executed prediction held fixed the
 term's gradient on the predictor and on the transition's state path is first order in the
@@ -303,7 +303,7 @@ one registered pilot (weight 25 on the same recipe) did not diverge within its s
 let the term outweigh the prediction loss: the negatives moved but did not reach the separated line
 (training minimum ratio 1.72; latent rotation ratios 1.51 / 2.01 / 1.22 against 2.5) while the
 executed prediction drifted across the sphere (developer latent prediction 42 times persistence); see the
-[single-treatment pilots](training/single_treatment_pilots.md).
+single-treatment pilots.
 
 ## Factored latent: reserved partitions and the partition-weighted prediction loss
 
@@ -366,7 +366,7 @@ then receive no prediction gradient). The eight registered runs, the coupled pil
 attributes it, the sixteen-wide agent partition, the within-partition regularizer, the uniform and the
 displacement-weighted predicted-block targets, the block partition via the head and the recipe without the block
 term, and the second-seed replication of the block partition via the head, are described in the
-[single-treatment pilots](training/single_treatment_pilots.md).
+single-treatment pilots.
 
 ## Explicit proprioception target on the projected embedding
 
@@ -379,7 +379,7 @@ belief put it only into the position path. The option exists because a weight cu
 the foreground reconstruction over five weights found that the pooled feature can hold
 the block in a form the decoder decodes and the agent in a form the projector and the
 position path read, but that the embedding takes one code or the other, the weight only
-setting which; see the [single-treatment pilots](training/single_treatment_pilots.md).
+setting which; see the single-treatment pilots.
 The head is linear so that the term asks for a linearly readable position and nothing
 else; the goal image of the planner still needs no proprioception, since the head is
 used only by the objective. The information diagnostic reports the head's error against
@@ -410,7 +410,7 @@ The option exists because the measured SIGReg landscape at the shared
 initialization is dominated by a common mean vector while the across-batch
 variance sits three orders of magnitude below the regularizer's operating
 scale; three pilots contracted into the zero basin along the same path. See the
-[single-treatment pilots](training/single_treatment_pilots.md). The default
+single-treatment pilots. The default
 remains `none`; enabling it is an explicit, separately registered treatment,
 not part of the default objective.
 
@@ -427,7 +427,7 @@ was added after the one-time folds showed that a fixed centering cannot hold
 against the optimizer's displacement of the pooled feature; its registered pilot
 removed that excursion entirely and exposed the complementary effect, that the
 standardized objective no longer bounds the scale of the pooled feature (see the
-[single-treatment pilots](training/single_treatment_pilots.md)). It is an
+single-treatment pilots). It is an
 explicit, separately registered treatment, not part of the default objective.
 
 `model.latent_standardization=initial` is the one-time alternative: on the
@@ -462,7 +462,7 @@ computes its unit-scale output as the difference of two terms of order 300, so
 under BF16 autocast its output is largely rounding noise, and any batch-to-batch
 shift of the raw pooled feature is amplified about 770-fold. The pilot
 contracted into the zero basin faster than the original objective; see the
-[single-treatment pilots](training/single_treatment_pilots.md). The option is
+single-treatment pilots. The option is
 retained for reproducibility of that record and remains an explicit, separately
 registered treatment, not part of the default objective; a fold of this size
 should not be used under reduced-precision training without evaluating the

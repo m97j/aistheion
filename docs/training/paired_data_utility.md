@@ -9,7 +9,7 @@ This is a trained diagnostic MLP on frozen features. The main perception,
 temporal backbone, transition and latent predictor are unchanged. No new
 foundation-model checkpoint or closed-loop control result is claimed.
 
-[T49 collection](paired_native_collection.md) failed its geometric support
+T49 collection failed its geometric support
 qualification gate. That failure remains unchanged. T50 separately registered
 a direct test of parametric data utility; it does not retrospectively lower
 or pass the T49 threshold.

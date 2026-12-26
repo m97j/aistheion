@@ -129,7 +129,7 @@ not be presented as action-transition fidelity evidence.
 
 ## Current implementation step
 
-The [scene visibility contract](../evaluation/scene_visibility.md) introduces a
+The scene visibility contract introduces a
 versioned fixed-coordinate sensor blackout and a native replay qualification.
 It preserves cue/proprio/applied-action information and cannot read hidden object
 positions or choose a mask based on model outcomes. This is a reusable observation

@@ -2,7 +2,7 @@
 
 Date: 2026-09-14. **Implementation and verification pass; both seeds fail the registered developer criterion.** The fixed-coordinate objective branch stops. No model is adopted and no neighboring weight, step size or longer run follows.
 
-This executes the single comparison selected in [T65](learning_gate_review.md), with the unchanged [proposal](../../configs/experiments/endpoint_balance_v1.json). See the [numerical results](../results/endpoint_balance_20260914.json) and [dedicated runner](../../scripts/run_endpoint_balance.py).
+This executes the single comparison selected in T65, with the unchanged [proposal](../../configs/experiments/endpoint_balance_v1.json). See the [numerical results](../results/endpoint_balance_20260914.json) and [dedicated runner](../../scripts/run_endpoint_balance.py).
 
 ## What ran
 

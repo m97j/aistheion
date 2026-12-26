@@ -1,4 +1,4 @@
-# Protocol P003 (`aistheion-p003`, opened 2026-10-10)
+# Protocol P003 (`aistheion-p003`, opened 2026-10-10, closed 2026-10-14)
 
 Living protocol: [experimental_protocol.md](experimental_protocol.md); confirmatory design: [confirmatory_design.md](confirmatory_design.md); freeze of 2026-10-13: [aistheion-p003_freeze_20261013.yaml](freeze/aistheion-p003_freeze_20261013.yaml). Closure record: [CLOSURE.md](CLOSURE.md) (closed 2026-10-14). Executed units: [P003 units](../../training/p003_units.md). Protocol numbers are independent of release numbers ([lifecycle](../LIFECYCLE.md)); P003 does not imply a release.
 
